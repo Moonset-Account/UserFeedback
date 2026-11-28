@@ -1,0 +1,9 @@
+{
+  "max_depth": 6,
+  "calls": {
+    "main":     {"kind": "normal", "frame_size": 2000},
+    "work":     {"kind": "normal", "frame_size": 1900},
+    "spin":     {"kind": "tail",   "frame_size": 700},
+    "dispatch": {"kind": "callback", "frame_size": 300, "branches": ["fast", "slow"]}
+  }
+}

@@ -1,0 +1,22 @@
+# Two tasks that each fit a 6000 B budget on their own; interleaved they overflow.
+# A alone peaks at 3900 B, B alone at 3900 B, together 7800 B at event #9.
+spawn A
+run A
+enter main
+enter work
+pause A
+spawn B
+run B
+enter main
+enter work
+pause B
+resume A
+return
+return
+pause A
+resume B
+return
+return
+pause B
+exit A
+exit B
