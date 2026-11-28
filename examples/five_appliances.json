@@ -1,0 +1,61 @@
+{
+  "feeders": [
+    {"name": "A", "limits": {"0": 20}},
+    {"name": "B", "limits": {"0": 20}},
+    {"name": "C", "limits": {"0": 20}}
+  ],
+  "sockets": [
+    {"name": "A1", "feeder": "A", "phase": 0},
+    {"name": "A2", "feeder": "A", "phase": 0},
+    {"name": "A3", "feeder": "A", "phase": 0},
+    {"name": "A4", "feeder": "A", "phase": 0},
+    {"name": "A5", "feeder": "A", "phase": 0},
+    {"name": "B1", "feeder": "B", "phase": 0},
+    {"name": "B2", "feeder": "B", "phase": 0},
+    {"name": "B3", "feeder": "B", "phase": 0},
+    {"name": "B4", "feeder": "B", "phase": 0},
+    {"name": "B5", "feeder": "B", "phase": 0},
+    {"name": "C1", "feeder": "C", "phase": 0},
+    {"name": "C2", "feeder": "C", "phase": 0},
+    {"name": "C3", "feeder": "C", "phase": 0},
+    {"name": "C4", "feeder": "C", "phase": 0},
+    {"name": "C5", "feeder": "C", "phase": 0}
+  ],
+  "appliances": [
+    {
+      "name": "u1",
+      "power": {"run": 2, "surge": 4},
+      "start": {"main": "A1", "standby": "B1"},
+      "target": {"main": "B1", "standby": "A1"},
+      "allowed": ["A1", "B1", "C1"]
+    },
+    {
+      "name": "u2",
+      "power": {"run": 2, "surge": 4},
+      "start": {"main": "A2", "standby": "B2"},
+      "target": {"main": "B2", "standby": "A2"},
+      "allowed": ["A2", "B2", "C2"]
+    },
+    {
+      "name": "u3",
+      "power": {"run": 2, "surge": 4},
+      "start": {"main": "A3", "standby": "B3"},
+      "target": {"main": "B3", "standby": "A3"},
+      "allowed": ["A3", "B3", "C3"]
+    },
+    {
+      "name": "u4",
+      "power": {"run": 2, "surge": 4},
+      "start": {"main": "A4", "standby": "B4"},
+      "target": {"main": "B4", "standby": "A4"},
+      "allowed": ["A4", "B4", "C4"]
+    },
+    {
+      "name": "u5",
+      "power": {"run": 2, "surge": 4},
+      "start": {"main": "A5", "standby": "B5"},
+      "target": {"main": "B5", "standby": "A5"},
+      "allowed": ["A5", "B5", "C5"]
+    }
+  ]
+}

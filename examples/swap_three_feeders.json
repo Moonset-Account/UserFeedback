@@ -1,0 +1,31 @@
+{
+  "feeders": [
+    {"name": "A", "limits": {"0": 10, "1": 10}},
+    {"name": "B", "limits": {"0": 10, "1": 10}},
+    {"name": "C", "limits": {"0": 10, "1": 10}}
+  ],
+  "sockets": [
+    {"name": "A1", "feeder": "A", "phase": 0},
+    {"name": "A2", "feeder": "A", "phase": 1},
+    {"name": "B1", "feeder": "B", "phase": 0},
+    {"name": "B2", "feeder": "B", "phase": 1},
+    {"name": "C1", "feeder": "C", "phase": 0},
+    {"name": "C2", "feeder": "C", "phase": 1}
+  ],
+  "appliances": [
+    {
+      "name": "srv",
+      "power": {"run": 3, "surge": 5},
+      "start": {"main": "A1", "standby": "B1"},
+      "target": {"main": "B1", "standby": "A1"},
+      "allowed": ["A1", "B1", "C1"]
+    },
+    {
+      "name": "nas",
+      "power": {"run": 2, "surge": 4},
+      "start": {"main": "A2", "standby": "B2"},
+      "target": {"main": "B2", "standby": "A2"},
+      "allowed": ["A2", "B2", "C2"]
+    }
+  ]
+}
