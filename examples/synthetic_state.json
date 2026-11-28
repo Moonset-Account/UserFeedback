@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "device_id": "SYN-LAB-DEVICE-0001",
+  "pages": [
+    {
+      "page_id": "power",
+      "total_fields": 12,
+      "internal_ranges": [[5, 8], [10, 12]],
+      "required_accessory": null
+    },
+    {
+      "page_id": "thermal",
+      "total_fields": 8,
+      "internal_ranges": [[7, 9]],
+      "required_accessory": null
+    },
+    {
+      "page_id": "calibration",
+      "total_fields": 10,
+      "internal_ranges": [[4, 7]],
+      "required_accessory": "dock"
+    },
+    {
+      "page_id": "factory",
+      "total_fields": 6,
+      "internal_ranges": [[1, 7]],
+      "required_accessory": null
+    }
+  ],
+  "modes": [
+    {
+      "mode_id": "normal",
+      "safe": false,
+      "inherits": [],
+      "inherit_detail": "public",
+      "page_grants": [
+        {"page_id": "power", "detail": "full"},
+        {"page_id": "thermal", "detail": "full"},
+        {"page_id": "calibration", "detail": "full"}
+      ]
+    },
+    {
+      "mode_id": "safe",
+      "safe": true,
+      "inherits": ["normal"],
+      "inherit_detail": "public",
+      "page_grants": []
+    },
+    {
+      "mode_id": "maintenance",
+      "safe": false,
+      "inherits": ["normal"],
+      "inherit_detail": "public",
+      "page_grants": [
+        {"page_id": "calibration", "detail": "full"}
+      ]
+    },
+    {
+      "mode_id": "unsafe_safe",
+      "safe": true,
+      "inherits": ["normal"],
+      "inherit_detail": "full",
+      "page_grants": [
+        {"page_id": "factory", "detail": "public"}
+      ]
+    }
+  ],
+  "boot_defaults": {
+    "soft_reset": "safe",
+    "hard_reset": "normal"
+  },
+  "accessories": [
+    {"accessory_id": "dock", "mounted": true},
+    {"accessory_id": "jig", "mounted": false}
+  ],
+  "role_claims": [
+    {"claim_id": "claim-ext-maintainer", "roles": ["external-maintainer"]},
+    {"claim_id": "claim-factory-engineer", "roles": ["factory-engineer", "external-maintainer"]},
+    {"claim_id": "claim-orphan", "roles": ["decommissioned-role"]}
+  ],
+  "switch_rules": [
+    {"from_mode": "safe", "event": "enter_maintenance", "to_mode": "maintenance", "roles": ["external-maintainer", "factory-engineer"]},
+    {"from_mode": "maintenance", "event": "enter_normal", "to_mode": "normal", "roles": null},
+    {"from_mode": "maintenance", "event": "enter_factory", "to_mode": "unsafe_safe", "roles": null},
+    {"from_mode": "safe", "event": "enter_factory", "to_mode": "unsafe_safe", "roles": ["factory-engineer"]},
+    {"from_mode": "normal", "event": "enter_safe", "to_mode": "safe", "roles": null},
+    {"from_mode": "normal", "event": "enter_maintenance", "to_mode": "maintenance", "roles": null},
+    {"from_mode": "safe", "event": "soft_reset", "to_mode": "safe", "roles": null},
+    {"from_mode": "normal", "event": "soft_reset", "to_mode": "safe", "roles": null},
+    {"from_mode": "maintenance", "event": "soft_reset", "to_mode": "safe", "roles": null},
+    {"from_mode": "unsafe_safe", "event": "soft_reset", "to_mode": "safe", "roles": null},
+    {"from_mode": "safe", "event": "hard_reset", "to_mode": "normal", "roles": null},
+    {"from_mode": "normal", "event": "hard_reset", "to_mode": "normal", "roles": null},
+    {"from_mode": "maintenance", "event": "hard_reset", "to_mode": "normal", "roles": null},
+    {"from_mode": "unsafe_safe", "event": "hard_reset", "to_mode": "normal", "roles": null}
+  ],
+  "approved_processes": [
+    {
+      "process_id": "proc-ext-repair",
+      "role_claim": "claim-ext-maintainer",
+      "entry_mode": "safe",
+      "reset_event": "soft_reset",
+      "hot_unplug": "dock",
+      "events": ["enter_maintenance", "enter_factory", "soft_reset"],
+      "approved_pages": ["power", "thermal", "calibration"]
+    },
+    {
+      "process_id": "proc-factory-calibration",
+      "role_claim": "claim-factory-engineer",
+      "entry_mode": "safe",
+      "reset_event": "hard_reset",
+      "hot_unplug": null,
+      "events": ["enter_maintenance", "hard_reset", "enter_maintenance"],
+      "approved_pages": ["power", "thermal", "calibration"]
+    }
+  ]
+}
