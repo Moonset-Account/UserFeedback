@@ -1,0 +1,69 @@
+{
+  "name": "shared-desk-logout",
+  "tick_limit": 24,
+  "thumbnails": [
+    {
+      "id": "alice_taxes",
+      "width": 320,
+      "height": 180,
+      "source": "/home/alice/Documents/taxes-2026.png"
+    },
+    {
+      "id": "alice_taxes_blur",
+      "width": 16,
+      "height": 16,
+      "source": "/home/alice/Documents/taxes-2026.png",
+      "redacted": true,
+      "redacted_from": "alice_taxes"
+    },
+    {
+      "id": "alice_notes",
+      "width": 320,
+      "height": 180,
+      "source": "/home/alice/Documents/notes.md"
+    },
+    {
+      "id": "bob_payroll",
+      "width": 640,
+      "height": 360,
+      "source": "/home/bob/Payroll/q4.pdf",
+      "sensitivity": "restricted"
+    }
+  ],
+  "sessions": [
+    {"id": "s_alice", "principal": "alice", "start": 0, "end": 8},
+    {"id": "s_bob", "principal": "bob", "start": 8, "end": 24}
+  ],
+  "windows": [
+    {"id": "w_taxes", "session_id": "s_alice", "opened_at": 1, "closed_at": 7,
+     "thumbnail_id": "alice_taxes"},
+    {"id": "w_notes", "session_id": "s_alice", "opened_at": 2, "closed_at": 9,
+     "thumbnail_id": "alice_notes"},
+    {"id": "w_payroll", "session_id": "s_bob", "opened_at": 10, "closed_at": 20,
+     "thumbnail_id": "bob_payroll"}
+  ],
+  "cache_entries": [
+    {"cache_id": "task_switcher", "entry_id": "taxes", "added_at": 2,
+     "window_id": "w_taxes"},
+    {"cache_id": "recent_files", "entry_id": "taxes", "added_at": 2,
+     "window_id": "w_taxes"},
+    {"cache_id": "recent_files", "entry_id": "notes", "added_at": 3,
+     "window_id": "w_notes"},
+    {"cache_id": "task_switcher", "entry_id": "payroll", "added_at": 11,
+     "window_id": "w_payroll"},
+    {"cache_id": "recent_files", "entry_id": "payroll", "added_at": 11,
+     "window_id": "w_payroll"}
+  ],
+  "grants": [
+    {"thumbnail_id": "bob_payroll", "session_id": "s_bob", "granted_at": 10,
+     "expires_at": 20}
+  ],
+  "events": [
+    {"type": "redact", "at": 8, "thumbnail_id": "alice_taxes",
+     "redacted_id": "alice_taxes_blur"},
+    {"type": "rename", "at": 12, "thumbnail_id": "alice_notes",
+     "new_source": "/home/alice/Documents/notes-renamed.md"},
+    {"type": "lock_screen", "at": 21},
+    {"type": "unlock_screen", "at": 22}
+  ]
+}
