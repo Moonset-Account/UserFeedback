@@ -1,0 +1,17 @@
+{
+  "page_size": 4096,
+  "windows": [
+    {"name": "gpu", "device": "gpu", "start": 0, "end": 8192, "read": true, "write": true, "translate": 0},
+    {"name": "display", "device": "display", "start": 0, "end": 4096, "read": true, "write": false, "translate": 1048576},
+    {"name": "isp", "device": "isp", "start": 4096, "end": 8200, "read": true, "write": true, "translate": 2097152}
+  ],
+  "page_owners": [
+    {"start": 0, "end": 4096, "owner": "gpu"},
+    {"start": 4096, "end": 8192, "owner": "gpu"},
+    {"start": 8192, "end": 12288, "owner": "gpu"}
+  ],
+  "shared_declarations": [
+    {"device": "gpu", "frame_start": 0, "frame_end": 4096, "purpose": "display"},
+    {"device": "display", "frame_start": 0, "frame_end": 4096, "purpose": "display"}
+  ]
+}
