@@ -1,0 +1,57 @@
+{
+  "books": [
+    {
+      "id": "A",
+      "page_order": ["01", "02", "03", "04"],
+      "pages": [
+        {"ref": "01", "marks": ["crown", "wave"]},
+        {"ref": "02", "marks": ["wave", "star"]},
+        {"ref": "03", "marks": ["crown"]},
+        {"ref": "04", "marks": ["star", "wave"]}
+      ],
+      "default_locale": "Asia/Shanghai"
+    },
+    {
+      "id": "B",
+      "page_order": ["01", "02", "03"],
+      "pages": [
+        {"ref": "01", "marks": ["wave", "star"]},
+        {"ref": "02", "marks": ["crown", "wave"]},
+        {"ref": "03", "marks": ["crown"]}
+      ],
+      "default_locale": "Asia/Shanghai"
+    }
+  ],
+  "receipts": [
+    {
+      "id": "R1",
+      "pattern": ["crown", "wave"],
+      "window": {"locale": "Asia/Shanghai", "start": "2026-11-30 22:00", "end": "2026-12-01 02:00"}
+    },
+    {
+      "id": "R2",
+      "pattern": ["wave", "star"],
+      "window": {"locale": "Asia/Shanghai", "start": "2026-11-30 21:00", "end": "2026-12-01 01:00"}
+    },
+    {
+      "id": "R3",
+      "pattern": ["crown"],
+      "window": {"locale": "Asia/Shanghai", "start": "2026-11-30 23:00", "end": "02:00"}
+    }
+  ],
+  "confirmed_receipts": {
+    "R2": "2026-11-30T23:30:00+08:00"
+  },
+  "voided_pages": [
+    {"book": "A", "ref": "03"}
+  ],
+  "transitions": [
+    {
+      "book": "A",
+      "at_index": 4,
+      "voided_at_transition": ["03"],
+      "at": "2026-12-01T00:00:00+08:00",
+      "note": "book A used up; B issued at local midnight"
+    }
+  ]
+}
