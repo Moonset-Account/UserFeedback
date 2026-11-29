@@ -1,0 +1,54 @@
+{
+  "config": {
+    "late_cap_ns": 5000000000,
+    "rules_by_party": {
+      "caller": [
+        {"rule_id": "warmup", "window_ns": 10000000000, "max_acks": 4,
+         "effective_from_ns": 0, "effective_to_ns": 20000000000},
+        {"rule_id": "steady", "window_ns": 10000000000, "max_acks": 2,
+         "effective_from_ns": 20000000000}
+      ],
+      "callee": [
+        {"rule_id": "callee-cap", "window_ns": 10000000000, "max_acks": 10,
+         "effective_from_ns": 0}
+      ]
+    }
+  },
+  "events": [
+    {"event_id": "req-1", "kind": "request", "party": "callee",
+     "ts_ns": 1000000000, "correlation_id": "corr-A", "seq": 1},
+    {"event_id": "ack-1", "kind": "ack", "party": "caller",
+     "ts_ns": 1500000000, "correlation_id": "corr-A", "seq": 2},
+
+    {"event_id": "req-caller", "kind": "request", "party": "caller",
+     "ts_ns": 3000000000, "correlation_id": "corr-S", "seq": 3},
+    {"event_id": "req-callee", "kind": "request", "party": "callee",
+     "ts_ns": 3200000000, "correlation_id": "corr-S", "seq": 4},
+    {"event_id": "ack-callee", "kind": "ack", "party": "callee",
+     "ts_ns": 3400000000, "correlation_id": "corr-S", "seq": 5},
+    {"event_id": "ack-caller", "kind": "ack", "party": "caller",
+     "ts_ns": 3600000000, "correlation_id": "corr-S", "seq": 6},
+
+    {"event_id": "ack-held", "kind": "ack", "party": "caller",
+     "ts_ns": 5000000000, "correlation_id": "corr-B", "seq": 7},
+    {"event_id": "req-2", "kind": "request", "party": "callee",
+     "ts_ns": 6000000000, "correlation_id": "corr-B", "seq": 8},
+    {"event_id": "req-3", "kind": "request", "party": "callee",
+     "ts_ns": 7000000000, "correlation_id": "corr-C", "seq": 9},
+    {"event_id": "ack-2", "kind": "ack", "party": "caller",
+     "ts_ns": 8000000000, "correlation_id": "corr-C", "seq": 10},
+
+    {"event_id": "req-4", "kind": "request", "party": "callee",
+     "ts_ns": 21000000000, "correlation_id": "corr-D", "seq": 11},
+    {"event_id": "ack-3", "kind": "ack", "party": "caller",
+     "ts_ns": 22000000000, "correlation_id": "corr-D", "seq": 12},
+    {"event_id": "req-5", "kind": "request", "party": "callee",
+     "ts_ns": 23000000000, "correlation_id": "corr-E", "seq": 13},
+    {"event_id": "ack-4", "kind": "ack", "party": "caller",
+     "ts_ns": 24000000000, "correlation_id": "corr-E", "seq": 14},
+    {"event_id": "req-6", "kind": "request", "party": "callee",
+     "ts_ns": 25000000000, "correlation_id": "corr-F", "seq": 15},
+    {"event_id": "ack-5", "kind": "ack", "party": "caller",
+     "ts_ns": 26000000000, "correlation_id": "corr-F", "seq": 16}
+  ]
+}
