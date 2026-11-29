@@ -1,0 +1,63 @@
+"""Public API for the layered archive block-read planner."""
+
+from .model import (
+    DEFAULT_LAYER_SWITCH_COST,
+    DEFAULT_TRACK_SEEK_COST,
+    DIRECTION_MODES,
+    OPPOSITE_DIRECTION,
+    SAME_DIRECTION,
+    DriveGeometry,
+    DriveMap,
+    GeometryError,
+    PlanError,
+    ReadRequest,
+    Remap,
+    RequirementError,
+    candidate_tracks,
+    make_request,
+    required_blocks,
+    validate_requests,
+)
+from .planner import (
+    MAX_INDEPENDENT_BLOCKS,
+    CostModel,
+    HeadState,
+    MoveCost,
+    Plan,
+    ReadStep,
+    Schedule,
+    plan_for_order,
+    plan_reads,
+    verify_schedule,
+)
+
+__all__ = [
+    "DEFAULT_LAYER_SWITCH_COST",
+    "DEFAULT_TRACK_SEEK_COST",
+    "DIRECTION_MODES",
+    "MAX_INDEPENDENT_BLOCKS",
+    "OPPOSITE_DIRECTION",
+    "SAME_DIRECTION",
+    "CostModel",
+    "DriveGeometry",
+    "DriveMap",
+    "GeometryError",
+    "HeadState",
+    "MoveCost",
+    "Plan",
+    "PlanError",
+    "ReadRequest",
+    "ReadStep",
+    "Remap",
+    "RequirementError",
+    "Schedule",
+    "candidate_tracks",
+    "make_request",
+    "plan_for_order",
+    "plan_reads",
+    "required_blocks",
+    "validate_requests",
+    "verify_schedule",
+]
+
+__version__ = "1.0.0"
