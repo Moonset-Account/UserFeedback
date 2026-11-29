@@ -1,0 +1,37 @@
+{
+  "transport_speed": 1.0,
+  "sites": [
+    {"site_id": "depot", "region": "central", "x": 0, "y": 0, "is_depot": true},
+    {"site_id": "north", "region": "north", "x": 0, "y": 1},
+    {"site_id": "south", "region": "south", "x": 0, "y": -1}
+  ],
+  "parts": [
+    {"part_id": "SP-1", "home_site": "depot", "commissioned_at": 0,
+     "lifetime_hours": 500, "part_class": "default"}
+  ],
+  "receipts": [
+    {"receipt_id": "R1", "part_id": "SP-1", "origin": "depot",
+     "destination": "north", "departed_at": 10, "effective_at": 20,
+     "destination_ack_at": 12}
+  ],
+  "borrow_links": [
+    {"lender": "depot", "borrower": "north"},
+    {"lender": "depot", "borrower": "south"}
+  ],
+  "areas": [
+    {"area_id": "area-north", "site_id": "north", "required_parts": 1,
+     "support_radius": 2.0, "preparation_lead": 0},
+    {"area_id": "area-south", "site_id": "south", "required_parts": 1,
+     "support_radius": 2.0, "preparation_lead": 0}
+  ],
+  "windows": [
+    {"window_id": "in-transit", "start": 12, "end": 18,
+     "area_ids": ["area-north", "area-south"]},
+    {"window_id": "after-handover", "start": 20, "end": 30,
+     "area_ids": ["area-north", "area-south"]}
+  ],
+  "qualifications": [
+    {"site_id": "depot", "part_class": "default", "inspection_hours": 0},
+    {"site_id": "north", "part_class": "default", "inspection_hours": 0}
+  ]
+}
