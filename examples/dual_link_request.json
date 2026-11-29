@@ -1,0 +1,41 @@
+{
+  "interval": [100, 110],
+  "aliases": {"node-7-old": "node-7"},
+  "lateness": 1,
+  "groups": [
+    {
+      "name": "probe-A",
+      "boot_generations": [{"boot_epoch": 1, "epoch_base": 100}],
+      "links": [
+        {
+          "link_id": "line-A",
+          "packets": [
+            {"period_seq": 0, "t_mono": 0.0},
+            {"period_seq": 1, "t_mono": 1.0},
+            {"period_seq": 2, "t_mono": 2.0},
+            {"period_seq": 5, "t_mono": 5.0},
+            {"period_seq": 6, "t_mono": 6.0},
+            {"period_seq": 7, "t_mono": 7.0},
+            {"period_seq": 8, "t_mono": 8.0},
+            {"period_seq": 9, "t_mono": 9.0}
+          ],
+          "live_from": 100,
+          "live_until": 109,
+          "completeness": "complete"
+        },
+        {
+          "link_id": "line-B",
+          "packets": [
+            {"period_seq": 0, "t_mono": 0.4},
+            {"period_seq": 1, "t_mono": 1.4},
+            {"period_seq": 2, "t_mono": 2.4},
+            {"period_seq": 3, "t_mono": 3.4}
+          ],
+          "live_from": 100,
+          "live_until": 103,
+          "completeness": "complete"
+        }
+      ]
+    }
+  ]
+}
