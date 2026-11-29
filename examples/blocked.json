@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "groups": {
+    "consortium": ["lab-a", "lab-b"]
+  },
+  "packages": [
+    {
+      "id": "trace-witness",
+      "size": 12,
+      "components": ["sha256:trace"],
+      "institution": "lab-a",
+      "covers": ["traceability"],
+      "prereqs": ["raw-capture"],
+      "disclosure": "public",
+      "note": "cheap, but its prerequisite is internal-only"
+    },
+    {
+      "id": "raw-capture",
+      "size": 5,
+      "components": ["sha256:raw"],
+      "institution": "lab-a",
+      "covers": [],
+      "prereqs": [],
+      "disclosure": "internal",
+      "note": "cannot be exported"
+    },
+    {
+      "id": "trace-second",
+      "size": 40,
+      "components": ["sha256:trace"],
+      "institution": "lab-b",
+      "covers": ["traceability"],
+      "prereqs": [],
+      "disclosure": "partner",
+      "note": "same consortium as lab-a, so not independent"
+    },
+    {
+      "id": "build-attest",
+      "size": 30,
+      "components": ["sha256:build"],
+      "institution": "builder",
+      "covers": ["build-repro"],
+      "prereqs": [],
+      "disclosure": "public"
+    },
+    {
+      "id": "build-attest-alt",
+      "size": 20,
+      "components": ["sha256:build"],
+      "institution": "auditor",
+      "covers": ["build-repro"],
+      "prereqs": [],
+      "disclosure": "public"
+    }
+  ],
+  "versions": [
+    {
+      "id": "v2",
+      "required_checks": ["build-repro", "traceability"],
+      "min_witnesses": {
+        "build-repro": 2,
+        "traceability": 2
+      }
+    }
+  ]
+}

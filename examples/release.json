@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "groups": {
+    "acme-lab": ["acme-audit", "acme-test"]
+  },
+  "packages": [
+    {
+      "id": "core-common",
+      "size": 40,
+      "components": ["sha256:core-lib"],
+      "institution": "neutral-council",
+      "covers": [],
+      "prereqs": [],
+      "disclosure": "public",
+      "note": "shared infrastructure prerequisite"
+    },
+    {
+      "id": "build-audit",
+      "size": 30,
+      "components": ["sha256:build-1"],
+      "institution": "acme-audit",
+      "covers": ["build-repro"],
+      "prereqs": ["core-common"],
+      "disclosure": "partner"
+    },
+    {
+      "id": "build-lab",
+      "size": 50,
+      "components": ["sha256:build-1"],
+      "institution": "acme-test",
+      "covers": ["build-repro"],
+      "prereqs": ["core-common"],
+      "disclosure": "public"
+    },
+    {
+      "id": "build-outsider",
+      "size": 25,
+      "components": ["sha256:build-1"],
+      "institution": "thirdparty",
+      "covers": ["build-repro"],
+      "prereqs": [],
+      "disclosure": "public"
+    },
+    {
+      "id": "security-scan",
+      "size": 60,
+      "components": ["sha256:sec-scan"],
+      "institution": "thirdparty",
+      "covers": ["security"],
+      "prereqs": ["core-common"],
+      "disclosure": "partner"
+    },
+    {
+      "id": "security-internal",
+      "size": 20,
+      "components": ["sha256:sec-scan"],
+      "institution": "acme-audit",
+      "covers": ["security"],
+      "prereqs": ["core-common"],
+      "disclosure": "internal",
+      "note": "internal-only witness, must never leave"
+    }
+  ],
+  "versions": [
+    {
+      "id": "v1",
+      "required_checks": ["build-repro", "security"],
+      "min_witnesses": {"build-repro": 2}
+    }
+  ]
+}
