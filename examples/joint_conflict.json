@@ -1,0 +1,31 @@
+{
+  "scales": [
+    {"scale_id": "S1", "bias_bounds": [[-1, 1]], "precision": 1,
+     "remark": "one bench scale used for every re-weighing"}
+  ],
+  "tares": [
+    {"tare_id": "TARE-BOX9", "box_id": "BOX-9", "mass": 900, "tolerance": 0}
+  ],
+  "known_item_masses": [
+    {"item_id": "DRIVE", "mass": 210}
+  ],
+  "chains": [
+    {
+      "box_id": "BOX-9",
+      "seal_id": "SEAL-90210",
+      "initial_members": ["DRIVE", "CABLE"],
+      "legs": [
+        {"leg_id": "L1", "item_id": "DRIVE", "direction": "OUT"},
+        {"leg_id": "L2", "item_id": "DRIVE", "direction": "IN"}
+      ],
+      "boundaries": [
+        {"after_legs": 0, "record_id": "W0", "tare_id": "TARE-BOX9",
+         "scale_id": "S1", "reading": 1210},
+        {"after_legs": 1, "record_id": "W1", "tare_id": "TARE-BOX9",
+         "scale_id": "S1", "reading": 1000},
+        {"after_legs": 2, "record_id": "W2", "tare_id": "TARE-BOX9",
+         "scale_id": "S1", "reading": 1253}
+      ]
+    }
+  ]
+}

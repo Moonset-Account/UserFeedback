@@ -1,0 +1,32 @@
+{
+  "scales": [
+    {"scale_id": "S1", "bias_bounds": [[-2, 2]], "precision": 1,
+     "remark": "bench scale, characterised bias +/-2 units"}
+  ],
+  "tares": [
+    {"tare_id": "TARE-MAIN", "box_id": "BOX-7", "mass": 1200},
+    {"tare_id": "TARE-LINER", "box_id": "BOX-7", "mass": 1265}
+  ],
+  "known_item_masses": [
+    {"item_id": "SEAL-KIT", "mass": 18}
+  ],
+  "chains": [
+    {
+      "box_id": "BOX-7",
+      "seal_id": "SEAL-40113",
+      "initial_members": ["PHONE", "WATCH", "SEAL-KIT"],
+      "legs": [
+        {"leg_id": "L1", "item_id": "PHONE", "direction": "OUT"},
+        {"leg_id": "L2", "item_id": "PHONE", "direction": "IN"}
+      ],
+      "boundaries": [
+        {"after_legs": 0, "record_id": "W0", "tare_id": "TARE-MAIN",
+         "scale_id": "S1", "reading": 1568},
+        {"after_legs": 1, "record_id": "W1", "tare_id": "TARE-MAIN",
+         "scale_id": "S1", "reading": 1368},
+        {"after_legs": 2, "record_id": "W2", "tare_id": "TARE-MAIN",
+         "scale_id": "S1", "reading": 1568}
+      ]
+    }
+  ]
+}
