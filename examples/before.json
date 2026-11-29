@@ -1,0 +1,23 @@
+{
+  "label": "before: one sample attached read-write at /work/a and /work/b",
+  "targets": ["/work/a/notes.txt", "/work/b/notes.txt"],
+  "hosts": [
+    {"path": "/srv/sample", "kind": "dir"},
+    {"path": "/srv/sample/notes.txt", "kind": "file"},
+    {"path": "/srv/sample/config.ini", "kind": "file"},
+    {"path": "/srv/sample/logs", "kind": "dir"},
+    {"path": "/srv/sample/logs/app.log", "kind": "file"},
+    {"path": "/srv/sample/private", "kind": "dir"},
+    {"path": "/srv/other", "kind": "dir"},
+    {"path": "/srv/other/notes.txt", "kind": "file"},
+    {"path": "/srv/other/config.ini", "kind": "file"},
+    {"path": "/srv/other/logs", "kind": "dir"},
+    {"path": "/srv/other/logs/archive.log", "kind": "file"}
+  ],
+  "mounts": [
+    {"source": "/srv/sample", "targets": ["/work/a", "/work/b"], "read_only": false}
+  ],
+  "hosts_ro": ["/srv/sample/config.ini"],
+  "occluders": ["/srv/sample/private"],
+  "comparators": [["/work/a/notes.txt", "/work/b/notes.txt"]]
+}
