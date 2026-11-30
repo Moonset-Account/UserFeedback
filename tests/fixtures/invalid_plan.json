@@ -1,0 +1,15 @@
+{
+  "zones": ["A", "B"],
+  "edges": [["A", "B"]],
+  "constraints": [],
+  "change_order": {
+    "batches": [
+      {
+        "id": "b1",
+        "steps": [
+          {"id": "s1", "action": "disable", "src": "A", "dst": "B", "requires": ["ghost-step"]}
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "zones": ["A", "B", "C"],
+  "edges": [["A", "B"], ["B", "C"], ["C", "B"]],
+  "constraints": [
+    {"id": "iso-c-a", "kind": "forbid", "src": "C", "dst": "A"},
+    {"id": "allow-a-c", "kind": "allow", "src": "A", "dst": "C"}
+  ],
+  "change_order": {
+    "batches": [
+      {
+        "id": "b1",
+        "steps": [
+          {"id": "s1", "action": "enable", "src": "C", "dst": "A"}
+        ]
+      }
+    ]
+  }
+}
