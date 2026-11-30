@@ -1,0 +1,23 @@
+{
+  "groups": {
+    "L": {"candidates": [[1, 0]]},
+    "R": {"candidates": [[1, 0], [2, 0]]}
+  },
+  "observations": [
+    {"cell": "cal0", "group": "L", "value": 4080},
+    {"cell": "cal0", "group": "R", "value": 4080},
+    {"cell": "cal1", "group": "L", "value": 4080},
+    {"cell": "cal1", "group": "R", "value": 4080},
+    {"cell": "p", "group": "L", "value": 1200},
+    {"cell": "q", "group": "R", "value": 1200},
+    {"cell": "s", "group": "R", "value": 1200},
+    {"cell": "t", "group": "L", "value": 1200},
+    {"cell": "u", "group": "L", "value": 1300}
+  ],
+  "known_originals": {"cal0": 4095},
+  "pairs": [["p", "q"], ["q", "s"], ["p", "t"], ["p", "u"], ["q", "u"], ["q", "t"]],
+  "rounding": "half_up",
+  "black": 16,
+  "white": 4080,
+  "original_domain": [0, 4095]
+}

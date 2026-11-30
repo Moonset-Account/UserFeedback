@@ -1,0 +1,67 @@
+"""Offline judge for two-exposure sealed-negative pixel review."""
+
+from .loading import (
+    candidate_grid,
+    puzzle_from_dict,
+    readings_for,
+    render,
+    solution_satisfies,
+    verify_pair_witness,
+    verify_solution,
+)
+from .model import (
+    DOMAIN_HIGH,
+    DOMAIN_LOW,
+    ExposureModelError,
+    Observation,
+    ParameterChoice,
+    Puzzle,
+)
+from .rounding import ROUNDING_RULES, clamp, round_value
+from .solver import (
+    BOTH_POSSIBLE,
+    MAX_ASSIGNMENTS,
+    MUST_DIFFER,
+    MUST_SAME,
+    VERDICTS,
+    ConflictCore,
+    Judge,
+    PairResult,
+    Report,
+    Solution,
+    TooManyAssignments,
+    analyze,
+    replay_conflict,
+)
+
+__all__ = [
+    "BOTH_POSSIBLE",
+    "DOMAIN_HIGH",
+    "DOMAIN_LOW",
+    "MAX_ASSIGNMENTS",
+    "MUST_DIFFER",
+    "MUST_SAME",
+    "ROUNDING_RULES",
+    "VERDICTS",
+    "ConflictCore",
+    "ExposureModelError",
+    "Judge",
+    "Observation",
+    "PairResult",
+    "ParameterChoice",
+    "Puzzle",
+    "Report",
+    "Solution",
+    "TooManyAssignments",
+    "analyze",
+    "candidate_grid",
+    "clamp",
+    "puzzle_from_dict",
+    "readings_for",
+    "render",
+    "replay_conflict",
+    "round_value",
+    "solution_satisfies",
+    "verify_pair_witness",
+    "verify_solution",
+]

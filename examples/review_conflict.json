@@ -1,0 +1,16 @@
+{
+  "groups": {
+    "L": {"candidates": [[1, 0]]},
+    "R": {"candidates": [[2, 0]]}
+  },
+  "observations": [
+    {"cell": "cal", "group": "L", "value": 1235},
+    {"cell": "cal", "group": "R", "value": 2468}
+  ],
+  "known_originals": {},
+  "pairs": [],
+  "rounding": "half_up",
+  "black": 0,
+  "white": 4095,
+  "original_domain": [0, 4095]
+}
