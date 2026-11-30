@@ -1,0 +1,22 @@
+{
+  "labels": ["public", "internal", "confidential", "secret"],
+  "root": {"id": "root", "policy": "default", "label": "internal"},
+  "dirs": [
+    {"id": "a", "name": "A", "parent": "root", "policy": "inherit", "label": "secret"},
+    {"id": "b", "name": "B", "parent": "root", "policy": "default", "label": "public"},
+    {"id": "xa", "name": "x", "parent": "a", "policy": "default", "label": "public"},
+    {"id": "xb", "name": "x", "parent": "b", "policy": "default", "label": "public"}
+  ],
+  "files": [
+    {"id": "fa", "name": "f.txt", "parent": "xa"},
+    {"id": "fb", "name": "f.txt", "parent": "xb"}
+  ],
+  "authorizations": [
+    {"id": "a1", "target_kind": "file", "target": "fa", "min_label": "public",
+     "effective_from": 0}
+  ],
+  "commits": [
+    {"id": "c1", "time": 1, "message": "swap the two x subtrees",
+     "moves": [{"from": "/A/x", "to": "/B/x"}, {"from": "/B/x", "to": "/A/x"}]}
+  ]
+}

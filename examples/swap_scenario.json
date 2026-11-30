@@ -1,0 +1,22 @@
+{
+  "labels": ["public", "internal", "confidential", "secret"],
+  "root": {"id": "root", "policy": "default", "label": "internal"},
+  "dirs": [
+    {"id": "vault", "name": "vault", "parent": "root", "policy": "inherit", "label": "secret"},
+    {"id": "pub", "name": "pub", "parent": "root", "policy": "default", "label": "public"}
+  ],
+  "files": [
+    {"id": "f1", "name": "a.txt", "parent": "vault", "label": "public"},
+    {"id": "f2", "name": "b.txt", "parent": "vault"}
+  ],
+  "authorizations": [
+    {"id": "a1", "target_kind": "file", "target": "f1", "min_label": "public",
+     "effective_from": 0, "revoked_at": 5}
+  ],
+  "commits": [
+    {"id": "c1", "time": 1, "message": "release f1",
+     "moves": [{"from": "/vault/a.txt", "to": "/pub/a.txt"}]},
+    {"id": "c2", "time": 10, "message": "release f2 after revocation",
+     "moves": [{"from": "/vault/b.txt", "to": "/pub/b.txt"}]}
+  ]
+}
