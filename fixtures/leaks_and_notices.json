@@ -1,0 +1,39 @@
+{
+  "schema": "redact-acceptance/1",
+  "name": "leaks-and-notices",
+  "layers": [
+    {"id": "page", "parent": null},
+    {"id": "widget", "parent": "page", "transform": [1, 0, 0, 1, 0, 6]}
+  ],
+  "fields": [
+    {"id": "acct", "label": "account", "value": "1234", "layer": "widget", "rect": [0, 0, 6, 2]},
+    {"id": "mail", "label": "email", "value": "a@b", "layer": "widget", "rect": [0, 4, 6, 2]}
+  ],
+  "covers": [
+    {"id": "m_acct", "layer": "widget", "rect": [0, 0, 6, 2], "opaque": true, "visible_on": "all"},
+    {"id": "m_bleed_only", "layer": "page", "rect": [0, 0, 50, 50], "opaque": true, "visible_on": ["print"]}
+  ],
+  "pages": [
+    {
+      "id": "page-1",
+      "clip": [0, 0, 20, 20],
+      "bleed": [-4, -4, 28, 28],
+      "header": [0, 0, 20, 2],
+      "placements": {"page": [1, 0, 0, 1, 0, 0]},
+      "projections": {
+        "preview": [1, 0, 0, 1, 0, 0],
+        "print": [1, 0, 0, 1, 0, 0],
+        "text": [1, 0, 0, 1, 0, 0]
+      },
+      "approved": ["acct", "mail"],
+      "proposed": ["m_acct", "m_bleed_only"],
+      "text_items": [
+        {"id": "tx_acct", "layer": "widget", "rect": [0, 0, 6, 2], "text": "1234", "source": "acct", "order": 0},
+        {"id": "tx_mail", "layer": "widget", "rect": [0, 4, 6, 2], "text": "a@b", "source": "mail", "order": 1}
+      ],
+      "notices": [
+        {"id": "nt_header", "layer": "page", "rect": [0, 0, 20, 2], "text": "account was covered", "field": "acct"}
+      ]
+    }
+  ]
+}

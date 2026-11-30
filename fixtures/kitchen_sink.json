@@ -1,0 +1,70 @@
+{
+  "schema": "redact-acceptance/1",
+  "name": "kitchen-sink",
+  "layers": [
+    {"id": "base", "parent": null},
+    {"id": "rot90", "parent": "base", "transform": [0, 1, -1, 0, 0, 0]},
+    {"id": "nested", "parent": "rot90", "transform": [1, 0, 0, 1, 2, 3]}
+  ],
+  "fields": [
+    {"id": "acct", "label": "account", "value": "1234", "layer": "rot90", "rect": [0, 0, 4, 2]},
+    {"id": "ssn", "label": "ssn", "value": "9876", "layer": "nested", "rect": [0, 0, 2, 2]},
+    {"id": "note", "label": "free note", "value": "hello", "layer": "base", "rect": [12, 2, 4, 2]}
+  ],
+  "covers": [
+    {"id": "c_acct", "layer": "base", "rect": [8, 0, 2, 4], "opaque": true, "visible_on": "all"},
+    {"id": "c_ssn", "layer": "base", "rect": [5, 2, 2, 2], "opaque": true, "visible_on": ["preview", "print"]}
+  ],
+  "pages": [
+    {
+      "id": "p1",
+      "clip": [0, 0, 20, 20],
+      "bleed": [-1, -1, 22, 22],
+      "header": [0, 0, 20, 2],
+      "placements": {
+        "base": [1, 0, 0, 1, 0, 0],
+        "rot90": [1, 0, 0, 1, 10, 0]
+      },
+      "projections": {
+        "preview": [1, 0, 0, 1, 0, 0],
+        "print": [1, 0, 0, 1, 5, 5],
+        "text": [1, 0, 0, 1, 0, 0]
+      },
+      "approved": ["acct", "ssn", "note"],
+      "proposed": ["c_acct", "c_ssn"],
+      "text_items": [
+        {"id": "t_acct", "layer": "rot90", "rect": [0, 0, 4, 2], "text": "1234", "source": "acct", "order": 0},
+        {"id": "t_ssn", "layer": "nested", "rect": [0, 0, 2, 2], "text": "9876", "source": "ssn", "order": 1},
+        {"id": "t_note", "layer": "base", "rect": [12, 2, 4, 2], "text": "hello", "source": "note", "order": 2}
+      ],
+      "notices": [
+        {"id": "n_acct", "layer": "base", "rect": [0, 0, 20, 2], "text": "account hidden", "field": "acct"}
+      ]
+    },
+    {
+      "id": "p2",
+      "clip": [10, 0, 20, 20],
+      "bleed": [12, 0, 18, 20],
+      "header": [10, 0, 20, 2],
+      "placements": {
+        "base": [1, 0, 0, 1, 0, 0],
+        "rot90": [1, 0, 0, 1, 10, 0]
+      },
+      "projections": {
+        "preview": [1, 0, 0, 1, 0, 0],
+        "print": [1, 0, 0, 1, 0, 0],
+        "text": [1, 0, 0, 1, 0, 0]
+      },
+      "approved": ["acct", "ssn", "note"],
+      "proposed": ["c_acct", "c_ssn"],
+      "text_items": [
+        {"id": "t_acct", "layer": "rot90", "rect": [0, 0, 4, 2], "text": "1234", "source": "acct", "order": 0},
+        {"id": "t_ssn", "layer": "nested", "rect": [0, 0, 2, 2], "text": "9876", "source": "ssn", "order": 1},
+        {"id": "t_note", "layer": "base", "rect": [12, 2, 4, 2], "text": "hello", "source": "note", "order": 2}
+      ],
+      "notices": [
+        {"id": "n_acct", "layer": "base", "rect": [10, 0, 20, 2], "text": "account hidden", "field": "acct"}
+      ]
+    }
+  ]
+}
