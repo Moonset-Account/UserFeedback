@@ -1,0 +1,29 @@
+{
+  "spin_up": 3,
+  "units": [
+    {"uid": "M1", "capacity": {"r1": 6}, "ramp_percent": [30, 60]},
+    {"uid": "M2", "capacity": {"r2": 6}, "ramp_percent": [30, 60]},
+    {"uid": "S", "capacity": {"r1": 4, "r2": 4}, "cell_limit": 5}
+  ],
+  "regions": {"r1": ["M1", "S"], "r2": ["M2", "S"]},
+  "cabinets": [
+    {
+      "cid": "cabinet-a",
+      "region": "r1",
+      "heat": [4, 6, 6, 5, 4, 6],
+      "initial_margin": 3,
+      "margin_capacity": 4
+    },
+    {
+      "cid": "cabinet-b",
+      "region": "r2",
+      "heat": [4, 5, 6, 5, 4, 6],
+      "initial_margin": 3,
+      "margin_capacity": 4
+    }
+  ],
+  "switches": [
+    {"unit": "M1", "cell": 1},
+    {"unit": "M2", "cell": 1}
+  ]
+}
