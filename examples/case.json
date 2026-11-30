@@ -1,0 +1,69 @@
+{
+  "institutions": [
+    {
+      "institution_id": "COURT-BE",
+      "tz": "Europe/Berlin",
+      "calendar": {
+        "calendar_id": "BE",
+        "holidays": ["2026-01-01", "2026-12-25"],
+        "makeup_workdays": [],
+        "extra_closures": []
+      }
+    },
+    {
+      "institution_id": "REG-CN",
+      "tz": "Asia/Shanghai",
+      "calendar": {
+        "calendar_id": "CN",
+        "holidays": ["2026-01-01"],
+        "makeup_workdays": ["2026-01-24"],
+        "extra_closures": []
+      }
+    }
+  ],
+  "documents": [
+    {"item_id": "orig", "institution": "COURT-BE", "label": "seized laptop image"},
+    {
+      "item_id": "copy",
+      "institution": "REG-CN",
+      "copied_from": "orig",
+      "copy_established_at": "2026-01-12T09:00:00+01:00",
+      "label": "certified working copy"
+    }
+  ],
+  "directives": [
+    {
+      "directive_id": "BE-001",
+      "kind": "preserve",
+      "source_item": "orig",
+      "effective_at": "2026-01-02",
+      "hold_through": "2026-02-27",
+      "received_at": "2026-01-03T10:00:00+01:00",
+      "issued_index": 1,
+      "note": "initial preservation order"
+    },
+    {
+      "directive_id": "CN-EXT-9",
+      "kind": "extend",
+      "source_item": "orig",
+      "accessor": "copy",
+      "issuer": "REG-CN",
+      "target": "BE-001",
+      "effective_at": "2026-01-20T00:00:00+08:00",
+      "received_at": "2026-02-02T09:00:00+08:00",
+      "hold_through": "2026-03-20",
+      "issued_index": 2,
+      "note": "regional renewal, delivered late; overrides the copy only"
+    },
+    {
+      "directive_id": "BE-REL-2",
+      "kind": "release",
+      "source_item": "orig",
+      "target": "BE-001",
+      "effective_at": "2026-02-10T00:00:00+01:00",
+      "expiry_at": "2026-03-05T00:00:00+01:00",
+      "issued_index": 3,
+      "note": "release of the original, valid only until 05 Mar"
+    }
+  ]
+}
