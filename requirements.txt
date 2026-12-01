@@ -1,0 +1,3 @@
+# 设备归属核验库仅使用 Python 标准库（dataclasses / math / random /
+# unittest / subprocess / json 等），无需安装任何第三方依赖。
+# 开发与实测版本：Python 3.11.6。
