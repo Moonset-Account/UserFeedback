@@ -1,0 +1,146 @@
+{
+  "schema": "forensic-recipe-case/1.0",
+  "bands": [
+    "w1",
+    "w2",
+    "w3",
+    "w4"
+  ],
+  "tolerance": 1e-08,
+  "relative_tolerance": 0.0,
+  "range_max": 1.0,
+  "recipe_limits": {
+    "share_min": 1,
+    "share_max": 2,
+    "max_colorants": 2,
+    "min_colorants": 1
+  },
+  "calibration": {
+    "gain_candidates": [
+      0.9,
+      1.0,
+      1.1
+    ],
+    "dark_candidates": [
+      0.0,
+      0.01
+    ]
+  },
+  "colorants": [
+    {
+      "id": "S",
+      "response": [
+        0.9,
+        0.9,
+        0.2,
+        0.2
+      ]
+    },
+    {
+      "id": "T",
+      "response": [
+        0.1,
+        0.1,
+        0.3,
+        0.3
+      ]
+    }
+  ],
+  "papers": [
+    {
+      "id": "P0",
+      "response": [
+        0.3,
+        0.3,
+        0.3,
+        0.3
+      ]
+    }
+  ],
+  "records": [
+    {
+      "id": "ink_A",
+      "role": "unknown_ink",
+      "scan_id": "S1",
+      "paper_id": "P0",
+      "reading": [
+        1.0,
+        1.0,
+        0.5,
+        0.5
+      ],
+      "saturated_bands": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": "ink_B",
+      "role": "unknown_ink",
+      "scan_id": "S1",
+      "paper_id": "P0",
+      "reading": [
+        1.0,
+        1.0,
+        0.5,
+        0.5
+      ],
+      "saturated_bands": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": "card_1",
+      "role": "calibration_card",
+      "scan_id": "S1",
+      "paper_id": "P0",
+      "reading": [
+        0.4,
+        0.4,
+        0.6,
+        0.6
+      ],
+      "saturated_bands": [],
+      "recipe": {
+        "colorants": [
+          {
+            "id": "T",
+            "share": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "card_2",
+      "role": "calibration_card",
+      "scan_id": "S1",
+      "paper_id": "P0",
+      "reading": [
+        1.3,
+        1.3,
+        0.8,
+        0.8
+      ],
+      "saturated_bands": [],
+      "recipe": {
+        "colorants": [
+          {
+            "id": "S",
+            "share": 1
+          },
+          {
+            "id": "T",
+            "share": 1
+          }
+        ]
+      }
+    }
+  ],
+  "query": {
+    "ink_ids": [
+      "ink_A",
+      "ink_B"
+    ]
+  }
+}

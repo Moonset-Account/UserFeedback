@@ -1,0 +1,10 @@
+[PASS] same_recipe                      expected=necessarily_same             actual=necessarily_same              0.224s
+[PASS] different_recipe                 expected=necessarily_different        actual=necessarily_different         0.220s
+[PASS] metamer_possible_same            expected=possibly_same                actual=possibly_same                 0.054s
+[PASS] saturation_censored              expected=necessarily_same             actual=necessarily_same              0.001s
+[PASS] contradiction_cards              expected=measurement_contradiction    actual=measurement_contradiction     0.221s
+[PASS] twist_switch_contradiction       expected=measurement_contradiction    actual=measurement_contradiction     0.132s
+[PASS] twist_alias_flip                 expected=necessarily_different        actual=necessarily_different         0.129s
+[PASS] noise_robust_extra               expected=necessarily_same                 actual=necessarily_same              0.210s
+
+证据已写入 /Users/xingyaolei/Desktop/feedback-studio/runs/prepare-60-20261201/UID-64062/round-1/attempt-1/workspace/validation/scenario_summary.json 与 scenario_summary.md

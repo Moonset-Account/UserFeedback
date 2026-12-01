@@ -1,0 +1,237 @@
+{
+  "schema": "forensic-recipe-case/1.0",
+  "bands": [
+    "B450",
+    "B520",
+    "B580",
+    "B650",
+    "B720"
+  ],
+  "tolerance": 1e-08,
+  "relative_tolerance": 0.0,
+  "range_max": 10.0,
+  "recipe_limits": {
+    "share_min": 1,
+    "share_max": 3,
+    "max_colorants": 3,
+    "min_colorants": 1
+  },
+  "calibration": {
+    "gain_candidates": [
+      0.8,
+      1.0,
+      1.5,
+      2.0
+    ],
+    "dark_candidates": [
+      0.0,
+      0.02
+    ]
+  },
+  "colorants": [
+    {
+      "id": "C_blk",
+      "response": [
+        0.05,
+        0.05,
+        0.05,
+        0.05,
+        0.05
+      ]
+    },
+    {
+      "id": "C_blu",
+      "response": [
+        0.16,
+        0.1,
+        0.05,
+        0.03,
+        0.06
+      ]
+    },
+    {
+      "id": "C_grn",
+      "response": [
+        0.03,
+        0.12,
+        0.1,
+        0.04,
+        0.02
+      ]
+    },
+    {
+      "id": "C_mag",
+      "response": [
+        0.08,
+        0.02,
+        0.12,
+        0.14,
+        0.1
+      ]
+    },
+    {
+      "id": "C_red",
+      "response": [
+        0.02,
+        0.05,
+        0.1,
+        0.16,
+        0.12
+      ]
+    },
+    {
+      "id": "C_yel",
+      "response": [
+        0.1,
+        0.14,
+        0.08,
+        0.02,
+        0.01
+      ]
+    }
+  ],
+  "papers": [
+    {
+      "id": "P_A",
+      "response": [
+        0.55,
+        0.58,
+        0.6,
+        0.57,
+        0.54
+      ]
+    },
+    {
+      "id": "P_B",
+      "response": [
+        0.7,
+        0.68,
+        0.64,
+        0.6,
+        0.56
+      ]
+    },
+    {
+      "id": "P_W",
+      "response": [
+        0.8,
+        0.82,
+        0.81,
+        0.8,
+        0.78
+      ]
+    }
+  ],
+  "records": [
+    {
+      "id": "ink_A",
+      "role": "unknown_ink",
+      "scan_id": "S1",
+      "paper_id": "P_A",
+      "reading": [
+        1.2000000000000002,
+        1.26,
+        1.3,
+        1.24,
+        1.1800000000000002
+      ],
+      "saturated_bands": [],
+      "label": "陷阱墨迹 A（实际在 gain=2 下测量）"
+    },
+    {
+      "id": "ink_B",
+      "role": "unknown_ink",
+      "scan_id": "S1",
+      "paper_id": "P_B",
+      "reading": [
+        1.5,
+        1.4600000000000002,
+        1.3800000000000001,
+        1.3,
+        1.2200000000000002
+      ],
+      "saturated_bands": [],
+      "label": "陷阱墨迹 B（实际在 gain=2 下测量）"
+    },
+    {
+      "id": "card_1",
+      "role": "calibration_card",
+      "scan_id": "S1",
+      "paper_id": "P_A",
+      "reading": [
+        0.5900000000000001,
+        0.6799999999999999,
+        0.8,
+        0.8899999999999999,
+        0.78
+      ],
+      "saturated_bands": [],
+      "recipe": {
+        "colorants": [
+          {
+            "id": "C_red",
+            "share": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "card_2",
+      "role": "calibration_card",
+      "scan_id": "S1",
+      "paper_id": "P_B",
+      "reading": [
+        0.96,
+        0.92,
+        0.77,
+        0.65,
+        0.63
+      ],
+      "saturated_bands": [],
+      "recipe": {
+        "colorants": [
+          {
+            "id": "C_blu",
+            "share": 1
+          },
+          {
+            "id": "C_yel",
+            "share": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "card_3",
+      "role": "calibration_card",
+      "scan_id": "S1",
+      "paper_id": "P_W",
+      "reading": [
+        0.9400000000000001,
+        1.08,
+        1.1300000000000001,
+        1.02,
+        0.92
+      ],
+      "saturated_bands": [],
+      "recipe": {
+        "colorants": [
+          {
+            "id": "C_grn",
+            "share": 2
+          },
+          {
+            "id": "C_mag",
+            "share": 1
+          }
+        ]
+      }
+    }
+  ],
+  "query": {
+    "ink_ids": [
+      "ink_A",
+      "ink_B"
+    ]
+  }
+}

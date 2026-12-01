@@ -1,0 +1,330 @@
+{
+  "python": "3.11.6",
+  "total_scenarios": 8,
+  "all_match": true,
+  "rows": [
+    {
+      "scenario": "same_recipe",
+      "description": "两墨真实同配方；三张已知校色卡唯一锁定 (gain=1,dark=0)，联合枚举下两墨配方唯一且相同。",
+      "expected_status": "necessarily_same",
+      "actual_status": "necessarily_same",
+      "actual_status_zh": "必然同配方",
+      "match": true,
+      "elapsed_seconds": 0.2238,
+      "counts": {
+        "bands": 5,
+        "colorants": 6,
+        "papers": 2,
+        "records": 5,
+        "calibration_candidates": 6,
+        "recipes_enumerated": 1544,
+        "calibrations_enumerated": 6,
+        "calibration_cards_in_scan": 3
+      },
+      "feasible_calibrations": [
+        {
+          "gain": 1.0,
+          "dark": 0.0
+        }
+      ],
+      "same_witness": {
+        "kind": "same_recipe",
+        "calibration": {
+          "gain": 1.0,
+          "dark": 0.0
+        },
+        "recipes": {
+          "ink_A": "C_red×2+C_yel×1",
+          "ink_B": "C_red×2+C_yel×1"
+        },
+        "all_compatible": true,
+        "max_exact_residual": 0.0
+      },
+      "different_witness": null,
+      "contradiction_stage": null
+    },
+    {
+      "scenario": "different_recipe",
+      "description": "两墨在不同纸张上、真实配方不同；卡片锁定校准后各自唯一，配方集合不交。",
+      "expected_status": "necessarily_different",
+      "actual_status": "necessarily_different",
+      "actual_status_zh": "必然不同",
+      "match": true,
+      "elapsed_seconds": 0.2201,
+      "counts": {
+        "bands": 5,
+        "colorants": 6,
+        "papers": 2,
+        "records": 5,
+        "calibration_candidates": 6,
+        "recipes_enumerated": 1544,
+        "calibrations_enumerated": 6,
+        "calibration_cards_in_scan": 3
+      },
+      "feasible_calibrations": [
+        {
+          "gain": 1.0,
+          "dark": 0.0
+        }
+      ],
+      "same_witness": null,
+      "different_witness": {
+        "kind": "different_recipe",
+        "calibration": {
+          "gain": 1.0,
+          "dark": 0.0
+        },
+        "recipes": {
+          "ink_A": "C_red×2",
+          "ink_B": "C_blu×3"
+        },
+        "all_compatible": true,
+        "max_exact_residual": 0.0
+      },
+      "contradiction_stage": null
+    },
+    {
+      "scenario": "metamer_possible_same",
+      "description": "M1/M2 在 5 个波段响应完全相同，两墨谱一致；每个墨都兼容 {M1,M2}，存在同配方解也存在交叉不同配方解，故为可能同配方。",
+      "expected_status": "possibly_same",
+      "actual_status": "possibly_same",
+      "actual_status_zh": "可能同配方",
+      "match": true,
+      "elapsed_seconds": 0.0535,
+      "counts": {
+        "bands": 5,
+        "colorants": 5,
+        "papers": 1,
+        "records": 5,
+        "calibration_candidates": 6,
+        "recipes_enumerated": 375,
+        "calibrations_enumerated": 6,
+        "calibration_cards_in_scan": 3
+      },
+      "feasible_calibrations": [
+        {
+          "gain": 1.0,
+          "dark": 0.0
+        }
+      ],
+      "same_witness": {
+        "kind": "same_recipe",
+        "calibration": {
+          "gain": 1.0,
+          "dark": 0.0
+        },
+        "recipes": {
+          "ink_A": "M2×1",
+          "ink_B": "M2×1"
+        },
+        "all_compatible": true,
+        "max_exact_residual": 0.0
+      },
+      "different_witness": {
+        "kind": "different_recipe",
+        "calibration": {
+          "gain": 1.0,
+          "dark": 0.0
+        },
+        "recipes": {
+          "ink_A": "M1×1",
+          "ink_B": "M2×1"
+        },
+        "all_compatible": true,
+        "max_exact_residual": 0.0
+      },
+      "contradiction_stage": null
+    },
+    {
+      "scenario": "saturation_censored",
+      "description": "前两带真实预测 1.2 超过量程 1.0，记录为饱和端 1.0 并带标记；模型按 pred>=range_max-tol 的删失约束判定，真实配方与两处墨迹均成立。",
+      "expected_status": "necessarily_same",
+      "actual_status": "necessarily_same",
+      "actual_status_zh": "必然同配方",
+      "match": true,
+      "elapsed_seconds": 0.0011,
+      "counts": {
+        "bands": 4,
+        "colorants": 2,
+        "papers": 1,
+        "records": 4,
+        "calibration_candidates": 6,
+        "recipes_enumerated": 8,
+        "calibrations_enumerated": 6,
+        "calibration_cards_in_scan": 2
+      },
+      "feasible_calibrations": [
+        {
+          "gain": 1.0,
+          "dark": 0.0
+        }
+      ],
+      "same_witness": {
+        "kind": "same_recipe",
+        "calibration": {
+          "gain": 1.0,
+          "dark": 0.0
+        },
+        "recipes": {
+          "ink_A": "S×1",
+          "ink_B": "S×1"
+        },
+        "all_compatible": true,
+        "max_exact_residual": 0.0
+      },
+      "different_witness": null,
+      "contradiction_stage": null
+    },
+    {
+      "scenario": "contradiction_cards",
+      "description": "前三张卡对应 (1,0)，第四张卡来自候选网格外的 (1.37,0.01)；没有任何候选校准能满足全部卡片，整次测量矛盾。",
+      "expected_status": "measurement_contradiction",
+      "actual_status": "measurement_contradiction",
+      "actual_status_zh": "整次测量矛盾",
+      "match": true,
+      "elapsed_seconds": 0.2206,
+      "counts": {
+        "bands": 5,
+        "colorants": 6,
+        "papers": 2,
+        "records": 6,
+        "calibration_candidates": 6,
+        "recipes_enumerated": 1544,
+        "calibrations_enumerated": 6,
+        "calibration_cards_in_scan": 4
+      },
+      "feasible_calibrations": [],
+      "same_witness": null,
+      "different_witness": null,
+      "contradiction_stage": "cards"
+    },
+    {
+      "scenario": "twist_switch_contradiction",
+      "description": "两墨各自脱离卡片穷尽拟合时，唯一相容配方都是 C_blk×1（在 gain=2,dark=0）；但校色卡只接受 gain=1,dark=0，该校准下两墨均无配方。遵守‘一次扫描一组校准’的联合模型必须判整次测量矛盾，而不是沿用单独拟合的‘必然同配方’。",
+      "expected_status": "measurement_contradiction",
+      "actual_status": "measurement_contradiction",
+      "actual_status_zh": "整次测量矛盾",
+      "match": true,
+      "elapsed_seconds": 0.1321,
+      "counts": {
+        "bands": 5,
+        "colorants": 6,
+        "papers": 3,
+        "records": 5,
+        "calibration_candidates": 8,
+        "recipes_enumerated": 693,
+        "calibrations_enumerated": 8,
+        "calibration_cards_in_scan": 3
+      },
+      "feasible_calibrations": [
+        {
+          "gain": 1.0,
+          "dark": 0.0
+        }
+      ],
+      "same_witness": null,
+      "different_witness": null,
+      "contradiction_stage": "ink_recipe",
+      "standalone_baseline": {
+        "ink_A": {
+          "unique_recipe": "C_blk×1",
+          "recipe_set": [
+            "C_blk×1"
+          ],
+          "calibrations": [
+            {
+              "gain": 2.0,
+              "dark": 0.0
+            }
+          ]
+        },
+        "ink_B": {
+          "unique_recipe": "C_blk×1",
+          "recipe_set": [
+            "C_blk×1"
+          ],
+          "calibrations": [
+            {
+              "gain": 2.0,
+              "dark": 0.0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "scenario": "twist_alias_flip",
+      "description": "单独在诱饵校准 cX=(2,0) 下拟合，两墨都唯一得到 RX；校色卡联合锁定 c0=(1,0) 后，A 唯一对应 TA、B 唯一对应 TB，结论由‘看似必然同配方’翻转为必然不同。",
+      "expected_status": "necessarily_different",
+      "actual_status": "necessarily_different",
+      "actual_status_zh": "必然不同",
+      "match": true,
+      "elapsed_seconds": 0.1291,
+      "counts": {
+        "bands": 5,
+        "colorants": 6,
+        "papers": 2,
+        "records": 5,
+        "calibration_candidates": 8,
+        "recipes_enumerated": 693,
+        "calibrations_enumerated": 8,
+        "calibration_cards_in_scan": 3
+      },
+      "feasible_calibrations": [
+        {
+          "gain": 1.0,
+          "dark": 0.0
+        }
+      ],
+      "same_witness": null,
+      "different_witness": {
+        "kind": "different_recipe",
+        "calibration": {
+          "gain": 1.0,
+          "dark": 0.0
+        },
+        "recipes": {
+          "ink_A": "TA×1",
+          "ink_B": "TB×1"
+        },
+        "all_compatible": true,
+        "max_exact_residual": 2.7755575615628914e-17
+      },
+      "contradiction_stage": null,
+      "standalone_fixed_cal_cX": {
+        "ink_A": [
+          "X×1"
+        ],
+        "ink_B": [
+          "X×1"
+        ]
+      }
+    },
+    {
+      "scenario": "noise_robust_extra",
+      "expected_status": "necessarily_same",
+      "actual_status": "necessarily_same",
+      "match": true,
+      "elapsed_seconds": 0.2099,
+      "feasible_calibrations": [
+        {
+          "gain": 1.0,
+          "dark": 0.0
+        }
+      ],
+      "same_witness": {
+        "kind": "same_recipe",
+        "calibration": {
+          "gain": 1.0,
+          "dark": 0.0
+        },
+        "recipes": {
+          "ink_A": "C_red×2+C_yel×1",
+          "ink_B": "C_red×2+C_yel×1"
+        },
+        "all_compatible": true,
+        "max_exact_residual": 9.829767301461345e-06
+      }
+    }
+  ]
+}

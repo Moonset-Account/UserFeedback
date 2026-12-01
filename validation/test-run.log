@@ -1,0 +1,45 @@
+test_cli_json_output (test_io_and_cli.CliTests.test_cli_json_output) ... ok
+test_cli_missing_file_returns_2 (test_io_and_cli.CliTests.test_cli_missing_file_returns_2) ... ok
+test_cli_text_report_and_out_file (test_io_and_cli.CliTests.test_cli_text_report_and_out_file) ... [已写入 JSON 报告] /var/folders/lh/7_kw9vx10jq45db2rmzvdcmm0000gn/T/tmpdy3d3vm8/report.json
+ok
+test_bad_schema_rejected (test_io_and_cli.SchemaValidationTests.test_bad_schema_rejected) ... ok
+test_saturated_index_out_of_range_rejected (test_io_and_cli.SchemaValidationTests.test_saturated_index_out_of_range_rejected) ... ok
+test_unknown_paper_reference_rejected (test_io_and_cli.SchemaValidationTests.test_unknown_paper_reference_rejected) ... ok
+test_case_dict_in_memory_roundtrip (test_io_and_cli.SyntheticArtifactTests.test_case_dict_in_memory_roundtrip) ... ok
+test_generate_all_json_roundtrip_and_statuses (test_io_and_cli.SyntheticArtifactTests.test_generate_all_json_roundtrip_and_statuses) ... ok
+test_repository_data_directory_artifacts (test_io_and_cli.SyntheticArtifactTests.test_repository_data_directory_artifacts)
+若已运行 ``python3 -m forensic_recipe.synthetic``，校验仓库内产物。 ... ok
+test_missing_cards_in_scan_rejected (test_joint_classification.ScanBoundaryTests.test_missing_cards_in_scan_rejected) ... ok
+test_other_scan_records_do_not_constrain_query_scan (test_joint_classification.ScanBoundaryTests.test_other_scan_records_do_not_constrain_query_scan) ... ok
+test_query_inks_in_different_scans_rejected (test_joint_classification.ScanBoundaryTests.test_query_inks_in_different_scans_rejected) ... ok
+test_all_scenarios_match_expected_status (test_joint_classification.ScenarioClassificationTests.test_all_scenarios_match_expected_status) ... ok
+test_contradiction_cards_stage (test_joint_classification.ScenarioClassificationTests.test_contradiction_cards_stage) ... ok
+test_deterministic_noise_robustness (test_joint_classification.ScenarioClassificationTests.test_deterministic_noise_robustness) ... ok
+test_different_recipe_normal (test_joint_classification.ScenarioClassificationTests.test_different_recipe_normal) ... ok
+test_metamer_gives_possible_same_with_both_witnesses (test_joint_classification.ScenarioClassificationTests.test_metamer_gives_possible_same_with_both_witnesses) ... ok
+test_same_recipe_normal (test_joint_classification.ScenarioClassificationTests.test_same_recipe_normal) ... ok
+test_saturation_censored_keeps_true_recipe (test_joint_classification.ScenarioClassificationTests.test_saturation_censored_keeps_true_recipe) ... ok
+test_gain_must_be_positive (test_model_and_forward.CalibrationTests.test_gain_must_be_positive) ... ok
+test_key_and_dict_roundtrip (test_model_and_forward.CalibrationTests.test_key_and_dict_roundtrip) ... ok
+test_exact_band_equality_tolerance (test_model_and_forward.ForwardModelTests.test_exact_band_equality_tolerance) ... ok
+test_forward_matches_hand_computed_linear_then_gain_dark (test_model_and_forward.ForwardModelTests.test_forward_matches_hand_computed_linear_then_gain_dark) ... ok
+test_record_validation_rejects_card_without_recipe (test_model_and_forward.ForwardModelTests.test_record_validation_rejects_card_without_recipe) ... ok
+test_saturated_band_is_censored_inequality_not_exact (test_model_and_forward.ForwardModelTests.test_saturated_band_is_censored_inequality_not_exact) ... ok
+test_canonical_recipe_from_dict_sorts_items (test_model_and_forward.RecipeTests.test_canonical_recipe_from_dict_sorts_items) ... ok
+test_duplicate_colorant_rejected (test_model_and_forward.RecipeTests.test_duplicate_colorant_rejected) ... ok
+test_recipe_is_hashable_identity (test_model_and_forward.RecipeTests.test_recipe_is_hashable_identity) ... ok
+test_shares_must_be_positive_integers (test_model_and_forward.RecipeTests.test_shares_must_be_positive_integers) ... ok
+test_unsorted_constructor_rejected (test_model_and_forward.RecipeTests.test_unsorted_constructor_rejected) ... ok
+test_censored_constraint_direction (test_twist_and_boundaries.SaturationInequalityTests.test_censored_constraint_direction) ... ok
+test_saturated_endpoint_never_used_as_exact_value (test_twist_and_boundaries.SaturationInequalityTests.test_saturated_endpoint_never_used_as_exact_value) ... ok
+test_alias_algebra_is_exact_within_float (test_twist_and_boundaries.TwistAliasFlipTests.test_alias_algebra_is_exact_within_float) ... ok
+test_joint_analysis_flips_to_necessarily_different (test_twist_and_boundaries.TwistAliasFlipTests.test_joint_analysis_flips_to_necessarily_different) ... ok
+test_separate_fixed_calibration_fits_both_unique_common_recipe (test_twist_and_boundaries.TwistAliasFlipTests.test_separate_fixed_calibration_fits_both_unique_common_recipe) ... ok
+test_joint_analysis_flips_to_contradiction (test_twist_and_boundaries.TwistSwitchContradictionTests.test_joint_analysis_flips_to_contradiction) ... ok
+test_standalone_fits_each_unique_and_identical (test_twist_and_boundaries.TwistSwitchContradictionTests.test_standalone_fits_each_unique_and_identical)
+脱离卡片、每墨独立遍历全部校准×配方：各自唯一配方且相同。 ... ok
+
+----------------------------------------------------------------------
+Ran 37 tests in 4.571s
+
+OK

@@ -1,0 +1,219 @@
+{
+  "schema": "forensic-recipe-synthetic-manifest/1.0",
+  "scenarios": {
+    "same_recipe": {
+      "file": "same_recipe.json",
+      "expectation": {
+        "expected_status": "necessarily_same",
+        "true_calibration": {
+          "gain": 1.0,
+          "dark": 0.0
+        },
+        "true_recipe_a": {
+          "colorants": [
+            {
+              "id": "C_red",
+              "share": 2
+            },
+            {
+              "id": "C_yel",
+              "share": 1
+            }
+          ]
+        },
+        "true_recipe_b": {
+          "colorants": [
+            {
+              "id": "C_red",
+              "share": 2
+            },
+            {
+              "id": "C_yel",
+              "share": 1
+            }
+          ]
+        },
+        "description": "两墨真实同配方；三张已知校色卡唯一锁定 (gain=1,dark=0)，联合枚举下两墨配方唯一且相同。"
+      }
+    },
+    "different_recipe": {
+      "file": "different_recipe.json",
+      "expectation": {
+        "expected_status": "necessarily_different",
+        "true_calibration": {
+          "gain": 1.0,
+          "dark": 0.0
+        },
+        "true_recipe_a": {
+          "colorants": [
+            {
+              "id": "C_red",
+              "share": 2
+            }
+          ]
+        },
+        "true_recipe_b": {
+          "colorants": [
+            {
+              "id": "C_blu",
+              "share": 3
+            }
+          ]
+        },
+        "description": "两墨在不同纸张上、真实配方不同；卡片锁定校准后各自唯一，配方集合不交。"
+      }
+    },
+    "metamer_possible_same": {
+      "file": "metamer_possible_same.json",
+      "expectation": {
+        "expected_status": "possibly_same",
+        "true_calibration": {
+          "gain": 1.0,
+          "dark": 0.0
+        },
+        "ambiguous_recipes": [
+          {
+            "colorants": [
+              {
+                "id": "M1",
+                "share": 1
+              }
+            ]
+          },
+          {
+            "colorants": [
+              {
+                "id": "M2",
+                "share": 1
+              }
+            ]
+          }
+        ],
+        "description": "M1/M2 在 5 个波段响应完全相同，两墨谱一致；每个墨都兼容 {M1,M2}，存在同配方解也存在交叉不同配方解，故为可能同配方。"
+      }
+    },
+    "saturation_censored": {
+      "file": "saturation_censored.json",
+      "expectation": {
+        "expected_status": "necessarily_same",
+        "true_calibration": {
+          "gain": 1.0,
+          "dark": 0.0
+        },
+        "true_recipe": {
+          "colorants": [
+            {
+              "id": "S",
+              "share": 1
+            }
+          ]
+        },
+        "saturated_bands": [
+          0,
+          1
+        ],
+        "note": "若把饱和端 1.0 当作精确值，真实配方在 w1/w2 的预测 1.2 会被错误拒绝；删失不等式下真实配方相容，且 w3/w4 精确带仍唯一锁定 S×1。",
+        "description": "前两带真实预测 1.2 超过量程 1.0，记录为饱和端 1.0 并带标记；模型按 pred>=range_max-tol 的删失约束判定，真实配方与两处墨迹均成立。"
+      }
+    },
+    "contradiction_cards": {
+      "file": "contradiction_cards.json",
+      "expectation": {
+        "expected_status": "measurement_contradiction",
+        "true_calibration": {
+          "gain": 1.0,
+          "dark": 0.0
+        },
+        "true_recipe_a": {
+          "colorants": [
+            {
+              "id": "C_red",
+              "share": 2
+            },
+            {
+              "id": "C_yel",
+              "share": 1
+            }
+          ]
+        },
+        "true_recipe_b": {
+          "colorants": [
+            {
+              "id": "C_red",
+              "share": 2
+            },
+            {
+              "id": "C_yel",
+              "share": 1
+            }
+          ]
+        },
+        "description": "前三张卡对应 (1,0)，第四张卡来自候选网格外的 (1.37,0.01)；没有任何候选校准能满足全部卡片，整次测量矛盾。",
+        "contradiction_stage": "cards"
+      }
+    },
+    "twist_switch_contradiction": {
+      "file": "twist_switch_contradiction.json",
+      "expectation": {
+        "expected_status": "measurement_contradiction",
+        "contradiction_stage": "ink_recipe",
+        "standalone_unique_recipe": {
+          "colorants": [
+            {
+              "id": "C_blk",
+              "share": 1
+            }
+          ]
+        },
+        "standalone_calibration": {
+          "gain": 2.0,
+          "dark": 0.0
+        },
+        "card_calibration": {
+          "gain": 1.0,
+          "dark": 0.0
+        },
+        "description": "两墨各自脱离卡片穷尽拟合时，唯一相容配方都是 C_blk×1（在 gain=2,dark=0）；但校色卡只接受 gain=1,dark=0，该校准下两墨均无配方。遵守‘一次扫描一组校准’的联合模型必须判整次测量矛盾，而不是沿用单独拟合的‘必然同配方’。"
+      }
+    },
+    "twist_alias_flip": {
+      "file": "twist_alias_flip.json",
+      "expectation": {
+        "expected_status": "necessarily_different",
+        "standalone_fixed_calibration": {
+          "gain": 2.0,
+          "dark": 0.0
+        },
+        "standalone_unique_recipe": {
+          "colorants": [
+            {
+              "id": "X",
+              "share": 1
+            }
+          ]
+        },
+        "card_calibration": {
+          "gain": 1.0,
+          "dark": 0.0
+        },
+        "true_recipe_a": {
+          "colorants": [
+            {
+              "id": "TA",
+              "share": 1
+            }
+          ]
+        },
+        "true_recipe_b": {
+          "colorants": [
+            {
+              "id": "TB",
+              "share": 1
+            }
+          ]
+        },
+        "description": "单独在诱饵校准 cX=(2,0) 下拟合，两墨都唯一得到 RX；校色卡联合锁定 c0=(1,0) 后，A 唯一对应 TA、B 唯一对应 TB，结论由‘看似必然同配方’翻转为必然不同。"
+      }
+    }
+  }
+}

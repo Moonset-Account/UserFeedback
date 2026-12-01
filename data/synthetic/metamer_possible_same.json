@@ -1,0 +1,208 @@
+{
+  "schema": "forensic-recipe-case/1.0",
+  "bands": [
+    "B450",
+    "B520",
+    "B580",
+    "B650",
+    "B720"
+  ],
+  "tolerance": 1e-08,
+  "relative_tolerance": 0.0,
+  "range_max": 10.0,
+  "recipe_limits": {
+    "share_min": 1,
+    "share_max": 3,
+    "max_colorants": 3,
+    "min_colorants": 1
+  },
+  "calibration": {
+    "gain_candidates": [
+      0.8,
+      1.0,
+      1.25
+    ],
+    "dark_candidates": [
+      0.0,
+      0.02
+    ]
+  },
+  "colorants": [
+    {
+      "id": "D1",
+      "response": [
+        0.05,
+        0.1,
+        0.15,
+        0.1,
+        0.05
+      ]
+    },
+    {
+      "id": "D2",
+      "response": [
+        0.15,
+        0.1,
+        0.05,
+        0.1,
+        0.15
+      ]
+    },
+    {
+      "id": "D3",
+      "response": [
+        0.08,
+        0.08,
+        0.08,
+        0.08,
+        0.08
+      ]
+    },
+    {
+      "id": "M1",
+      "response": [
+        0.12,
+        0.18,
+        0.22,
+        0.16,
+        0.1
+      ]
+    },
+    {
+      "id": "M2",
+      "response": [
+        0.12,
+        0.18,
+        0.22,
+        0.16,
+        0.1
+      ]
+    }
+  ],
+  "papers": [
+    {
+      "id": "P0",
+      "response": [
+        0.6,
+        0.62,
+        0.61,
+        0.6,
+        0.58
+      ]
+    }
+  ],
+  "records": [
+    {
+      "id": "ink_A",
+      "role": "unknown_ink",
+      "scan_id": "S1",
+      "paper_id": "P0",
+      "reading": [
+        0.72,
+        0.8,
+        0.83,
+        0.76,
+        0.6799999999999999
+      ],
+      "saturated_bands": []
+    },
+    {
+      "id": "ink_B",
+      "role": "unknown_ink",
+      "scan_id": "S1",
+      "paper_id": "P0",
+      "reading": [
+        0.72,
+        0.8,
+        0.83,
+        0.76,
+        0.6799999999999999
+      ],
+      "saturated_bands": []
+    },
+    {
+      "id": "card_1",
+      "role": "calibration_card",
+      "scan_id": "S1",
+      "paper_id": "P0",
+      "reading": [
+        0.7,
+        0.8200000000000001,
+        0.9099999999999999,
+        0.8,
+        0.6799999999999999
+      ],
+      "saturated_bands": [],
+      "recipe": {
+        "colorants": [
+          {
+            "id": "D1",
+            "share": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "card_2",
+      "role": "calibration_card",
+      "scan_id": "S1",
+      "paper_id": "P0",
+      "reading": [
+        0.83,
+        0.8,
+        0.74,
+        0.78,
+        0.8099999999999999
+      ],
+      "saturated_bands": [],
+      "recipe": {
+        "colorants": [
+          {
+            "id": "D2",
+            "share": 1
+          },
+          {
+            "id": "D3",
+            "share": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "card_3",
+      "role": "calibration_card",
+      "scan_id": "S1",
+      "paper_id": "P0",
+      "reading": [
+        0.96,
+        0.98,
+        0.97,
+        0.96,
+        0.94
+      ],
+      "saturated_bands": [],
+      "recipe": {
+        "colorants": [
+          {
+            "id": "D1",
+            "share": 1
+          },
+          {
+            "id": "D2",
+            "share": 1
+          },
+          {
+            "id": "D3",
+            "share": 2
+          }
+        ]
+      }
+    }
+  ],
+  "query": {
+    "ink_ids": [
+      "ink_A",
+      "ink_B"
+    ]
+  }
+}

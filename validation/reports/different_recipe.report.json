@@ -1,0 +1,1884 @@
+{
+  "schema": "forensic-recipe-analysis/1.0",
+  "status": "necessarily_different",
+  "status_zh": "必然不同",
+  "summary_zh": "必然不同：在全部校色卡可行的共享校准下，ink_A 与 ink_B 的相容配方集合两两不交，不存在同一配方的联合可行解。",
+  "scan_id": "S1",
+  "query_ink_ids": [
+    "ink_A",
+    "ink_B"
+  ],
+  "source_path": "data/synthetic/different_recipe.json",
+  "counts": {
+    "bands": 5,
+    "colorants": 6,
+    "papers": 2,
+    "records": 5,
+    "calibration_candidates": 6,
+    "recipes_enumerated": 1544,
+    "calibrations_enumerated": 6,
+    "calibration_cards_in_scan": 3
+  },
+  "feasible_calibrations": [
+    {
+      "gain": 1.0,
+      "dark": 0.0
+    }
+  ],
+  "calibrations": [
+    {
+      "gain": 0.8,
+      "dark": 0.0,
+      "cards_ok": false,
+      "failing_cards": [
+        "card_1",
+        "card_2",
+        "card_3"
+      ],
+      "worst_card_exact_residual": 0.21999999999999997,
+      "ink_recipe_counts": {
+        "ink_A": 0,
+        "ink_B": 0
+      },
+      "ink_recipes": {
+        "ink_A": [],
+        "ink_B": []
+      },
+      "card_evidence": {
+        "card_1": {
+          "record_id": "card_1",
+          "role": "calibration_card",
+          "paper_id": "P_W",
+          "scan_id": "S1",
+          "recipe": {
+            "colorants": [
+              {
+                "id": "C_yel",
+                "share": 2
+              }
+            ]
+          },
+          "calibration": {
+            "gain": 0.8,
+            "dark": 0.0
+          },
+          "compatible": false,
+          "max_exact_abs_residual": 0.21999999999999997,
+          "bands": [
+            {
+              "band_index": 0,
+              "band": "B450",
+              "observed": 1.0,
+              "predicted": 0.8,
+              "residual": -0.19999999999999996,
+              "saturated": false,
+              "compatible": false,
+              "rule": "exact: |pred-obs| <= 1e-08"
+            },
+            {
+              "band_index": 1,
+              "band": "B520",
+              "observed": 1.1,
+              "predicted": 0.8800000000000001,
+              "residual": -0.21999999999999997,
+              "saturated": false,
+              "compatible": false,
+              "rule": "exact: |pred-obs| <= 1e-08"
+            },
+            {
+              "band_index": 2,
+              "band": "B580",
+              "observed": 0.9700000000000001,
+              "predicted": 0.7760000000000001,
+              "residual": -0.19399999999999995,
+              "saturated": false,
+              "compatible": false,
+              "rule": "exact: |pred-obs| <= 1e-08"
+            },
+            {
+              "band_index": 3,
+              "band": "B650",
+              "observed": 0.8400000000000001,
+              "predicted": 0.6720000000000002,
+              "residual": -0.16799999999999993,
+              "saturated": false,
+              "compatible": false,
+              "rule": "exact: |pred-obs| <= 1e-08"
+            },
+            {
+              "band_index": 4,
+              "band": "B720",
+              "observed": 0.8,
+              "predicted": 0.6400000000000001,
+              "residual": -0.15999999999999992,
+              "saturated": false,
+              "compatible": false,
+              "rule": "exact: |pred-obs| <= 1e-08"
+            }
+          ]
+        },
+        "card_2": {
+          "record_id": "card_2",
+          "role": "calibration_card",
+          "paper_id": "P_C",
+          "scan_id": "S1",
+          "recipe": {
+            "colorants": [
+              {
+                "id": "C_grn",
+                "share": 2
+              }
+            ]
+          },
+          "calibration": {
+            "gain": 0.8,
+            "dark": 0.0
+          },
+          "compatible": false,
+          "max_exact_abs_residual": 0.18799999999999994,
+          "bands": [
+            {
+              "band_index": 0,
+              "band": "B450",
+              "observed": 0.78,
+              "predicted": 0.6240000000000001,
+              "residual": -0.15599999999999992,
+              "saturated": false,
+              "compatible": false,
+              "rule": "exact: |pred-obs| <= 1e-08"
+            },
+            {
+              "band_index": 1,
+              "band": "B520",
+              "observed": 0.94,
+              "predicted": 0.752,
+              "residual": -0.18799999999999994,
+              "saturated": false,
+              "compatible": false,
+              "rule": "exact: |pred-obs| <= 1e-08"
+            },
+            {
+              "band_index": 2,
+              "band": "B580",
+              "observed": 0.8600000000000001,
+              "predicted": 0.6880000000000002,
+              "residual": -0.17199999999999993,
+              "saturated": false,
+              "compatible": false,
+              "rule": "exact: |pred-obs| <= 1e-08"
+            },
+            {
+              "band_index": 3,
+              "band": "B650",
+              "observed": 0.7,
+              "predicted": 0.5599999999999999,
+              "residual": -0.14,
+              "saturated": false,
+              "compatible": false,
+              "rule": "exact: |pred-obs| <= 1e-08"
+            },
+            {
+              "band_index": 4,
+              "band": "B720",
+              "observed": 0.62,
+              "predicted": 0.496,
+              "residual": -0.124,
+              "saturated": false,
+              "compatible": false,
+              "rule": "exact: |pred-obs| <= 1e-08"
+            }
+          ]
+        },
+        "card_3": {
+          "record_id": "card_3",
+          "role": "calibration_card",
+          "paper_id": "P_W",
+          "scan_id": "S1",
+          "recipe": {
+            "colorants": [
+              {
+                "id": "C_blk",
+                "share": 1
+              },
+              {
+                "id": "C_mag",
+                "share": 1
+              }
+            ]
+          },
+          "calibration": {
+            "gain": 0.8,
+            "dark": 0.0
+          },
+          "compatible": false,
+          "max_exact_abs_residual": 0.19799999999999995,
+          "bands": [
+            {
+              "band_index": 0,
+              "band": "B450",
+              "observed": 0.93,
+              "predicted": 0.7440000000000001,
+              "residual": -0.18599999999999994,
+              "saturated": false,
+              "compatible": false,
+              "rule": "exact: |pred-obs| <= 1e-08"
+            },
+            {
+              "band_index": 1,
+              "band": "B520",
+              "observed": 0.8899999999999999,
+              "predicted": 0.712,
+              "residual": -0.17799999999999994,
+              "saturated": false,
+              "compatible": false,
+              "rule": "exact: |pred-obs| <= 1e-08"
+            },
+            {
+              "band_index": 2,
+              "band": "B580",
+              "observed": 0.98,
+              "predicted": 0.784,
+              "residual": -0.19599999999999995,
+              "saturated": false,
+              "compatible": false,
+              "rule": "exact: |pred-obs| <= 1e-08"
+            },
+            {
+              "band_index": 3,
+              "band": "B650",
+              "observed": 0.99,
+              "predicted": 0.792,
+              "residual": -0.19799999999999995,
+              "saturated": false,
+              "compatible": false,
+              "rule": "exact: |pred-obs| <= 1e-08"
+            },
+            {
+              "band_index": 4,
+              "band": "B720",
+              "observed": 0.93,
+              "predicted": 0.7440000000000001,
+              "residual": -0.18599999999999994,
+              "saturated": false,
+              "compatible": false,
+              "rule": "exact: |pred-obs| <= 1e-08"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "gain": 0.8,
+      "dark": 0.02,
+      "cards_ok": false,
+      "failing_cards": [
+        "card_1",
+        "card_2",
+        "card_3"
+      ],
+      "worst_card_exact_residual": 0.19999999999999996,
+      "ink_recipe_counts": {
+        "ink_A": 0,
+        "ink_B": 0
+      },
+      "ink_recipes": {
+        "ink_A": [],
+        "ink_B": []
+      },
+      "card_evidence": {
+        "card_1": {
+          "record_id": "card_1",
+          "role": "calibration_card",
+          "paper_id": "P_W",
+          "scan_id": "S1",
+          "recipe": {
+            "colorants": [
+              {
+                "id": "C_yel",
+                "share": 2
+              }
+            ]
+          },
+          "calibration": {
+            "gain": 0.8,
+            "dark": 0.02
+          },
+          "compatible": false,
+          "max_exact_abs_residual": 0.19999999999999996,
+          "bands": [
+            {
+              "band_index": 0,
+              "band": "B450",
+              "observed": 1.0,
+              "predicted": 0.8200000000000001,
+              "residual": -0.17999999999999994,
+              "saturated": false,
+              "compatible": false,
+              "rule": "exact: |pred-obs| <= 1e-08"
+            },
+            {
+              "band_index": 1,
+              "band": "B520",
+              "observed": 1.1,
+              "predicted": 0.9000000000000001,
+              "residual": -0.19999999999999996,
+              "saturated": false,
+              "compatible": false,
+              "rule": "exact: |pred-obs| <= 1e-08"
+            },
+            {
+              "band_index": 2,
+              "band": "B580",
+              "observed": 0.9700000000000001,
+              "predicted": 0.7960000000000002,
+              "residual": -0.17399999999999993,
+              "saturated": false,
+              "compatible": false,
+              "rule": "exact: |pred-obs| <= 1e-08"
+            },
+            {
+              "band_index": 3,
+              "band": "B650",
+              "observed": 0.8400000000000001,
+              "predicted": 0.6920000000000002,
+              "residual": -0.1479999999999999,
+              "saturated": false,
+              "compatible": false,
+              "rule": "exact: |pred-obs| <= 1e-08"
+            },
+            {
+              "band_index": 4,
+              "band": "B720",
+              "observed": 0.8,
+              "predicted": 0.6600000000000001,
+              "residual": -0.1399999999999999,
+              "saturated": false,
+              "compatible": false,
+              "rule": "exact: |pred-obs| <= 1e-08"
+            }
+          ]
+        },
+        "card_2": {
+          "record_id": "card_2",
+          "role": "calibration_card",
+          "paper_id": "P_C",
+          "scan_id": "S1",
+          "recipe": {
+            "colorants": [
+              {
+                "id": "C_grn",
+                "share": 2
+              }
+            ]
+          },
+          "calibration": {
+            "gain": 0.8,
+            "dark": 0.02
+          },
+          "compatible": false,
+          "max_exact_abs_residual": 0.16799999999999993,
+          "bands": [
+            {
+              "band_index": 0,
+              "band": "B450",
+              "observed": 0.78,
+              "predicted": 0.6440000000000001,
+              "residual": -0.1359999999999999,
+              "saturated": false,
+              "compatible": false,
+              "rule": "exact: |pred-obs| <= 1e-08"
+            },
+            {
+              "band_index": 1,
+              "band": "B520",
+              "observed": 0.94,
+              "predicted": 0.772,
+              "residual": -0.16799999999999993,
+              "saturated": false,
+              "compatible": false,
+              "rule": "exact: |pred-obs| <= 1e-08"
+            },
+            {
+              "band_index": 2,
+              "band": "B580",
+              "observed": 0.8600000000000001,
+              "predicted": 0.7080000000000002,
+              "residual": -0.1519999999999999,
+              "saturated": false,
+              "compatible": false,
+              "rule": "exact: |pred-obs| <= 1e-08"
+            },
+            {
+              "band_index": 3,
+              "band": "B650",
+              "observed": 0.7,
+              "predicted": 0.58,
+              "residual": -0.12,
+              "saturated": false,
+              "compatible": false,
+              "rule": "exact: |pred-obs| <= 1e-08"
+            },
+            {
+              "band_index": 4,
+              "band": "B720",
+              "observed": 0.62,
+              "predicted": 0.516,
+              "residual": -0.10399999999999998,
+              "saturated": false,
+              "compatible": false,
+              "rule": "exact: |pred-obs| <= 1e-08"
+            }
+          ]
+        },
+        "card_3": {
+          "record_id": "card_3",
+          "role": "calibration_card",
+          "paper_id": "P_W",
+          "scan_id": "S1",
+          "recipe": {
+            "colorants": [
+              {
+                "id": "C_blk",
+                "share": 1
+              },
+              {
+                "id": "C_mag",
+                "share": 1
+              }
+            ]
+          },
+          "calibration": {
+            "gain": 0.8,
+            "dark": 0.02
+          },
+          "compatible": false,
+          "max_exact_abs_residual": 0.17799999999999994,
+          "bands": [
+            {
+              "band_index": 0,
+              "band": "B450",
+              "observed": 0.93,
+              "predicted": 0.7640000000000001,
+              "residual": -0.16599999999999993,
+              "saturated": false,
+              "compatible": false,
+              "rule": "exact: |pred-obs| <= 1e-08"
+            },
+            {
+              "band_index": 1,
+              "band": "B520",
+              "observed": 0.8899999999999999,
+              "predicted": 0.732,
+              "residual": -0.15799999999999992,
+              "saturated": false,
+              "compatible": false,
+              "rule": "exact: |pred-obs| <= 1e-08"
+            },
+            {
+              "band_index": 2,
+              "band": "B580",
+              "observed": 0.98,
+              "predicted": 0.804,
+              "residual": -0.17599999999999993,
+              "saturated": false,
+              "compatible": false,
+              "rule": "exact: |pred-obs| <= 1e-08"
+            },
+            {
+              "band_index": 3,
+              "band": "B650",
+              "observed": 0.99,
+              "predicted": 0.812,
+              "residual": -0.17799999999999994,
+              "saturated": false,
+              "compatible": false,
+              "rule": "exact: |pred-obs| <= 1e-08"
+            },
+            {
+              "band_index": 4,
+              "band": "B720",
+              "observed": 0.93,
+              "predicted": 0.7640000000000001,
+              "residual": -0.16599999999999993,
+              "saturated": false,
+              "compatible": false,
+              "rule": "exact: |pred-obs| <= 1e-08"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "gain": 1.0,
+      "dark": 0.0,
+      "cards_ok": true,
+      "failing_cards": [],
+      "worst_card_exact_residual": 0.0,
+      "ink_recipe_counts": {
+        "ink_A": 1,
+        "ink_B": 1
+      },
+      "ink_recipes": {
+        "ink_A": [
+          {
+            "colorants": [
+              {
+                "id": "C_red",
+                "share": 2
+              }
+            ]
+          }
+        ],
+        "ink_B": [
+          {
+            "colorants": [
+              {
+                "id": "C_blu",
+                "share": 3
+              }
+            ]
+          }
+        ]
+      },
+      "card_evidence": {
+        "card_1": {
+          "record_id": "card_1",
+          "role": "calibration_card",
+          "paper_id": "P_W",
+          "scan_id": "S1",
+          "recipe": {
+            "colorants": [
+              {
+                "id": "C_yel",
+                "share": 2
+              }
+            ]
+          },
+          "calibration": {
+            "gain": 1.0,
+            "dark": 0.0
+          },
+          "compatible": true,
+          "max_exact_abs_residual": 0.0,
+          "bands": [
+            {
+              "band_index": 0,
+              "band": "B450",
+              "observed": 1.0,
+              "predicted": 1.0,
+              "residual": 0.0,
+              "saturated": false,
+              "compatible": true,
+              "rule": "exact: |pred-obs| <= 1e-08"
+            },
+            {
+              "band_index": 1,
+              "band": "B520",
+              "observed": 1.1,
+              "predicted": 1.1,
+              "residual": 0.0,
+              "saturated": false,
+              "compatible": true,
+              "rule": "exact: |pred-obs| <= 1e-08"
+            },
+            {
+              "band_index": 2,
+              "band": "B580",
+              "observed": 0.9700000000000001,
+              "predicted": 0.9700000000000001,
+              "residual": 0.0,
+              "saturated": false,
+              "compatible": true,
+              "rule": "exact: |pred-obs| <= 1e-08"
+            },
+            {
+              "band_index": 3,
+              "band": "B650",
+              "observed": 0.8400000000000001,
+              "predicted": 0.8400000000000001,
+              "residual": 0.0,
+              "saturated": false,
+              "compatible": true,
+              "rule": "exact: |pred-obs| <= 1e-08"
+            },
+            {
+              "band_index": 4,
+              "band": "B720",
+              "observed": 0.8,
+              "predicted": 0.8,
+              "residual": 0.0,
+              "saturated": false,
+              "compatible": true,
+              "rule": "exact: |pred-obs| <= 1e-08"
+            }
+          ]
+        },
+        "card_2": {
+          "record_id": "card_2",
+          "role": "calibration_card",
+          "paper_id": "P_C",
+          "scan_id": "S1",
+          "recipe": {
+            "colorants": [
+              {
+                "id": "C_grn",
+                "share": 2
+              }
+            ]
+          },
+          "calibration": {
+            "gain": 1.0,
+            "dark": 0.0
+          },
+          "compatible": true,
+          "max_exact_abs_residual": 0.0,
+          "bands": [
+            {
+              "band_index": 0,
+              "band": "B450",
+              "observed": 0.78,
+              "predicted": 0.78,
+              "residual": 0.0,
+              "saturated": false,
+              "compatible": true,
+              "rule": "exact: |pred-obs| <= 1e-08"
+            },
+            {
+              "band_index": 1,
+              "band": "B520",
+              "observed": 0.94,
+              "predicted": 0.94,
+              "residual": 0.0,
+              "saturated": false,
+              "compatible": true,
+              "rule": "exact: |pred-obs| <= 1e-08"
+            },
+            {
+              "band_index": 2,
+              "band": "B580",
+              "observed": 0.8600000000000001,
+              "predicted": 0.8600000000000001,
+              "residual": 0.0,
+              "saturated": false,
+              "compatible": true,
+              "rule": "exact: |pred-obs| <= 1e-08"
+            },
+            {
+              "band_index": 3,
+              "band": "B650",
+              "observed": 0.7,
+              "predicted": 0.7,
+              "residual": 0.0,
+              "saturated": false,
+              "compatible": true,
+              "rule": "exact: |pred-obs| <= 1e-08"
+            },
+            {
+              "band_index": 4,
+              "band": "B720",
+              "observed": 0.62,
+              "predicted": 0.62,
+              "residual": 0.0,
+              "saturated": false,
+              "compatible": true,
+              "rule": "exact: |pred-obs| <= 1e-08"
+            }
+          ]
+        },
+        "card_3": {
+          "record_id": "card_3",
+          "role": "calibration_card",
+          "paper_id": "P_W",
+          "scan_id": "S1",
+          "recipe": {
+            "colorants": [
+              {
+                "id": "C_blk",
+                "share": 1
+              },
+              {
+                "id": "C_mag",
+                "share": 1
+              }
+            ]
+          },
+          "calibration": {
+            "gain": 1.0,
+            "dark": 0.0
+          },
+          "compatible": true,
+          "max_exact_abs_residual": 0.0,
+          "bands": [
+            {
+              "band_index": 0,
+              "band": "B450",
+              "observed": 0.93,
+              "predicted": 0.93,
+              "residual": 0.0,
+              "saturated": false,
+              "compatible": true,
+              "rule": "exact: |pred-obs| <= 1e-08"
+            },
+            {
+              "band_index": 1,
+              "band": "B520",
+              "observed": 0.8899999999999999,
+              "predicted": 0.8899999999999999,
+              "residual": 0.0,
+              "saturated": false,
+              "compatible": true,
+              "rule": "exact: |pred-obs| <= 1e-08"
+            },
+            {
+              "band_index": 2,
+              "band": "B580",
+              "observed": 0.98,
+              "predicted": 0.98,
+              "residual": 0.0,
+              "saturated": false,
+              "compatible": true,
+              "rule": "exact: |pred-obs| <= 1e-08"
+            },
+            {
+              "band_index": 3,
+              "band": "B650",
+              "observed": 0.99,
+              "predicted": 0.99,
+              "residual": 0.0,
+              "saturated": false,
+              "compatible": true,
+              "rule": "exact: |pred-obs| <= 1e-08"
+            },
+            {
+              "band_index": 4,
+              "band": "B720",
+              "observed": 0.93,
+              "predicted": 0.93,
+              "residual": 0.0,
+              "saturated": false,
+              "compatible": true,
+              "rule": "exact: |pred-obs| <= 1e-08"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "gain": 1.0,
+      "dark": 0.02,
+      "cards_ok": false,
+      "failing_cards": [
+        "card_1",
+        "card_2",
+        "card_3"
+      ],
+      "worst_card_exact_residual": 0.020000000000000018,
+      "ink_recipe_counts": {
+        "ink_A": 0,
+        "ink_B": 0
+      },
+      "ink_recipes": {
+        "ink_A": [],
+        "ink_B": []
+      },
+      "card_evidence": {
+        "card_1": {
+          "record_id": "card_1",
+          "role": "calibration_card",
+          "paper_id": "P_W",
+          "scan_id": "S1",
+          "recipe": {
+            "colorants": [
+              {
+                "id": "C_yel",
+                "share": 2
+              }
+            ]
+          },
+          "calibration": {
+            "gain": 1.0,
+            "dark": 0.02
+          },
+          "compatible": false,
+          "max_exact_abs_residual": 0.020000000000000018,
+          "bands": [
+            {
+              "band_index": 0,
+              "band": "B450",
+              "observed": 1.0,
+              "predicted": 1.02,
+              "residual": 0.020000000000000018,
+              "saturated": false,
+              "compatible": false,
+              "rule": "exact: |pred-obs| <= 1e-08"
+            },
+            {
+              "band_index": 1,
+              "band": "B520",
+              "observed": 1.1,
+              "predicted": 1.12,
+              "residual": 0.020000000000000018,
+              "saturated": false,
+              "compatible": false,
+              "rule": "exact: |pred-obs| <= 1e-08"
+            },
+            {
+              "band_index": 2,
+              "band": "B580",
+              "observed": 0.9700000000000001,
+              "predicted": 0.9900000000000001,
+              "residual": 0.020000000000000018,
+              "saturated": false,
+              "compatible": false,
+              "rule": "exact: |pred-obs| <= 1e-08"
+            },
+            {
+              "band_index": 3,
+              "band": "B650",
+              "observed": 0.8400000000000001,
+              "predicted": 0.8600000000000001,
+              "residual": 0.020000000000000018,
+              "saturated": false,
+              "compatible": false,
+              "rule": "exact: |pred-obs| <= 1e-08"
+            },
+            {
+              "band_index": 4,
+              "band": "B720",
+              "observed": 0.8,
+              "predicted": 0.8200000000000001,
+              "residual": 0.020000000000000018,
+              "saturated": false,
+              "compatible": false,
+              "rule": "exact: |pred-obs| <= 1e-08"
+            }
+          ]
+        },
+        "card_2": {
+          "record_id": "card_2",
+          "role": "calibration_card",
+          "paper_id": "P_C",
+          "scan_id": "S1",
+          "recipe": {
+            "colorants": [
+              {
+                "id": "C_grn",
+                "share": 2
+              }
+            ]
+          },
+          "calibration": {
+            "gain": 1.0,
+            "dark": 0.02
+          },
+          "compatible": false,
+          "max_exact_abs_residual": 0.020000000000000018,
+          "bands": [
+            {
+              "band_index": 0,
+              "band": "B450",
+              "observed": 0.78,
+              "predicted": 0.8,
+              "residual": 0.020000000000000018,
+              "saturated": false,
+              "compatible": false,
+              "rule": "exact: |pred-obs| <= 1e-08"
+            },
+            {
+              "band_index": 1,
+              "band": "B520",
+              "observed": 0.94,
+              "predicted": 0.96,
+              "residual": 0.020000000000000018,
+              "saturated": false,
+              "compatible": false,
+              "rule": "exact: |pred-obs| <= 1e-08"
+            },
+            {
+              "band_index": 2,
+              "band": "B580",
+              "observed": 0.8600000000000001,
+              "predicted": 0.8800000000000001,
+              "residual": 0.020000000000000018,
+              "saturated": false,
+              "compatible": false,
+              "rule": "exact: |pred-obs| <= 1e-08"
+            },
+            {
+              "band_index": 3,
+              "band": "B650",
+              "observed": 0.7,
+              "predicted": 0.72,
+              "residual": 0.020000000000000018,
+              "saturated": false,
+              "compatible": false,
+              "rule": "exact: |pred-obs| <= 1e-08"
+            },
+            {
+              "band_index": 4,
+              "band": "B720",
+              "observed": 0.62,
+              "predicted": 0.64,
+              "residual": 0.020000000000000018,
+              "saturated": false,
+              "compatible": false,
+              "rule": "exact: |pred-obs| <= 1e-08"
+            }
+          ]
+        },
+        "card_3": {
+          "record_id": "card_3",
+          "role": "calibration_card",
+          "paper_id": "P_W",
+          "scan_id": "S1",
+          "recipe": {
+            "colorants": [
+              {
+                "id": "C_blk",
+                "share": 1
+              },
+              {
+                "id": "C_mag",
+                "share": 1
+              }
+            ]
+          },
+          "calibration": {
+            "gain": 1.0,
+            "dark": 0.02
+          },
+          "compatible": false,
+          "max_exact_abs_residual": 0.020000000000000018,
+          "bands": [
+            {
+              "band_index": 0,
+              "band": "B450",
+              "observed": 0.93,
+              "predicted": 0.9500000000000001,
+              "residual": 0.020000000000000018,
+              "saturated": false,
+              "compatible": false,
+              "rule": "exact: |pred-obs| <= 1e-08"
+            },
+            {
+              "band_index": 1,
+              "band": "B520",
+              "observed": 0.8899999999999999,
+              "predicted": 0.9099999999999999,
+              "residual": 0.020000000000000018,
+              "saturated": false,
+              "compatible": false,
+              "rule": "exact: |pred-obs| <= 1e-08"
+            },
+            {
+              "band_index": 2,
+              "band": "B580",
+              "observed": 0.98,
+              "predicted": 1.0,
+              "residual": 0.020000000000000018,
+              "saturated": false,
+              "compatible": false,
+              "rule": "exact: |pred-obs| <= 1e-08"
+            },
+            {
+              "band_index": 3,
+              "band": "B650",
+              "observed": 0.99,
+              "predicted": 1.01,
+              "residual": 0.020000000000000018,
+              "saturated": false,
+              "compatible": false,
+              "rule": "exact: |pred-obs| <= 1e-08"
+            },
+            {
+              "band_index": 4,
+              "band": "B720",
+              "observed": 0.93,
+              "predicted": 0.9500000000000001,
+              "residual": 0.020000000000000018,
+              "saturated": false,
+              "compatible": false,
+              "rule": "exact: |pred-obs| <= 1e-08"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "gain": 1.25,
+      "dark": 0.0,
+      "cards_ok": false,
+      "failing_cards": [
+        "card_1",
+        "card_2",
+        "card_3"
+      ],
+      "worst_card_exact_residual": 0.2749999999999999,
+      "ink_recipe_counts": {
+        "ink_A": 0,
+        "ink_B": 0
+      },
+      "ink_recipes": {
+        "ink_A": [],
+        "ink_B": []
+      },
+      "card_evidence": {
+        "card_1": {
+          "record_id": "card_1",
+          "role": "calibration_card",
+          "paper_id": "P_W",
+          "scan_id": "S1",
+          "recipe": {
+            "colorants": [
+              {
+                "id": "C_yel",
+                "share": 2
+              }
+            ]
+          },
+          "calibration": {
+            "gain": 1.25,
+            "dark": 0.0
+          },
+          "compatible": false,
+          "max_exact_abs_residual": 0.2749999999999999,
+          "bands": [
+            {
+              "band_index": 0,
+              "band": "B450",
+              "observed": 1.0,
+              "predicted": 1.25,
+              "residual": 0.25,
+              "saturated": false,
+              "compatible": false,
+              "rule": "exact: |pred-obs| <= 1e-08"
+            },
+            {
+              "band_index": 1,
+              "band": "B520",
+              "observed": 1.1,
+              "predicted": 1.375,
+              "residual": 0.2749999999999999,
+              "saturated": false,
+              "compatible": false,
+              "rule": "exact: |pred-obs| <= 1e-08"
+            },
+            {
+              "band_index": 2,
+              "band": "B580",
+              "observed": 0.9700000000000001,
+              "predicted": 1.2125000000000001,
+              "residual": 0.24250000000000005,
+              "saturated": false,
+              "compatible": false,
+              "rule": "exact: |pred-obs| <= 1e-08"
+            },
+            {
+              "band_index": 3,
+              "band": "B650",
+              "observed": 0.8400000000000001,
+              "predicted": 1.05,
+              "residual": 0.20999999999999996,
+              "saturated": false,
+              "compatible": false,
+              "rule": "exact: |pred-obs| <= 1e-08"
+            },
+            {
+              "band_index": 4,
+              "band": "B720",
+              "observed": 0.8,
+              "predicted": 1.0,
+              "residual": 0.19999999999999996,
+              "saturated": false,
+              "compatible": false,
+              "rule": "exact: |pred-obs| <= 1e-08"
+            }
+          ]
+        },
+        "card_2": {
+          "record_id": "card_2",
+          "role": "calibration_card",
+          "paper_id": "P_C",
+          "scan_id": "S1",
+          "recipe": {
+            "colorants": [
+              {
+                "id": "C_grn",
+                "share": 2
+              }
+            ]
+          },
+          "calibration": {
+            "gain": 1.25,
+            "dark": 0.0
+          },
+          "compatible": false,
+          "max_exact_abs_residual": 0.23499999999999988,
+          "bands": [
+            {
+              "band_index": 0,
+              "band": "B450",
+              "observed": 0.78,
+              "predicted": 0.9750000000000001,
+              "residual": 0.19500000000000006,
+              "saturated": false,
+              "compatible": false,
+              "rule": "exact: |pred-obs| <= 1e-08"
+            },
+            {
+              "band_index": 1,
+              "band": "B520",
+              "observed": 0.94,
+              "predicted": 1.1749999999999998,
+              "residual": 0.23499999999999988,
+              "saturated": false,
+              "compatible": false,
+              "rule": "exact: |pred-obs| <= 1e-08"
+            },
+            {
+              "band_index": 2,
+              "band": "B580",
+              "observed": 0.8600000000000001,
+              "predicted": 1.0750000000000002,
+              "residual": 0.21500000000000008,
+              "saturated": false,
+              "compatible": false,
+              "rule": "exact: |pred-obs| <= 1e-08"
+            },
+            {
+              "band_index": 3,
+              "band": "B650",
+              "observed": 0.7,
+              "predicted": 0.875,
+              "residual": 0.17500000000000004,
+              "saturated": false,
+              "compatible": false,
+              "rule": "exact: |pred-obs| <= 1e-08"
+            },
+            {
+              "band_index": 4,
+              "band": "B720",
+              "observed": 0.62,
+              "predicted": 0.775,
+              "residual": 0.15500000000000003,
+              "saturated": false,
+              "compatible": false,
+              "rule": "exact: |pred-obs| <= 1e-08"
+            }
+          ]
+        },
+        "card_3": {
+          "record_id": "card_3",
+          "role": "calibration_card",
+          "paper_id": "P_W",
+          "scan_id": "S1",
+          "recipe": {
+            "colorants": [
+              {
+                "id": "C_blk",
+                "share": 1
+              },
+              {
+                "id": "C_mag",
+                "share": 1
+              }
+            ]
+          },
+          "calibration": {
+            "gain": 1.25,
+            "dark": 0.0
+          },
+          "compatible": false,
+          "max_exact_abs_residual": 0.24750000000000005,
+          "bands": [
+            {
+              "band_index": 0,
+              "band": "B450",
+              "observed": 0.93,
+              "predicted": 1.1625,
+              "residual": 0.23250000000000004,
+              "saturated": false,
+              "compatible": false,
+              "rule": "exact: |pred-obs| <= 1e-08"
+            },
+            {
+              "band_index": 1,
+              "band": "B520",
+              "observed": 0.8899999999999999,
+              "predicted": 1.1124999999999998,
+              "residual": 0.22249999999999992,
+              "saturated": false,
+              "compatible": false,
+              "rule": "exact: |pred-obs| <= 1e-08"
+            },
+            {
+              "band_index": 2,
+              "band": "B580",
+              "observed": 0.98,
+              "predicted": 1.225,
+              "residual": 0.2450000000000001,
+              "saturated": false,
+              "compatible": false,
+              "rule": "exact: |pred-obs| <= 1e-08"
+            },
+            {
+              "band_index": 3,
+              "band": "B650",
+              "observed": 0.99,
+              "predicted": 1.2375,
+              "residual": 0.24750000000000005,
+              "saturated": false,
+              "compatible": false,
+              "rule": "exact: |pred-obs| <= 1e-08"
+            },
+            {
+              "band_index": 4,
+              "band": "B720",
+              "observed": 0.93,
+              "predicted": 1.1625,
+              "residual": 0.23250000000000004,
+              "saturated": false,
+              "compatible": false,
+              "rule": "exact: |pred-obs| <= 1e-08"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "gain": 1.25,
+      "dark": 0.02,
+      "cards_ok": false,
+      "failing_cards": [
+        "card_1",
+        "card_2",
+        "card_3"
+      ],
+      "worst_card_exact_residual": 0.29499999999999993,
+      "ink_recipe_counts": {
+        "ink_A": 0,
+        "ink_B": 0
+      },
+      "ink_recipes": {
+        "ink_A": [],
+        "ink_B": []
+      },
+      "card_evidence": {
+        "card_1": {
+          "record_id": "card_1",
+          "role": "calibration_card",
+          "paper_id": "P_W",
+          "scan_id": "S1",
+          "recipe": {
+            "colorants": [
+              {
+                "id": "C_yel",
+                "share": 2
+              }
+            ]
+          },
+          "calibration": {
+            "gain": 1.25,
+            "dark": 0.02
+          },
+          "compatible": false,
+          "max_exact_abs_residual": 0.29499999999999993,
+          "bands": [
+            {
+              "band_index": 0,
+              "band": "B450",
+              "observed": 1.0,
+              "predicted": 1.27,
+              "residual": 0.27,
+              "saturated": false,
+              "compatible": false,
+              "rule": "exact: |pred-obs| <= 1e-08"
+            },
+            {
+              "band_index": 1,
+              "band": "B520",
+              "observed": 1.1,
+              "predicted": 1.395,
+              "residual": 0.29499999999999993,
+              "saturated": false,
+              "compatible": false,
+              "rule": "exact: |pred-obs| <= 1e-08"
+            },
+            {
+              "band_index": 2,
+              "band": "B580",
+              "observed": 0.9700000000000001,
+              "predicted": 1.2325000000000002,
+              "residual": 0.26250000000000007,
+              "saturated": false,
+              "compatible": false,
+              "rule": "exact: |pred-obs| <= 1e-08"
+            },
+            {
+              "band_index": 3,
+              "band": "B650",
+              "observed": 0.8400000000000001,
+              "predicted": 1.07,
+              "residual": 0.22999999999999998,
+              "saturated": false,
+              "compatible": false,
+              "rule": "exact: |pred-obs| <= 1e-08"
+            },
+            {
+              "band_index": 4,
+              "band": "B720",
+              "observed": 0.8,
+              "predicted": 1.02,
+              "residual": 0.21999999999999997,
+              "saturated": false,
+              "compatible": false,
+              "rule": "exact: |pred-obs| <= 1e-08"
+            }
+          ]
+        },
+        "card_2": {
+          "record_id": "card_2",
+          "role": "calibration_card",
+          "paper_id": "P_C",
+          "scan_id": "S1",
+          "recipe": {
+            "colorants": [
+              {
+                "id": "C_grn",
+                "share": 2
+              }
+            ]
+          },
+          "calibration": {
+            "gain": 1.25,
+            "dark": 0.02
+          },
+          "compatible": false,
+          "max_exact_abs_residual": 0.2549999999999999,
+          "bands": [
+            {
+              "band_index": 0,
+              "band": "B450",
+              "observed": 0.78,
+              "predicted": 0.9950000000000001,
+              "residual": 0.21500000000000008,
+              "saturated": false,
+              "compatible": false,
+              "rule": "exact: |pred-obs| <= 1e-08"
+            },
+            {
+              "band_index": 1,
+              "band": "B520",
+              "observed": 0.94,
+              "predicted": 1.1949999999999998,
+              "residual": 0.2549999999999999,
+              "saturated": false,
+              "compatible": false,
+              "rule": "exact: |pred-obs| <= 1e-08"
+            },
+            {
+              "band_index": 2,
+              "band": "B580",
+              "observed": 0.8600000000000001,
+              "predicted": 1.0950000000000002,
+              "residual": 0.2350000000000001,
+              "saturated": false,
+              "compatible": false,
+              "rule": "exact: |pred-obs| <= 1e-08"
+            },
+            {
+              "band_index": 3,
+              "band": "B650",
+              "observed": 0.7,
+              "predicted": 0.895,
+              "residual": 0.19500000000000006,
+              "saturated": false,
+              "compatible": false,
+              "rule": "exact: |pred-obs| <= 1e-08"
+            },
+            {
+              "band_index": 4,
+              "band": "B720",
+              "observed": 0.62,
+              "predicted": 0.795,
+              "residual": 0.17500000000000004,
+              "saturated": false,
+              "compatible": false,
+              "rule": "exact: |pred-obs| <= 1e-08"
+            }
+          ]
+        },
+        "card_3": {
+          "record_id": "card_3",
+          "role": "calibration_card",
+          "paper_id": "P_W",
+          "scan_id": "S1",
+          "recipe": {
+            "colorants": [
+              {
+                "id": "C_blk",
+                "share": 1
+              },
+              {
+                "id": "C_mag",
+                "share": 1
+              }
+            ]
+          },
+          "calibration": {
+            "gain": 1.25,
+            "dark": 0.02
+          },
+          "compatible": false,
+          "max_exact_abs_residual": 0.26750000000000007,
+          "bands": [
+            {
+              "band_index": 0,
+              "band": "B450",
+              "observed": 0.93,
+              "predicted": 1.1825,
+              "residual": 0.25250000000000006,
+              "saturated": false,
+              "compatible": false,
+              "rule": "exact: |pred-obs| <= 1e-08"
+            },
+            {
+              "band_index": 1,
+              "band": "B520",
+              "observed": 0.8899999999999999,
+              "predicted": 1.1324999999999998,
+              "residual": 0.24249999999999994,
+              "saturated": false,
+              "compatible": false,
+              "rule": "exact: |pred-obs| <= 1e-08"
+            },
+            {
+              "band_index": 2,
+              "band": "B580",
+              "observed": 0.98,
+              "predicted": 1.245,
+              "residual": 0.2650000000000001,
+              "saturated": false,
+              "compatible": false,
+              "rule": "exact: |pred-obs| <= 1e-08"
+            },
+            {
+              "band_index": 3,
+              "band": "B650",
+              "observed": 0.99,
+              "predicted": 1.2575,
+              "residual": 0.26750000000000007,
+              "saturated": false,
+              "compatible": false,
+              "rule": "exact: |pred-obs| <= 1e-08"
+            },
+            {
+              "band_index": 4,
+              "band": "B720",
+              "observed": 0.93,
+              "predicted": 1.1825,
+              "residual": 0.25250000000000006,
+              "saturated": false,
+              "compatible": false,
+              "rule": "exact: |pred-obs| <= 1e-08"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "same_recipe_witness": null,
+  "different_recipe_witness": {
+    "kind": "different_recipe",
+    "calibration": {
+      "gain": 1.0,
+      "dark": 0.0
+    },
+    "recipes": {
+      "ink_A": {
+        "colorants": [
+          {
+            "id": "C_red",
+            "share": 2
+          }
+        ]
+      },
+      "ink_B": {
+        "colorants": [
+          {
+            "id": "C_blu",
+            "share": 3
+          }
+        ]
+      }
+    },
+    "all_compatible": true,
+    "records": [
+      {
+        "record_id": "ink_A",
+        "role": "unknown_ink",
+        "paper_id": "P_W",
+        "scan_id": "S1",
+        "recipe": {
+          "colorants": [
+            {
+              "id": "C_red",
+              "share": 2
+            }
+          ]
+        },
+        "calibration": {
+          "gain": 1.0,
+          "dark": 0.0
+        },
+        "compatible": true,
+        "max_exact_abs_residual": 0.0,
+        "bands": [
+          {
+            "band_index": 0,
+            "band": "B450",
+            "observed": 0.8400000000000001,
+            "predicted": 0.8400000000000001,
+            "residual": 0.0,
+            "saturated": false,
+            "compatible": true,
+            "rule": "exact: |pred-obs| <= 1e-08"
+          },
+          {
+            "band_index": 1,
+            "band": "B520",
+            "observed": 0.9199999999999999,
+            "predicted": 0.9199999999999999,
+            "residual": 0.0,
+            "saturated": false,
+            "compatible": true,
+            "rule": "exact: |pred-obs| <= 1e-08"
+          },
+          {
+            "band_index": 2,
+            "band": "B580",
+            "observed": 1.01,
+            "predicted": 1.01,
+            "residual": 0.0,
+            "saturated": false,
+            "compatible": true,
+            "rule": "exact: |pred-obs| <= 1e-08"
+          },
+          {
+            "band_index": 3,
+            "band": "B650",
+            "observed": 1.12,
+            "predicted": 1.12,
+            "residual": 0.0,
+            "saturated": false,
+            "compatible": true,
+            "rule": "exact: |pred-obs| <= 1e-08"
+          },
+          {
+            "band_index": 4,
+            "band": "B720",
+            "observed": 1.02,
+            "predicted": 1.02,
+            "residual": 0.0,
+            "saturated": false,
+            "compatible": true,
+            "rule": "exact: |pred-obs| <= 1e-08"
+          }
+        ]
+      },
+      {
+        "record_id": "ink_B",
+        "role": "unknown_ink",
+        "paper_id": "P_C",
+        "scan_id": "S1",
+        "recipe": {
+          "colorants": [
+            {
+              "id": "C_blu",
+              "share": 3
+            }
+          ]
+        },
+        "calibration": {
+          "gain": 1.0,
+          "dark": 0.0
+        },
+        "compatible": true,
+        "max_exact_abs_residual": 0.0,
+        "bands": [
+          {
+            "band_index": 0,
+            "band": "B450",
+            "observed": 1.2,
+            "predicted": 1.2,
+            "residual": 0.0,
+            "saturated": false,
+            "compatible": true,
+            "rule": "exact: |pred-obs| <= 1e-08"
+          },
+          {
+            "band_index": 1,
+            "band": "B520",
+            "observed": 1.0,
+            "predicted": 1.0,
+            "residual": 0.0,
+            "saturated": false,
+            "compatible": true,
+            "rule": "exact: |pred-obs| <= 1e-08"
+          },
+          {
+            "band_index": 2,
+            "band": "B580",
+            "observed": 0.81,
+            "predicted": 0.81,
+            "residual": 0.0,
+            "saturated": false,
+            "compatible": true,
+            "rule": "exact: |pred-obs| <= 1e-08"
+          },
+          {
+            "band_index": 3,
+            "band": "B650",
+            "observed": 0.71,
+            "predicted": 0.71,
+            "residual": 0.0,
+            "saturated": false,
+            "compatible": true,
+            "rule": "exact: |pred-obs| <= 1e-08"
+          },
+          {
+            "band_index": 4,
+            "band": "B720",
+            "observed": 0.76,
+            "predicted": 0.76,
+            "residual": 0.0,
+            "saturated": false,
+            "compatible": true,
+            "rule": "exact: |pred-obs| <= 1e-08"
+          }
+        ]
+      },
+      {
+        "record_id": "card_1",
+        "role": "calibration_card",
+        "paper_id": "P_W",
+        "scan_id": "S1",
+        "recipe": {
+          "colorants": [
+            {
+              "id": "C_yel",
+              "share": 2
+            }
+          ]
+        },
+        "calibration": {
+          "gain": 1.0,
+          "dark": 0.0
+        },
+        "compatible": true,
+        "max_exact_abs_residual": 0.0,
+        "bands": [
+          {
+            "band_index": 0,
+            "band": "B450",
+            "observed": 1.0,
+            "predicted": 1.0,
+            "residual": 0.0,
+            "saturated": false,
+            "compatible": true,
+            "rule": "exact: |pred-obs| <= 1e-08"
+          },
+          {
+            "band_index": 1,
+            "band": "B520",
+            "observed": 1.1,
+            "predicted": 1.1,
+            "residual": 0.0,
+            "saturated": false,
+            "compatible": true,
+            "rule": "exact: |pred-obs| <= 1e-08"
+          },
+          {
+            "band_index": 2,
+            "band": "B580",
+            "observed": 0.9700000000000001,
+            "predicted": 0.9700000000000001,
+            "residual": 0.0,
+            "saturated": false,
+            "compatible": true,
+            "rule": "exact: |pred-obs| <= 1e-08"
+          },
+          {
+            "band_index": 3,
+            "band": "B650",
+            "observed": 0.8400000000000001,
+            "predicted": 0.8400000000000001,
+            "residual": 0.0,
+            "saturated": false,
+            "compatible": true,
+            "rule": "exact: |pred-obs| <= 1e-08"
+          },
+          {
+            "band_index": 4,
+            "band": "B720",
+            "observed": 0.8,
+            "predicted": 0.8,
+            "residual": 0.0,
+            "saturated": false,
+            "compatible": true,
+            "rule": "exact: |pred-obs| <= 1e-08"
+          }
+        ]
+      },
+      {
+        "record_id": "card_2",
+        "role": "calibration_card",
+        "paper_id": "P_C",
+        "scan_id": "S1",
+        "recipe": {
+          "colorants": [
+            {
+              "id": "C_grn",
+              "share": 2
+            }
+          ]
+        },
+        "calibration": {
+          "gain": 1.0,
+          "dark": 0.0
+        },
+        "compatible": true,
+        "max_exact_abs_residual": 0.0,
+        "bands": [
+          {
+            "band_index": 0,
+            "band": "B450",
+            "observed": 0.78,
+            "predicted": 0.78,
+            "residual": 0.0,
+            "saturated": false,
+            "compatible": true,
+            "rule": "exact: |pred-obs| <= 1e-08"
+          },
+          {
+            "band_index": 1,
+            "band": "B520",
+            "observed": 0.94,
+            "predicted": 0.94,
+            "residual": 0.0,
+            "saturated": false,
+            "compatible": true,
+            "rule": "exact: |pred-obs| <= 1e-08"
+          },
+          {
+            "band_index": 2,
+            "band": "B580",
+            "observed": 0.8600000000000001,
+            "predicted": 0.8600000000000001,
+            "residual": 0.0,
+            "saturated": false,
+            "compatible": true,
+            "rule": "exact: |pred-obs| <= 1e-08"
+          },
+          {
+            "band_index": 3,
+            "band": "B650",
+            "observed": 0.7,
+            "predicted": 0.7,
+            "residual": 0.0,
+            "saturated": false,
+            "compatible": true,
+            "rule": "exact: |pred-obs| <= 1e-08"
+          },
+          {
+            "band_index": 4,
+            "band": "B720",
+            "observed": 0.62,
+            "predicted": 0.62,
+            "residual": 0.0,
+            "saturated": false,
+            "compatible": true,
+            "rule": "exact: |pred-obs| <= 1e-08"
+          }
+        ]
+      },
+      {
+        "record_id": "card_3",
+        "role": "calibration_card",
+        "paper_id": "P_W",
+        "scan_id": "S1",
+        "recipe": {
+          "colorants": [
+            {
+              "id": "C_blk",
+              "share": 1
+            },
+            {
+              "id": "C_mag",
+              "share": 1
+            }
+          ]
+        },
+        "calibration": {
+          "gain": 1.0,
+          "dark": 0.0
+        },
+        "compatible": true,
+        "max_exact_abs_residual": 0.0,
+        "bands": [
+          {
+            "band_index": 0,
+            "band": "B450",
+            "observed": 0.93,
+            "predicted": 0.93,
+            "residual": 0.0,
+            "saturated": false,
+            "compatible": true,
+            "rule": "exact: |pred-obs| <= 1e-08"
+          },
+          {
+            "band_index": 1,
+            "band": "B520",
+            "observed": 0.8899999999999999,
+            "predicted": 0.8899999999999999,
+            "residual": 0.0,
+            "saturated": false,
+            "compatible": true,
+            "rule": "exact: |pred-obs| <= 1e-08"
+          },
+          {
+            "band_index": 2,
+            "band": "B580",
+            "observed": 0.98,
+            "predicted": 0.98,
+            "residual": 0.0,
+            "saturated": false,
+            "compatible": true,
+            "rule": "exact: |pred-obs| <= 1e-08"
+          },
+          {
+            "band_index": 3,
+            "band": "B650",
+            "observed": 0.99,
+            "predicted": 0.99,
+            "residual": 0.0,
+            "saturated": false,
+            "compatible": true,
+            "rule": "exact: |pred-obs| <= 1e-08"
+          },
+          {
+            "band_index": 4,
+            "band": "B720",
+            "observed": 0.93,
+            "predicted": 0.93,
+            "residual": 0.0,
+            "saturated": false,
+            "compatible": true,
+            "rule": "exact: |pred-obs| <= 1e-08"
+          }
+        ]
+      }
+    ]
+  },
+  "contradiction": null
+}
