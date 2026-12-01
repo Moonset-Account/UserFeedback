@@ -1,0 +1,29 @@
+{
+  "session": {
+    "session": 4100,
+    "terminal": {"foreground": 10, "tostop": true},
+    "groups": [{"gid": 10}, {"gid": 20}, {"gid": 30}],
+    "processes": [
+      {"pid": 10, "group": 10, "parent": 1},
+      {"pid": 20, "group": 20, "parent": 10},
+      {"pid": 21, "group": 20, "parent": 10},
+      {"pid": 30, "group": 30, "parent": 10},
+      {"pid": 31, "group": 30, "parent": 10}
+    ]
+  },
+  "events": [
+    {"type": "input", "data": "sudo password\n"},
+    {"type": "read", "pid": 21, "count": 8},
+    {"type": "read", "pid": 10, "count": 4},
+    {"type": "foreground", "gid": 20},
+    {"type": "read", "pid": 21, "count": 8},
+    {"type": "continue", "gid": 20},
+    {"type": "read", "pid": 21, "count": 9},
+    {"type": "write", "pid": 21, "data": "ok\n"},
+    {"type": "write", "pid": 30, "data": "log\n"},
+    {"type": "write", "pid": 30, "data": "more\n"},
+    {"type": "terminal_flag", "flag": "tostop", "enabled": false},
+    {"type": "continue", "gid": 30},
+    {"type": "write", "pid": 30, "data": "log2\n"}
+  ]
+}
