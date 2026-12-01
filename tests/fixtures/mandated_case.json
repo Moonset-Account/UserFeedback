@@ -1,0 +1,46 @@
+{
+  "description": "题面规定场景：只有两份相同的左表行才能区分的一组查询（JSON 声明式输入）。",
+  "tables": [
+    {
+      "name": "L",
+      "columns": ["k", "u", "a"],
+      "candidates": [[1, null, "x"]],
+      "max_multiplicities": [2],
+      "nullable": ["u"],
+      "unique_keys": [["k", "u"]]
+    },
+    {
+      "name": "R",
+      "columns": ["k", "b"],
+      "candidates": [[1, "y"]],
+      "max_multiplicities": [1],
+      "nullable": [],
+      "unique_keys": []
+    }
+  ],
+  "queries": {
+    "q1": {
+      "op": "project",
+      "columns": ["a", "b"],
+      "child": {
+        "op": "join",
+        "on": [["k", "k"]],
+        "left": {"op": "scan", "table": "L"},
+        "right": {"op": "scan", "table": "R"}
+      }
+    },
+    "q2": {
+      "op": "distinct",
+      "child": {
+        "op": "project",
+        "columns": ["a", "b"],
+        "child": {
+          "op": "join",
+          "on": [["k", "k"]],
+          "left": {"op": "scan", "table": "L"},
+          "right": {"op": "scan", "table": "R"}
+        }
+      }
+    }
+  }
+}
