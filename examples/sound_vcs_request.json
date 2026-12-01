@@ -1,0 +1,87 @@
+{
+  "name": "sound weighted (2,2) VCS, independent per-pixel permutations: all pairs indistinguishable and threshold 2 reads every pattern at zero offset",
+  "rule": {
+    "name": "sound-2of2-vcs-independent-weighted",
+    "width": 2,
+    "permutation_mode": "independent",
+    "permutations": [[0, 1], [1, 0]],
+    "permutation_weights": ["1/2", "1/2"],
+    "pixel_rules": [
+      {
+        "tables": {
+          "0": [
+            {"weight": "1/2", "card_a": [1, 0], "card_b": [1, 0]},
+            {"weight": "1/2", "card_a": [0, 1], "card_b": [0, 1]}
+          ],
+          "1": [
+            {"weight": "1/2", "card_a": [1, 0], "card_b": [0, 1]},
+            {"weight": "1/2", "card_a": [0, 1], "card_b": [1, 0]}
+          ]
+        }
+      },
+      {
+        "tables": {
+          "0": [
+            {"weight": "1/2", "card_a": [1, 0], "card_b": [1, 0]},
+            {"weight": "1/2", "card_a": [0, 1], "card_b": [0, 1]}
+          ],
+          "1": [
+            {"weight": "1/2", "card_a": [1, 0], "card_b": [0, 1]},
+            {"weight": "1/2", "card_a": [0, 1], "card_b": [1, 0]}
+          ]
+        }
+      },
+      {
+        "tables": {
+          "0": [
+            {"weight": "1/2", "card_a": [1, 0], "card_b": [1, 0]},
+            {"weight": "1/2", "card_a": [0, 1], "card_b": [0, 1]}
+          ],
+          "1": [
+            {"weight": "1/2", "card_a": [1, 0], "card_b": [0, 1]},
+            {"weight": "1/2", "card_a": [0, 1], "card_b": [1, 0]}
+          ]
+        }
+      },
+      {
+        "tables": {
+          "0": [
+            {"weight": "1/2", "card_a": [1, 0], "card_b": [1, 0]},
+            {"weight": "1/2", "card_a": [0, 1], "card_b": [0, 1]}
+          ],
+          "1": [
+            {"weight": "1/2", "card_a": [1, 0], "card_b": [0, 1]},
+            {"weight": "1/2", "card_a": [0, 1], "card_b": [1, 0]}
+          ]
+        }
+      }
+    ]
+  },
+  "patterns": [
+    "0000", "0001", "0010", "0011",
+    "0100", "0101", "0110", "0111",
+    "1000", "1001", "1010", "1011",
+    "1100", "1101", "1110", "1111"
+  ],
+  "comparisons": [
+    {"name": "0000 vs 0001", "x_index": 0, "y_index": 1},
+    {"name": "0000 vs 0010", "x_index": 0, "y_index": 2},
+    {"name": "0000 vs 0011", "x_index": 0, "y_index": 3},
+    {"name": "0000 vs 0100", "x_index": 0, "y_index": 4},
+    {"name": "0000 vs 0101", "x_index": 0, "y_index": 5},
+    {"name": "0000 vs 0110", "x_index": 0, "y_index": 6},
+    {"name": "0000 vs 0111", "x_index": 0, "y_index": 7},
+    {"name": "0000 vs 1000", "x_index": 0, "y_index": 8},
+    {"name": "0000 vs 1001", "x_index": 0, "y_index": 9},
+    {"name": "0000 vs 1010", "x_index": 0, "y_index": 10},
+    {"name": "0000 vs 1011", "x_index": 0, "y_index": 11},
+    {"name": "0000 vs 1100", "x_index": 0, "y_index": 12},
+    {"name": "0000 vs 1101", "x_index": 0, "y_index": 13},
+    {"name": "0000 vs 1110", "x_index": 0, "y_index": 14},
+    {"name": "0000 vs 1111", "x_index": 0, "y_index": 15}
+  ],
+  "images": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+  "offsets": [{"dx": 0, "dy": 0, "unit": "microcell"}],
+  "threshold": 2,
+  "transparency": "or"
+}

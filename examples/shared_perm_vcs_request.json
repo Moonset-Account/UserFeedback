@@ -1,0 +1,44 @@
+{
+  "name": "sound VCS basis tables printed with ONE batch-shared permutation: zero-offset threshold read-back passes, but custodian B whole-card distribution leaks the pattern despite all single-cell marginals being 1/2",
+  "rule": {
+    "name": "sound-vcs-deterministic-shared-perm-leak-on-card-b",
+    "width": 2,
+    "permutation_mode": "shared",
+    "permutations": [[0, 1], [1, 0]],
+    "permutation_weights": ["1/2", "1/2"],
+    "pixel_rules": [
+      {
+        "tables": {
+          "0": [{"weight": 1, "card_a": [1, 0], "card_b": [1, 0]}],
+          "1": [{"weight": 1, "card_a": [1, 0], "card_b": [0, 1]}]
+        }
+      },
+      {
+        "tables": {
+          "0": [{"weight": 1, "card_a": [1, 0], "card_b": [1, 0]}],
+          "1": [{"weight": 1, "card_a": [1, 0], "card_b": [0, 1]}]
+        }
+      },
+      {
+        "tables": {
+          "0": [{"weight": 1, "card_a": [1, 0], "card_b": [1, 0]}],
+          "1": [{"weight": 1, "card_a": [1, 0], "card_b": [0, 1]}]
+        }
+      },
+      {
+        "tables": {
+          "0": [{"weight": 1, "card_a": [1, 0], "card_b": [1, 0]}],
+          "1": [{"weight": 1, "card_a": [1, 0], "card_b": [0, 1]}]
+        }
+      }
+    ]
+  },
+  "patterns": ["0000", "0100"],
+  "comparisons": [
+    {"name": "0000 vs 0100 (top-right secret pixel flips)", "x_index": 0, "y_index": 1}
+  ],
+  "images": [0, 1],
+  "offsets": [{"dx": 0, "dy": 0, "unit": "microcell"}],
+  "threshold": 2,
+  "transparency": "or"
+}

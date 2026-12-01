@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "card-rule-reviewer"
+version = "1.0.0"
+description = "Exact whole-card distribution and overlay threshold reviewer for two-card transparent-share visual cryptography generation rules"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Feedback Studio" }]
+dependencies = []
+
+[tool.setuptools]
+packages = ["card_reviewer"]
