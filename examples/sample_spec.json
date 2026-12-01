@@ -1,0 +1,22 @@
+{
+  "_comment": "Flagship trade-off: the cheap pair cheap_s0+cheap_s1 lives on two disks of controller C1 whose per-round disk-start cap is 1, so it needs 2 rounds and 20 bytes. Reading cheap_s0 together with the C2 pair e_hi+e_s2 (XOR = s1) fits in ONE round (C1 starts 1 disk; C2 starts 1 disk and its disk reads 2 blocks, at the cap), costing 90 bytes / 3 blocks. The planner must choose the 1-round plan.",
+  "blocks": [
+    {"id": "cheap_s0", "disk": "c1-d0", "equation": 1, "size": 10},
+    {"id": "cheap_s1", "disk": "c1-d1", "equation": 2, "size": 10},
+    {"id": "e_hi", "disk": "c2-d0", "equation": 6, "size": 40},
+    {"id": "e_s2", "disk": "c2-d0", "equation": 4, "size": 40}
+  ],
+  "targets": [
+    {"id": "segment_s0", "expression": 1},
+    {"id": "segment_s1", "expression": 2}
+  ],
+  "disk_controller": {
+    "c1-d0": "C1",
+    "c1-d1": "C1",
+    "c2-d0": "C2"
+  },
+  "controller_disk_limit": {"C1": 1, "C2": 2},
+  "disk_block_limit": {"c1-d0": 1, "c1-d1": 1, "c2-d0": 2},
+  "disk_online": {"c1-d0": true, "c1-d1": true, "c2-d0": true},
+  "symbol_names": ["s0", "s1", "s2"]
+}

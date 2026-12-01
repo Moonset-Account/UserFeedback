@@ -1,0 +1,15 @@
+{
+  "_comment": "Unrecoverable example: the two candidate equations only span s0/s1, while the urgently needed segment_b is s2 (bit 2) and no readable chunk touches it. The planner returns recoverable=false and two original assignments (all-zero vs flipping s2) that every existing equation evaluates identically.",
+  "blocks": [
+    {"id": "b_xor_s0_s1", "disk": "d0", "equation": 3, "size": 128},
+    {"id": "b_s0", "disk": "d1", "equation": 1, "size": 128}
+  ],
+  "targets": [
+    {"id": "segment_a", "expression": 1},
+    {"id": "segment_b", "expression": 4}
+  ],
+  "disk_controller": {"d0": "C0", "d1": "C0"},
+  "controller_disk_limit": {"C0": 2},
+  "disk_block_limit": {"d0": 1, "d1": 1},
+  "symbol_names": ["s0", "s1", "s2"]
+}
