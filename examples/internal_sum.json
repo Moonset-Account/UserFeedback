@@ -1,0 +1,33 @@
+{
+  "version": "internal-sum-public-v1",
+  "switches": [],
+  "parameters": {
+    "internal_a": {"unit": "count", "description": "First internal pool fragment"},
+    "internal_b": {"unit": "count", "description": "Second internal pool fragment"},
+    "public_sum": {"unit": "count", "description": "Only publicly read aggregate"}
+  },
+  "equations": [
+    {
+      "id": "public-sum-is-internal-fragments",
+      "target": "public_sum",
+      "terms": [
+        {"parameter": "internal_a", "coefficient": 1},
+        {"parameter": "internal_b", "coefficient": 1}
+      ],
+      "offset": {"value": 0, "unit": "count"}
+    }
+  ],
+  "ranges": [
+    {
+      "id": "public-sum-fixed-120",
+      "parameter": "public_sum",
+      "min": {"value": 120, "unit": "count"},
+      "max": {"value": 120, "unit": "count"}
+    }
+  ],
+  "services": {
+    "public-config-service": {
+      "reads": {"public_sum": "count"}
+    }
+  }
+}

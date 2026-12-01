@@ -1,0 +1,72 @@
+{
+  "version": "release-2026-12-02-normal",
+  "switches": ["fast_path"],
+  "parameters": {
+    "pool_size": {
+      "unit": "thread",
+      "description": "Thread pool size"
+    },
+    "backlog_capacity": {
+      "unit": "item",
+      "description": "Maximum queued work items"
+    },
+    "queue_delay": {
+      "unit": "ms",
+      "description": "Queue waiting time"
+    }
+  },
+  "equations": [
+    {
+      "id": "pool-absolute",
+      "target": "pool_size",
+      "offset": {"value": 64, "unit": "thread"}
+    },
+    {
+      "id": "backlog-rational-definition",
+      "target": "backlog_capacity",
+      "terms": [
+        {"parameter": "pool_size", "coefficient": "3/2"}
+      ],
+      "offset": {"value": 5, "unit": "item"}
+    },
+    {
+      "id": "queue-absolute",
+      "target": "queue_delay",
+      "offset": {"value": 1500, "unit": "ms"}
+    }
+  ],
+  "ranges": [
+    {
+      "id": "pool-bounds",
+      "parameter": "pool_size",
+      "min": {"value": 1, "unit": "thread"},
+      "max": {"value": 256, "unit": "thread"}
+    },
+    {
+      "id": "backlog-bounds",
+      "parameter": "backlog_capacity",
+      "min": {"value": 0, "unit": "item"},
+      "max": {"value": 512, "unit": "item"}
+    },
+    {
+      "id": "queue-bounds",
+      "parameter": "queue_delay",
+      "min": {"value": 100, "unit": "ms"},
+      "max": {"value": 10, "unit": "s"}
+    }
+  ],
+  "services": {
+    "thread-pool-service": {
+      "reads": {"pool_size": "thread"}
+    },
+    "queue-service-seconds": {
+      "reads": {"queue_delay": "s"}
+    },
+    "queue-service-millis": {
+      "reads": {"queue_delay": "ms"}
+    },
+    "capacity-service": {
+      "reads": {"backlog_capacity": "item"}
+    }
+  }
+}

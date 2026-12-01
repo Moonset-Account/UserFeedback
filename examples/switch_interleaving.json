@@ -1,0 +1,41 @@
+{
+  "version": "switch-interleaving-v1",
+  "switches": ["a", "b"],
+  "parameters": {
+    "x": {"unit": "count"},
+    "z": {"unit": "count"}
+  },
+  "equations": [
+    {"id": "base-x-one", "target": "x", "offset": {"value": 1, "unit": "count"}},
+    {
+      "id": "override-x-two-if-a",
+      "target": "x",
+      "offset": {"value": 2, "unit": "count"},
+      "when": {"a": true}
+    },
+    {
+      "id": "z-follows-x-if-b",
+      "target": "z",
+      "terms": [{"parameter": "x", "coefficient": 1}],
+      "when": {"b": true}
+    }
+  ],
+  "ranges": [
+    {
+      "id": "z-small-range-when-b",
+      "parameter": "z",
+      "min": {"value": 0, "unit": "count"},
+      "max": {"value": 10, "unit": "count"},
+      "when": {"b": true}
+    }
+  ],
+  "services": {
+    "strict-ab-reader": {
+      "reads": {"x": "count", "z": "count"},
+      "reachable_when": {"all": [{"switch": "a", "value": false}, {"switch": "b", "value": true}]}
+    },
+    "x-reader-all-combinations": {
+      "reads": {"x": "count"}
+    }
+  }
+}
