@@ -1,0 +1,56 @@
+{
+  "pieces": [
+    {
+      "piece_id": "A",
+      "width": 1,
+      "height": 1,
+      "teeth": {
+        "north": [
+          1
+        ],
+        "east": [
+          1
+        ],
+        "south": [
+          1
+        ],
+        "west": [
+          1
+        ]
+      },
+      "markers": [],
+      "cells": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "piece_id": "B",
+      "width": 1,
+      "height": 1,
+      "teeth": {
+        "north": [
+          2
+        ],
+        "east": [
+          2
+        ],
+        "south": [
+          2
+        ],
+        "west": [
+          2
+        ]
+      },
+      "markers": [],
+      "cells": [
+        [
+          0,
+          0
+        ]
+      ]
+    }
+  ]
+}

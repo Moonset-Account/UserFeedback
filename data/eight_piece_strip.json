@@ -1,0 +1,290 @@
+{
+  "pieces": [
+    {
+      "piece_id": "S1",
+      "width": 1,
+      "height": 1,
+      "teeth": {
+        "north": [
+          99
+        ],
+        "east": [
+          900
+        ],
+        "south": [
+          1
+        ],
+        "west": [
+          900
+        ]
+      },
+      "markers": [
+        {
+          "side": "south",
+          "offset": 0,
+          "label": "H0"
+        }
+      ],
+      "cells": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "piece_id": "S2",
+      "width": 1,
+      "height": 1,
+      "teeth": {
+        "north": [
+          1
+        ],
+        "east": [
+          901
+        ],
+        "south": [
+          2
+        ],
+        "west": [
+          901
+        ]
+      },
+      "markers": [
+        {
+          "side": "south",
+          "offset": 0,
+          "label": "H1"
+        },
+        {
+          "side": "north",
+          "offset": 1,
+          "label": "H0"
+        }
+      ],
+      "cells": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "piece_id": "S3",
+      "width": 1,
+      "height": 1,
+      "teeth": {
+        "north": [
+          2
+        ],
+        "east": [
+          902
+        ],
+        "south": [
+          3
+        ],
+        "west": [
+          902
+        ]
+      },
+      "markers": [
+        {
+          "side": "south",
+          "offset": 0,
+          "label": "H2"
+        },
+        {
+          "side": "north",
+          "offset": 1,
+          "label": "H1"
+        }
+      ],
+      "cells": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "piece_id": "S4",
+      "width": 1,
+      "height": 1,
+      "teeth": {
+        "north": [
+          3
+        ],
+        "east": [
+          903
+        ],
+        "south": [
+          4
+        ],
+        "west": [
+          903
+        ]
+      },
+      "markers": [
+        {
+          "side": "south",
+          "offset": 0,
+          "label": "H3"
+        },
+        {
+          "side": "north",
+          "offset": 1,
+          "label": "H2"
+        }
+      ],
+      "cells": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "piece_id": "S5",
+      "width": 1,
+      "height": 1,
+      "teeth": {
+        "north": [
+          4
+        ],
+        "east": [
+          904
+        ],
+        "south": [
+          5
+        ],
+        "west": [
+          904
+        ]
+      },
+      "markers": [
+        {
+          "side": "south",
+          "offset": 0,
+          "label": "H4"
+        },
+        {
+          "side": "north",
+          "offset": 1,
+          "label": "H3"
+        }
+      ],
+      "cells": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "piece_id": "S6",
+      "width": 1,
+      "height": 1,
+      "teeth": {
+        "north": [
+          5
+        ],
+        "east": [
+          905
+        ],
+        "south": [
+          6
+        ],
+        "west": [
+          905
+        ]
+      },
+      "markers": [
+        {
+          "side": "south",
+          "offset": 0,
+          "label": "H5"
+        },
+        {
+          "side": "north",
+          "offset": 1,
+          "label": "H4"
+        }
+      ],
+      "cells": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "piece_id": "S7",
+      "width": 1,
+      "height": 1,
+      "teeth": {
+        "north": [
+          6
+        ],
+        "east": [
+          906
+        ],
+        "south": [
+          7
+        ],
+        "west": [
+          906
+        ]
+      },
+      "markers": [
+        {
+          "side": "south",
+          "offset": 0,
+          "label": "H6"
+        },
+        {
+          "side": "north",
+          "offset": 1,
+          "label": "H5"
+        }
+      ],
+      "cells": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "piece_id": "S8",
+      "width": 1,
+      "height": 1,
+      "teeth": {
+        "north": [
+          7
+        ],
+        "east": [
+          907
+        ],
+        "south": [
+          8
+        ],
+        "west": [
+          907
+        ]
+      },
+      "markers": [
+        {
+          "side": "north",
+          "offset": 1,
+          "label": "H6"
+        }
+      ],
+      "cells": [
+        [
+          0,
+          0
+        ]
+      ]
+    }
+  ]
+}

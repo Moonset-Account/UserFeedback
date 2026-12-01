@@ -1,0 +1,108 @@
+{
+  "pieces": [
+    {
+      "piece_id": "I1",
+      "width": 1,
+      "height": 1,
+      "teeth": {
+        "north": [
+          0
+        ],
+        "east": [
+          0
+        ],
+        "south": [
+          0
+        ],
+        "west": [
+          0
+        ]
+      },
+      "markers": [],
+      "cells": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "piece_id": "I2",
+      "width": 1,
+      "height": 1,
+      "teeth": {
+        "north": [
+          0
+        ],
+        "east": [
+          0
+        ],
+        "south": [
+          0
+        ],
+        "west": [
+          0
+        ]
+      },
+      "markers": [],
+      "cells": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "piece_id": "I3",
+      "width": 1,
+      "height": 1,
+      "teeth": {
+        "north": [
+          0
+        ],
+        "east": [
+          0
+        ],
+        "south": [
+          0
+        ],
+        "west": [
+          0
+        ]
+      },
+      "markers": [],
+      "cells": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "piece_id": "I4",
+      "width": 1,
+      "height": 1,
+      "teeth": {
+        "north": [
+          0
+        ],
+        "east": [
+          0
+        ],
+        "south": [
+          0
+        ],
+        "west": [
+          0
+        ]
+      },
+      "markers": [],
+      "cells": [
+        [
+          0,
+          0
+        ]
+      ]
+    }
+  ]
+}
