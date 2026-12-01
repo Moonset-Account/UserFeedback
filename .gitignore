@@ -1,0 +1,15 @@
+# Python bytecode / cache
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+
+# OS / editor
+.DS_Store
+*.swp
+
+# Local checkpoint files (the demo and tests use temporary directories;
+# deployments may keep their JsonCheckpointStore outside the workspace)
+*.checkpoint.json
+.checkpoint-*.tmp
