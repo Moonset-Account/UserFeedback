@@ -1,0 +1,211 @@
+======================================================================================================================
+机房需量调度：按通知分叉的 minimax 调度结果
+======================================================================================================================
+动作分叉树（同一节点内情景共享同一动作）
+t=0  [规划起点：尚未收到任何限电通知] 情景{world_a,world_b} -> u=+3 充电, g=8.333
+├─ t=1  [边界1公布通知[NA-early]（限电时段/上限见动作表）] 情景{world_a} -> u=+4 充电, g=8.444
+├─ └─ t=2  [边界2：无新通知，沿用既有信息] 情景{world_a} -> u=-3 放电, g=7.300
+├─ └─ └─ t=3  [边界3：无新通知，沿用既有信息] 情景{world_a} -> u=-2 放电, g=7.200
+├─ └─ └─ └─ t=4  [边界4：无新通知，沿用既有信息] 情景{world_a} -> u=-3 放电, g=7.300
+├─ └─ └─ └─ └─ t=5  [边界5：无新通知，沿用既有信息] 情景{world_a} -> u=-1 放电, g=8.100
+├─ └─ └─ └─ └─ └─ t=6  [边界6：无新通知，沿用既有信息] 情景{world_a} -> u=+0 待机, g=9
+└─ t=1  [边界1公布通知[NB-late]（限电时段/上限见动作表）] 情景{world_b} -> u=+4 充电, g=8.444
+└─ └─ t=2  [边界2：无新通知，沿用既有信息] 情景{world_b} -> u=+1 充电, g=11.111
+└─ └─ └─ t=3  [边界3：无新通知，沿用既有信息] 情景{world_b} -> u=+0 待机, g=9
+└─ └─ └─ └─ t=4  [边界4：无新通知，沿用既有信息] 情景{world_b} -> u=+0 待机, g=10
+└─ └─ └─ └─ └─ t=5  [边界5：无新通知，沿用既有信息] 情景{world_b} -> u=-5 放电, g=4.500
+└─ └─ └─ └─ └─ └─ t=6  [边界6：无新通知，沿用既有信息] 情景{world_b} -> u=-5 放电, g=4.500
+
+按通知分叉的动作表（每行是一个信息状态在该段的共享充放电动作）
+----------------------------------------------------------------------------------------------------------------------
+ 段 |   节点 | 通知分叉                                       | 适用情景                   |   u | 方式     |      网格取电 |    段末SOC |      上限
+----------------------------------------------------------------------------------------------------------------------
+ 0 |    0 | 规划起点：尚未收到任何限电通知                            | world_a,world_b        |  +3 | charge |     8.333 |   5/14  |       -
+ 1 |    1 | 边界1公布通知[NA-early]（限电时段/上限见动作表）             | world_a                |  +4 | charge |     8.444 |   9/14  |       -
+ 1 |    2 | 边界1公布通知[NB-late]（限电时段/上限见动作表）              | world_b                |  +4 | charge |     8.444 |   9/14  |       -
+ 2 |    3 | 边界2：无新通知，沿用既有信息                            | world_a                |  -3 | discharge |     7.300 |   6/14  |       8
+ 2 |    4 | 边界2：无新通知，沿用既有信息                            | world_b                |  +1 | charge |    11.111 |  10/14  |       -
+ 3 |    5 | 边界3：无新通知，沿用既有信息                            | world_a                |  -2 | discharge |     7.200 |   4/14  |       8
+ 3 |    6 | 边界3：无新通知，沿用既有信息                            | world_b                |  +0 | idle   |         9 |  10/14  |       -
+ 4 |    7 | 边界4：无新通知，沿用既有信息                            | world_a                |  -3 | discharge |     7.300 |   1/14  |       8
+ 4 |    8 | 边界4：无新通知，沿用既有信息                            | world_b                |  +0 | idle   |        10 |  10/14  |       -
+ 5 |    9 | 边界5：无新通知，沿用既有信息                            | world_a                |  -1 | discharge |     8.100 |   0/14  |       -
+ 5 |   10 | 边界5：无新通知，沿用既有信息                            | world_b                |  -5 | discharge |     4.500 |   5/14  |       5
+ 6 |   11 | 边界6：无新通知，沿用既有信息                            | world_a                |  +0 | idle   |         9 |   0/14  |       -
+ 6 |   12 | 边界6：无新通知，沿用既有信息                            | world_b                |  -5 | discharge |     4.500 |   0/14  |       5
+
+逐情景账单（电费 + 只收一次的三段窗需量费）
+------------------------------------------------------------------------------------------------
+情景           | 可行   |         电费 |      需量峰值(均) |      需量功率kW |        需量费 |          总账单 | 峰值窗结束段
+------------------------------------------------------------------------------------------------
+world_a      | 是    |      44.58 |        9.444 |       9.444 |      94.44 |       139.02 |          0
+world_b      | 是    |      40.77 |       10.037 |      10.037 |     100.37 |       141.14 |          4
+------------------------------------------------------------------------------------------------
+最坏总费用（minimax）: 141.1370  元  @情景 world_b
+
+逐段荷电（段末 SOC，离散单位 0..14）与逐段网格取电 g
+--------------------------------------------------------
+段末SOC       t  0  t  1  t  2  t  3  t  4  t  5  t  6  
+world_a       5    9    6    4    1    0    0  
+world_b       5    9   10   10   10    5    0  
+--------------------------------------------------------
+网格取电 g      t  0  t  1  t  2  t  3  t  4  t  5  t  6  
+world_a     8.33 8.44 7.30 7.20 7.30 8.10   9  
+world_b     8.33 8.44 11.11  9   10  4.50 4.50 
+
+预知计划对照（每条情景单独拥有全部通知的事后最优；现场受共同前缀约束无法选边）
+--------------------------------------------------------------------------------------------------------
+情景           |         预知最优账单 |            现场策略该情景账单 |         差额 |      相对多付
+--------------------------------------------------------------------------------------------------------
+world_a      |       136.1563 |             139.0233 |     2.8670 | 2.11%
+world_b      |       138.4381 |             141.1370 |     2.6989 | 1.95%
+--------------------------------------------------------------------------------------------------------
+robust_worst_bill: 141.13703703703703
+worst_scenario_id: world_b
+per_scenario_gap: {'world_a': {'clairvoyant_bill_exact': '183811/1350', 'clairvoyant_bill': 136.1562962962963, 'robust_scenario_bill_exact': '41707/300', 'robust_scenario_bill': 139.02333333333334, 'gap_exact': '7741/2700', 'gap': 2.867037037037037, 'clairvoyant_actions': [2, 4, -3, -2, -3, 0, 0], 'robust_actions_for_this_scenario': [3, 4, -3, -2, -3, -1, 0]}, 'world_b': {'clairvoyant_bill_exact': '373783/2700', 'clairvoyant_bill': 138.43814814814814, 'robust_scenario_bill_exact': '38107/270', 'robust_scenario_bill': 141.13703703703703, 'gap_exact': '2429/900', 'gap': 2.698888888888889, 'clairvoyant_actions': [4, 4, 1, -1, 0, -5, -5], 'robust_actions_for_this_scenario': [3, 4, 1, 0, 0, -5, -5]}}
+common_prefix_conflict_segments: [{'t': 0, 'shared_node_id': 0, 'clairvoyant_actions': {'world_a': 2, 'world_b': 4}, 'robust_shared_action': 3}]
+naive_side_picking: {'world_a': {'guessed_side': 'world_a', 'worst_bill': 136.1562962962963, 'worst_scenario': 'world_a', 'all_feasible': False, 'violation_count': 2, 'bills': {'world_a': 136.1562962962963, 'world_b': 136.1562962962963}, 'violations': [{'scenario': 'world_b', 't': 5, 'errors': ['t=5: grid draw 9 exceeds curtailment cap 5']}, {'scenario': 'world_b', 't': 6, 'errors': ['t=6: grid draw 9 exceeds curtailment cap 5']}]}, 'world_b': {'guessed_side': 'world_b', 'worst_bill': 138.43814814814814, 'worst_scenario': 'world_a', 'all_feasible': False, 'violation_count': 3, 'bills': {'world_a': 138.43814814814814, 'world_b': 138.43814814814814}, 'violations': [{'scenario': 'world_a', 't': 2, 'errors': ['t=2: grid draw 11.1111 exceeds curtailment cap 8']}, {'scenario': 'world_a', 't': 3, 'errors': ['t=3: grid draw 8.1000 exceeds curtailment cap 8']}, {'scenario': 'world_a', 't': 4, 'errors': ['t=4: grid draw 10 exceeds curtailment cap 8']}]}}
+all_scenarios_have_cheaper_clairvoyant: True
+conflict_exists: True
+robust_beats_every_naive_pick: True
+
+求解统计: 树节点 13, 根信息状态 1, DP 状态 15702, 动作枚举 39823, 耗时 0.117s
+
+===== 选边核对（showcase check）=====
+{
+  "robust_worst_bill": 141.13703703703703,
+  "worst_scenario_id": "world_b",
+  "per_scenario_gap": {
+    "world_a": {
+      "clairvoyant_bill_exact": "183811/1350",
+      "clairvoyant_bill": 136.1562962962963,
+      "robust_scenario_bill_exact": "41707/300",
+      "robust_scenario_bill": 139.02333333333334,
+      "gap_exact": "7741/2700",
+      "gap": 2.867037037037037,
+      "clairvoyant_actions": [
+        2,
+        4,
+        -3,
+        -2,
+        -3,
+        0,
+        0
+      ],
+      "robust_actions_for_this_scenario": [
+        3,
+        4,
+        -3,
+        -2,
+        -3,
+        -1,
+        0
+      ]
+    },
+    "world_b": {
+      "clairvoyant_bill_exact": "373783/2700",
+      "clairvoyant_bill": 138.43814814814814,
+      "robust_scenario_bill_exact": "38107/270",
+      "robust_scenario_bill": 141.13703703703703,
+      "gap_exact": "2429/900",
+      "gap": 2.698888888888889,
+      "clairvoyant_actions": [
+        4,
+        4,
+        1,
+        -1,
+        0,
+        -5,
+        -5
+      ],
+      "robust_actions_for_this_scenario": [
+        3,
+        4,
+        1,
+        0,
+        0,
+        -5,
+        -5
+      ]
+    }
+  },
+  "common_prefix_conflict_segments": [
+    {
+      "t": 0,
+      "shared_node_id": 0,
+      "clairvoyant_actions": {
+        "world_a": 2,
+        "world_b": 4
+      },
+      "robust_shared_action": 3
+    }
+  ],
+  "naive_side_picking": {
+    "world_a": {
+      "guessed_side": "world_a",
+      "worst_bill": 136.1562962962963,
+      "worst_scenario": "world_a",
+      "all_feasible": false,
+      "violation_count": 2,
+      "bills": {
+        "world_a": 136.1562962962963,
+        "world_b": 136.1562962962963
+      },
+      "violations": [
+        {
+          "scenario": "world_b",
+          "t": 5,
+          "errors": [
+            "t=5: grid draw 9 exceeds curtailment cap 5"
+          ]
+        },
+        {
+          "scenario": "world_b",
+          "t": 6,
+          "errors": [
+            "t=6: grid draw 9 exceeds curtailment cap 5"
+          ]
+        }
+      ]
+    },
+    "world_b": {
+      "guessed_side": "world_b",
+      "worst_bill": 138.43814814814814,
+      "worst_scenario": "world_a",
+      "all_feasible": false,
+      "violation_count": 3,
+      "bills": {
+        "world_a": 138.43814814814814,
+        "world_b": 138.43814814814814
+      },
+      "violations": [
+        {
+          "scenario": "world_a",
+          "t": 2,
+          "errors": [
+            "t=2: grid draw 11.1111 exceeds curtailment cap 8"
+          ]
+        },
+        {
+          "scenario": "world_a",
+          "t": 3,
+          "errors": [
+            "t=3: grid draw 8.1000 exceeds curtailment cap 8"
+          ]
+        },
+        {
+          "scenario": "world_a",
+          "t": 4,
+          "errors": [
+            "t=4: grid draw 10 exceeds curtailment cap 8"
+          ]
+        }
+      ]
+    }
+  },
+  "all_scenarios_have_cheaper_clairvoyant": true,
+  "conflict_exists": true,
+  "robust_beats_every_naive_pick": true
+}
+
+[PASS] 每条情景的预知计划都更便宜，且共同前缀冲突存在；盲目选边在另一情景下不可行或更贵。
