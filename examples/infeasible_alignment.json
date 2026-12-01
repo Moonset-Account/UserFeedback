@@ -1,0 +1,19 @@
+{
+  "_comment": "add needs both operands at one state; x starts at level 3 and z at level 1. The only down rule is 3->2 and there is no rule from level 2 to level 1, so alignment is unreachable and the level floor is exhausted first.",
+  "graph": {
+    "nodes": [
+      {"id": "x", "kind": "input", "level": 3, "scale_exp": 10, "abs_value": 2.0, "error_bound": 0.01},
+      {"id": "z", "kind": "input", "level": 1, "scale_exp": 10, "abs_value": 1.0, "error_bound": 0.01},
+      {"id": "aligned_add", "kind": "add", "inputs": ["x", "z"]}
+    ],
+    "outputs": ["aligned_add"]
+  },
+  "rules": {
+    "scale_base": 2,
+    "down": [
+      {"id": "d32", "from_level": 3, "to_level": 2, "cost": 4.0}
+    ],
+    "scale": []
+  },
+  "tolerance": {"aligned_add": 1.0}
+}

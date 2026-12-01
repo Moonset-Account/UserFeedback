@@ -1,0 +1,23 @@
+{
+  "_comment": "Shared x must take two different first-hop transforms (3->2 down for branch A, exp 10->9 scale for branch B). Optimal cost is 4+1=5 with 2 transforms; the compiler forks each transform edge and the validator confirms release safety.",
+  "graph": {
+    "nodes": [
+      {"id": "x", "kind": "input", "level": 3, "scale_exp": 10, "abs_value": 2.0, "error_bound": 0.005},
+      {"id": "y", "kind": "input", "level": 2, "scale_exp": 10, "abs_value": 1.0, "error_bound": 0.005},
+      {"id": "w", "kind": "input", "level": 3, "scale_exp": 9, "abs_value": 1.0, "error_bound": 0.005},
+      {"id": "branch_a", "kind": "add", "inputs": ["x", "y"]},
+      {"id": "branch_b", "kind": "add", "inputs": ["x", "w"]}
+    ],
+    "outputs": ["branch_a", "branch_b"]
+  },
+  "rules": {
+    "scale_base": 2,
+    "down": [
+      {"id": "d32", "from_level": 3, "to_level": 2, "cost": 4.0}
+    ],
+    "scale": [
+      {"id": "s10_9", "at_level": 3, "from_exp": 10, "to_exp": 9, "cost": 1.0, "round_half": 0}
+    ]
+  },
+  "tolerance": {"branch_a": 0.05, "branch_b": 0.05}
+}

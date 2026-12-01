@@ -1,0 +1,21 @@
+{
+  "_comment": "Multiplication accumulates exponents 8+8=16 and adds post-multiplication rounding at 2^16. Tolerance is loose so the zero-transform plan is optimal.",
+  "graph": {
+    "nodes": [
+      {"id": "a", "kind": "input", "level": 2, "scale_exp": 8, "abs_value": 2.0, "error_bound": 0.001},
+      {"id": "b", "kind": "input", "level": 2, "scale_exp": 8, "abs_value": 3.0, "error_bound": 0.002},
+      {"id": "prod", "kind": "mul", "inputs": ["a", "b"]}
+    ],
+    "outputs": ["prod"]
+  },
+  "rules": {
+    "scale_base": 2,
+    "mul_exp_delta": 0,
+    "mul_round_half": 0.5,
+    "down": [],
+    "scale": [
+      {"id": "s16_12", "at_level": 2, "from_exp": 16, "to_exp": 12, "cost": 2.0, "round_half": 0.5}
+    ]
+  },
+  "tolerance": {"prod": 0.01}
+}

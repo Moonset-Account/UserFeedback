@@ -1,0 +1,21 @@
+{
+  "_comment": "Shared subexpression x feeds two branches at different levels. The planner must pay for exactly one 3->2 level-down and order the level-3 branch before the release (or fork).",
+  "graph": {
+    "nodes": [
+      {"id": "x", "kind": "input", "level": 3, "scale_exp": 10, "abs_value": 2.0, "error_bound": 0.005},
+      {"id": "y", "kind": "input", "level": 3, "scale_exp": 10, "abs_value": 1.0, "error_bound": 0.005},
+      {"id": "z", "kind": "input", "level": 2, "scale_exp": 10, "abs_value": 1.0, "error_bound": 0.005},
+      {"id": "branch_a", "kind": "add", "inputs": ["x", "y"]},
+      {"id": "branch_b", "kind": "add", "inputs": ["x", "z"]}
+    ],
+    "outputs": ["branch_a", "branch_b"]
+  },
+  "rules": {
+    "scale_base": 2,
+    "down": [
+      {"id": "d32", "from_level": 3, "to_level": 2, "cost": 4.0}
+    ],
+    "scale": []
+  },
+  "tolerance": {"branch_a": 0.05, "branch_b": 0.05}
+}

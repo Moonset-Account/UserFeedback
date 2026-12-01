@@ -1,0 +1,54 @@
+test_add_sums_value_and_error (test_bounds.TestAddBounds.test_add_sums_value_and_error) ... ok
+test_add_zero_errors (test_bounds.TestAddBounds.test_add_zero_errors) ... ok
+test_mul_exact_values (test_bounds.TestMulBounds.test_mul_exact_values) ... ok
+test_mul_propagation_with_cross_term (test_bounds.TestMulBounds.test_mul_propagation_with_cross_term) ... ok
+test_mul_shared_operand_correlation_bound (test_bounds.TestMulBounds.test_mul_shared_operand_correlation_bound) ... ok
+test_rounding_at_power_of_two_scale (test_bounds.TestRounding.test_rounding_at_power_of_two_scale) ... ok
+test_rounding_disabled (test_bounds.TestRounding.test_rounding_disabled) ... ok
+test_ruleset_scale_helper (test_bounds.TestRounding.test_ruleset_scale_helper) ... ok
+test_missing_level_bridge_marks_alignment_first (test_diagnosis.TestAlignmentFailure.test_missing_level_bridge_marks_alignment_first) ... ok
+test_scale_rule_absence_blocks_exponent_alignment (test_diagnosis.TestAlignmentFailure.test_scale_rule_absence_blocks_exponent_alignment) ... ok
+test_cycle_detected (test_diagnosis.TestInvalidRequests.test_cycle_detected) ... ok
+test_dangling_reference (test_diagnosis.TestInvalidRequests.test_dangling_reference) ... ok
+test_missing_output (test_diagnosis.TestInvalidRequests.test_missing_output) ... ok
+test_too_many_nodes (test_diagnosis.TestInvalidRequests.test_too_many_nodes) ... ok
+test_min_output_level_below_rule_chain (test_diagnosis.TestLevelFloorFailure.test_min_output_level_below_rule_chain) ... ok
+test_global_tolerance_mapping_via_number (test_diagnosis.TestPrecisionFailure.test_global_tolerance_mapping_via_number) ... ok
+test_tight_tolerance_marks_precision_exhausted (test_diagnosis.TestPrecisionFailure.test_tight_tolerance_marks_precision_exhausted) ... ok
+test_cli_fail_on_infeasible_exit_code (test_json_cli.TestCliSubprocess.test_cli_fail_on_infeasible_exit_code) ... ok
+test_cli_feasible_and_infeasible_output (test_json_cli.TestCliSubprocess.test_cli_feasible_and_infeasible_output) ... ok
+test_cli_missing_file_exit_2 (test_json_cli.TestCliSubprocess.test_cli_missing_file_exit_2) ... ok
+test_cli_writes_full_result_json (test_json_cli.TestCliSubprocess.test_cli_writes_full_result_json) ... ok
+test_all_examples_match_expected (test_json_cli.TestExampleFilesInProcess.test_all_examples_match_expected) ... ok
+test_plan_dict_roundtrip_validates (test_json_cli.TestExampleFilesInProcess.test_plan_dict_roundtrip_validates) ... ok
+test_level_rules_nested_schema (test_json_cli.TestNestedLevelRulesShape.test_level_rules_nested_schema) ... ok
+test_all_root_pairs_agree (test_optimality_oracle.TestOracleAgreement.test_all_root_pairs_agree) ... ok
+test_matrix (test_optimality_oracle.TestOracleAgreement.test_matrix) ... ok
+test_aligned_inputs_zero_transform_plan (test_planner_scenarios.TestBasicAdd.test_aligned_inputs_zero_transform_plan) ... ok
+test_tight_but_achievable_tolerance (test_planner_scenarios.TestBasicAdd.test_tight_but_achievable_tolerance) ... ok
+test_down_rule_aligns_level_and_is_only_direction (test_planner_scenarios.TestLevelDownOneWay.test_down_rule_aligns_level_and_is_only_direction) ... ok
+test_upward_rule_is_rejected_at_validation (test_planner_scenarios.TestLevelDownOneWay.test_upward_rule_is_rejected_at_validation) ... ok
+test_exponent_accumulation_and_rounding_at_new_scale (test_planner_scenarios.TestMulRules.test_exponent_accumulation_and_rounding_at_new_scale) ... ok
+test_mul_exp_delta_and_explicit_map (test_planner_scenarios.TestMulRules.test_mul_exp_delta_and_explicit_map) ... ok
+test_mul_level_modes (test_planner_scenarios.TestMulRules.test_mul_level_modes) ... ok
+test_plan_exists_without_precision_gate (test_planner_scenarios.TestNoTolerance.test_plan_exists_without_precision_gate) ... ok
+test_add_aligns_scale_with_scale_rule (test_planner_scenarios.TestScaleAlignment.test_add_aligns_scale_with_scale_rule) ... ok
+test_fork_into_two_different_transform_branches (test_planner_scenarios.TestSharedReuseAndInterleaving.test_fork_into_two_different_transform_branches) ... ok
+test_identical_representation_reused_by_two_outputs (test_planner_scenarios.TestSharedReuseAndInterleaving.test_identical_representation_reused_by_two_outputs) ... ok
+test_shared_node_different_levels_pays_one_down (test_planner_scenarios.TestSharedReuseAndInterleaving.test_shared_node_different_levels_pays_one_down) ... ok
+test_ten_node_three_outputs_optimal_and_fast (test_planner_scenarios.TestTenNodeGraph.test_ten_node_three_outputs_optimal_and_fast) ... ok
+test_determinism (test_properties.TestRandomProperties.test_determinism) ... ok
+test_seeded_graphs_satisfy_invariants (test_properties.TestRandomProperties.test_seeded_graphs_satisfy_invariants) ... ok
+test_add_wrong_alignment_rejected (test_release_semantics.TestReleaseRuleValidator.test_add_wrong_alignment_rejected) ... ok
+test_natural_interleaving_is_valid (test_release_semantics.TestReleaseRuleValidator.test_natural_interleaving_is_valid) ... ok
+test_planner_plans_all_validate_under_independent_call (test_release_semantics.TestReleaseRuleValidator.test_planner_plans_all_validate_under_independent_call) ... ok
+test_transform_of_already_released_instance_rejected (test_release_semantics.TestReleaseRuleValidator.test_transform_of_already_released_instance_rejected) ... ok
+test_use_after_release_is_rejected (test_release_semantics.TestReleaseRuleValidator.test_use_after_release_is_rejected) ... ok
+test_converging_paths_share_representation (test_robustness.TestRuleGraphRobustness.test_converging_paths_share_representation) ... ok
+test_unconstrained_scale_rule_self_loop_does_not_explode (test_robustness.TestRuleGraphRobustness.test_unconstrained_scale_rule_self_loop_does_not_explode) ... ok
+test_zero_cost_rules_do_not_loop_forever (test_robustness.TestRuleGraphRobustness.test_zero_cost_rules_do_not_loop_forever) ... ok
+
+----------------------------------------------------------------------
+Ran 49 tests in 9.106s
+
+OK

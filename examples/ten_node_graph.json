@@ -1,0 +1,33 @@
+{
+  "_comment": "Ten-node DAG with a shared subexpression (a1 feeds m1 and a3) and three designated outputs a2/a3/a4 requiring different alignment transforms. Synthetic numbers use powers of two.",
+  "graph": {
+    "nodes": [
+      {"id": "in1", "kind": "input", "level": 4, "scale_exp": 12, "abs_value": 2.0, "error_bound": 0.001},
+      {"id": "in2", "kind": "input", "level": 4, "scale_exp": 12, "abs_value": 3.0, "error_bound": 0.001},
+      {"id": "in3", "kind": "input", "level": 3, "scale_exp": 12, "abs_value": 1.0, "error_bound": 0.001},
+      {"id": "in4", "kind": "input", "level": 4, "scale_exp": 10, "abs_value": 1.0, "error_bound": 0.001},
+      {"id": "in5", "kind": "input", "level": 3, "scale_exp": 10, "abs_value": 1.0, "error_bound": 0.001},
+      {"id": "a1", "kind": "add", "inputs": ["in1", "in2"]},
+      {"id": "m1", "kind": "mul", "inputs": ["a1", "in1"]},
+      {"id": "a2", "kind": "add", "inputs": ["m1", "in3"]},
+      {"id": "a3", "kind": "add", "inputs": ["a1", "in4"]},
+      {"id": "a4", "kind": "add", "inputs": ["in4", "in5"]}
+    ],
+    "outputs": ["a2", "a3", "a4"]
+  },
+  "rules": {
+    "scale_base": 2,
+    "mul_exp_delta": 0,
+    "mul_round_half": 0.5,
+    "down": [
+      {"id": "d43", "from_level": 4, "to_level": 3, "cost": 3.0},
+      {"id": "d32", "from_level": 3, "to_level": 2, "cost": 3.0}
+    ],
+    "scale": [
+      {"id": "s24_12_l4", "at_level": 4, "from_exp": 24, "to_exp": 12, "cost": 2.0, "round_half": 0.5},
+      {"id": "s24_12_l3", "at_level": 3, "from_exp": 24, "to_exp": 12, "cost": 2.0, "round_half": 0.5},
+      {"id": "s12_10_l4", "at_level": 4, "from_exp": 12, "to_exp": 10, "cost": 1.0, "round_half": 0.5}
+    ]
+  },
+  "tolerance": {"a2": 0.02, "a3": 0.01, "a4": 0.01}
+}

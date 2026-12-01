@@ -1,0 +1,21 @@
+{
+  "_comment": "Precision is tighter than the unavoidable propagated add error 0.03; rules only add rounding, so the first exhausted constraint is precision.",
+  "graph": {
+    "nodes": [
+      {"id": "a", "kind": "input", "level": 3, "scale_exp": 10, "abs_value": 2.0, "error_bound": 0.01},
+      {"id": "b", "kind": "input", "level": 3, "scale_exp": 10, "abs_value": 1.5, "error_bound": 0.02},
+      {"id": "sum", "kind": "add", "inputs": ["a", "b"]}
+    ],
+    "outputs": ["sum"]
+  },
+  "rules": {
+    "scale_base": 2,
+    "down": [
+      {"id": "d32", "from_level": 3, "to_level": 2, "cost": 5.0}
+    ],
+    "scale": [
+      {"id": "s10_9", "at_level": 3, "from_exp": 10, "to_exp": 9, "cost": 1.0}
+    ]
+  },
+  "tolerance": {"sum": 0.001}
+}
