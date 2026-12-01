@@ -1,0 +1,220 @@
+{
+  "name": "two_sources_one_group_independent_state",
+  "description": "Sources 10.0.0.1 and 10.0.0.2 share group 239.4.4.4; timers, forwarding lists and graft acks are keyed by (source,group).",
+  "topology": {
+    "ports": [
+      {
+        "id": "u0",
+        "segment": "uplink0"
+      },
+      {
+        "id": "u1",
+        "segment": "uplink1"
+      },
+      {
+        "id": "d0",
+        "segment": "lanA"
+      },
+      {
+        "id": "d1",
+        "segment": "lanB"
+      }
+    ],
+    "segments": [
+      {
+        "id": "uplink0",
+        "port": "u0",
+        "shared": false,
+        "peers": [
+          "U1"
+        ],
+        "role": "upstream"
+      },
+      {
+        "id": "uplink1",
+        "port": "u1",
+        "shared": false,
+        "peers": [
+          "U2"
+        ],
+        "role": "upstream"
+      },
+      {
+        "id": "lanA",
+        "port": "d0",
+        "shared": true,
+        "peers": [
+          "RA",
+          "RB"
+        ]
+      },
+      {
+        "id": "lanB",
+        "port": "d1",
+        "shared": true,
+        "peers": [
+          "RC"
+        ]
+      }
+    ]
+  },
+  "override_interval": 5,
+  "initial_upstreams": [
+    {
+      "source": "10.0.0.1",
+      "group": "239.4.4.4",
+      "port": "u0",
+      "neighbor": "U1"
+    },
+    {
+      "source": "10.0.0.2",
+      "group": "239.4.4.4",
+      "port": "u1",
+      "neighbor": "U2"
+    }
+  ],
+  "events": [
+    {
+      "t": 0,
+      "type": "add_listener",
+      "listener": "hS1",
+      "source": "10.0.0.1",
+      "group": "239.4.4.4",
+      "segment": "lanA"
+    },
+    {
+      "t": 0,
+      "type": "add_listener",
+      "listener": "hS2",
+      "source": "10.0.0.2",
+      "group": "239.4.4.4",
+      "segment": "lanA"
+    },
+    {
+      "t": 1,
+      "type": "data",
+      "packet_id": "s1-a",
+      "source": "10.0.0.1",
+      "group": "239.4.4.4",
+      "arrival_port": "u0"
+    },
+    {
+      "t": 1,
+      "type": "data",
+      "packet_id": "s2-a",
+      "source": "10.0.0.2",
+      "group": "239.4.4.4",
+      "arrival_port": "u1"
+    },
+    {
+      "t": 2,
+      "type": "message",
+      "msg": {
+        "kind": "prune",
+        "source": "10.0.0.1",
+        "group": "239.4.4.4",
+        "segment": "lanA",
+        "from": "RA"
+      }
+    },
+    {
+      "t": 2,
+      "type": "message",
+      "msg": {
+        "kind": "prune",
+        "source": "10.0.0.2",
+        "group": "239.4.4.4",
+        "segment": "lanB",
+        "from": "RC"
+      }
+    },
+    {
+      "t": 6,
+      "type": "data",
+      "packet_id": "s1-window",
+      "source": "10.0.0.1",
+      "group": "239.4.4.4",
+      "arrival_port": "u0"
+    },
+    {
+      "t": 6,
+      "type": "data",
+      "packet_id": "s2-window",
+      "source": "10.0.0.2",
+      "group": "239.4.4.4",
+      "arrival_port": "u1"
+    },
+    {
+      "t": 7,
+      "type": "fire_timer",
+      "timer_id": "ov:10.0.0.1|239.4.4.4|lanA"
+    },
+    {
+      "t": 7,
+      "type": "data",
+      "packet_id": "s1-after-prune",
+      "source": "10.0.0.1",
+      "group": "239.4.4.4",
+      "arrival_port": "u0"
+    },
+    {
+      "t": 7,
+      "type": "data",
+      "packet_id": "s2-after-other-prune",
+      "source": "10.0.0.2",
+      "group": "239.4.4.4",
+      "arrival_port": "u1"
+    },
+    {
+      "t": 8,
+      "type": "fire_timer",
+      "timer_id": "ov:10.0.0.2|239.4.4.4|lanB"
+    },
+    {
+      "t": 9,
+      "type": "add_listener",
+      "listener": "hS1b",
+      "source": "10.0.0.1",
+      "group": "239.4.4.4",
+      "segment": "lanA"
+    },
+    {
+      "t": 10,
+      "type": "message",
+      "msg": {
+        "kind": "graft_ack",
+        "source": "10.0.0.1",
+        "group": "239.4.4.4",
+        "from": "U2",
+        "seq": 1
+      }
+    },
+    {
+      "t": 11,
+      "type": "message",
+      "msg": {
+        "kind": "graft_ack",
+        "source": "10.0.0.1",
+        "group": "239.4.4.4",
+        "from": "U1",
+        "seq": 1
+      }
+    },
+    {
+      "t": 12,
+      "type": "data",
+      "packet_id": "s1-final",
+      "source": "10.0.0.1",
+      "group": "239.4.4.4",
+      "arrival_port": "u0"
+    },
+    {
+      "t": 12,
+      "type": "data",
+      "packet_id": "s2-final",
+      "source": "10.0.0.2",
+      "group": "239.4.4.4",
+      "arrival_port": "u1"
+    }
+  ]
+}

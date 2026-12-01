@@ -1,0 +1,165 @@
+{
+  "name": "upstream_switch_sequenced_graft_ack",
+  "description": "Switch RPF from U1/u0 to U2/u1. The old neighbour's acks (old seq, and a same-new-seq frame) must not complete the new graft; data is accepted only on the current ingress.",
+  "topology": {
+    "ports": [
+      {
+        "id": "u0",
+        "segment": "uplink0"
+      },
+      {
+        "id": "u1",
+        "segment": "uplink1"
+      },
+      {
+        "id": "d0",
+        "segment": "lanA"
+      },
+      {
+        "id": "d1",
+        "segment": "lanB"
+      }
+    ],
+    "segments": [
+      {
+        "id": "uplink0",
+        "port": "u0",
+        "shared": false,
+        "peers": [
+          "U1"
+        ],
+        "role": "upstream"
+      },
+      {
+        "id": "uplink1",
+        "port": "u1",
+        "shared": false,
+        "peers": [
+          "U2"
+        ],
+        "role": "upstream"
+      },
+      {
+        "id": "lanA",
+        "port": "d0",
+        "shared": true,
+        "peers": [
+          "RA",
+          "RB"
+        ]
+      },
+      {
+        "id": "lanB",
+        "port": "d1",
+        "shared": true,
+        "peers": [
+          "RC"
+        ]
+      }
+    ]
+  },
+  "override_interval": 2.5,
+  "initial_upstreams": [
+    {
+      "source": "10.0.0.1",
+      "group": "239.3.3.3",
+      "port": "u0",
+      "neighbor": "U1"
+    }
+  ],
+  "events": [
+    {
+      "t": 0,
+      "type": "add_listener",
+      "listener": "h1",
+      "source": "10.0.0.1",
+      "group": "239.3.3.3",
+      "segment": "lanA"
+    },
+    {
+      "t": 1,
+      "type": "remove_listener",
+      "listener": "h1",
+      "source": "10.0.0.1",
+      "group": "239.3.3.3",
+      "segment": "lanA"
+    },
+    {
+      "t": 2,
+      "type": "add_listener",
+      "listener": "h1",
+      "source": "10.0.0.1",
+      "group": "239.3.3.3",
+      "segment": "lanA"
+    },
+    {
+      "t": 3,
+      "type": "upstream_change",
+      "source": "10.0.0.1",
+      "group": "239.3.3.3",
+      "port": "u1",
+      "neighbor": "U2"
+    },
+    {
+      "t": 4,
+      "type": "message",
+      "msg": {
+        "kind": "graft_ack",
+        "source": "10.0.0.1",
+        "group": "239.3.3.3",
+        "from": "U1",
+        "seq": 1
+      }
+    },
+    {
+      "t": 5,
+      "type": "message",
+      "msg": {
+        "kind": "graft_ack",
+        "source": "10.0.0.1",
+        "group": "239.3.3.3",
+        "from": "U1",
+        "seq": 2
+      }
+    },
+    {
+      "t": 6,
+      "type": "message",
+      "msg": {
+        "kind": "graft_ack",
+        "source": "10.0.0.1",
+        "group": "239.3.3.3",
+        "from": "U2",
+        "seq": 2
+      }
+    },
+    {
+      "t": 7,
+      "type": "data",
+      "packet_id": "graft-old-ingress",
+      "source": "10.0.0.1",
+      "group": "239.3.3.3",
+      "arrival_port": "u0"
+    },
+    {
+      "t": 8,
+      "type": "data",
+      "packet_id": "graft-new-ingress",
+      "source": "10.0.0.1",
+      "group": "239.3.3.3",
+      "arrival_port": "u1"
+    },
+    {
+      "t": 9,
+      "type": "message",
+      "msg": {
+        "kind": "graft",
+        "source": "10.0.0.1",
+        "group": "239.3.3.3",
+        "segment": "lanA",
+        "from": "RA",
+        "seq": 77
+      }
+    }
+  ]
+}

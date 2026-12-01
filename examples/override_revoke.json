@@ -1,0 +1,134 @@
+{
+  "name": "shared_segment_override_revokes_prune",
+  "description": "RA prunes on shared lanA; RB sends PruneOverride inside the override window, canceling the pending prune.",
+  "topology": {
+    "ports": [
+      {
+        "id": "u0",
+        "segment": "uplink0"
+      },
+      {
+        "id": "u1",
+        "segment": "uplink1"
+      },
+      {
+        "id": "d0",
+        "segment": "lanA"
+      },
+      {
+        "id": "d1",
+        "segment": "lanB"
+      }
+    ],
+    "segments": [
+      {
+        "id": "uplink0",
+        "port": "u0",
+        "shared": false,
+        "peers": [
+          "U1"
+        ],
+        "role": "upstream"
+      },
+      {
+        "id": "uplink1",
+        "port": "u1",
+        "shared": false,
+        "peers": [
+          "U2"
+        ],
+        "role": "upstream"
+      },
+      {
+        "id": "lanA",
+        "port": "d0",
+        "shared": true,
+        "peers": [
+          "RA",
+          "RB"
+        ]
+      },
+      {
+        "id": "lanB",
+        "port": "d1",
+        "shared": true,
+        "peers": [
+          "RC"
+        ]
+      }
+    ]
+  },
+  "override_interval": 8,
+  "initial_upstreams": [
+    {
+      "source": "10.0.0.1",
+      "group": "239.1.1.1",
+      "port": "u0",
+      "neighbor": "U1"
+    }
+  ],
+  "events": [
+    {
+      "t": 0,
+      "type": "message",
+      "msg": {
+        "kind": "join",
+        "source": "10.0.0.1",
+        "group": "239.1.1.1",
+        "segment": "lanA",
+        "from": "RA"
+      }
+    },
+    {
+      "t": 1,
+      "type": "data",
+      "packet_id": "ov-p1",
+      "source": "10.0.0.1",
+      "group": "239.1.1.1",
+      "arrival_port": "u0"
+    },
+    {
+      "t": 2,
+      "type": "message",
+      "msg": {
+        "kind": "prune",
+        "source": "10.0.0.1",
+        "group": "239.1.1.1",
+        "segment": "lanA",
+        "from": "RA"
+      }
+    },
+    {
+      "t": 5,
+      "type": "data",
+      "packet_id": "ov-p2",
+      "source": "10.0.0.1",
+      "group": "239.1.1.1",
+      "arrival_port": "u0"
+    },
+    {
+      "t": 6,
+      "type": "message",
+      "msg": {
+        "kind": "prune_override",
+        "source": "10.0.0.1",
+        "group": "239.1.1.1",
+        "segment": "lanA",
+        "from": "RB"
+      }
+    },
+    {
+      "t": 10,
+      "type": "fire_timer",
+      "timer_id": "ov:10.0.0.1|239.1.1.1|lanA"
+    },
+    {
+      "t": 11,
+      "type": "data",
+      "packet_id": "ov-p3",
+      "source": "10.0.0.1",
+      "group": "239.1.1.1",
+      "arrival_port": "u0"
+    }
+  ]
+}

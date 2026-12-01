@@ -1,0 +1,163 @@
+{
+  "name": "basic_join_forward_leave_graft",
+  "description": "Normal source-tree replay with two downstream segments.",
+  "topology": {
+    "ports": [
+      {
+        "id": "u0",
+        "segment": "uplink0"
+      },
+      {
+        "id": "u1",
+        "segment": "uplink1"
+      },
+      {
+        "id": "d0",
+        "segment": "lanA"
+      },
+      {
+        "id": "d1",
+        "segment": "lanB"
+      }
+    ],
+    "segments": [
+      {
+        "id": "uplink0",
+        "port": "u0",
+        "shared": false,
+        "peers": [
+          "U1"
+        ],
+        "role": "upstream"
+      },
+      {
+        "id": "uplink1",
+        "port": "u1",
+        "shared": false,
+        "peers": [
+          "U2"
+        ],
+        "role": "upstream"
+      },
+      {
+        "id": "lanA",
+        "port": "d0",
+        "shared": true,
+        "peers": [
+          "RA",
+          "RB"
+        ]
+      },
+      {
+        "id": "lanB",
+        "port": "d1",
+        "shared": true,
+        "peers": [
+          "RC"
+        ]
+      }
+    ]
+  },
+  "override_interval": 2.5,
+  "initial_upstreams": [
+    {
+      "source": "10.0.0.1",
+      "group": "239.1.1.1",
+      "port": "u0",
+      "neighbor": "U1"
+    }
+  ],
+  "events": [
+    {
+      "t": 0,
+      "type": "add_listener",
+      "listener": "h1",
+      "source": "10.0.0.1",
+      "group": "239.1.1.1",
+      "segment": "lanA"
+    },
+    {
+      "t": 1,
+      "type": "data",
+      "packet_id": "p1",
+      "source": "10.0.0.1",
+      "group": "239.1.1.1",
+      "arrival_port": "u0"
+    },
+    {
+      "t": 2,
+      "type": "add_listener",
+      "listener": "h2",
+      "source": "10.0.0.1",
+      "group": "239.1.1.1",
+      "segment": "lanB"
+    },
+    {
+      "t": 3,
+      "type": "data",
+      "packet_id": "p2",
+      "source": "10.0.0.1",
+      "group": "239.1.1.1",
+      "arrival_port": "u0"
+    },
+    {
+      "t": 4,
+      "type": "remove_listener",
+      "listener": "h1",
+      "source": "10.0.0.1",
+      "group": "239.1.1.1",
+      "segment": "lanA"
+    },
+    {
+      "t": 5,
+      "type": "data",
+      "packet_id": "p3",
+      "source": "10.0.0.1",
+      "group": "239.1.1.1",
+      "arrival_port": "u0"
+    },
+    {
+      "t": 6,
+      "type": "remove_listener",
+      "listener": "h2",
+      "source": "10.0.0.1",
+      "group": "239.1.1.1",
+      "segment": "lanB"
+    },
+    {
+      "t": 7,
+      "type": "data",
+      "packet_id": "p4",
+      "source": "10.0.0.1",
+      "group": "239.1.1.1",
+      "arrival_port": "u0"
+    },
+    {
+      "t": 8,
+      "type": "add_listener",
+      "listener": "h3",
+      "source": "10.0.0.1",
+      "group": "239.1.1.1",
+      "segment": "lanA"
+    },
+    {
+      "t": 9,
+      "type": "message",
+      "msg": {
+        "kind": "graft_ack",
+        "source": "10.0.0.1",
+        "group": "239.1.1.1",
+        "from": "U1",
+        "seq": 1
+      }
+    },
+    {
+      "t": 10,
+      "type": "data",
+      "packet_id": "p5",
+      "source": "10.0.0.1",
+      "group": "239.1.1.1",
+      "arrival_port": "u0"
+    }
+  ]
+}
