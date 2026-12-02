@@ -1,0 +1,156 @@
+{
+  "case_id": "synthetic-replay-001",
+  "description": "同一邮箱多次封存的邀请/撤回回放合成案例：固定日间隔主邀请、跨日期改期保留原身份、晚到的旧序号撤回、同序号异文歧义、DST 重叠早/晚标志与跨时区日期边界。",
+  "mailbox": "investigator@example.test",
+  "viewer_tz": "TZ/East",
+  "case_notes": {
+    "headline_date": "2026-10-19",
+    "stale_withdrawal": "MAIL-1004 是针对 SER-A 第3场（原定 2026-10-19T10:00 TZ/East）的旧撤回，序号 1，却在 2026-10-15T09:30Z 才实际收到；而针对同一场的改期 MAIL-1003 序号 2 已于 2026-10-08T10:00Z 收到并把该场挪到 2026-10-20T14:00。按序号规则 MAIL-1004 被压制，不改变 2026-10-19（原槽位日）与 2026-10-20（改期后显示日）的视图。",
+    "ambiguity": "MAIL-1005 与 MAIL-1006 同为序号 3、同指 SER-A 第4场（原定 2026-10-26T10:00），正文一个改期到 15:00、一个直接取消，保留未定。",
+    "overlap": "TZ/East 与 TZ/EastLate 携带相同的 2026-11-01 秋令回拨表，仅重叠时段标志不同（early=第一次经过 01:30 夏令时段；late=第二次 01:30 标准时段）；SER-C 用 early 区，SER-D 用 late 区。",
+    "receipt_vs_archive": "seals 是封存回放检查点；邮件可见性只由 received_at（实际收到时间）决定，封存时点只作为 as-of。"
+  },
+  "timezones": {
+    "TZ/East": {
+      "overlap_policy": "early",
+      "rules": [
+        {"at_utc": "2020-01-01T00:00:00Z", "offset_minutes": -300, "abbr": "EST"},
+        {"at_utc": "2026-03-08T07:00:00Z", "offset_minutes": -240, "abbr": "EDT"},
+        {"at_utc": "2026-11-01T06:00:00Z", "offset_minutes": -300, "abbr": "EST"}
+      ]
+    },
+    "TZ/EastLate": {
+      "overlap_policy": "late",
+      "rules": [
+        {"at_utc": "2020-01-01T00:00:00Z", "offset_minutes": -300, "abbr": "EST"},
+        {"at_utc": "2026-03-08T07:00:00Z", "offset_minutes": -240, "abbr": "EDT"},
+        {"at_utc": "2026-11-01T06:00:00Z", "offset_minutes": -300, "abbr": "EST"}
+      ]
+    },
+    "TZ/Shanghai": {
+      "overlap_policy": "early",
+      "rules": [
+        {"at_utc": "2020-01-01T00:00:00Z", "offset_minutes": 480, "abbr": "CST"}
+      ]
+    }
+  },
+  "seals": [
+    {"seal_id": "SEAL-1", "sealed_at": "2026-10-09T12:00:00Z", "note": "第一次封存：主邀请、A2 取消、A3 改期已到；旧撤回尚未收到"},
+    {"seal_id": "SEAL-2", "sealed_at": "2026-10-16T00:00:00Z", "note": "第二次封存：晚到的旧撤回 MAIL-1004 已在邮箱，但序号较旧被压制；SER-B 主邀请已到"},
+    {"seal_id": "SEAL-3", "sealed_at": "2026-10-23T00:00:00Z", "note": "第三次封存：A4 同序号异文两封均已到，歧义形成；重叠时段系列已到"}
+  ],
+  "series": [
+    {
+      "series_id": "SER-A",
+      "title": "周度规划会",
+      "mail_id": "MAIL-1001",
+      "seq": 0,
+      "received_at": "2026-09-28T08:00:00Z",
+      "start_local": "2026-10-05T10:00:00",
+      "tz": "TZ/East",
+      "interval_days": 7,
+      "count": 4,
+      "duration_minutes": 60
+    },
+    {
+      "series_id": "SER-B",
+      "title": "全球站会",
+      "mail_id": "MAIL-2001",
+      "seq": 0,
+      "received_at": {"local": "2026-10-15T08:00:00", "tz": "TZ/Shanghai"},
+      "start_local": "2026-10-19T23:30:00",
+      "tz": "TZ/East",
+      "interval_days": 1,
+      "count": 3,
+      "duration_minutes": 30,
+      "note": "主邀请接收时间以上海本地墙钟给出，经偏移表换算为 2026-10-15T00:00Z"
+    },
+    {
+      "series_id": "SER-C",
+      "title": "重叠时段复盘·早段",
+      "mail_id": "MAIL-3001",
+      "seq": 0,
+      "received_at": "2026-10-20T00:00:00Z",
+      "start_local": "2026-11-01T01:30:00",
+      "tz": "TZ/East",
+      "interval_days": 1,
+      "count": 2,
+      "duration_minutes": 60
+    },
+    {
+      "series_id": "SER-D",
+      "title": "重叠时段复盘·晚段",
+      "mail_id": "MAIL-4001",
+      "seq": 0,
+      "received_at": "2026-10-20T00:00:00Z",
+      "start_local": "2026-11-01T01:30:00",
+      "tz": "TZ/EastLate",
+      "interval_days": 1,
+      "count": 1,
+      "duration_minutes": 60
+    }
+  ],
+  "messages": [
+    {
+      "mail_id": "MAIL-1002",
+      "kind": "cancel",
+      "seq": 1,
+      "received_at": "2026-10-09T08:00:00Z",
+      "series_id": "SER-A",
+      "target_original_local": "2026-10-12T10:00:00",
+      "tz": "TZ/East",
+      "body_text": "Canceled: the Monday 2026-10-12 weekly planning session is canceled by the organizer.",
+      "note": "正常的高序号取消：A2 当日显示取消状态"
+    },
+    {
+      "mail_id": "MAIL-1003",
+      "kind": "reschedule",
+      "seq": 2,
+      "received_at": "2026-10-08T10:00:00Z",
+      "series_id": "SER-A",
+      "target_original_local": "2026-10-19T10:00:00",
+      "tz": "TZ/East",
+      "new_local": "2026-10-20T14:00:00",
+      "new_tz": "TZ/East",
+      "duration_minutes": 60,
+      "body_text": "Reschedule: the 2026-10-19 10:00 planning session moves to Tuesday 2026-10-20 14:00 local time; RECURRENCE-ID stays the original 2026-10-19T10:00.",
+      "note": "跨日期改期：身份仍是原定 2026-10-19T10:00，显示槽位挪到 10-20 14:00"
+    },
+    {
+      "mail_id": "MAIL-1004",
+      "kind": "cancel",
+      "seq": 1,
+      "received_at": "2026-10-15T09:30:00Z",
+      "series_id": "SER-A",
+      "target_original_local": "2026-10-19T10:00:00",
+      "tz": "TZ/East",
+      "body_text": "CANCEL (stale re-send from an old client/archive export, SEQUENCE:1): cancel the 2026-10-19 10:00 planning session.",
+      "note": "关键交错：序号 1 的旧撤回比序号 2 的改期晚 7 天收到；回放时被序号规则压制"
+    },
+    {
+      "mail_id": "MAIL-1005",
+      "kind": "reschedule",
+      "seq": 3,
+      "received_at": "2026-10-22T11:00:00Z",
+      "series_id": "SER-A",
+      "target_original_local": "2026-10-26T10:00:00",
+      "tz": "TZ/East",
+      "new_local": "2026-10-26T15:00:00",
+      "new_tz": "TZ/East",
+      "duration_minutes": 60,
+      "body_text": "SEQUENCE:3 update A: move the 2026-10-26 planning session from 10:00 to 15:00.",
+      "note": "同序号冲突正文 A"
+    },
+    {
+      "mail_id": "MAIL-1006",
+      "kind": "cancel",
+      "seq": 3,
+      "received_at": "2026-10-22T12:00:00Z",
+      "series_id": "SER-A",
+      "target_original_local": "2026-10-26T10:00:00",
+      "tz": "TZ/East",
+      "body_text": "SEQUENCE:3 update B: the 2026-10-26 planning session is canceled outright.",
+      "note": "同序号冲突正文 B：与 MAIL-1005 同序号不同正文，保留歧义"
+    }
+  ]
+}
