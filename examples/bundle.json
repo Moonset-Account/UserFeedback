@@ -1,0 +1,71 @@
+{
+  "format": "shared-adapter-bundle/1",
+  "groups": [
+    {
+      "base_columns": [
+        [
+          "1/4",
+          "1/2"
+        ],
+        [
+          "3",
+          "1/2"
+        ]
+      ],
+      "dimension": 2,
+      "layers": [
+        {
+          "adapter_ranks": [
+            2,
+            1,
+            2
+          ],
+          "coefficient_layout": "slot-major",
+          "coefficients": [
+            [
+              "1",
+              "0",
+              "-9/11"
+            ],
+            [
+              "0",
+              "1",
+              "65/11"
+            ]
+          ],
+          "group": "mid-stack-base",
+          "input_dim": 3,
+          "name": "layer3",
+          "rank": 2,
+          "width": 2
+        },
+        {
+          "adapter_ranks": [
+            2
+          ],
+          "coefficient_layout": "slot-major",
+          "coefficients": [
+            [
+              "-8/33",
+              "0",
+              "8/33"
+            ],
+            [
+              "4/33",
+              "0",
+              "-16/11"
+            ]
+          ],
+          "group": "mid-stack-base",
+          "input_dim": 3,
+          "name": "layer7",
+          "rank": 2,
+          "width": 2
+        }
+      ],
+      "name": "mid-stack-base",
+      "slots": 2,
+      "width": 2
+    }
+  ]
+}
