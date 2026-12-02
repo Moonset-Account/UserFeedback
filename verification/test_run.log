@@ -1,0 +1,54 @@
+test_json_result_is_serializable (test_01_model_validation.TestDictRoundTrip.test_json_result_is_serializable) ... ok
+test_request_dict_roundtrip_matches_object_api (test_01_model_validation.TestDictRoundTrip.test_request_dict_roundtrip_matches_object_api) ... ok
+test_join_spec_null_equal_normalization (test_01_model_validation.TestModelCoercion.test_join_spec_null_equal_normalization) ... ok
+test_marginal_arity_rules (test_01_model_validation.TestModelCoercion.test_marginal_arity_rules) ... ok
+test_marginal_count_must_be_non_negative_int (test_01_model_validation.TestModelCoercion.test_marginal_count_must_be_non_negative_int) ... ok
+test_sequences_are_coerced_to_tuples (test_01_model_validation.TestModelCoercion.test_sequences_are_coerced_to_tuples) ... ok
+test_null_and_ordering_safety (test_01_model_validation.TestPredicateSemantics.test_null_and_ordering_safety) ... ok
+test_allowed_row_wrong_arity_and_duplicate_and_bad_value (test_01_model_validation.TestSpecValidation.test_allowed_row_wrong_arity_and_duplicate_and_bad_value) ... ok
+test_bad_filter_column_and_member_value (test_01_model_validation.TestSpecValidation.test_bad_filter_column_and_member_value) ... ok
+test_join_column_unknown_on_either_side (test_01_model_validation.TestSpecValidation.test_join_column_unknown_on_either_side) ... ok
+test_marginal_key_outside_domain_rejected (test_01_model_validation.TestSpecValidation.test_marginal_key_outside_domain_rejected) ... ok
+test_marginal_unknown_column_rejected (test_01_model_validation.TestSpecValidation.test_marginal_unknown_column_rejected) ... ok
+test_predicate_unknown_op_rejected_at_construction (test_01_model_validation.TestSpecValidation.test_predicate_unknown_op_rejected_at_construction) ... ok
+test_explicit_zero_forces_pattern_multiplicity_zero (test_02_feasibility.TestFeasibleEnumeration.test_explicit_zero_forces_pattern_multiplicity_zero) ... ok
+test_unconstrained_composition_count (test_02_feasibility.TestFeasibleEnumeration.test_unconstrained_composition_count) ... ok
+test_unique_forced_instance (test_02_feasibility.TestFeasibleEnumeration.test_unique_forced_instance) ... ok
+test_zero_count_on_absent_key_is_trivially_satisfiable (test_02_feasibility.TestFeasibleEnumeration.test_zero_count_on_absent_key_is_trivially_satisfiable) ... ok
+test_analyze_names_left_side (test_02_feasibility.TestInfeasibleDiagnosis.test_analyze_names_left_side) ... ok
+test_analyze_names_right_side (test_02_feasibility.TestInfeasibleDiagnosis.test_analyze_names_right_side) ... ok
+test_count_exceeding_total_is_infeasible (test_02_feasibility.TestInfeasibleDiagnosis.test_count_exceeding_total_is_infeasible) ... ok
+test_each_marginal_reasonable_but_no_shared_instance (test_02_feasibility.TestInfeasibleDiagnosis.test_each_marginal_reasonable_but_no_shared_instance) ... ok
+test_triangular_contradiction_is_infeasible_and_core_found (test_02_feasibility.TestInfeasibleDiagnosis.test_triangular_contradiction_is_infeasible_and_core_found) ... ok
+test_mirror_ambiguity_min_zero_max_square (test_03_join_bounds.TestAmbiguousBounds.test_mirror_ambiguity_min_zero_max_square) ... ok
+test_oracle_agrees_on_ambiguous_scenario (test_03_join_bounds.TestAmbiguousBounds.test_oracle_agrees_on_ambiguous_scenario) ... ok
+test_forced_unique_tables_give_single_answer_and_samples (test_03_join_bounds.TestExactJoin.test_forced_unique_tables_give_single_answer_and_samples) ... ok
+test_demo_bounds_match_hand_calculation (test_03_join_bounds.TestHandDerivedDemo.test_demo_bounds_match_hand_calculation) ... ok
+test_endpoint_samples_are_distinct_concrete_tables (test_03_join_bounds.TestHandDerivedDemo.test_endpoint_samples_are_distinct_concrete_tables) ... ok
+test_both_side_filters_keep_only_w_rows (test_04_null_and_filters.TestBilateralFilters.test_both_side_filters_keep_only_w_rows) ... ok
+test_no_filters_full_join_is_six (test_04_null_and_filters.TestBilateralFilters.test_no_filters_full_join_is_six) ... ok
+test_one_side_filter_changes_cardinality (test_04_null_and_filters.TestBilateralFilters.test_one_side_filter_changes_cardinality) ... ok
+test_interleaved_filters_zero_null_flag_matches_oracle (test_04_null_and_filters.TestInterleavingScenario.test_interleaved_filters_zero_null_flag_matches_oracle) ... ok
+test_same_scenario_without_null_equality_drops_null_groups (test_04_null_and_filters.TestInterleavingScenario.test_same_scenario_without_null_equality_drops_null_groups) ... ok
+test_declared_null_equal_matches_null_bucket (test_04_null_and_filters.TestNullJoinSemantics.test_declared_null_equal_matches_null_bucket) ... ok
+test_null_vs_non_null_never_matches_even_when_null_equal (test_04_null_and_filters.TestNullJoinSemantics.test_null_vs_non_null_never_matches_even_when_null_equal) ... ok
+test_ordinary_equijoin_skips_null_keys (test_04_null_and_filters.TestNullJoinSemantics.test_ordinary_equijoin_skips_null_keys) ... ok
+test_per_column_declaration_is_coordinate_wise (test_04_null_and_filters.TestNullJoinSemantics.test_per_column_declaration_is_coordinate_wise) ... ok
+test_consistent_stats_always_feasible_and_match_oracle (test_05_property_crosscheck.TestConsistentRandomCrossCheck.test_consistent_stats_always_feasible_and_match_oracle) ... ok
+test_nine_rows_three_values_six_combos_matches_oracle (test_05_property_crosscheck.TestMaxProfileBoundary.test_nine_rows_three_values_six_combos_matches_oracle) ... ok
+test_profile_composition_upper_bound (test_05_property_crosscheck.TestMaxProfileBoundary.test_profile_composition_upper_bound) ... ok
+test_all_random_seeds_match_independent_oracle (test_05_property_crosscheck.TestRandomCrossCheck.test_all_random_seeds_match_independent_oracle) ... ok
+test_default_demo_report (test_06_cli.TestCliDemo.test_default_demo_report) ... ok
+test_json_output (test_06_cli.TestCliDemo.test_json_output) ... ok
+test_null_demo_shows_both_rules (test_06_cli.TestCliDemo.test_null_demo_shows_both_rules) ... ok
+
+----------------------------------------------------------------------
+Ran 43 tests in 5.681s
+
+OK
+
+[random-consistent] 30 seeds, with-filters=26, with-null-equal-flags=22, with-explicit-zero-marginals=28
+
+[max-profile] library=2.13s oracle=3.16s pairs=4008004
+
+[random-arbitrary] 40 seeds, both-feasible=1, feasible-with-filters=0
