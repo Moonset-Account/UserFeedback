@@ -1,0 +1,202 @@
+{
+  "A": [
+    {
+      "seq": 0,
+      "envelope_id": 1,
+      "sender": "A",
+      "recipient": "B",
+      "kind": "first_batch",
+      "attempt": 0,
+      "payload": {
+        "kind": "first_batch",
+        "batch_id": "A-batch-0001-2cc39122e545e4ef",
+        "sender": "A",
+        "prime": 101,
+        "items": [
+          24,
+          18,
+          8
+        ]
+      }
+    },
+    {
+      "seq": 0,
+      "envelope_id": 3,
+      "sender": "A",
+      "recipient": "B",
+      "kind": "reply_batch",
+      "attempt": 0,
+      "payload": {
+        "kind": "reply_batch",
+        "receipt_id": "A-receipt-0002-456257924f6f0184",
+        "sender": "A",
+        "ref_batch_id": "B-batch-0001-5a486531020173e0",
+        "prime": 101,
+        "items": [
+          16,
+          48,
+          23
+        ]
+      }
+    },
+    {
+      "seq": 1,
+      "envelope_id": 2,
+      "sender": "B",
+      "recipient": "A",
+      "kind": "first_batch",
+      "attempt": 1,
+      "payload": {
+        "kind": "first_batch",
+        "batch_id": "B-batch-0001-5a486531020173e0",
+        "sender": "B",
+        "prime": 101,
+        "items": [
+          52,
+          29,
+          45
+        ]
+      }
+    },
+    {
+      "seq": 3,
+      "envelope_id": 4,
+      "sender": "B",
+      "recipient": "A",
+      "kind": "reply_batch",
+      "attempt": 1,
+      "payload": {
+        "kind": "reply_batch",
+        "receipt_id": "B-receipt-0002-3440b0841534f73a",
+        "sender": "B",
+        "ref_batch_id": "A-batch-0001-2cc39122e545e4ef",
+        "prime": 101,
+        "items": [
+          16,
+          48,
+          89
+        ]
+      }
+    },
+    {
+      "seq": 4,
+      "envelope_id": 4,
+      "sender": "B",
+      "recipient": "A",
+      "kind": "reply_batch",
+      "attempt": 2,
+      "payload": {
+        "kind": "reply_batch",
+        "receipt_id": "B-receipt-0002-3440b0841534f73a",
+        "sender": "B",
+        "ref_batch_id": "A-batch-0001-2cc39122e545e4ef",
+        "prime": 101,
+        "items": [
+          16,
+          48,
+          89
+        ]
+      }
+    }
+  ],
+  "B": [
+    {
+      "seq": 0,
+      "envelope_id": 2,
+      "sender": "B",
+      "recipient": "A",
+      "kind": "first_batch",
+      "attempt": 0,
+      "payload": {
+        "kind": "first_batch",
+        "batch_id": "B-batch-0001-5a486531020173e0",
+        "sender": "B",
+        "prime": 101,
+        "items": [
+          52,
+          29,
+          45
+        ]
+      }
+    },
+    {
+      "seq": 0,
+      "envelope_id": 4,
+      "sender": "B",
+      "recipient": "A",
+      "kind": "reply_batch",
+      "attempt": 0,
+      "payload": {
+        "kind": "reply_batch",
+        "receipt_id": "B-receipt-0002-3440b0841534f73a",
+        "sender": "B",
+        "ref_batch_id": "A-batch-0001-2cc39122e545e4ef",
+        "prime": 101,
+        "items": [
+          16,
+          48,
+          89
+        ]
+      }
+    },
+    {
+      "seq": 2,
+      "envelope_id": 1,
+      "sender": "A",
+      "recipient": "B",
+      "kind": "first_batch",
+      "attempt": 1,
+      "payload": {
+        "kind": "first_batch",
+        "batch_id": "A-batch-0001-2cc39122e545e4ef",
+        "sender": "A",
+        "prime": 101,
+        "items": [
+          24,
+          18,
+          8
+        ]
+      }
+    },
+    {
+      "seq": 5,
+      "envelope_id": 3,
+      "sender": "A",
+      "recipient": "B",
+      "kind": "reply_batch",
+      "attempt": 1,
+      "payload": {
+        "kind": "reply_batch",
+        "receipt_id": "A-receipt-0002-456257924f6f0184",
+        "sender": "A",
+        "ref_batch_id": "B-batch-0001-5a486531020173e0",
+        "prime": 101,
+        "items": [
+          16,
+          48,
+          23
+        ]
+      }
+    },
+    {
+      "seq": 6,
+      "envelope_id": 3,
+      "sender": "A",
+      "recipient": "B",
+      "kind": "reply_batch",
+      "attempt": 2,
+      "payload": {
+        "kind": "reply_batch",
+        "receipt_id": "A-receipt-0002-456257924f6f0184",
+        "sender": "A",
+        "ref_batch_id": "B-batch-0001-5a486531020173e0",
+        "prime": 101,
+        "items": [
+          16,
+          48,
+          23
+        ]
+      }
+    }
+  ]
+}
