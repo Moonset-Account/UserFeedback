@@ -1,0 +1,459 @@
+{
+  "speaker_count": 2,
+  "sample_indices": [],
+  "segment_ids": [
+    "device"
+  ],
+  "cross_boundary_policy": "dual_side",
+  "compliant": true,
+  "published_request_ids": [
+    "permitted_a_minus_b"
+  ],
+  "recoverable_request_ids": [
+    "mic_one_alone",
+    "mic_two_alone",
+    "permitted_a_minus_b"
+  ],
+  "authorized_request_ids": [
+    "permitted_a_minus_b"
+  ],
+  "blocked_request_ids": [
+    "mic_one_alone",
+    "mic_two_alone"
+  ],
+  "requests": [
+    {
+      "id": "mic_one_alone",
+      "description": "",
+      "combination": [
+        "1",
+        "0"
+      ],
+      "exact_recoverable": true,
+      "authorized": false,
+      "publishable": false,
+      "mix_coefficients": [
+        "1",
+        "0"
+      ],
+      "coefficients_by_segment": [
+        {
+          "segment_id": "device",
+          "mix_coefficients": [
+            "1",
+            "0"
+          ]
+        }
+      ],
+      "segment_verdicts": [
+        {
+          "request_id": "mic_one_alone",
+          "segment_id": "device",
+          "matrix_shape": [
+            2,
+            2
+          ],
+          "recoverable": true,
+          "mix_coefficients": [
+            "1",
+            "0"
+          ],
+          "recovery_obstruction": null,
+          "permitted": false,
+          "permission_coefficients": null,
+          "permission_obstruction": {
+            "space_id": "allowed-combinations:global",
+            "basis": [
+              [
+                "1",
+                "1"
+              ]
+            ],
+            "witness": [
+              "1",
+              "1"
+            ],
+            "pairing": "1",
+            "meaning": "requested coefficient vector is outside the licensed speaker-combination span"
+          },
+          "publishable_here": false
+        }
+      ],
+      "boundary_gates": [],
+      "recovery_evidence": [],
+      "permission_evidence": [
+        {
+          "space_id": "allowed-combinations:global",
+          "basis": [
+            [
+              "1",
+              "1"
+            ]
+          ],
+          "witness": [
+            "1",
+            "1"
+          ],
+          "pairing": "1",
+          "meaning": "requested coefficient vector is outside the licensed speaker-combination span"
+        }
+      ],
+      "reasons": [
+        "request 'mic_one_alone' is outside the permitted speaker-combination span in segment 'device'"
+      ]
+    },
+    {
+      "id": "mic_two_alone",
+      "description": "",
+      "combination": [
+        "0",
+        "1"
+      ],
+      "exact_recoverable": true,
+      "authorized": false,
+      "publishable": false,
+      "mix_coefficients": [
+        "0",
+        "1"
+      ],
+      "coefficients_by_segment": [
+        {
+          "segment_id": "device",
+          "mix_coefficients": [
+            "0",
+            "1"
+          ]
+        }
+      ],
+      "segment_verdicts": [
+        {
+          "request_id": "mic_two_alone",
+          "segment_id": "device",
+          "matrix_shape": [
+            2,
+            2
+          ],
+          "recoverable": true,
+          "mix_coefficients": [
+            "0",
+            "1"
+          ],
+          "recovery_obstruction": null,
+          "permitted": false,
+          "permission_coefficients": null,
+          "permission_obstruction": {
+            "space_id": "allowed-combinations:global",
+            "basis": [
+              [
+                "1",
+                "1"
+              ]
+            ],
+            "witness": [
+              "1",
+              "1"
+            ],
+            "pairing": "1",
+            "meaning": "requested coefficient vector is outside the licensed speaker-combination span"
+          },
+          "publishable_here": false
+        }
+      ],
+      "boundary_gates": [],
+      "recovery_evidence": [],
+      "permission_evidence": [
+        {
+          "space_id": "allowed-combinations:global",
+          "basis": [
+            [
+              "1",
+              "1"
+            ]
+          ],
+          "witness": [
+            "1",
+            "1"
+          ],
+          "pairing": "1",
+          "meaning": "requested coefficient vector is outside the licensed speaker-combination span"
+        }
+      ],
+      "reasons": [
+        "request 'mic_two_alone' is outside the permitted speaker-combination span in segment 'device'"
+      ]
+    },
+    {
+      "id": "permitted_a_minus_b",
+      "description": "",
+      "combination": [
+        "1",
+        "-1"
+      ],
+      "exact_recoverable": true,
+      "authorized": true,
+      "publishable": true,
+      "mix_coefficients": [
+        "1",
+        "-1"
+      ],
+      "coefficients_by_segment": [
+        {
+          "segment_id": "device",
+          "mix_coefficients": [
+            "1",
+            "-1"
+          ]
+        }
+      ],
+      "segment_verdicts": [
+        {
+          "request_id": "permitted_a_minus_b",
+          "segment_id": "device",
+          "matrix_shape": [
+            2,
+            2
+          ],
+          "recoverable": true,
+          "mix_coefficients": [
+            "1",
+            "-1"
+          ],
+          "recovery_obstruction": null,
+          "permitted": true,
+          "permission_coefficients": [
+            "1"
+          ],
+          "permission_obstruction": null,
+          "publishable_here": true
+        }
+      ],
+      "boundary_gates": [],
+      "recovery_evidence": [],
+      "permission_evidence": [],
+      "reasons": []
+    }
+  ],
+  "remix_safety": {
+    "safe": true,
+    "channel_ids": [
+      "permitted_a_minus_b"
+    ],
+    "published_span_basis": [
+      [
+        "1",
+        "-1"
+      ]
+    ],
+    "permission_span_basis": [
+      [
+        "1",
+        "-1"
+      ]
+    ],
+    "violations": []
+  },
+  "segment_remix_safety": [
+    {
+      "safe": true,
+      "channel_ids": [
+        "permitted_a_minus_b"
+      ],
+      "published_span_basis": [
+        [
+          "1",
+          "-1"
+        ]
+      ],
+      "permission_span_basis": [
+        [
+          "1",
+          "-1"
+        ]
+      ],
+      "violations": [],
+      "segment_id": "device"
+    }
+  ],
+  "structural_issues": [],
+  "publication_plan": {
+    "exact_recoverable": [
+      {
+        "request_id": "mic_one_alone",
+        "requested_combination": [
+          "1",
+          "0"
+        ],
+        "authorized": false,
+        "publishable": false,
+        "mix_coefficients": [
+          "1",
+          "0"
+        ],
+        "coefficients_by_segment": [
+          {
+            "segment_id": "device",
+            "mix_coefficients": [
+              "1",
+              "0"
+            ]
+          }
+        ]
+      },
+      {
+        "request_id": "mic_two_alone",
+        "requested_combination": [
+          "0",
+          "1"
+        ],
+        "authorized": false,
+        "publishable": false,
+        "mix_coefficients": [
+          "0",
+          "1"
+        ],
+        "coefficients_by_segment": [
+          {
+            "segment_id": "device",
+            "mix_coefficients": [
+              "0",
+              "1"
+            ]
+          }
+        ]
+      },
+      {
+        "request_id": "permitted_a_minus_b",
+        "requested_combination": [
+          "1",
+          "-1"
+        ],
+        "authorized": true,
+        "publishable": true,
+        "mix_coefficients": [
+          "1",
+          "-1"
+        ],
+        "coefficients_by_segment": [
+          {
+            "segment_id": "device",
+            "mix_coefficients": [
+              "1",
+              "-1"
+            ]
+          }
+        ]
+      }
+    ],
+    "published_channels": [
+      {
+        "request_id": "permitted_a_minus_b",
+        "requested_combination": [
+          "1",
+          "-1"
+        ],
+        "mix_coefficients": [
+          "1",
+          "-1"
+        ],
+        "coefficients_by_segment": [
+          {
+            "segment_id": "device",
+            "mix_coefficients": [
+              "1",
+              "-1"
+            ]
+          }
+        ]
+      }
+    ],
+    "unrecoverable_requests": [],
+    "permission_denied_requests": [
+      {
+        "request_id": "mic_one_alone",
+        "requested_combination": [
+          "1",
+          "0"
+        ],
+        "mix_coefficients": [
+          "1",
+          "0"
+        ],
+        "linear_basis": [
+          {
+            "space_id": "allowed-combinations:global",
+            "basis": [
+              [
+                "1",
+                "1"
+              ]
+            ],
+            "witness": [
+              "1",
+              "1"
+            ],
+            "pairing": "1",
+            "meaning": "requested coefficient vector is outside the licensed speaker-combination span"
+          }
+        ]
+      },
+      {
+        "request_id": "mic_two_alone",
+        "requested_combination": [
+          "0",
+          "1"
+        ],
+        "mix_coefficients": [
+          "0",
+          "1"
+        ],
+        "linear_basis": [
+          {
+            "space_id": "allowed-combinations:global",
+            "basis": [
+              [
+                "1",
+                "1"
+              ]
+            ],
+            "witness": [
+              "1",
+              "1"
+            ],
+            "pairing": "1",
+            "meaning": "requested coefficient vector is outside the licensed speaker-combination span"
+          }
+        ]
+      }
+    ],
+    "remix_safety": {
+      "safe": true,
+      "channel_ids": [
+        "permitted_a_minus_b"
+      ],
+      "published_span_basis": [
+        [
+          "1",
+          "-1"
+        ]
+      ],
+      "permission_span_basis": [
+        [
+          "1",
+          "-1"
+        ]
+      ],
+      "violations": []
+    },
+    "segment_remix_safety": [
+      {
+        "segment_id": "device",
+        "safe": true,
+        "channel_ids": [
+          "permitted_a_minus_b"
+        ],
+        "violations": []
+      }
+    ],
+    "structural_issues": []
+  }
+}
