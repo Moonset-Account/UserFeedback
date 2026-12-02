@@ -1,0 +1,14 @@
+{
+  "name": "a11y-outbound-snapshot",
+  "version": "1.0.0",
+  "description": "计算供远程读屏器导航的外发控件树快照：按引用顺序取名，处理隐藏、保密标记与引用成环。",
+  "type": "module",
+  "main": "src/snapshot.mjs",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=24.15.0"
+  },
+  "license": "UNLICENSED"
+}
