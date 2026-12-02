@@ -1,0 +1,12 @@
+{
+  "description": "仅差一个键就能完全剥离的数据：一个 Pasch 构型（beta-00..03 构成环核）加两条各自带两个度一顶点的叶子边（beta-04、beta-05）。整体环核大小为 4；删除环上任意一个键后整张图可完全剥离（核大小 0）；只删叶子键则环核保留。",
+  "vertex_count": 18,
+  "entries": [
+    {"key": "beta-00", "offset": 100, "triple": [0, 1, 2]},
+    {"key": "beta-01", "offset": 200, "triple": [0, 3, 4]},
+    {"key": "beta-02", "offset": 300, "triple": [1, 3, 5]},
+    {"key": "beta-03", "offset": 400, "triple": [2, 4, 5]},
+    {"key": "beta-04", "offset": 500, "triple": [0, 12, 13]},
+    {"key": "beta-05", "offset": 600, "triple": [2, 14, 15]}
+  ]
+}

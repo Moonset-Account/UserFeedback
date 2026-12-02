@@ -1,0 +1,14 @@
+{
+  "description": "含环数据：两个互不相交的 Pasch 构型（4 条边、6 个顶点、每顶点恰为度 2 的 3-均匀 2-核），8 个键全部属于环核，环核大小为 8；删除任意一个键后仍保留另一个完整的 Pasch（核大小 4），至少需要删除两个键才能完全剥离。",
+  "vertex_count": 18,
+  "entries": [
+    {"key": "alpha-00", "offset": 1000, "triple": [0, 1, 2]},
+    {"key": "alpha-01", "offset": 2000, "triple": [0, 3, 4]},
+    {"key": "alpha-02", "offset": 3000, "triple": [1, 3, 5]},
+    {"key": "alpha-03", "offset": 4000, "triple": [2, 4, 5]},
+    {"key": "alpha-04", "offset": 5000, "triple": [6, 7, 8]},
+    {"key": "alpha-05", "offset": 6000, "triple": [6, 9, 10]},
+    {"key": "alpha-06", "offset": 7000, "triple": [7, 9, 11]},
+    {"key": "alpha-07", "offset": 8000, "triple": [8, 10, 11]}
+  ]
+}
