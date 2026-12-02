@@ -1,0 +1,81 @@
+{
+  "metadata": {
+    "name": "fast-setup-choice"
+  },
+  "policy_versions": [
+    {
+      "id": "p0",
+      "stage": "baseline",
+      "default_verdict": "allow",
+      "rules": {}
+    },
+    {
+      "id": "p1",
+      "stage": "ready",
+      "default_verdict": "deny",
+      "audit_all": false,
+      "audit_denials": false,
+      "rules": {
+        "file_access": {
+          "read": "deny"
+        }
+      }
+    }
+  ],
+  "initial_state": {
+    "policy_id": "p0",
+    "stage": "baseline",
+    "active_session_id": null,
+    "sessions": {},
+    "flags": []
+  },
+  "preparation_actions": [
+    {
+      "id": "slow_setup",
+      "duration": 5,
+      "requires": {
+        "stage": "baseline"
+      },
+      "effects": {
+        "set": {
+          "policy_id": "p1",
+          "stage": "ready"
+        }
+      }
+    },
+    {
+      "id": "fast_setup",
+      "duration": 2,
+      "requires": {
+        "stage": "baseline"
+      },
+      "effects": {
+        "set": {
+          "policy_id": "p1",
+          "stage": "ready"
+        }
+      }
+    }
+  ],
+  "cases": [
+    {
+      "id": "file-check",
+      "control_point": "file_access",
+      "stage": "ready",
+      "requires": {
+        "stage": "ready",
+        "policy_id": "p1"
+      },
+      "trajectory": [
+        {
+          "operation": "read",
+          "control_point": "file_access",
+          "target": "x",
+          "duration": 1,
+          "expected_verdict": "deny",
+          "expected_audit": false
+        }
+      ]
+    }
+  ]
+}

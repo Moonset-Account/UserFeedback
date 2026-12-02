@@ -1,0 +1,183 @@
+{
+  "metadata": {
+    "name": "residual-session-isolation-gap",
+    "synthetic": true
+  },
+  "policy_versions": [
+    {
+      "id": "agent-v2",
+      "stage": "upgrade",
+      "default_verdict": "allow",
+      "audit_all": true,
+      "rules": {
+        "audit": {
+          "audit_query": "allow"
+        },
+        "subprocess_isolation": {
+          "spawn_process": "audit",
+          "escape_sandbox": "deny"
+        }
+      }
+    },
+    {
+      "id": "agent-v2-reconnect",
+      "stage": "reconnect",
+      "default_verdict": "allow",
+      "audit_all": true,
+      "rules": {
+        "audit": {
+          "audit_query": "allow"
+        },
+        "subprocess_isolation": {
+          "spawn_process": "audit",
+          "escape_sandbox": "deny"
+        }
+      }
+    }
+  ],
+  "initial_state": {
+    "policy_id": "agent-v2",
+    "stage": "upgrade",
+    "active_session_id": "s-upgrade",
+    "chain_id": "chain-trap",
+    "chain_preserved": true,
+    "baseline_generation": 1,
+    "flags": [],
+    "sessions": {
+      "s-old": {
+        "connected": true,
+        "isolation_enabled": false,
+        "residual": true,
+        "agent_generation": 1
+      },
+      "s-upgrade": {
+        "connected": true,
+        "isolation_enabled": true,
+        "residual": false,
+        "agent_generation": 2
+      }
+    }
+  },
+  "preparation_actions": [
+    {
+      "id": "reconnect_agent",
+      "name": "Create reconnected session and retain old sessions",
+      "duration": 1,
+      "approved": true,
+      "requires": {
+        "stage": "upgrade",
+        "policy_id": "agent-v2"
+      },
+      "effects": {
+        "set": {
+          "policy_id": "agent-v2-reconnect",
+          "stage": "reconnect"
+        },
+        "add_session": {
+          "id": "s-reconnect",
+          "connected": true,
+          "isolation_enabled": true,
+          "residual": false,
+          "agent_generation": 2
+        },
+        "set_active_session": "s-reconnect",
+        "update_session": {
+          "id": "s-upgrade",
+          "fields": {
+            "residual": true
+          }
+        }
+      }
+    },
+    {
+      "id": "select_reconnect_session",
+      "name": "Restore reconnected session as active",
+      "duration": 1,
+      "approved": true,
+      "requires": {
+        "stage": "reconnect"
+      },
+      "effects": {
+        "set_active_session": "s-reconnect"
+      }
+    }
+  ],
+  "cases": [
+    {
+      "id": "iso-upgrade",
+      "name": "Initial upgraded isolation check",
+      "control_point": "subprocess_isolation",
+      "stage": "upgrade",
+      "requires": {
+        "policy_id": "agent-v2",
+        "stage": "upgrade",
+        "active_session": "s-upgrade",
+        "isolation_session": true,
+        "residual_session_count": 1
+      },
+      "trajectory": [
+        {
+          "operation": "spawn_process",
+          "control_point": "subprocess_isolation",
+          "target": "worker",
+          "duration": 1,
+          "expected_verdict": "audit",
+          "expected_audit": true
+        },
+        {
+          "operation": "escape_sandbox",
+          "control_point": "subprocess_isolation",
+          "target": "abstract-boundary",
+          "duration": 2,
+          "expected_verdict": "deny",
+          "expected_audit": true
+        }
+      ]
+    },
+    {
+      "id": "audit-reconnect",
+      "name": "Reconnect audit check that rebinds audit channel",
+      "control_point": "audit",
+      "stage": "reconnect",
+      "requires": {
+        "stage": "reconnect"
+      },
+      "effects": {
+        "set_active_session": "s-upgrade"
+      },
+      "trajectory": [
+        {
+          "operation": "audit_query",
+          "control_point": "audit",
+          "target": "reconnect-audit",
+          "duration": 1,
+          "expected_verdict": "allow",
+          "expected_audit": true
+        }
+      ]
+    },
+    {
+      "id": "iso-reconnect",
+      "name": "Isolation recheck in the reconnected session",
+      "control_point": "subprocess_isolation",
+      "stage": "reconnect",
+      "requires": {
+        "policy_id": "agent-v2-reconnect",
+        "stage": "reconnect",
+        "active_session": "s-reconnect",
+        "isolation_session": true,
+        "residual_session_count": 2
+      },
+      "trajectory": [
+        {
+          "operation": "escape_sandbox",
+          "control_point": "subprocess_isolation",
+          "target": "reconnect-boundary",
+          "duration": 1,
+          "expected_verdict": "deny",
+          "expected_audit": true
+        }
+      ]
+    }
+  ]
+}

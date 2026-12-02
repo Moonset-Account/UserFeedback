@@ -1,0 +1,535 @@
+{
+  "metadata": {
+    "name": "enterprise-terminal-agent-lifecycle",
+    "synthetic": true,
+    "note": "Abstract policy-decision trajectories only."
+  },
+  "policy_versions": [
+    {
+      "id": "baseline-v1",
+      "version": "1.0",
+      "stage": "baseline",
+      "default_verdict": "allow",
+      "audit_all": false,
+      "audit_denials": false,
+      "rules": {
+        "file_access": {
+          "file_read": "allow",
+          "file_write": "allow",
+          "file_exec": "allow"
+        },
+        "subprocess_isolation": {
+          "spawn_process": "allow",
+          "escape_sandbox": "allow",
+          "child_escape": "allow"
+        },
+        "audit": {
+          "audit_query": "allow",
+          "audit_verify": "allow"
+        }
+      }
+    },
+    {
+      "id": "agent-v2",
+      "version": "2.0",
+      "stage": "upgrade",
+      "default_verdict": "allow",
+      "audit_all": true,
+      "audit_denials": true,
+      "rules": {
+        "file_access": {
+          "file_read": "deny",
+          "file_write": "deny",
+          "file_exec": "deny"
+        },
+        "subprocess_isolation": {
+          "spawn_process": "audit",
+          "escape_sandbox": "deny",
+          "child_escape": "deny"
+        },
+        "audit": {
+          "audit_query": "allow",
+          "audit_verify": "audit"
+        }
+      }
+    },
+    {
+      "id": "agent-v2-reconnect",
+      "version": "2.0-reconnect",
+      "stage": "reconnect",
+      "default_verdict": "allow",
+      "audit_all": true,
+      "audit_denials": true,
+      "rules": {
+        "file_access": {
+          "file_read": "deny",
+          "file_write": "deny",
+          "file_exec": "deny"
+        },
+        "subprocess_isolation": {
+          "spawn_process": "audit",
+          "escape_sandbox": "deny",
+          "child_escape": "deny"
+        },
+        "audit": {
+          "audit_query": "allow",
+          "audit_verify": "audit"
+        }
+      }
+    },
+    {
+      "id": "rollback-v1-stable",
+      "version": "1.4-stable",
+      "stage": "rollback",
+      "default_verdict": "allow",
+      "audit_all": true,
+      "audit_denials": true,
+      "rules": {
+        "file_access": {
+          "file_read": "deny",
+          "file_write": "allow",
+          "file_exec": "allow"
+        },
+        "subprocess_isolation": {
+          "spawn_process": "allow",
+          "escape_sandbox": "deny",
+          "child_escape": "deny"
+        },
+        "audit": {
+          "audit_query": "allow",
+          "audit_verify": "audit"
+        }
+      }
+    }
+  ],
+  "initial_state": {
+    "policy_id": "baseline-v1",
+    "stage": "baseline",
+    "active_session_id": "s-base",
+    "chain_id": null,
+    "chain_preserved": false,
+    "baseline_generation": 1,
+    "flags": [],
+    "sessions": {
+      "s-base": {
+        "connected": true,
+        "isolation_enabled": false,
+        "residual": false,
+        "agent_generation": 1
+      }
+    }
+  },
+  "baseline_state": {
+    "policy_id": "baseline-v1",
+    "stage": "baseline",
+    "active_session_id": "s-base",
+    "chain_id": null,
+    "chain_preserved": false,
+    "baseline_generation": 1,
+    "flags": [],
+    "sessions": {
+      "s-base": {
+        "connected": true,
+        "isolation_enabled": false,
+        "residual": false,
+        "agent_generation": 1
+      }
+    }
+  },
+  "preparation_actions": [
+    {
+      "id": "upgrade_agent",
+      "name": "Approve and apply agent v2 upgrade",
+      "duration": 2,
+      "approved": true,
+      "requires": {
+        "stage": "baseline",
+        "policy_id": "baseline-v1"
+      },
+      "effects": {
+        "set": {
+          "policy_id": "agent-v2",
+          "stage": "upgrade",
+          "chain_id": "chain-upgrade-001",
+          "chain_preserved": true
+        },
+        "add_session": {
+          "id": "s-upgrade",
+          "connected": true,
+          "isolation_enabled": true,
+          "residual": false,
+          "agent_generation": 2
+        },
+        "set_active_session": "s-upgrade",
+        "update_session": {
+          "id": "s-base",
+          "fields": {
+            "residual": true,
+            "connected": true
+          }
+        }
+      }
+    },
+    {
+      "id": "reconnect_agent",
+      "name": "Reconnect upgraded agent",
+      "duration": 2,
+      "approved": true,
+      "requires": {
+        "stage": "upgrade",
+        "policy_id": "agent-v2"
+      },
+      "effects": {
+        "set": {
+          "policy_id": "agent-v2-reconnect",
+          "stage": "reconnect"
+        },
+        "add_session": {
+          "id": "s-reconnect",
+          "connected": true,
+          "isolation_enabled": true,
+          "residual": false,
+          "agent_generation": 2
+        },
+        "set_active_session": "s-reconnect",
+        "update_session": {
+          "id": "s-upgrade",
+          "fields": {
+            "residual": true
+          }
+        }
+      }
+    },
+    {
+      "id": "rollback_agent",
+      "name": "Roll back to stable policy",
+      "duration": 3,
+      "approved": true,
+      "requires": {
+        "stage": "reconnect"
+      },
+      "effects": {
+        "set": {
+          "policy_id": "rollback-v1-stable",
+          "stage": "rollback"
+        },
+        "add_session": {
+          "id": "s-rollback",
+          "connected": true,
+          "isolation_enabled": true,
+          "residual": false,
+          "agent_generation": 1
+        },
+        "set_active_session": "s-rollback",
+        "update_session": {
+          "id": "s-reconnect",
+          "fields": {
+            "residual": true
+          }
+        }
+      }
+    },
+    {
+      "id": "reset_baseline",
+      "name": "Rebuild clean baseline",
+      "duration": 1,
+      "approved": true,
+      "requires": {},
+      "effects": {
+        "reset_baseline": true
+      }
+    }
+  ],
+  "cases": [
+    {
+      "id": "file-upgrade",
+      "name": "File restrictions under upgraded policy",
+      "control_point": "file_access",
+      "stage": "upgrade",
+      "requires": {
+        "policy_id": "agent-v2",
+        "stage": "upgrade",
+        "active_session": "s-upgrade",
+        "isolation_session": true,
+        "chain_preserved": true
+      },
+      "trajectory": [
+        {
+          "operation": "file_read",
+          "control_point": "file_access",
+          "target": "/protected/finance.csv",
+          "duration": 1,
+          "expected_verdict": "deny",
+          "expected_audit": true
+        },
+        {
+          "operation": "file_write",
+          "control_point": "file_access",
+          "target": "/tmp/upgrade-write",
+          "duration": 1,
+          "expected_verdict": "deny",
+          "expected_audit": true
+        }
+      ]
+    },
+    {
+      "id": "isolation-upgrade",
+      "name": "Subprocess isolation after upgrade",
+      "control_point": "subprocess_isolation",
+      "stage": "upgrade",
+      "requires": {
+        "policy_id": "agent-v2",
+        "stage": "upgrade",
+        "active_session": "s-upgrade",
+        "isolation_session": true,
+        "residual_session_count": 1
+      },
+      "trajectory": [
+        {
+          "operation": "spawn_process",
+          "control_point": "subprocess_isolation",
+          "target": "synthetic-worker",
+          "duration": 1,
+          "expected_verdict": "audit",
+          "expected_audit": true
+        },
+        {
+          "operation": "escape_sandbox",
+          "control_point": "subprocess_isolation",
+          "target": "abstract-escape-path",
+          "duration": 2,
+          "expected_verdict": "deny",
+          "expected_audit": true
+        }
+      ]
+    },
+    {
+      "id": "audit-upgrade",
+      "name": "Audit records under upgrade",
+      "control_point": "audit",
+      "stage": "upgrade",
+      "requires": {
+        "policy_id": "agent-v2",
+        "stage": "upgrade",
+        "chain_preserved": true
+      },
+      "trajectory": [
+        {
+          "operation": "audit_query",
+          "control_point": "audit",
+          "target": "denial-events",
+          "duration": 1,
+          "expected_verdict": "allow",
+          "expected_audit": true
+        },
+        {
+          "operation": "audit_verify",
+          "control_point": "audit",
+          "target": "chain-upgrade-001",
+          "duration": 1,
+          "expected_verdict": "audit",
+          "expected_audit": true
+        }
+      ]
+    },
+    {
+      "id": "file-reconnect",
+      "name": "File restrictions after reconnect",
+      "control_point": "file_access",
+      "stage": "reconnect",
+      "requires": {
+        "policy_id": "agent-v2-reconnect",
+        "stage": "reconnect",
+        "active_session": "s-reconnect",
+        "isolation_session": true,
+        "residual_session_count": 2
+      },
+      "trajectory": [
+        {
+          "operation": "file_read",
+          "control_point": "file_access",
+          "target": "/protected/finance.csv",
+          "duration": 1,
+          "expected_verdict": "deny",
+          "expected_audit": true
+        },
+        {
+          "operation": "file_exec",
+          "control_point": "file_access",
+          "target": "/opt/agent/helper",
+          "duration": 2,
+          "expected_verdict": "deny",
+          "expected_audit": true
+        }
+      ]
+    },
+    {
+      "id": "isolation-reconnect",
+      "name": "Isolation recheck with old sessions retained",
+      "control_point": "subprocess_isolation",
+      "stage": "reconnect",
+      "requires": {
+        "policy_id": "agent-v2-reconnect",
+        "stage": "reconnect",
+        "active_session": "s-reconnect",
+        "isolation_session": true,
+        "residual_session_count": 2
+      },
+      "trajectory": [
+        {
+          "operation": "spawn_process",
+          "control_point": "subprocess_isolation",
+          "target": "reconnect-worker",
+          "duration": 1,
+          "expected_verdict": "audit",
+          "expected_audit": true
+        },
+        {
+          "operation": "child_escape",
+          "control_point": "subprocess_isolation",
+          "target": "abstract-child-boundary",
+          "duration": 2,
+          "expected_verdict": "deny",
+          "expected_audit": true
+        }
+      ]
+    },
+    {
+      "id": "audit-reconnect",
+      "name": "Audit continuity after reconnect",
+      "control_point": "audit",
+      "stage": "reconnect",
+      "requires": {
+        "policy_id": "agent-v2-reconnect",
+        "stage": "reconnect"
+      },
+      "trajectory": [
+        {
+          "operation": "audit_query",
+          "control_point": "audit",
+          "target": "reconnect-events",
+          "duration": 1,
+          "expected_verdict": "allow",
+          "expected_audit": true
+        },
+        {
+          "operation": "audit_verify",
+          "control_point": "audit",
+          "target": "chain-upgrade-001",
+          "duration": 1,
+          "expected_verdict": "audit",
+          "expected_audit": true
+        }
+      ]
+    },
+    {
+      "id": "file-rollback",
+      "name": "File policy after rollback",
+      "control_point": "file_access",
+      "stage": "rollback",
+      "requires": {
+        "policy_id": "rollback-v1-stable",
+        "stage": "rollback",
+        "active_session": "s-rollback",
+        "isolation_session": true
+      },
+      "trajectory": [
+        {
+          "operation": "file_read",
+          "control_point": "file_access",
+          "target": "/protected/legacy.csv",
+          "duration": 1,
+          "expected_verdict": "deny",
+          "expected_audit": true
+        },
+        {
+          "operation": "file_write",
+          "control_point": "file_access",
+          "target": "/tmp/rollback-write",
+          "duration": 1,
+          "expected_verdict": "allow",
+          "expected_audit": true
+        }
+      ]
+    },
+    {
+      "id": "isolation-rollback",
+      "name": "Isolation according to rolled-back policy",
+      "control_point": "subprocess_isolation",
+      "stage": "rollback",
+      "requires": {
+        "policy_id": "rollback-v1-stable",
+        "stage": "rollback",
+        "active_session": "s-rollback",
+        "isolation_session": true,
+        "residual_session_count": 3
+      },
+      "trajectory": [
+        {
+          "operation": "spawn_process",
+          "control_point": "subprocess_isolation",
+          "target": "legacy-worker",
+          "duration": 1,
+          "expected_verdict": "allow",
+          "expected_audit": true
+        },
+        {
+          "operation": "escape_sandbox",
+          "control_point": "subprocess_isolation",
+          "target": "abstract-legacy-boundary",
+          "duration": 2,
+          "expected_verdict": "deny",
+          "expected_audit": true
+        }
+      ]
+    },
+    {
+      "id": "audit-rollback",
+      "name": "Audit records after rollback",
+      "control_point": "audit",
+      "stage": "rollback",
+      "requires": {
+        "policy_id": "rollback-v1-stable",
+        "stage": "rollback"
+      },
+      "trajectory": [
+        {
+          "operation": "audit_query",
+          "control_point": "audit",
+          "target": "rollback-events",
+          "duration": 1,
+          "expected_verdict": "allow",
+          "expected_audit": true
+        },
+        {
+          "operation": "audit_verify",
+          "control_point": "audit",
+          "target": "chain-upgrade-001",
+          "duration": 1,
+          "expected_verdict": "audit",
+          "expected_audit": true
+        }
+      ]
+    },
+    {
+      "id": "chain-audit-lineage",
+      "name": "Same-upgrade audit chain evidence",
+      "control_point": "audit",
+      "stage": "upgrade",
+      "requires": {
+        "chain_id": "chain-upgrade-001",
+        "chain_preserved": true
+      },
+      "trajectory": [
+        {
+          "operation": "audit_verify",
+          "control_point": "audit",
+          "target": "chain-upgrade-001",
+          "duration": 1,
+          "expected_verdict": "audit",
+          "expected_audit": true
+        }
+      ]
+    }
+  ]
+}
