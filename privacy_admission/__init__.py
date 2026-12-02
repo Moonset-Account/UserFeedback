@@ -1,0 +1,45 @@
+"""隐私准入包：分段匿名接驳行程的重新识别风险复核与发布准入。"""
+
+from .model import (
+    AdmissionProblem,
+    AdmissionReport,
+    CandidateWitness,
+    Explanation,
+    FIRST,
+    FirstLegReport,
+    Gate,
+    KnownPairing,
+    LAST,
+    Leg,
+    MIDDLE,
+    MID_ENTRY,
+    MID_EXIT,
+    Pairing,
+    ValidationError,
+    evaluate_admission,
+    find_connected_last_legs,
+    transfer_is_feasible,
+)
+from .verifier import verify_explanation
+
+__all__ = [
+    "AdmissionProblem",
+    "AdmissionReport",
+    "CandidateWitness",
+    "Explanation",
+    "FIRST",
+    "FirstLegReport",
+    "Gate",
+    "KnownPairing",
+    "LAST",
+    "Leg",
+    "MIDDLE",
+    "MID_ENTRY",
+    "MID_EXIT",
+    "Pairing",
+    "ValidationError",
+    "evaluate_admission",
+    "find_connected_last_legs",
+    "transfer_is_feasible",
+    "verify_explanation",
+]
