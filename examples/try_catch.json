@@ -1,0 +1,49 @@
+{
+  "entry": "try_block",
+  "hierarchy": {
+    "java/lang/Object": null,
+    "java/lang/Throwable": "java/lang/Object",
+    "java/lang/Exception": "java/lang/Throwable",
+    "java/io/IOException": "java/lang/Exception",
+    "java/io/FileNotFoundException": "java/io/IOException"
+  },
+  "locals": [
+    {"type": "int"},
+    {"type": "java/io/IOException"}
+  ],
+  "handlers": [
+    {
+      "start": "try_block",
+      "end": "after_try",
+      "handler": "catch_block",
+      "type": "java/io/IOException"
+    }
+  ],
+  "blocks": {
+    "try_block": [
+      {"op": "iconst", "value": 0},
+      {"op": "istore", "slot": 0},
+      {"op": "iconst", "value": 1},
+      {
+        "op": "call",
+        "callee": "readAll",
+        "descriptor": "(I)V",
+        "throws": "java/io/FileNotFoundException"
+      }
+    ],
+    "after_try": [
+      {"op": "iload", "slot": 0},
+      {"op": "ireturn"}
+    ],
+    "catch_block": [
+      {"op": "astore", "slot": 1},
+      {"op": "aload", "slot": 1},
+      {
+        "op": "call",
+        "callee": "log",
+        "descriptor": "(Ljava/lang/Throwable;)V"
+      },
+      {"op": "return"}
+    ]
+  }
+}

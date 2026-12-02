@@ -1,0 +1,23 @@
+{
+  "_comment": "Negative example: the two incoming paths to `merge` arrive with different operand-stack heights (2 vs 1), so verification is rejected with path evidence.",
+  "entry": "entry",
+  "hierarchy": {
+    "java/lang/Object": null
+  },
+  "blocks": {
+    "entry": [
+      {"op": "iconst", "value": 1},
+      {"op": "ifeq", "target": "then"},
+      {"op": "iconst", "value": 1},
+      {"op": "iconst", "value": 2},
+      {"op": "goto", "target": "merge"}
+    ],
+    "then": [
+      {"op": "iconst", "value": 1},
+      {"op": "goto", "target": "merge"}
+    ],
+    "merge": [
+      {"op": "return"}
+    ]
+  }
+}

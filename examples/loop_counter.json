@@ -1,0 +1,32 @@
+{
+  "entry": "entry",
+  "hierarchy": {
+    "java/lang/Object": null,
+    "java/lang/Throwable": "java/lang/Object",
+    "java/lang/Exception": "java/lang/Throwable",
+    "java/io/IOException": "java/lang/Exception",
+    "java/io/FileNotFoundException": "java/io/IOException"
+  },
+  "locals": ["int"],
+  "blocks": {
+    "entry": [
+      {"op": "iconst", "value": 0},
+      {"op": "istore", "slot": 0},
+      {"op": "goto", "target": "loop"}
+    ],
+    "loop": [
+      {"op": "iload", "slot": 0},
+      {"op": "iconst", "value": 10},
+      {"op": "if_icmpge", "target": "end"},
+      {"op": "iload", "slot": 0},
+      {"op": "iconst", "value": 1},
+      {"op": "iadd"},
+      {"op": "istore", "slot": 0},
+      {"op": "goto", "target": "loop"}
+    ],
+    "end": [
+      {"op": "iload", "slot": 0},
+      {"op": "ireturn"}
+    ]
+  }
+}
