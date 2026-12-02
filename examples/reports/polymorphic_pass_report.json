@@ -1,0 +1,81 @@
+{
+  "schema": "bootstrap-verifier-report/1",
+  "task_id": "example-polymorphic-public-cycle",
+  "passed": true,
+  "verdict": "PASS",
+  "converged": true,
+  "all_seeds_stable": true,
+  "cross_seed_consistent": true,
+  "strict_roundwise_consistent": true,
+  "common_public_artifacts": {
+    "pkg": {
+      "sha256": "69cce242de3d6f6851a2499637314ae099150d6ed1237ac560bce4debe148d7b",
+      "hex": "7b227061796c6f6164223a2273616d652d7075626c69632d6172746966616374227d"
+    }
+  },
+  "seeds": [
+    {
+      "seed_id": "seed-from-source-a",
+      "status": "public_output_stable",
+      "stable": true,
+      "stable_from_generation": 0,
+      "cycle": {
+        "start_generation": 0,
+        "end_generation": 1,
+        "repeat_generation": 2,
+        "length": 2,
+        "interval_half_open": [
+          0,
+          2
+        ]
+      },
+      "public_cycle_constant": true,
+      "internal_polymorphic_cycle_public_unchanged": true,
+      "observed_generations": 2,
+      "public_cycle_sha256_sequence": [
+        "040c9ad9369e7d3c3b643d5a77b593b42c24a872f0741f50252697876ac52d7d",
+        "040c9ad9369e7d3c3b643d5a77b593b42c24a872f0741f50252697876ac52d7d"
+      ],
+      "stable_public_artifacts": {
+        "pkg": {
+          "sha256": "69cce242de3d6f6851a2499637314ae099150d6ed1237ac560bce4debe148d7b",
+          "hex": "7b227061796c6f6164223a2273616d652d7075626c69632d6172746966616374227d"
+        }
+      },
+      "error": null
+    },
+    {
+      "seed_id": "seed-from-source-b",
+      "status": "public_output_stable",
+      "stable": true,
+      "stable_from_generation": 0,
+      "cycle": {
+        "start_generation": 0,
+        "end_generation": 1,
+        "repeat_generation": 2,
+        "length": 2,
+        "interval_half_open": [
+          0,
+          2
+        ]
+      },
+      "public_cycle_constant": true,
+      "internal_polymorphic_cycle_public_unchanged": true,
+      "observed_generations": 2,
+      "public_cycle_sha256_sequence": [
+        "040c9ad9369e7d3c3b643d5a77b593b42c24a872f0741f50252697876ac52d7d",
+        "040c9ad9369e7d3c3b643d5a77b593b42c24a872f0741f50252697876ac52d7d"
+      ],
+      "stable_public_artifacts": {
+        "pkg": {
+          "sha256": "69cce242de3d6f6851a2499637314ae099150d6ed1237ac560bce4debe148d7b",
+          "hex": "7b227061796c6f6164223a2273616d652d7075626c69632d6172746966616374227d"
+        }
+      },
+      "error": null
+    }
+  ],
+  "divergences": [],
+  "warnings": [],
+  "blockers": []
+}

@@ -1,0 +1,56 @@
+{
+  "task_id": "example-polymorphic-public-cycle",
+  "release_policy": {
+    "targets": [
+      "pkg"
+    ],
+    "normalizers": {
+      "pkg": {
+        "type": "json_strip_fields",
+        "fields": [
+          "generated_at",
+          "route"
+        ]
+      }
+    }
+  },
+  "graph": {
+    "stages": [
+      {
+        "id": "rotate-metadata",
+        "produces": "pkg",
+        "requires": [
+          "pkg"
+        ],
+        "table": [
+          {
+            "when": [
+              "{\"generated_at\":\"2026-01-01T00:00:00Z\",\"payload\":\"same-public-artifact\",\"route\":\"left\"}"
+            ],
+            "output": "{\"generated_at\":\"2026-01-02T00:00:00Z\",\"payload\":\"same-public-artifact\",\"route\":\"right\"}"
+          },
+          {
+            "when": [
+              "{\"generated_at\":\"2026-01-02T00:00:00Z\",\"payload\":\"same-public-artifact\",\"route\":\"right\"}"
+            ],
+            "output": "{\"generated_at\":\"2026-01-01T00:00:00Z\",\"payload\":\"same-public-artifact\",\"route\":\"left\"}"
+          }
+        ]
+      }
+    ]
+  },
+  "seeds": [
+    {
+      "id": "seed-from-source-a",
+      "artifacts": {
+        "pkg": "{\"generated_at\":\"2026-01-01T00:00:00Z\",\"payload\":\"same-public-artifact\",\"route\":\"left\"}"
+      }
+    },
+    {
+      "id": "seed-from-source-b",
+      "artifacts": {
+        "pkg": "{\"generated_at\":\"2026-01-02T00:00:00Z\",\"payload\":\"same-public-artifact\",\"route\":\"right\"}"
+      }
+    }
+  ]
+}

@@ -1,0 +1,141 @@
+{
+  "schema": "bootstrap-verifier-report/1",
+  "task_id": "example-temporary-equality-then-divergence",
+  "passed": false,
+  "verdict": "FAIL",
+  "converged": false,
+  "all_seeds_stable": true,
+  "cross_seed_consistent": false,
+  "strict_roundwise_consistent": false,
+  "common_public_artifacts": null,
+  "seeds": [
+    {
+      "seed_id": "source-alpha",
+      "status": "public_output_stable",
+      "stable": true,
+      "stable_from_generation": 2,
+      "cycle": {
+        "start_generation": 2,
+        "end_generation": 2,
+        "repeat_generation": 3,
+        "length": 1,
+        "interval_half_open": [
+          2,
+          3
+        ]
+      },
+      "public_cycle_constant": true,
+      "internal_polymorphic_cycle_public_unchanged": false,
+      "observed_generations": 3,
+      "public_cycle_sha256_sequence": [
+        "fbf53f640f6fbcbf6b3dbdbbafa882049ae75a0d60c999b8dcf42a0168532ec2"
+      ],
+      "stable_public_artifacts": {
+        "pkg": {
+          "sha256": "32188541034419224b471a4e8efe395c5e0a5781c0f1ec42300d04af32a67760",
+          "hex": "7b227061796c6f6164223a226272616e63682d616c706861227d"
+        }
+      },
+      "error": null
+    },
+    {
+      "seed_id": "source-beta",
+      "status": "public_output_stable",
+      "stable": true,
+      "stable_from_generation": 2,
+      "cycle": {
+        "start_generation": 2,
+        "end_generation": 2,
+        "repeat_generation": 3,
+        "length": 1,
+        "interval_half_open": [
+          2,
+          3
+        ]
+      },
+      "public_cycle_constant": true,
+      "internal_polymorphic_cycle_public_unchanged": false,
+      "observed_generations": 3,
+      "public_cycle_sha256_sequence": [
+        "50bf9bbf9a4bc8d22a5f98523f595a0c09fc21181f01443bfd105072b82be06f"
+      ],
+      "stable_public_artifacts": {
+        "pkg": {
+          "sha256": "5d195653ab879ccb24b4203ec9991af022e069e914a69953bcb86675d0684749",
+          "hex": "7b227061796c6f6164223a226272616e63682d62657461227d"
+        }
+      },
+      "error": null
+    }
+  ],
+  "divergences": [
+    {
+      "seed_a": "source-alpha",
+      "seed_b": "source-beta",
+      "first_divergence_generation": 2,
+      "matched_generations": 2,
+      "equal_interval_half_open": [
+        0,
+        2
+      ],
+      "artifact_id": "pkg",
+      "seed_a_evidence": {
+        "seed_id": "source-alpha",
+        "artifact_id": "pkg",
+        "generation": 2,
+        "public_sha256": "32188541034419224b471a4e8efe395c5e0a5781c0f1ec42300d04af32a67760",
+        "public_hex": "7b227061796c6f6164223a226272616e63682d616c706861227d",
+        "raw_sha256": "4a6b2dae39af673c5cfa6b6d51a000e0d83aeb8e873583579399e60281103498",
+        "raw_hex": "7b2267656e6572617465645f6174223a22323032362d30312d30315430323a30303a30305a222c227061796c6f6164223a226272616e63682d616c706861222c22726f757465223a22616c706861222c227469636b223a327d",
+        "cycle_interval_half_open": [
+          2,
+          3
+        ],
+        "cycle_phase": 0
+      },
+      "seed_b_evidence": {
+        "seed_id": "source-beta",
+        "artifact_id": "pkg",
+        "generation": 2,
+        "public_sha256": "5d195653ab879ccb24b4203ec9991af022e069e914a69953bcb86675d0684749",
+        "public_hex": "7b227061796c6f6164223a226272616e63682d62657461227d",
+        "raw_sha256": "24b7c68ceb256ae28b47a3da4713b68cf0a1d8fa2f45ae6ea8053c2dd6c53b1f",
+        "raw_hex": "7b2267656e6572617465645f6174223a22323032362d30322d30315430323a30303a30305a222c227061796c6f6164223a226272616e63682d62657461222c22726f757465223a2262657461222c227469636b223a327d",
+        "cycle_interval_half_open": [
+          2,
+          3
+        ],
+        "cycle_phase": 0
+      },
+      "cycle_intervals": {
+        "source-alpha": {
+          "start_generation": 2,
+          "end_generation": 2,
+          "repeat_generation": 3,
+          "length": 1,
+          "interval_half_open": [
+            2,
+            3
+          ]
+        },
+        "source-beta": {
+          "start_generation": 2,
+          "end_generation": 2,
+          "repeat_generation": 3,
+          "length": 1,
+          "interval_half_open": [
+            2,
+            3
+          ]
+        }
+      },
+      "eventually_reconverged": false,
+      "persistent_separation": true
+    }
+  ],
+  "warnings": [],
+  "blockers": [
+    "seeds 'source-alpha' and 'source-beta' first differ at generation 2 artifact 'pkg'; the separation persists in their eventual public outputs",
+    "all seeds stabilize, but their stable public artifacts differ"
+  ]
+}
