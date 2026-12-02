@@ -1,0 +1,202 @@
+{
+  "name": "canonical-acceptance (L0 clean / L1 overflow into free gap)",
+  "levels": [
+    {
+      "level": 0,
+      "width": 8,
+      "height": 4
+    },
+    {
+      "level": 1,
+      "width": 6,
+      "height": 3
+    }
+  ],
+  "edge_rules": {
+    "public_a": "direct",
+    "public_b": "direct"
+  },
+  "placements": [
+    {
+      "texture_id": "public_a",
+      "tenant_id": "tenant-a",
+      "level": 0,
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 4,
+        "h": 4
+      },
+      "edge_rule": "direct"
+    },
+    {
+      "texture_id": "public_b",
+      "tenant_id": "tenant-b",
+      "level": 0,
+      "rect": {
+        "x": 4,
+        "y": 0,
+        "w": 4,
+        "h": 4
+      },
+      "edge_rule": "direct"
+    },
+    {
+      "texture_id": "public_a",
+      "tenant_id": "tenant-a",
+      "level": 1,
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 2,
+        "h": 2
+      },
+      "edge_rule": "direct"
+    },
+    {
+      "texture_id": "public_b",
+      "tenant_id": "tenant-b",
+      "level": 1,
+      "rect": {
+        "x": 4,
+        "y": 0,
+        "w": 2,
+        "h": 2
+      },
+      "edge_rule": "direct"
+    }
+  ],
+  "replicas": [],
+  "samples": [
+    {
+      "sample_id": "sample-qa",
+      "texture_id": "public_a",
+      "coord": [
+        "1/4",
+        "1/2"
+      ],
+      "maps": {
+        "0": {
+          "a": "4",
+          "b": "0",
+          "e": "-1/2",
+          "c": "0",
+          "d": "4",
+          "f": "-1/2"
+        },
+        "1": {
+          "a": "4",
+          "b": "0",
+          "e": "-1/2",
+          "c": "0",
+          "d": "2",
+          "f": "-1/2"
+        }
+      },
+      "weight_ranges": {}
+    },
+    {
+      "sample_id": "sample-q34",
+      "texture_id": "public_a",
+      "coord": [
+        "3/4",
+        "1/2"
+      ],
+      "maps": {
+        "0": {
+          "a": "4",
+          "b": "0",
+          "e": "-1/2",
+          "c": "0",
+          "d": "4",
+          "f": "-1/2"
+        },
+        "1": {
+          "a": "4",
+          "b": "0",
+          "e": "-1/2",
+          "c": "0",
+          "d": "2",
+          "f": "-1/2"
+        }
+      },
+      "weight_ranges": {}
+    },
+    {
+      "sample_id": "sample-v14",
+      "texture_id": "public_a",
+      "coord": [
+        "1/2",
+        "1/4"
+      ],
+      "maps": {
+        "0": {
+          "a": "4",
+          "b": "0",
+          "e": "-1/2",
+          "c": "0",
+          "d": "4",
+          "f": "-1/2"
+        },
+        "1": {
+          "a": "4",
+          "b": "0",
+          "e": "-1/2",
+          "c": "0",
+          "d": "2",
+          "f": "-1/2"
+        }
+      },
+      "weight_ranges": {}
+    },
+    {
+      "sample_id": "sample-v34",
+      "texture_id": "public_a",
+      "coord": [
+        "1/2",
+        "3/4"
+      ],
+      "maps": {
+        "0": {
+          "a": "4",
+          "b": "0",
+          "e": "-1/2",
+          "c": "0",
+          "d": "4",
+          "f": "-1/2"
+        },
+        "1": {
+          "a": "4",
+          "b": "0",
+          "e": "-1/2",
+          "c": "0",
+          "d": "2",
+          "f": "-1/2"
+        }
+      },
+      "weight_ranges": {}
+    }
+  ],
+  "free_rects": [
+    {
+      "free_id": "free-gap",
+      "level": 1,
+      "rect": {
+        "x": 2,
+        "y": 0,
+        "w": 2,
+        "h": 2
+      }
+    },
+    {
+      "free_id": "free-bottom-strip",
+      "level": 1,
+      "rect": {
+        "x": 0,
+        "y": 2,
+        "w": 6,
+        "h": 1
+      }
+    }
+  ]
+}
