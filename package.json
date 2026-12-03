@@ -1,0 +1,20 @@
+{
+  "name": "destination-restricted-signing-proxy",
+  "version": "1.0.0",
+  "description": "目的地受限的两级代理会话绑定签名模型 (destination-restricted session-bound signing proxy)",
+  "type": "module",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs"
+  },
+  "keywords": [
+    "signing-proxy",
+    "session-binding",
+    "authorization-chain",
+    "ed25519"
+  ],
+  "license": "MIT",
+  "private": true
+}
