@@ -1,0 +1,19 @@
+{
+  "status": "optimal",
+  "method": "exact-pareto-dp",
+  "levels": [
+    2,
+    3,
+    2,
+    0,
+    4,
+    3
+  ],
+  "bits": 14,
+  "power": 33,
+  "band_powers": [
+    18,
+    15
+  ],
+  "notes": []
+}

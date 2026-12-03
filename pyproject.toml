@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "line-configurator"
+version = "1.0.0"
+description = "Exact sub-carrier line configurator: maximize bits per symbol under total/band power and adjacent-tier difference constraints"
+requires-python = ">=3.11"
+dependencies = []
+
+[tool.setuptools]
+packages = ["line_configurator"]
+
+[tool.unittest]
+# Tests are run with: python3 -m unittest discover -s tests -v
