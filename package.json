@@ -1,0 +1,25 @@
+{
+  "name": "alias-factor-verifier",
+  "version": "1.0.0",
+  "description": "团队邮件别名作为登录因素的转发图验证器（Node.js 24，零运行时依赖）",
+  "type": "module",
+  "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "demo": "node examples/synthetic-scenario.mjs"
+  },
+  "keywords": [
+    "email-alias",
+    "login-factor",
+    "forwarding-graph",
+    "challenge",
+    "audit"
+  ],
+  "license": "MIT"
+}
