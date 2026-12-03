@@ -1,0 +1,54 @@
+test_bad_rational_string_rejected (test_feasibility.TestInputValidation.test_bad_rational_string_rejected) ... ok
+test_cap_below_min_rejected (test_feasibility.TestInputValidation.test_cap_below_min_rejected) ... ok
+test_duplicate_flow_id_rejected (test_feasibility.TestInputValidation.test_duplicate_flow_id_rejected) ... ok
+test_duplicate_link_id_rejected (test_feasibility.TestInputValidation.test_duplicate_link_id_rejected) ... ok
+test_empty_path_rejected (test_feasibility.TestInputValidation.test_empty_path_rejected) ... ok
+test_negative_capacity_rejected (test_feasibility.TestInputValidation.test_negative_capacity_rejected) ... ok
+test_negative_min_rate_rejected (test_feasibility.TestInputValidation.test_negative_min_rate_rejected) ... ok
+test_negative_weight_rejected (test_feasibility.TestInputValidation.test_negative_weight_rejected) ... ok
+test_non_link_and_non_flow_types_rejected (test_feasibility.TestInputValidation.test_non_link_and_non_flow_types_rejected) ... ok
+test_to_fraction_accepts_supported_inputs (test_feasibility.TestInputValidation.test_to_fraction_accepts_supported_inputs) ... ok
+test_unknown_link_in_path_rejected (test_feasibility.TestInputValidation.test_unknown_link_in_path_rejected) ... ok
+test_all_minimums_within_capacity (test_feasibility.TestMinimumGuaranteeFeasibility.test_all_minimums_within_capacity) ... ok
+test_equality_boundary_is_feasible (test_feasibility.TestMinimumGuaranteeFeasibility.test_equality_boundary_is_feasible) ... ok
+test_fractional_overload_exact (test_feasibility.TestMinimumGuaranteeFeasibility.test_fractional_overload_exact) ... ok
+test_multiple_overloaded_links_all_listed (test_feasibility.TestMinimumGuaranteeFeasibility.test_multiple_overloaded_links_all_listed) ... ok
+test_report_assert_feasible (test_feasibility.TestMinimumGuaranteeFeasibility.test_report_assert_feasible) ... ok
+test_single_overloaded_link_details_exact (test_feasibility.TestMinimumGuaranteeFeasibility.test_single_overloaded_link_details_exact) ... ok
+test_solve_returns_infeasible_result_without_raising (test_feasibility.TestMinimumGuaranteeFeasibility.test_solve_returns_infeasible_result_without_raising) ... ok
+test_strict_allocate_raises_carrying_report (test_feasibility.TestMinimumGuaranteeFeasibility.test_strict_allocate_raises_carrying_report) ... ok
+test_60_seeds_match_independent_oracle (test_random_oracle.TestRandomizedOracleCrossCheck.test_60_seeds_match_independent_oracle) ... ok
+test_random_capacity_updates_match_fresh_solve (test_random_oracle.TestRandomizedOracleCrossCheck.test_random_capacity_updates_match_fresh_solve) ... ok
+test_release_one_link_does_not_speed_flow_bottlenecked_elsewhere (test_updates.TestLinkCapacityUpdate.test_release_one_link_does_not_speed_flow_bottlenecked_elsewhere) ... ok
+test_release_shared_link_does_not_speed_capped_flow (test_updates.TestLinkCapacityUpdate.test_release_shared_link_does_not_speed_capped_flow) ... ok
+test_shrink_below_minimums_reports_overload_then_recover (test_updates.TestLinkCapacityUpdate.test_shrink_below_minimums_reports_overload_then_recover) ... ok
+test_stateful_update_matches_fresh_solve (test_updates.TestLinkCapacityUpdate.test_stateful_update_matches_fresh_solve) ... ok
+test_update_accepts_rational_string (test_updates.TestLinkCapacityUpdate.test_update_accepts_rational_string) ... ok
+test_update_back_restores_original_allocation (test_updates.TestLinkCapacityUpdate.test_update_back_restores_original_allocation) ... ok
+test_update_rejects_negative_capacity (test_updates.TestLinkCapacityUpdate.test_update_rejects_negative_capacity) ... ok
+test_update_unknown_link_raises_keyerror (test_updates.TestLinkCapacityUpdate.test_update_unknown_link_raises_keyerror) ... ok
+test_cap_equals_min_freezes_at_level_zero (test_waterfill.TestCapAndBoundary.test_cap_equals_min_freezes_at_level_zero) ... ok
+test_cap_freezes_flow_then_remainder_redistributed (test_waterfill.TestCapAndBoundary.test_cap_freezes_flow_then_remainder_redistributed) ... ok
+test_flow_without_explicit_cap_is_bottlenecked_by_path (test_waterfill.TestCapAndBoundary.test_flow_without_explicit_cap_is_bottlenecked_by_path) ... ok
+test_minimum_exactly_fills_link_freezes_at_zero (test_waterfill.TestCapAndBoundary.test_minimum_exactly_fills_link_freezes_at_zero) ... ok
+test_unused_link_remains_unsaturated (test_waterfill.TestCapAndBoundary.test_unused_link_remains_unsaturated) ... ok
+test_weighted_cap_event (test_waterfill.TestCapAndBoundary.test_weighted_cap_event) ... ok
+test_zero_capacity_link_with_zero_minimums (test_waterfill.TestCapAndBoundary.test_zero_capacity_link_with_zero_minimums) ... ok
+test_engine_with_no_links_or_flows (test_waterfill.TestEmptyNetwork.test_engine_with_no_links_or_flows) ... ok
+test_no_flows_yields_empty_allocation_and_zero_load (test_waterfill.TestEmptyNetwork.test_no_flows_yields_empty_allocation_and_zero_load) ... ok
+test_parallel_saturation_all_flows_same_water_level (test_waterfill.TestParallelAndInterleaving.test_parallel_saturation_all_flows_same_water_level) ... ok
+test_simultaneous_cap_and_link_bind_at_same_level (test_waterfill.TestParallelAndInterleaving.test_simultaneous_cap_and_link_bind_at_same_level) ... ok
+test_staggered_events_have_distinct_levels (test_waterfill.TestParallelAndInterleaving.test_staggered_events_have_distinct_levels) ... ok
+test_two_link_interleaving_bottleneck_propagation (test_waterfill.TestParallelAndInterleaving.test_two_link_interleaving_bottleneck_propagation) ... ok
+test_as_dict_uses_exact_string_rationals (test_waterfill.TestResultSerialization.test_as_dict_uses_exact_string_rationals) ... ok
+test_infeasible_as_dict_lists_violations (test_waterfill.TestResultSerialization.test_infeasible_as_dict_lists_violations) ... ok
+test_equal_weights_equal_share (test_waterfill.TestSingleLinkWaterFill.test_equal_weights_equal_share) ... ok
+test_fractional_capacity_and_weights (test_waterfill.TestSingleLinkWaterFill.test_fractional_capacity_and_weights) ... ok
+test_minimum_guarantee_plus_equal_surplus (test_waterfill.TestSingleLinkWaterFill.test_minimum_guarantee_plus_equal_surplus) ... ok
+test_weighted_share_exact_rational (test_waterfill.TestSingleLinkWaterFill.test_weighted_share_exact_rational) ... ok
+test_weighted_with_minimums (test_waterfill.TestSingleLinkWaterFill.test_weighted_with_minimums) ... ok
+
+----------------------------------------------------------------------
+Ran 49 tests in 0.042s
+
+OK
