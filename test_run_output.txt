@@ -1,0 +1,62 @@
+test_load_and_run_spec (test_cli_spec.SpecAndCliTests.test_load_and_run_spec) ... ok
+test_main_stdout_json_and_mask_gray_override (test_cli_spec.SpecAndCliTests.test_main_stdout_json_and_mask_gray_override) ... ok
+test_main_writes_output_json (test_cli_spec.SpecAndCliTests.test_main_writes_output_json) ... 已写出预览结果：/var/folders/lh/7_kw9vx10jq45db2rmzvdcmm0000gn/T/tmp9pvk3syr/out.json（最终尺寸 2x2，遮盖 1 格）
+ok
+test_missing_spec_raises (test_cli_spec.SpecAndCliTests.test_missing_spec_raises) ... ok
+test_module_subprocess (test_cli_spec.SpecAndCliTests.test_module_subprocess) ... ok
+test_no_secret_regions_means_no_cover (test_edge_cases.EdgeCaseTests.test_no_secret_regions_means_no_cover) ... ok
+test_overlapping_secret_regions_union (test_edge_cases.EdgeCaseTests.test_overlapping_secret_regions_union) ... ok
+test_spec_alias_keys (test_edge_cases.EdgeCaseTests.test_spec_alias_keys) ... ok
+test_top_level_previewer_shim (test_edge_cases.EdgeCaseTests.test_top_level_previewer_shim) ... ok
+test_tuple_input_and_default_mask_gray (test_edge_cases.EdgeCaseTests.test_tuple_input_and_default_mask_gray) ... ok
+test_whole_image_secret_replaces_everything (test_edge_cases.EdgeCaseTests.test_whole_image_secret_replaces_everything) ... ok
+test_changed_secret_values_keep_public_pixels_and_mask (test_invariance.SecretValueInvarianceTests.test_changed_secret_values_keep_public_pixels_and_mask) ... ok
+test_deterministic_repeat_runs (test_invariance.SecretValueInvarianceTests.test_deterministic_repeat_runs) ... ok
+test_extreme_secret_values_also_invariant (test_invariance.SecretValueInvarianceTests.test_extreme_secret_values_also_invariant) ... ok
+test_public_unrelated_detail_remains_visible (test_invariance.SecretValueInvarianceTests.test_public_unrelated_detail_remains_visible)
+独立公开标记 (5,5)=77 经过整链后必须仍以非灰阶非零值可见。 ... ok
+test_crop_can_remove_secret_entirely (test_operations.CropOperationTests.test_crop_can_remove_secret_entirely) ... ok
+test_crop_out_of_bounds_raises (test_operations.CropOperationTests.test_crop_out_of_bounds_raises) ... ok
+test_crop_values_and_taint_remap (test_operations.CropOperationTests.test_crop_values_and_taint_remap) ... ok
+test_all_ones_average_hand_computed (test_operations.FilterOperationTests.test_all_ones_average_hand_computed) ... ok
+test_all_zero_kernel_is_constant_zero_and_no_taint (test_operations.FilterOperationTests.test_all_zero_kernel_is_constant_zero_and_no_taint) ... ok
+test_boundary_clamp_propagates_corner_secret (test_operations.FilterOperationTests.test_boundary_clamp_propagates_corner_secret)
+保密像素仅在左上角 (0,0)；3x3 全正权滤波后 2x2 左上块受影响。 ... ok
+test_floor_rounding (test_operations.FilterOperationTests.test_floor_rounding) ... ok
+test_one_by_one_kernel (test_operations.FilterOperationTests.test_one_by_one_kernel) ... ok
+test_single_center_tap_is_identity (test_operations.FilterOperationTests.test_single_center_tap_is_identity) ... ok
+test_weighted_sum_mode_excludes_zero_weights (test_operations.FilterOperationTests.test_weighted_sum_mode_excludes_zero_weights) ... ok
+test_zero_weight_tap_does_not_propagate_secret (test_operations.FilterOperationTests.test_zero_weight_tap_does_not_propagate_secret)
+构造 (1,1) 只能经零权重角核位依赖保密像素 (0,0) 的情形。 ... ok
+test_both_flips (test_operations.MirrorOperationTests.test_both_flips) ... ok
+test_horizontal_flips_columns (test_operations.MirrorOperationTests.test_horizontal_flips_columns) ... ok
+test_vertical_flips_rows (test_operations.MirrorOperationTests.test_vertical_flips_rows) ... ok
+test_default_stride_two (test_operations.SampleOperationTests.test_default_stride_two) ... ok
+test_offset_and_per_axis_steps (test_operations.SampleOperationTests.test_offset_and_per_axis_steps) ... ok
+test_offset_beyond_size_raises (test_operations.SampleOperationTests.test_offset_beyond_size_raises) ... ok
+test_per_axis_step_tuple_semantics (test_operations.SampleOperationTests.test_per_axis_step_tuple_semantics) ... ok
+test_dict_and_json_export_roundtrip (test_pipeline_e2e.CanonicalChainTests.test_dict_and_json_export_roundtrip) ... ok
+test_every_stage_marks_impact_in_its_own_coordinates (test_pipeline_e2e.CanonicalChainTests.test_every_stage_marks_impact_in_its_own_coordinates) ... ok
+test_exported_pixels_hand_computed (test_pipeline_e2e.CanonicalChainTests.test_exported_pixels_hand_computed) ... ok
+test_final_mask_and_ranges (test_pipeline_e2e.CanonicalChainTests.test_final_mask_and_ranges) ... ok
+test_final_sizes (test_pipeline_e2e.CanonicalChainTests.test_final_sizes) ... ok
+test_masked_cells_all_fixed_gray_and_public_cells_unchanged (test_pipeline_e2e.CanonicalChainTests.test_masked_cells_all_fixed_gray_and_public_cells_unchanged) ... ok
+test_shapes (test_pipeline_e2e.CoverRectExtractionTests.test_shapes) ... ok
+test_empty_chain_is_passthrough_with_secret_mask (test_pipeline_e2e.EmptyChainTests.test_empty_chain_is_passthrough_with_secret_mask) ... ok
+test_all_seeds_against_oracle_and_invariance (test_property_chains.RandomInterleavingPropertyTests.test_all_seeds_against_oracle_and_invariance) ... ok
+test_parse_crop_forms (test_rect_model.ParseOperationTests.test_parse_crop_forms) ... ok
+test_parse_filter_validation (test_rect_model.ParseOperationTests.test_parse_filter_validation) ... ok
+test_parse_mirror_aliases (test_rect_model.ParseOperationTests.test_parse_mirror_aliases) ... ok
+test_parse_passthrough_objects (test_rect_model.ParseOperationTests.test_parse_passthrough_objects) ... ok
+test_parse_sample_forms (test_rect_model.ParseOperationTests.test_parse_sample_forms) ... ok
+test_unknown_and_bad_chain (test_rect_model.ParseOperationTests.test_unknown_and_bad_chain) ... ok
+test_bounds_check (test_rect_model.RectTests.test_bounds_check) ... ok
+test_coerce_supported_forms (test_rect_model.RectTests.test_coerce_supported_forms) ... ok
+test_half_open_geometry (test_rect_model.RectTests.test_half_open_geometry) ... ok
+test_invalid_rects (test_rect_model.RectTests.test_invalid_rects) ... ok
+test_to_dict_contains_both_conventions (test_rect_model.RectTests.test_to_dict_contains_both_conventions) ... ok
+
+----------------------------------------------------------------------
+Ran 53 tests in 0.168s
+
+OK

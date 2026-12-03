@@ -1,0 +1,317 @@
+{
+  "height": 2,
+  "width": 2,
+  "mask_gray": 128,
+  "pixels": [
+    [
+      17,
+      128
+    ],
+    [
+      34,
+      32
+    ]
+  ],
+  "final_values": [
+    [
+      17,
+      15
+    ],
+    [
+      34,
+      32
+    ]
+  ],
+  "mask": [
+    [
+      false,
+      true
+    ],
+    [
+      false,
+      false
+    ]
+  ],
+  "cover_spans": [
+    {
+      "y": 0,
+      "x0": 1,
+      "x1": 2
+    }
+  ],
+  "cover_rects": [
+    {
+      "y0": 0,
+      "x0": 1,
+      "y1": 1,
+      "x1": 2,
+      "y": 0,
+      "x": 1,
+      "height": 1,
+      "width": 1
+    }
+  ],
+  "covered_cells": [
+    [
+      0,
+      1
+    ]
+  ],
+  "secret_regions": [
+    {
+      "y0": 0,
+      "x0": 0,
+      "y1": 2,
+      "x1": 2,
+      "y": 0,
+      "x": 0,
+      "height": 2,
+      "width": 2
+    }
+  ],
+  "stages": [
+    {
+      "index": 0,
+      "op": "crop",
+      "params": {
+        "y0": 1,
+        "x0": 1,
+        "y1": 5,
+        "x1": 5
+      },
+      "in_size": [
+        6,
+        6
+      ],
+      "out_size": [
+        4,
+        4
+      ],
+      "affected_mask": [
+        [
+          true,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false
+        ]
+      ],
+      "affected_cells": [
+        [
+          0,
+          0
+        ]
+      ],
+      "affected_spans": [
+        {
+          "y": 0,
+          "x0": 0,
+          "x1": 1
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "op": "mirror",
+      "params": {
+        "axis": "horizontal"
+      },
+      "in_size": [
+        4,
+        4
+      ],
+      "out_size": [
+        4,
+        4
+      ],
+      "affected_mask": [
+        [
+          false,
+          false,
+          false,
+          true
+        ],
+        [
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false
+        ]
+      ],
+      "affected_cells": [
+        [
+          0,
+          3
+        ]
+      ],
+      "affected_spans": [
+        {
+          "y": 0,
+          "x0": 3,
+          "x1": 4
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "op": "filter",
+      "params": {
+        "kernel": [
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        "normalize": true,
+        "rounding": "half_up",
+        "anchor_y": null,
+        "anchor_x": null
+      },
+      "in_size": [
+        4,
+        4
+      ],
+      "out_size": [
+        4,
+        4
+      ],
+      "affected_mask": [
+        [
+          false,
+          false,
+          true,
+          true
+        ],
+        [
+          false,
+          false,
+          true,
+          true
+        ],
+        [
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false
+        ]
+      ],
+      "affected_cells": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "affected_spans": [
+        {
+          "y": 0,
+          "x0": 2,
+          "x1": 4
+        },
+        {
+          "y": 1,
+          "x0": 2,
+          "x1": 4
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "op": "sample",
+      "params": {
+        "step_y": 2,
+        "step_x": 2,
+        "offset_y": 0,
+        "offset_x": 0
+      },
+      "in_size": [
+        4,
+        4
+      ],
+      "out_size": [
+        2,
+        2
+      ],
+      "affected_mask": [
+        [
+          false,
+          true
+        ],
+        [
+          false,
+          false
+        ]
+      ],
+      "affected_cells": [
+        [
+          0,
+          1
+        ]
+      ],
+      "affected_spans": [
+        {
+          "y": 0,
+          "x0": 1,
+          "x1": 2
+        }
+      ]
+    }
+  ]
+}
