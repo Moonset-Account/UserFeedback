@@ -1,0 +1,17 @@
+{
+  "name": "mask-patch",
+  "version": "1.0.0",
+  "description": "Schema-driven partial update library for versioned service-bus messages (path masks, oneof branches, string-keyed maps, numbered extensions, patch composition).",
+  "type": "module",
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs"
+  },
+  "license": "MIT"
+}
