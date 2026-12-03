@@ -1,0 +1,4 @@
+# Local Go build/test cache (kept inside the workspace for offline runs)
+.gocache/
+*.out
+coverage.txt

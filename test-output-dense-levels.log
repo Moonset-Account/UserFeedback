@@ -1,0 +1,45 @@
+=== RUN   TestHundredKRepeatedSplitMergeSharedSegments
+    sharing_internal_test.go:230: initial build verified: 100000 rows, levels 1..9 exact tower edges
+    sharing_internal_test.go:245: middle equal-key run: key="k00499" ranks 49901..50000 (100 rows); rank 50000 is inside
+    sharing_internal_test.go:308: completed 24 split/merge cycles at cuts [49950 49975 49901 49999 50000 49925 49980 49960]
+    sharing_internal_test.go:338: prefix ranks<=48900: 32597 tower edges reused with identical node pointers and spans
+    sharing_internal_test.go:339: suffix ranks>=51000: 32667 tower edges reused with identical node pointers and spans
+    sharing_internal_test.go:345: anchor row at rank 12345 keeps same node pointer 0x14000cb3900
+    sharing_internal_test.go:368: snapshot verified unchanged: 100000 rows, layer-4 edges identical
+--- PASS: TestHundredKRepeatedSplitMergeSharedSegments (37.78s)
+=== RUN   TestHandExampleTowerSpans
+--- PASS: TestHandExampleTowerSpans (0.00s)
+=== RUN   TestSplitAtTableBoundariesAndEqualRuns
+=== RUN   TestSplitAtTableBoundariesAndEqualRuns/cut-0
+=== RUN   TestSplitAtTableBoundariesAndEqualRuns/cut-1
+=== RUN   TestSplitAtTableBoundariesAndEqualRuns/cut-3
+=== RUN   TestSplitAtTableBoundariesAndEqualRuns/cut-4
+=== RUN   TestSplitAtTableBoundariesAndEqualRuns/cut-5
+=== RUN   TestSplitAtTableBoundariesAndEqualRuns/cut-7
+=== RUN   TestSplitAtTableBoundariesAndEqualRuns/cut-8
+=== RUN   TestSplitAtTableBoundariesAndEqualRuns/cut-10
+=== RUN   TestSplitAtTableBoundariesAndEqualRuns/cut-19
+=== RUN   TestSplitAtTableBoundariesAndEqualRuns/cut-20
+--- PASS: TestSplitAtTableBoundariesAndEqualRuns (0.00s)
+    --- PASS: TestSplitAtTableBoundariesAndEqualRuns/cut-0 (0.00s)
+    --- PASS: TestSplitAtTableBoundariesAndEqualRuns/cut-1 (0.00s)
+    --- PASS: TestSplitAtTableBoundariesAndEqualRuns/cut-3 (0.00s)
+    --- PASS: TestSplitAtTableBoundariesAndEqualRuns/cut-4 (0.00s)
+    --- PASS: TestSplitAtTableBoundariesAndEqualRuns/cut-5 (0.00s)
+    --- PASS: TestSplitAtTableBoundariesAndEqualRuns/cut-7 (0.00s)
+    --- PASS: TestSplitAtTableBoundariesAndEqualRuns/cut-8 (0.00s)
+    --- PASS: TestSplitAtTableBoundariesAndEqualRuns/cut-10 (0.00s)
+    --- PASS: TestSplitAtTableBoundariesAndEqualRuns/cut-19 (0.00s)
+    --- PASS: TestSplitAtTableBoundariesAndEqualRuns/cut-20 (0.00s)
+=== RUN   TestSplitLandsInsideLongEqualKeyRun
+--- PASS: TestSplitLandsInsideLongEqualKeyRun (0.00s)
+=== RUN   TestMergeCompatibleFailureAndReadability
+--- PASS: TestMergeCompatibleFailureAndReadability (0.00s)
+=== RUN   TestSnapshotUnaffectedBySplitMergeAndMutations
+--- PASS: TestSnapshotUnaffectedBySplitMergeAndMutations (0.00s)
+=== RUN   TestIntKeysGenericSplitMerge
+--- PASS: TestIntKeysGenericSplitMerge (0.00s)
+=== RUN   TestRandomizedSplitMergeDifferential
+--- PASS: TestRandomizedSplitMergeDifferential (0.01s)
+PASS
+ok  	skiplist	38.243s
