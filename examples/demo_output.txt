@@ -1,0 +1,68 @@
+########################################################################
+# Scenario 1: two conflicts x two options, only one of four is valid
+########################################################################
+========================================================================
+合并分析报告
+========================================================================
+冲突数量: 2；枚举搭配数: 4
+是否存在满足全库约束的组合: 是
+
+待选项（冲突）:
+  - [department.D1.dcode] (column_value) 表 department 行 D1 的列 'dcode'：左侧取值 'A'，右侧取值 'B'
+      * 选项 left (left): 'A'
+      * 选项 right (right): 'B'
+  - [employee.E1.dcode] (column_value) 表 employee 行 E1 的列 'dcode'：左侧取值 'A'，右侧取值 'B'
+      * 选项 left (left): 'A'
+      * 选项 right (right): 'B'
+
+每个冲突仍能延伸成完整可行库的取值:
+  - department.D1.dcode: 可行取值 [B] [可行组合总数=1]
+  - employee.E1.dcode: 可行取值 [B] [可行组合总数=1]
+
+可行样表（共 1 组，每组都是同一版本发布的整库）:
+  --- 样表 #1  assignment={'department.D1.dcode': 'right', 'employee.E1.dcode': 'right'}
+  表 department（2 行）:
+    | _rid | dcode | dname |
+    | D1 | B | Engineering |
+    | D2 | A | Sales |
+  表 employee（2 行）:
+    | _rid | eno | dcode | tag | ename |
+    | E1 | E1 | B | T | Alice |
+    | E2 | E2 | A | T | Bob |
+========================================================================
+
+[demo] canonical assertions passed: unique feasible combo is both-right (B, B); each conflict's only extendable value is B.
+
+########################################################################
+# Scenario 2: no feasible combination -> retain baseline + unsat core
+########################################################################
+========================================================================
+合并分析报告
+========================================================================
+冲突数量: 0；枚举搭配数: 1
+是否存在满足全库约束的组合: 否
+
+无解：保留原基线快照，未发布合并版本。
+
+互不相容的约束与改动（unsat core）:
+  摘要: 全部 1 种冲突搭配均不满足全库约束；最小互不相容约束核心为 fk:emp(dcode)->dept(dcode)；全部观测到的冲突约束 1 项（fk:emp(dcode)->dept(dcode)），关联 1 组改动/待选项（change:emp:e1）。原基线快照已保留，未发布任何合并版本。
+  最小约束核心:
+    * [fk:emp(dcode)->dept(dcode)] FOREIGN KEY emp(dcode) REFERENCES dept(dcode)
+  改动/待选项:
+    * [change:emp:e1] emp 稳定行 'e1'：合并自动带入的改动 ['dcode'] = {'dcode': 'D9'}（基线值 {'dcode': 'D1'}，来源 left_only_change）
+  代表性反例:
+    - assignment={}
+        violation fk:emp(dcode)->dept(dcode): 外键 fk:emp(dcode)->dept(dcode) 被违反：emp 稳定行 'e1' 引用业务键 ('D9',)，但 dept(dcode) 中不存在该值；当前父键集合为 ["('D1',)", "('D2',)"]
+
+保留的原快照:
+  表 dept（2 行）:
+    | _rid | dcode | dname |
+    | d1 | D1 | Engineering |
+    | d2 | D2 | Sales |
+  表 emp（1 行）:
+    | _rid | eno | dcode | ename |
+    | e1 | E1 | D1 | Alice |
+========================================================================
+
+[demo] unsat assertions passed: FK core located, baseline retained.
+
