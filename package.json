@@ -1,0 +1,17 @@
+{
+  "name": "citation-locator",
+  "version": "1.0.0",
+  "description": "Independent citation/quotation locating library for the electronic evidence reviewer",
+  "type": "module",
+  "main": "src/index.mjs",
+  "exports": {
+    ".": "./src/index.mjs"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs"
+  },
+  "license": "MIT"
+}
