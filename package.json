@@ -1,0 +1,19 @@
+{
+  "name": "collab-sequence-middleware",
+  "version": "1.0.0",
+  "description": "Stable-character-numbered collaborative sequence middleware with parent-anchor DFS ordering and per-author undo/redo",
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./src/*": "./src/*"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "demo": "node examples/narrative.mjs"
+  },
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "license": "MIT"
+}
