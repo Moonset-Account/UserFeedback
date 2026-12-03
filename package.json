@@ -1,0 +1,16 @@
+{
+  "name": "hardware-layout-credential-input",
+  "version": "1.0.0",
+  "description": "Injectable-layout front-end for a local credential input component.",
+  "type": "module",
+  "private": true,
+  "exports": {
+    ".": "./src/index.mjs"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=24.15.0"
+  }
+}
