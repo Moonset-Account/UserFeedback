@@ -1,0 +1,17 @@
+{
+  "name": "confirm-matrix-reader",
+  "version": "1.0.0",
+  "description": "Shared-identity terminal confirmation-input interpretation library over a scanned mechanical key matrix",
+  "type": "module",
+  "main": "src/index.mjs",
+  "exports": {
+    ".": "./src/index.mjs"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "license": "MIT"
+}
