@@ -1,0 +1,10 @@
+{
+  "name": "half-duplex-transcript-recorder",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "半双工保密会话转录记录器：逐轮摘要、发送权仲裁、分片重组与握手回执",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs"
+  }
+}
