@@ -1,0 +1,17 @@
+{
+  "name": "citation-proofreader",
+  "version": "1.0.0",
+  "description": "Reference/quote proofreading library: trace an edited quotation word-by-word back to authorized interview word streams, minimizing the number of distinct authorizations used.",
+  "type": "module",
+  "main": "src/index.mjs",
+  "exports": {
+    ".": "./src/index.mjs"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "license": "UNLICENSED"
+}
