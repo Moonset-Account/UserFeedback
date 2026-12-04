@@ -1,0 +1,7 @@
+# Go build/test artifacts
+*.test
+*.out
+/pagecodec
+/cmd/demo/demo
+/.gocache/
+/.gopath/
