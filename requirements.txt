@@ -1,0 +1,2 @@
+# 本项目仅使用 Python 3.11 标准库，无第三方运行依赖。
+# 运行测试：python3 -m unittest discover -s tests -v
