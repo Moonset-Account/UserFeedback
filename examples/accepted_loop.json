@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "entry": 0,
+  "slot_count": 2,
+  "instructions": [
+    {"id": 0, "op": "jump", "next": [1]},
+    {"id": 1, "op": "branch", "guard": true, "next": [2, 6]},
+    {"id": 2, "op": "acquire", "handle": 100, "slot": 0, "next": [3]},
+    {"id": 3, "op": "borrow", "handle": 100, "slot": 1, "next": [4]},
+    {"id": 4, "op": "end_borrow", "handle": 100, "slot": 1, "next": [5]},
+    {"id": 5, "op": "destroy", "handle": 100, "next": [1]},
+    {"id": 6, "op": "exit"}
+  ]
+}

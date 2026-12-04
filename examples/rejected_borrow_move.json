@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "entry": 0,
+  "slot_count": 3,
+  "instructions": [
+    {"id": 0, "op": "acquire", "handle": 300, "slot": 0, "next": [1]},
+    {"id": 1, "op": "borrow", "handle": 300, "slot": 1, "next": [2]},
+    {"id": 2, "op": "move", "handle": 300, "to": 2, "next": [3]},
+    {"id": 3, "op": "exit"}
+  ]
+}
