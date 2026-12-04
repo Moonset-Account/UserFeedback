@@ -1,0 +1,26 @@
+### ringplanner 本地合成数据演示（纯标准库，无网络）
+[group_sum] configs=2048 feasible=1 rotations=4 steps=11
+[group_sum] 三份合成明文（group/random/edge）复算全部通过；样例 result[4]=30 result[5]=70
+[sharing] configs=1152 feasible=6 rotations=2 order=('m_a', 'm_b', 'm_c', 'r_ra_direct', 'r_rb', 'add_oa', 'add_ob')
+[sharing] 共享轮换 ra 仅执行一次并被两个 add 引用；复算 out_a[2]=300 out_b[2]=400 通过
+[random seed=0] n=8 candidates=12 configs=3072 best_rotations=2 复算通过
+[random seed=1] n=3 candidates=12 configs=2048 best_rotations=1 复算通过
+[random seed=2] n=8 candidates=12 configs=2048 best_rotations=2 复算通过
+[random seed=3] n=3 candidates=12 configs=1280 best_rotations=0 复算通过
+[random seed=4] n=3 candidates=12 configs=768 best_rotations=1 复算通过
+[random seed=5] n=6 candidates=12 configs=1536 best_rotations=1 复算通过
+[random seed=6] n=8 candidates=12 configs=960 best_rotations=0 复算通过
+[random seed=7] n=4 candidates=12 configs=1536 best_rotations=0 复算通过
+[random seed=8] n=3 candidates=12 configs=2048 best_rotations=1 复算通过
+[random seed=9] n=5 candidates=12 configs=2048 best_rotations=0 复算通过
+[random seed=10] n=6 candidates=12 configs=1152 best_rotations=1 复算通过
+[random seed=11] n=5 candidates=12 configs=3072 best_rotations=1 复算通过
+[random seed=12] n=5 candidates=12 configs=1536 best_rotations=2 复算通过
+[random seed=13] n=4 candidates=12 configs=3072 best_rotations=3 复算通过
+[random seed=14] n=2 candidates=12 configs=1152 best_rotations=2 复算通过
+[random seed=15] n=3 candidates=12 configs=960 best_rotations=0 复算通过
+[random seed=16] n=4 candidates=12 configs=1152 best_rotations=1 复算通过
+[random seed=17] n=6 candidates=12 configs=4096 best_rotations=1 复算通过
+[random seed=18] n=3 candidates=12 configs=1280 best_rotations=0 复算通过
+[random seed=19] n=7 candidates=12 configs=1536 best_rotations=0 复算通过
+全部演示断言通过。

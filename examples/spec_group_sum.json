@@ -1,0 +1,28 @@
+{
+  "name": "group-sum-n8-example",
+  "n_slots": 8,
+  "input": "ct",
+  "rotation_keys": [
+    {"name": "P1", "shift": 1},
+    {"name": "P2", "shift": 2},
+    {"name": "P3", "shift": 3},
+    {"name": "P4", "shift": 4}
+  ],
+  "productions": [
+    {"id": "mask_a0", "target": "slot_a0", "op": "mask", "refs": ["ct"], "mask": [1, 0, 0, 0, 0, 0, 0, 0]},
+    {"id": "mask_a1", "target": "slot_a1", "op": "mask", "refs": ["ct"], "mask": [0, 1, 0, 0, 0, 0, 0, 0]},
+    {"id": "mask_b2", "target": "slot_b2", "op": "mask", "refs": ["ct"], "mask": [0, 0, 1, 0, 0, 0, 0, 0]},
+    {"id": "mask_b3", "target": "slot_b3", "op": "mask", "refs": ["ct"], "mask": [0, 0, 0, 1, 0, 0, 0, 0]},
+    {"id": "rot_a0_p4", "target": "sum_a0", "op": "rotate", "refs": ["slot_a0"], "key": "P4"},
+    {"id": "rot_a1_p3", "target": "sum_a1", "op": "rotate", "refs": ["slot_a1"], "key": "P3"},
+    {"id": "rot_b2_p3", "target": "sum_b2", "op": "rotate", "refs": ["slot_b2"], "key": "P3"},
+    {"id": "rot_b3_p2", "target": "sum_b3", "op": "rotate", "refs": ["slot_b3"], "key": "P2"},
+    {"id": "add_group_a", "target": "group_a", "op": "add", "refs": ["sum_a0", "sum_a1"]},
+    {"id": "add_group_b", "target": "group_b", "op": "add", "refs": ["sum_b2", "sum_b3"]},
+    {"id": "add_result", "target": "result", "op": "add", "refs": ["group_a", "group_b"]}
+  ],
+  "outputs": [
+    {"target": "result", "slot": 4, "coefficients": [1, 1, 0, 0, 0, 0, 0, 0]},
+    {"target": "result", "slot": 5, "coefficients": [0, 0, 1, 1, 0, 0, 0, 0]}
+  ]
+}
