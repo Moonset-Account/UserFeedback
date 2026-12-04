@@ -1,0 +1,69 @@
+==============================================================================
+密钥托管平台离线迁移库 —— 本地合成数据验证演示
+==============================================================================
+合成拓扑:
+  设备 dev-origin    域=dom-origin     模板=tpl-origin-hsm
+  设备 dev-relay-a   域=dom-transit-a  模板=tpl-transit
+  设备 dev-relay-b   域=dom-transit-b  模板=tpl-transit
+  设备 dev-target    域=dom-target     模板=tpl-target-app
+  设备 dev-isolated  域=dom-isolated   模板=tpl-legacy-hsm
+互认域对: (('dom-origin', 'dom-transit-a'), ('dom-target', 'dom-transit-b'), ('dom-transit-a', 'dom-transit-b'))
+目标应用必需用途: ['decrypt', 'sign']
+源对象当前权限: ['decrypt', 'derive', 'sign', 'wrap']
+两项历史证明: ['proof-sensitive-custody-master-key-v1', 'proof-no-plaintext-export-custody-master-key-v1']
+
+[规划] feasible=True  总代价=6  跳数=3
+[规划] 源对象: custody-master-key@v1
+ 跳 路径                           通道                       代价  收紧后用途 / 绑定模板
+------------------------------------------------------------------------------
+ 1 dev-origin->dev-relay-a      ch-transit-shuttle        1  decrypt,derive,sign,wrap         tpl=tpl-transit  ref=custody-master-key@v1
+     逐跳可证属性: envelope_binds_source_object_name, envelope_binds_source_version, envelope_binds_recipient_template, domains_mutually_recognized, copy_only_tightens_permissions, channel_usage_policy_respected, required_target_usages_preserved, sensitive_identity_continuous, two_historical_proofs_inherited
+     继承证明: proof-sensitive-custody-master-key-v1, proof-no-plaintext-export-custody-master-key-v1
+ 2 dev-relay-a->dev-relay-b     ch-transit-shuttle        1  decrypt,derive,sign,wrap         tpl=tpl-transit  ref=custody-master-key@v1
+     逐跳可证属性: envelope_binds_source_object_name, envelope_binds_source_version, envelope_binds_recipient_template, domains_mutually_recognized, copy_only_tightens_permissions, channel_usage_policy_respected, required_target_usages_preserved, sensitive_identity_continuous, two_historical_proofs_inherited
+     继承证明: proof-sensitive-custody-master-key-v1, proof-no-plaintext-export-custody-master-key-v1
+ 3 dev-relay-b->dev-target      ch-fast                   4  decrypt,derive,sign,wrap         tpl=tpl-target-app  ref=custody-master-key@v1
+     逐跳可证属性: envelope_binds_source_object_name, envelope_binds_source_version, envelope_binds_recipient_template, domains_mutually_recognized, copy_only_tightens_permissions, channel_usage_policy_respected, required_target_usages_preserved, sensitive_identity_continuous, two_historical_proofs_inherited
+     继承证明: proof-sensitive-custody-master-key-v1, proof-no-plaintext-export-custody-master-key-v1
+
+[回放] 正常迁移链: ok=True
+    （无拒绝项）
+  跳1: dev-origin -> dev-relay-a 校验全部通过=True 已验证声明 16 项
+  跳2: dev-relay-a -> dev-relay-b 校验全部通过=True 已验证声明 16 项
+  跳3: dev-relay-b -> dev-target 校验全部通过=True 已验证声明 16 项
+[凭证] 已签发 cred-migration-authority-synth-0001 MAC校验=True
+[凭证] 目标设备=dev-target 最终用途=('decrypt', 'derive', 'sign', 'wrap')
+[凭证] 已验证历史证明=('proof-sensitive-custody-master-key-v1', 'proof-no-plaintext-export-custody-master-key-v1')
+
+------------------------------------------------------------------------------
+故障场景 A：旧封套重放（同一已签发放行的链再次提交）
+  已拒绝签出，原因码=['ENVELOPE_REPLAYED', 'NONCE_REUSED', 'ENVELOPE_REPLAYED', 'NONCE_REUSED', 'ENVELOPE_REPLAYED', 'NONCE_REUSED']
+
+------------------------------------------------------------------------------
+故障场景 B：同名不同版本（封套绑定 v2，链上对象为 v1，MAC 合法）
+[回放] 同名不同版本: ok=False
+    - seq=1 code=VERSION_MISMATCH  封套绑定版本 v2 与链上当前版本 v1 不一致（同名不同版本）
+    - seq=1 code=HISTORY_PROOF_CHAIN_BROKEN  第 1 跳自称受信导入，但互认/三绑定/MAC/落地状态条件不成立，依法不能继承历史证明
+    - seq=2 code=PREV_HASH_MISMATCH  封套 prev_hash 与前一封套摘要不衔接（链被重排/替换/插入）
+  签发闸门拒绝，原因码=['VERSION_MISMATCH', 'HISTORY_PROOF_CHAIN_BROKEN', 'PREV_HASH_MISMATCH']
+
+------------------------------------------------------------------------------
+故障场景 C：中途收紧掉必需用途（第 3 跳丢失 decrypt）
+[回放] 必需用途丢失: ok=False
+    - seq=3 code=REQUIRED_USAGE_DROPPED  中途收紧丢失目标应用必需用途 ['decrypt']；后续复制只能继续收紧，该链不能兼容目标应用
+  签发闸门拒绝，原因码=['REQUIRED_USAGE_DROPPED']
+
+------------------------------------------------------------------------------
+故障场景 D：普通导入（sensitive 标记自填为 True，但证明不继承）
+  第2跳落地副本 sensitive=True 继承证明数=0
+[回放] 普通导入: ok=False
+    - seq=2 code=HISTORY_PROOF_CHAIN_BROKEN  第 2 跳为普通导入：即使 sensitive=True 也丢失两项历史证明，最终设备无法证实敏感连续性与无明文导出史
+  签发闸门拒绝，原因码=['HISTORY_PROOF_CHAIN_BROKEN']
+
+------------------------------------------------------------------------------
+交错场景 E：重放台账命中 + 同名不同版本同时出现
+  报告共 9 条拒绝；原因码=['ENVELOPE_REPLAYED', 'HISTORY_PROOF_CHAIN_BROKEN', 'NONCE_REUSED', 'PREV_HASH_MISMATCH', 'VERSION_MISMATCH']
+  断言通过：两类交错故障均被同一份回放报告捕获
+
+==============================================================================
+演示完成：正常链签发成功；A-E 故障/交错场景均被防御性拦截。
