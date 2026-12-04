@@ -1,0 +1,34 @@
+evaluated 1280 candidates; 128 feasible; best cost=75, peak=45
+==============================================================================
+MATRIX CHAIN PLAN
+==============================================================================
+chain            : (A0*((A1*A2)*A3))
+dimension sequence: [2, 3, 5, 3, 2]
+memory cap       : 45 elements
+totals           : macs=75, copied_elements=0, cost=75
+peak memory      : 45 elements (FEASIBLE)
+
+Execution order (segments):
+ # seg kind step                   kernel     A/B/C        macs    copy    ws    peak    live
+ 1   1 mul  mul[1,3)               k-trap     C/C/C          45       0     0      45      15
+ 2   2 mul  mul[1,4)               k-trap     C/F/C          18       0     0      21      12
+ 3   3 mul  mul[0,4)               k-trap     C/C/C          12       0     0      16       4
+
+Buffer birth/death table (segment-by-segment recomputation):
+seg kind  title                              born                         died                            ws    live    peak
+  0 init  program start: input buffers       B0:6(i),B1:15(i),B2:15(i)    -                                0      36      36
+  1 mul   multiply [1,3) split=2 -> (3,3)    out:1:3:9(o)                 B1:15@d1,B2:15@d1                0      15      45
+  2 mul   multiply [1,4) split=3 -> (3,2)    out:1:4:6(o)                 out:1:3:9@d2                     0      12      21
+  3 mul   multiply [0,4) split=1 -> (2,2)    out:0:4:4(o)                 B0:6@d3,out:1:4:6@d3             0       4      16
+  4 end   program end: retain result         -                            out:0:4:4@d4                     0       0       4
+
+Buffer lifecycles:
+  B0           size=6      role=input  born_seg=0  death_seg=3  read_segs=[2, 3]
+  B1           size=15     role=input  born_seg=0  death_seg=1  read_segs=[1]
+  B2           size=15     role=input  born_seg=0  death_seg=1  read_segs=[1]
+  out:0:4      size=4      role=output born_seg=3  death_seg=4  read_segs=[]
+  out:1:3      size=9      role=output born_seg=1  death_seg=2  read_segs=[2]
+  out:1:4      size=6      role=output born_seg=2  death_seg=3  read_segs=[3]
+==============================================================================
+memory table replay consistent: True
+cap=44 -> status=infeasible; no plan fits memory cap 44 elements after evaluating 1280 candidates (0 feasible). Minimum achievable peak across all enumerated plans: 45; minimum unconstrained cost: 72.

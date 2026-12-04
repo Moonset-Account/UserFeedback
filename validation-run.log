@@ -1,0 +1,35 @@
+test_cap_and_kernel_validation (test_chain_dp.InputValidationTests.test_cap_and_kernel_validation) ... ok
+test_duplicate_kernel_id_and_index_mismatch (test_chain_dp.InputValidationTests.test_duplicate_kernel_id_and_index_mismatch) ... ok
+test_empty_allowed_layouts_raise (test_chain_dp.InputValidationTests.test_empty_allowed_layouts_raise) ... ok
+test_incompatible_adjacent_shapes_raise (test_chain_dp.InputValidationTests.test_incompatible_adjacent_shapes_raise) ... ok
+test_layout_parsing (test_chain_dp.InputValidationTests.test_layout_parsing) ... ok
+test_minimum_chain_and_buffer_size_conflict (test_chain_dp.InputValidationTests.test_minimum_chain_and_buffer_size_conflict) ... ok
+test_non_positive_shape_raises (test_chain_dp.InputValidationTests.test_non_positive_shape_raises) ... ok
+test_catalan_tree_counts (test_chain_dp.MacDpTests.test_catalan_tree_counts) ... ok
+test_render_with_labels (test_chain_dp.MacDpTests.test_render_with_labels) ... ok
+test_textbook_three_matrix_optimum (test_chain_dp.MacDpTests.test_textbook_three_matrix_optimum) ... ok
+test_trap_dims_have_two_deep_optima (test_chain_dp.MacDpTests.test_trap_dims_have_two_deep_optima) ... ok
+test_fixed_workspace_shifts_peak (test_memory_table.BasicTwoMatrixMemoryTests.test_fixed_workspace_shifts_peak) ... ok
+test_memory_cap_is_inclusive_boundary (test_memory_table.BasicTwoMatrixMemoryTests.test_memory_cap_is_inclusive_boundary) ... ok
+test_output_and_workspace_counted_in_peak (test_memory_table.BasicTwoMatrixMemoryTests.test_output_and_workspace_counted_in_peak) ... ok
+test_high_copy_weight_avoids_forced_copy_when_kernel_allows (test_memory_table.CopyAccountingTests.test_high_copy_weight_avoids_forced_copy_when_kernel_allows) ... ok
+test_layout_copy_is_a_real_allocation_and_cost (test_memory_table.CopyAccountingTests.test_layout_copy_is_a_real_allocation_and_cost) ... ok
+test_every_candidate_table_replays (test_memory_table.ReplayAllCandidatesTests.test_every_candidate_table_replays) ... ok
+test_remote_alias_retained_until_last_endpoint_use (test_memory_table.SharedAliasTests.test_remote_alias_retained_until_last_endpoint_use) ... ok
+test_shared_buffer_counted_once (test_memory_table.SharedAliasTests.test_shared_buffer_counted_once) ... ok
+test_max_candidates_marks_truncation (test_planner.CandidateLimitTests.test_max_candidates_marks_truncation) ... ok
+test_both_root_orders_are_explored_and_reflected_in_table (test_planner.ChildOrderTests.test_both_root_orders_are_explored_and_reflected_in_table) ... ok
+test_module_demo_runs_and_self_checks (test_planner.CliTests.test_module_demo_runs_and_self_checks) ... ok
+test_inclusive_boundary_and_opt_tree_exclusion (test_planner.FiveMatrixInterleavingTests.test_inclusive_boundary_and_opt_tree_exclusion) ... ok
+test_cap_one_below_is_infeasible_and_raises (test_planner.RemoteViewTrapTests.test_cap_one_below_is_infeasible_and_raises) ... ok
+test_mac_optimal_parenthesizations_exceed_cap (test_planner.RemoteViewTrapTests.test_mac_optimal_parenthesizations_exceed_cap) ... ok
+test_plan_chain_happy_path_matches_readme_example (test_planner.RemoteViewTrapTests.test_plan_chain_happy_path_matches_readme_example) ... ok
+test_planner_picks_higher_mac_but_feasible_plan (test_planner.RemoteViewTrapTests.test_planner_picks_higher_mac_but_feasible_plan) ... ok
+test_selection_matches_exhaustive_sort (test_planner.RemoteViewTrapTests.test_selection_matches_exhaustive_sort) ... ok
+test_dict_is_json_serializable_and_deterministic (test_planner.SerializationAndDeterminismTests.test_dict_is_json_serializable_and_deterministic) ... ok
+test_render_report_contains_table_sections (test_planner.SerializationAndDeterminismTests.test_render_report_contains_table_sections) ... ok
+
+----------------------------------------------------------------------
+Ran 30 tests in 2.465s
+
+OK
