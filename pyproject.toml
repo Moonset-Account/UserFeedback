@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vector-boundary"
+version = "1.0.0"
+description = "Exact integer-geometry vector boundary publishing library with exhaustive constrained ring simplification"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Feedback Studio" }]
+dependencies = []
+
+[tool.setuptools]
+packages = ["vector_boundary"]
