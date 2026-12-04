@@ -1,0 +1,86 @@
+演练规划报告: 合成账号恢复演练-交错情景
+
+== 待命名单（最低总维护成本） ==
+  名单成员: bob, dave, erin, frank, heidi
+  总维护成本: 27
+  名义状态下的位置安排:
+    - 身份证明#1           -> bob
+    - 身份证明#2           -> erin
+    - 亲属关系证明#1         -> dave
+    - 亲属关系证明#2         -> heidi
+    - 居住地址证明#1         -> frank
+
+== 失联情景 outage_bob ==（鲍勃临时失联（最便宜的身份证明专员））
+  结论: 可行（全部位置已覆盖）
+  候选名单: alice, bob, carol, dave, erin, frank, grace, heidi
+  名单中失联: bob
+  具体安排:
+    - 身份证明#1           -> alice
+    - 身份证明#2           -> erin
+    - 亲属关系证明#1         -> carol
+    - 亲属关系证明#2         -> grace
+    - 居住地址证明#1         -> frank
+
+== 失联情景 outage_carol_dave ==（卡罗尔与戴夫同时失联（一对冲突关系两端））
+  结论: 不可行：最大可填 4/5 个位置
+  候选名单: alice, bob, carol, dave, erin, frank, grace, heidi
+  名单中失联: carol, dave
+  具体安排:
+    - 身份证明#1           -> erin
+    - 身份证明#2           -> （空缺）
+    - 亲属关系证明#1         -> alice
+    - 亲属关系证明#2         -> grace
+    - 居住地址证明#1         -> frank
+
+== 失联情景 outage_erin_heidi ==（灵活成员艾琳与最便宜亲属证明人海蒂同时失联）
+  结论: 不可行：最大可填 4/5 个位置
+  候选名单: alice, bob, carol, dave, erin, frank, grace, heidi
+  名单中失联: erin, heidi
+  具体安排:
+    - 身份证明#1           -> alice
+    - 身份证明#2           -> grace
+    - 亲属关系证明#1         -> carol
+    - 亲属关系证明#2         -> （空缺）
+    - 居住地址证明#1         -> frank
+
+== 失联情景 outage_cheap_trio ==（三名低价专员同时失联）
+  结论: 不可行：最大可填 4/5 个位置
+  候选名单: alice, bob, carol, dave, erin, frank, grace, heidi
+  名单中失联: bob, dave, frank
+  具体安排:
+    - 身份证明#1           -> alice
+    - 身份证明#2           -> erin
+    - 亲属关系证明#1         -> grace
+    - 亲属关系证明#2         -> （空缺）
+    - 居住地址证明#1         -> carol
+
+== 失联情景 outage_with_non_guardian ==（鲍勃失联，同集合含非监护人家庭成员 member_x）
+  结论: 可行（全部位置已覆盖）
+  候选名单: alice, bob, carol, dave, erin, frank, grace, heidi
+  名单中失联: bob
+  失联集合中的非监护人成员(不影响作证): member_x
+  具体安排:
+    - 身份证明#1           -> alice
+    - 身份证明#2           -> erin
+    - 亲属关系证明#1         -> carol
+    - 亲属关系证明#2         -> grace
+    - 居住地址证明#1         -> frank
+
+== 失联情景 outage_none ==（无人失联（空集合边界））
+  结论: 可行（全部位置已覆盖）
+  候选名单: alice, bob, carol, dave, erin, frank, grace, heidi
+  名单中失联: 无
+  具体安排:
+    - 身份证明#1           -> alice
+    - 身份证明#2           -> erin
+    - 亲属关系证明#1         -> carol
+    - 亲属关系证明#2         -> grace
+    - 居住地址证明#1         -> frank
+
+场景可行性汇总:
+  - outage_bob               max=5/5 feasible=True
+  - outage_carol_dave        max=4/5 feasible=False
+  - outage_erin_heidi        max=4/5 feasible=False
+  - outage_cheap_trio        max=4/5 feasible=False
+  - outage_with_non_guardian max=5/5 feasible=True
+  - outage_none              max=5/5 feasible=True
