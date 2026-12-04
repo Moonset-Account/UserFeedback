@@ -1,0 +1,12 @@
+{
+  "name": "caption-outbound-buffer",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Outbound buffer for real-time confidential-interview captions with phrase-aware redaction",
+  "main": "src/index.js",
+  "exports": "./src/index.js",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs"
+  }
+}
