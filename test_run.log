@@ -1,0 +1,52 @@
+test_aligned_integer_count_vectors (test_compiler.TestBasicCompilation.test_aligned_integer_count_vectors) ... ok
+test_bare_single_count_vector_is_accepted (test_compiler.TestBasicCompilation.test_bare_single_count_vector_is_accepted) ... ok
+test_sequence_contexts_get_integer_ids (test_compiler.TestBasicCompilation.test_sequence_contexts_get_integer_ids) ... ok
+test_single_mapping_context (test_compiler.TestBasicCompilation.test_single_mapping_context) ... ok
+test_moderate_budget_table_is_consistent_and_fast (test_compiler.TestLargerSyntheticSmoke.test_moderate_budget_table_is_consistent_and_fast) ... ok
+test_compile_spec_dict_entry (test_compiler.TestSharedTableMerging.test_compile_spec_dict_entry) ... ok
+test_interleaved_groups_merge_counts_and_share_row (test_compiler.TestSharedTableMerging.test_interleaved_groups_merge_counts_and_share_row) ... ok
+test_interleaved_private_context_between_shared_members (test_compiler.TestSharedTableMerging.test_interleaved_private_context_between_shared_members) ... ok
+test_merging_changes_the_table_vs_separate_rows (test_compiler.TestSharedTableMerging.test_merging_changes_the_table_vs_separate_rows) ... ok
+test_sharing_mapping_forms_equivalent (test_compiler.TestSharedTableMerging.test_sharing_mapping_forms_equivalent) ... ok
+test_appeared_and_disabled_conflict (test_compiler.TestUnrepresentableAndValidation.test_appeared_and_disabled_conflict) ... ok
+test_bad_second_group_still_blocks_all_tables (test_compiler.TestUnrepresentableAndValidation.test_bad_second_group_still_blocks_all_tables) ... ok
+test_context_in_two_groups_rejected (test_compiler.TestUnrepresentableAndValidation.test_context_in_two_groups_rejected) ... ok
+test_count_vector_length_mismatch (test_compiler.TestUnrepresentableAndValidation.test_count_vector_length_mismatch) ... ok
+test_disabled_symbol_must_exist (test_compiler.TestUnrepresentableAndValidation.test_disabled_symbol_must_exist) ... ok
+test_duplicate_vocab_rejected (test_compiler.TestUnrepresentableAndValidation.test_duplicate_vocab_rejected) ... ok
+test_empty_group_rejected (test_compiler.TestUnrepresentableAndValidation.test_empty_group_rejected) ... ok
+test_more_appeared_tokens_than_budget_raises (test_compiler.TestUnrepresentableAndValidation.test_more_appeared_tokens_than_budget_raises) ... ok
+test_representability_helpers (test_compiler.TestUnrepresentableAndValidation.test_representability_helpers) ... ok
+test_sharing_references_unknown_context (test_compiler.TestUnrepresentableAndValidation.test_sharing_references_unknown_context) ... ok
+test_total_must_be_positive_integer (test_compiler.TestUnrepresentableAndValidation.test_total_must_be_positive_integer) ... ok
+test_unknown_context_lookup (test_compiler.TestUnrepresentableAndValidation.test_unknown_context_lookup) ... ok
+test_unknown_count_symbol_rejected (test_compiler.TestUnrepresentableAndValidation.test_unknown_count_symbol_rejected) ... ok
+test_unrepresentable_reported_before_any_row_constructed (test_compiler.TestUnrepresentableAndValidation.test_unrepresentable_reported_before_any_row_constructed) ... ok
+test_chosen_scheme_strictly_beats_near_alternative (test_exact_distinction.TestCuratedCloseSchemes.test_chosen_scheme_strictly_beats_near_alternative) ... ok
+test_curated_vectors (test_exact_distinction.TestCuratedCloseSchemes.test_curated_vectors) ... ok
+test_another_close_pair (test_exact_distinction.TestExactMarginalComparison.test_another_close_pair) ... ok
+test_close_pair_decided_by_integer_products (test_exact_distinction.TestExactMarginalComparison.test_close_pair_decided_by_integer_products) ... ok
+test_equal_symmetry_ties (test_exact_distinction.TestExactMarginalComparison.test_equal_symmetry_ties) ... ok
+test_float_screen_agrees_with_exact_on_random_states (test_exact_distinction.TestExactMarginalComparison.test_float_screen_agrees_with_exact_on_random_states) ... ok
+test_allocation_objective_is_exact_product (test_optimizer.TestExhaustiveOracleEquivalence.test_allocation_objective_is_exact_product) ... ok
+test_full_small_grid (test_optimizer.TestExhaustiveOracleEquivalence.test_full_small_grid) ... ok
+test_seeded_random_cases (test_optimizer.TestExhaustiveOracleEquivalence.test_seeded_random_cases) ... ok
+test_all_zero_counts_pushes_budget_to_last_enabled (test_optimizer.TestLexicographicTieBreak.test_all_zero_counts_pushes_budget_to_last_enabled) ... ok
+test_symmetric_counts_share_extra_to_latest_token (test_optimizer.TestLexicographicTieBreak.test_symmetric_counts_share_extra_to_latest_token) ... ok
+test_two_way_tie_picks_lex_min (test_optimizer.TestLexicographicTieBreak.test_two_way_tie_picks_lex_min) ... ok
+test_numeric_vocab_round_trip (test_rows.TestIntegerSymbols.test_numeric_vocab_round_trip) ... ok
+test_boundary_codes_belong_to_interval_starting_there (test_rows.TestReverseLookup.test_boundary_codes_belong_to_interval_starting_there) ... ok
+test_encoder_arguments (test_rows.TestReverseLookup.test_encoder_arguments) ... ok
+test_lookup_every_integer_code (test_rows.TestReverseLookup.test_lookup_every_integer_code) ... ok
+test_lookup_out_of_range_raises (test_rows.TestReverseLookup.test_lookup_out_of_range_raises) ... ok
+test_unknown_symbol_raises_keyerror (test_rows.TestReverseLookup.test_unknown_symbol_raises_keyerror) ... ok
+test_appeared_but_disabled_is_unrepresentable (test_rows.TestSymbolToInterval.test_appeared_but_disabled_is_unrepresentable) ... ok
+test_disabled_symbol_is_zero_and_absent_from_reverse_table (test_rows.TestSymbolToInterval.test_disabled_symbol_is_zero_and_absent_from_reverse_table) ... ok
+test_intervals_tile_the_whole_budget (test_rows.TestSymbolToInterval.test_intervals_tile_the_whole_budget) ... ok
+test_known_hand_computed_row (test_rows.TestSymbolToInterval.test_known_hand_computed_row) ... ok
+test_zero_frequency_token_has_empty_interval (test_rows.TestSymbolToInterval.test_zero_frequency_token_has_empty_interval) ... ok
+
+----------------------------------------------------------------------
+Ran 47 tests in 0.229s
+
+OK
