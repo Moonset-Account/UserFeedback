@@ -1,0 +1,190 @@
+{
+  "steps": [
+    {
+      "time": 1.0,
+      "direction": 1,
+      "steps": 3,
+      "label": "R1 F+3",
+      "order": 0
+    },
+    {
+      "time": 2.0,
+      "direction": -1,
+      "steps": 4,
+      "label": "R2 B-4",
+      "order": 0
+    },
+    {
+      "time": 3.0,
+      "direction": 1,
+      "steps": 6,
+      "label": "R3 F+6",
+      "order": 0
+    },
+    {
+      "time": 4.0,
+      "direction": -1,
+      "steps": 3,
+      "label": "R4 B-3",
+      "order": 0
+    },
+    {
+      "time": 5.0,
+      "direction": -1,
+      "steps": 6,
+      "label": "R5 B-6",
+      "order": 0
+    },
+    {
+      "time": 6.0,
+      "direction": 1,
+      "steps": 2,
+      "label": "R6 F+2",
+      "order": 0
+    },
+    {
+      "time": 7.0,
+      "direction": 1,
+      "steps": 5,
+      "label": "R7 F+5",
+      "order": 0
+    }
+  ],
+  "shutters": [
+    {
+      "shutter_id": "S1",
+      "time": 1.5,
+      "order": 0
+    },
+    {
+      "shutter_id": "S2",
+      "time": 2.5,
+      "order": 0
+    },
+    {
+      "shutter_id": "S3",
+      "time": 3.5,
+      "order": 0
+    },
+    {
+      "shutter_id": "S4",
+      "time": 4.5,
+      "order": 0
+    },
+    {
+      "shutter_id": "S5",
+      "time": 5.5,
+      "order": 0
+    },
+    {
+      "shutter_id": "S6",
+      "time": 6.5,
+      "order": 0
+    },
+    {
+      "shutter_id": "S7",
+      "time": 7.5,
+      "order": 0
+    }
+  ],
+  "photos": [
+    {
+      "photo_id": "P1",
+      "candidate_shutters": [
+        "S1",
+        "S2"
+      ],
+      "scale_interval": [
+        100,
+        100
+      ],
+      "note": null
+    },
+    {
+      "photo_id": "P2",
+      "candidate_shutters": [
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "scale_interval": [
+        99,
+        99
+      ],
+      "note": null
+    },
+    {
+      "photo_id": "P3",
+      "candidate_shutters": [
+        "S2",
+        "S3",
+        "S4"
+      ],
+      "scale_interval": [
+        100,
+        100
+      ],
+      "note": null
+    },
+    {
+      "photo_id": "P4",
+      "candidate_shutters": [
+        "S3",
+        "S4",
+        "S5"
+      ],
+      "scale_interval": null,
+      "note": null
+    },
+    {
+      "photo_id": "P5",
+      "candidate_shutters": [
+        "S4",
+        "S5",
+        "S6"
+      ],
+      "scale_interval": [
+        96,
+        96
+      ],
+      "note": null
+    },
+    {
+      "photo_id": "P6",
+      "candidate_shutters": [
+        "S5",
+        "S6",
+        "S7"
+      ],
+      "scale_interval": null,
+      "note": null
+    },
+    {
+      "photo_id": "P7",
+      "candidate_shutters": [
+        "S6",
+        "S7"
+      ],
+      "scale_interval": [
+        98,
+        98
+      ],
+      "note": null
+    }
+  ],
+  "gap_candidates": [
+    3,
+    4,
+    5,
+    6
+  ],
+  "start_position_range": [
+    90,
+    110
+  ],
+  "initial_gap": null,
+  "unique_shutter_per_photo": true,
+  "cover_all_shutters": false,
+  "enforce_input_order": false,
+  "witness_limit": 100
+}
