@@ -1,0 +1,75 @@
+{
+  "name": "headline-first-time-same-class",
+  "hierarchy": {
+    "nodes": [
+      {
+        "id": "R",
+        "parent": null
+      },
+      {
+        "id": "A",
+        "parent": "R"
+      },
+      {
+        "id": "B",
+        "parent": "R"
+      },
+      {
+        "id": "a1",
+        "parent": "A"
+      },
+      {
+        "id": "a2",
+        "parent": "A"
+      },
+      {
+        "id": "b1",
+        "parent": "B"
+      },
+      {
+        "id": "b2",
+        "parent": "B"
+      }
+    ]
+  },
+  "walk_edges": [
+    {
+      "u": "a1",
+      "v": "a2",
+      "w": 1.0
+    },
+    {
+      "u": "a2",
+      "v": "b1",
+      "w": 1.0
+    },
+    {
+      "u": "b1",
+      "v": "b2",
+      "w": 1.0
+    }
+  ],
+  "trajectories": [
+    {
+      "trip_id": "T1",
+      "participant": "p1",
+      "cells": [
+        "a1",
+        "b1"
+      ]
+    },
+    {
+      "trip_id": "T2",
+      "participant": "p2",
+      "cells": [
+        "a2",
+        "a2",
+        "b2",
+        "b2",
+        "b2"
+      ]
+    }
+  ],
+  "k": 2,
+  "error_tolerance": 1.0
+}

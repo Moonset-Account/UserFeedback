@@ -1,0 +1,87 @@
+{
+  "status": "optimal",
+  "reason": null,
+  "k": 2,
+  "objective": {
+    "dropped_levels": 4,
+    "active_cell_count": 4,
+    "active_cells": [
+      "a1",
+      "a2",
+      "b1",
+      "b2"
+    ]
+  },
+  "mapping": {
+    "a1": "A",
+    "a2": "A",
+    "b1": "B",
+    "b2": "B"
+  },
+  "published_trajectories": [
+    {
+      "trip_id": "T1",
+      "participant": "p1",
+      "original_cells": [
+        "a1",
+        "b1"
+      ],
+      "published_cells": [
+        "A",
+        "B"
+      ],
+      "original_length": 2.0,
+      "estimated_length": 1.0,
+      "absolute_error": 1.0,
+      "error_ok": true
+    },
+    {
+      "trip_id": "T2",
+      "participant": "p2",
+      "original_cells": [
+        "a2",
+        "a2",
+        "b2",
+        "b2",
+        "b2"
+      ],
+      "published_cells": [
+        "A",
+        "B"
+      ],
+      "original_length": 2.0,
+      "estimated_length": 1.0,
+      "absolute_error": 1.0,
+      "error_ok": true
+    }
+  ],
+  "classes": [
+    {
+      "sequence": [
+        "A",
+        "B"
+      ],
+      "trip_ids": [
+        "T1",
+        "T2"
+      ],
+      "participants": [
+        "p1",
+        "p2"
+      ],
+      "participant_count": 2,
+      "satisfies_k": true
+    }
+  ],
+  "global": {
+    "total_distinct_participants": 2,
+    "class_count": 1,
+    "all_per_trip_errors_ok": true,
+    "all_classes_satisfy_k": true
+  },
+  "search": {
+    "nodes_visited": 46,
+    "leaves_evaluated": 24,
+    "search_passes": 1
+  }
+}
