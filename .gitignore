@@ -1,0 +1,11 @@
+# Go build/test artifacts
+*.out
+*.test
+/delegation-demo
+/delegation-demo.exe
+
+# Local Go caches if GOCACHE/GOPATH are redirected into the workspace
+/.cache/
+
+# Editor/OS
+.DS_Store
