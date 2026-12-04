@@ -1,0 +1,22 @@
+{
+  "codewords": [
+    {"id": 1, "symbols": 3, "deadline": 4, "max_erasures": 1},
+    {"id": 2, "symbols": 2, "deadline": 4, "max_erasures": 1}
+  ],
+  "availability": {
+    "0": ["A"],
+    "1": ["A", "B"],
+    "2": ["A", "B"],
+    "3": ["A", "B"],
+    "4": ["A"]
+  },
+  "windows": [
+    {"id": "w1", "line": "A", "start": 1, "end": 2},
+    {"id": "w2", "line": "B", "start": 2, "end": 3},
+    {"id": "w3", "line": "A", "start": 2, "end": 3}
+  ],
+  "groups": [
+    {"id": "g_overlap", "windows": ["w1", "w3"]},
+    {"id": "g_lines", "windows": ["w1", "w2"]}
+  ]
+}
