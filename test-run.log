@@ -1,0 +1,302 @@
+=== RUN   TestSignedLEB128Vectors
+--- PASS: TestSignedLEB128Vectors (0.00s)
+=== RUN   TestSignedLEB128LargeUnsigned
+--- PASS: TestSignedLEB128LargeUnsigned (0.00s)
+=== RUN   TestUvarintPrefix
+--- PASS: TestUvarintPrefix (0.00s)
+=== RUN   TestFixedIntRoundTrip
+--- PASS: TestFixedIntRoundTrip (0.00s)
+=== RUN   TestCanonicalGoldenBytes
+--- PASS: TestCanonicalGoldenBytes (0.00s)
+=== RUN   TestCanonicalIntegerShortestForm
+--- PASS: TestCanonicalIntegerShortestForm (0.00s)
+=== RUN   TestCanonicalMergesChunks
+--- PASS: TestCanonicalMergesChunks (0.00s)
+=== RUN   TestCanonicalKeySorting
+--- PASS: TestCanonicalKeySorting (0.00s)
+=== RUN   TestDuplicateCanonicalKeysHoldWholeClaim
+=== RUN   TestDuplicateCanonicalKeysHoldWholeClaim/composed_vs_decomposed_unicode_key
+=== RUN   TestDuplicateCanonicalKeysHoldWholeClaim/text_key_vs_byte_key_same_canonical_bytes
+=== RUN   TestDuplicateCanonicalKeysHoldWholeClaim/same_key_with_different_chunk_boundaries
+=== RUN   TestDuplicateCanonicalKeysHoldWholeClaim/collision_inside_nested_map_holds_root_claim
+--- PASS: TestDuplicateCanonicalKeysHoldWholeClaim (0.00s)
+    --- PASS: TestDuplicateCanonicalKeysHoldWholeClaim/composed_vs_decomposed_unicode_key (0.00s)
+    --- PASS: TestDuplicateCanonicalKeysHoldWholeClaim/text_key_vs_byte_key_same_canonical_bytes (0.00s)
+    --- PASS: TestDuplicateCanonicalKeysHoldWholeClaim/same_key_with_different_chunk_boundaries (0.00s)
+    --- PASS: TestDuplicateCanonicalKeysHoldWholeClaim/collision_inside_nested_map_holds_root_claim (0.00s)
+=== RUN   TestVerifyRichClaimHappyPath
+--- PASS: TestVerifyRichClaimHappyPath (0.00s)
+=== RUN   TestDigestFailures
+=== RUN   TestDigestFailures/tampered_original_rejects
+=== RUN   TestDigestFailures/wrong_canonical_digest_rejects
+=== RUN   TestDigestFailures/missing_expectations_reject
+=== RUN   TestDigestFailures/digest_length_must_be_32
+--- PASS: TestDigestFailures (0.00s)
+    --- PASS: TestDigestFailures/tampered_original_rejects (0.00s)
+    --- PASS: TestDigestFailures/wrong_canonical_digest_rejects (0.00s)
+    --- PASS: TestDigestFailures/missing_expectations_reject (0.00s)
+    --- PASS: TestDigestFailures/digest_length_must_be_32 (0.00s)
+=== RUN   TestVerifyBytesMalformedAndTrailing
+--- PASS: TestVerifyBytesMalformedAndTrailing (0.00s)
+=== RUN   TestMalformedWireDefenses
+=== RUN   TestMalformedWireDefenses/unknown_tag
+=== RUN   TestMalformedWireDefenses/unknown_integer_kind
+=== RUN   TestMalformedWireDefenses/invalid_UTF-8_in_text
+=== RUN   TestMalformedWireDefenses/reserved_chunk_flags
+=== RUN   TestMalformedWireDefenses/non-minimal_uvarint_length
+=== RUN   TestMalformedWireDefenses/root_is_not_a_map
+--- PASS: TestMalformedWireDefenses (0.00s)
+    --- PASS: TestMalformedWireDefenses/unknown_tag (0.00s)
+    --- PASS: TestMalformedWireDefenses/unknown_integer_kind (0.00s)
+    --- PASS: TestMalformedWireDefenses/invalid_UTF-8_in_text (0.00s)
+    --- PASS: TestMalformedWireDefenses/reserved_chunk_flags (0.00s)
+    --- PASS: TestMalformedWireDefenses/non-minimal_uvarint_length (0.00s)
+    --- PASS: TestMalformedWireDefenses/root_is_not_a_map (0.00s)
+=== RUN   TestNormalizeKeyVectors
+=== RUN   TestNormalizeKeyVectors/empty
+=== RUN   TestNormalizeKeyVectors/ascii
+=== RUN   TestNormalizeKeyVectors/nfc_e-acute_stays
+=== RUN   TestNormalizeKeyVectors/nfd_e+acute_composes
+=== RUN   TestNormalizeKeyVectors/nfd_a+diaeresis_in_naive
+=== RUN   TestNormalizeKeyVectors/nfd_n+tilde
+=== RUN   TestNormalizeKeyVectors/nfd_a+grave_lowercase
+=== RUN   TestNormalizeKeyVectors/nfd_A+grave_uppercase
+=== RUN   TestNormalizeKeyVectors/nfd_u+diaeresis
+=== RUN   TestNormalizeKeyVectors/nfd_c+cedilla
+=== RUN   TestNormalizeKeyVectors/greek_tonos
+=== RUN   TestNormalizeKeyVectors/cjk_3-byte_unchanged
+=== RUN   TestNormalizeKeyVectors/euro_3-byte_unchanged
+=== RUN   TestNormalizeKeyVectors/emoji_4-byte_unchanged
+--- PASS: TestNormalizeKeyVectors (0.00s)
+    --- PASS: TestNormalizeKeyVectors/empty (0.00s)
+    --- PASS: TestNormalizeKeyVectors/ascii (0.00s)
+    --- PASS: TestNormalizeKeyVectors/nfc_e-acute_stays (0.00s)
+    --- PASS: TestNormalizeKeyVectors/nfd_e+acute_composes (0.00s)
+    --- PASS: TestNormalizeKeyVectors/nfd_a+diaeresis_in_naive (0.00s)
+    --- PASS: TestNormalizeKeyVectors/nfd_n+tilde (0.00s)
+    --- PASS: TestNormalizeKeyVectors/nfd_a+grave_lowercase (0.00s)
+    --- PASS: TestNormalizeKeyVectors/nfd_A+grave_uppercase (0.00s)
+    --- PASS: TestNormalizeKeyVectors/nfd_u+diaeresis (0.00s)
+    --- PASS: TestNormalizeKeyVectors/nfd_c+cedilla (0.00s)
+    --- PASS: TestNormalizeKeyVectors/greek_tonos (0.00s)
+    --- PASS: TestNormalizeKeyVectors/cjk_3-byte_unchanged (0.00s)
+    --- PASS: TestNormalizeKeyVectors/euro_3-byte_unchanged (0.00s)
+    --- PASS: TestNormalizeKeyVectors/emoji_4-byte_unchanged (0.00s)
+=== RUN   TestNormalizeKeyCollisionEquality
+--- PASS: TestNormalizeKeyCollisionEquality (0.00s)
+=== RUN   TestStreamingChunkMatrix
+=== RUN   TestStreamingChunkMatrix/one_byte_at_a_time
+=== RUN   TestStreamingChunkMatrix/fixed_chunk_size_2
+=== RUN   TestStreamingChunkMatrix/fixed_chunk_size_3
+=== RUN   TestStreamingChunkMatrix/fixed_chunk_size_4
+=== RUN   TestStreamingChunkMatrix/fixed_chunk_size_5
+=== RUN   TestStreamingChunkMatrix/fixed_chunk_size_7
+=== RUN   TestStreamingChunkMatrix/fixed_chunk_size_8
+=== RUN   TestStreamingChunkMatrix/fixed_chunk_size_13
+=== RUN   TestStreamingChunkMatrix/fixed_chunk_size_32
+=== RUN   TestStreamingChunkMatrix/fixed_chunk_size_64
+=== RUN   TestStreamingChunkMatrix/fixed_chunk_size_4096
+=== RUN   TestStreamingChunkMatrix/deterministic_random_splits
+=== RUN   TestStreamingChunkMatrix/maximally_fragmented_wire_and_transport
+--- PASS: TestStreamingChunkMatrix (0.01s)
+    --- PASS: TestStreamingChunkMatrix/one_byte_at_a_time (0.00s)
+    --- PASS: TestStreamingChunkMatrix/fixed_chunk_size_2 (0.00s)
+    --- PASS: TestStreamingChunkMatrix/fixed_chunk_size_3 (0.00s)
+    --- PASS: TestStreamingChunkMatrix/fixed_chunk_size_4 (0.00s)
+    --- PASS: TestStreamingChunkMatrix/fixed_chunk_size_5 (0.00s)
+    --- PASS: TestStreamingChunkMatrix/fixed_chunk_size_7 (0.00s)
+    --- PASS: TestStreamingChunkMatrix/fixed_chunk_size_8 (0.00s)
+    --- PASS: TestStreamingChunkMatrix/fixed_chunk_size_13 (0.00s)
+    --- PASS: TestStreamingChunkMatrix/fixed_chunk_size_32 (0.00s)
+    --- PASS: TestStreamingChunkMatrix/fixed_chunk_size_64 (0.00s)
+    --- PASS: TestStreamingChunkMatrix/fixed_chunk_size_4096 (0.00s)
+    --- PASS: TestStreamingChunkMatrix/deterministic_random_splits (0.01s)
+    --- PASS: TestStreamingChunkMatrix/maximally_fragmented_wire_and_transport (0.00s)
+=== RUN   TestPauseResumeAtStructuralBoundaries
+=== RUN   TestPauseResumeAtStructuralBoundaries/cut@293
+=== RUN   TestPauseResumeAtStructuralBoundaries/cut@294
+=== RUN   TestPauseResumeAtStructuralBoundaries/cut@295
+=== RUN   TestPauseResumeAtStructuralBoundaries/cut@255
+=== RUN   TestPauseResumeAtStructuralBoundaries/cut@256
+=== RUN   TestPauseResumeAtStructuralBoundaries/cut@257
+=== RUN   TestPauseResumeAtStructuralBoundaries/cut@260
+=== RUN   TestPauseResumeAtStructuralBoundaries/cut@261
+=== RUN   TestPauseResumeAtStructuralBoundaries/cut@326
+--- PASS: TestPauseResumeAtStructuralBoundaries (0.00s)
+    --- PASS: TestPauseResumeAtStructuralBoundaries/cut@293 (0.00s)
+    --- PASS: TestPauseResumeAtStructuralBoundaries/cut@294 (0.00s)
+    --- PASS: TestPauseResumeAtStructuralBoundaries/cut@295 (0.00s)
+    --- PASS: TestPauseResumeAtStructuralBoundaries/cut@255 (0.00s)
+    --- PASS: TestPauseResumeAtStructuralBoundaries/cut@256 (0.00s)
+    --- PASS: TestPauseResumeAtStructuralBoundaries/cut@257 (0.00s)
+    --- PASS: TestPauseResumeAtStructuralBoundaries/cut@260 (0.00s)
+    --- PASS: TestPauseResumeAtStructuralBoundaries/cut@261 (0.00s)
+    --- PASS: TestPauseResumeAtStructuralBoundaries/cut@326 (0.00s)
+=== RUN   TestIncompleteFinalChunkPublishesNothing
+=== RUN   TestIncompleteFinalChunkPublishesNothing/remove-1
+=== RUN   TestIncompleteFinalChunkPublishesNothing/remove-2
+=== RUN   TestIncompleteFinalChunkPublishesNothing/remove-3
+=== RUN   TestIncompleteFinalChunkPublishesNothing/remove-4
+=== RUN   TestIncompleteFinalChunkPublishesNothing/remove-5
+=== RUN   TestIncompleteFinalChunkPublishesNothing/remove-6
+=== RUN   TestIncompleteFinalChunkPublishesNothing/remove-7
+=== RUN   TestIncompleteFinalChunkPublishesNothing/remove-8
+=== RUN   TestIncompleteFinalChunkPublishesNothing/remove-9
+=== RUN   TestIncompleteFinalChunkPublishesNothing/remove-10
+=== RUN   TestIncompleteFinalChunkPublishesNothing/remove-11
+=== RUN   TestIncompleteFinalChunkPublishesNothing/remove-12
+=== RUN   TestIncompleteFinalChunkPublishesNothing/remove-13
+=== RUN   TestIncompleteFinalChunkPublishesNothing/remove-14
+=== RUN   TestIncompleteFinalChunkPublishesNothing/remove-15
+=== RUN   TestIncompleteFinalChunkPublishesNothing/remove-16
+=== RUN   TestIncompleteFinalChunkPublishesNothing/remove-17
+=== RUN   TestIncompleteFinalChunkPublishesNothing/remove-18
+=== RUN   TestIncompleteFinalChunkPublishesNothing/remove-19
+=== RUN   TestIncompleteFinalChunkPublishesNothing/remove-20
+=== RUN   TestIncompleteFinalChunkPublishesNothing/remove-21
+=== RUN   TestIncompleteFinalChunkPublishesNothing/remove-22
+=== RUN   TestIncompleteFinalChunkPublishesNothing/remove-23
+=== RUN   TestIncompleteFinalChunkPublishesNothing/remove-24
+=== RUN   TestIncompleteFinalChunkPublishesNothing/remove-25
+=== RUN   TestIncompleteFinalChunkPublishesNothing/remove-26
+=== RUN   TestIncompleteFinalChunkPublishesNothing/remove-27
+=== RUN   TestIncompleteFinalChunkPublishesNothing/remove-28
+=== RUN   TestIncompleteFinalChunkPublishesNothing/remove-29
+=== RUN   TestIncompleteFinalChunkPublishesNothing/remove-30
+=== RUN   TestIncompleteFinalChunkPublishesNothing/remove-31
+=== RUN   TestIncompleteFinalChunkPublishesNothing/remove-32
+=== RUN   TestIncompleteFinalChunkPublishesNothing/remove-33
+=== RUN   TestIncompleteFinalChunkPublishesNothing/remove-34
+=== RUN   TestIncompleteFinalChunkPublishesNothing/remove-35
+=== RUN   TestIncompleteFinalChunkPublishesNothing/remove-36
+=== RUN   TestIncompleteFinalChunkPublishesNothing/remove-37
+=== RUN   TestIncompleteFinalChunkPublishesNothing/remove-38
+=== RUN   TestIncompleteFinalChunkPublishesNothing/remove-39
+=== RUN   TestIncompleteFinalChunkPublishesNothing/remove-40
+=== RUN   TestIncompleteFinalChunkPublishesNothing/remove-41
+=== RUN   TestIncompleteFinalChunkPublishesNothing/remove-42
+=== RUN   TestIncompleteFinalChunkPublishesNothing/remove-43
+=== RUN   TestIncompleteFinalChunkPublishesNothing/remove-44
+=== RUN   TestIncompleteFinalChunkPublishesNothing/remove-45
+=== RUN   TestIncompleteFinalChunkPublishesNothing/remove-46
+=== RUN   TestIncompleteFinalChunkPublishesNothing/remove-47
+=== RUN   TestIncompleteFinalChunkPublishesNothing/remove-48
+=== RUN   TestIncompleteFinalChunkPublishesNothing/remove-49
+=== RUN   TestIncompleteFinalChunkPublishesNothing/remove-50
+=== RUN   TestIncompleteFinalChunkPublishesNothing/remove-51
+=== RUN   TestIncompleteFinalChunkPublishesNothing/remove-52
+=== RUN   TestIncompleteFinalChunkPublishesNothing/remove-53
+=== RUN   TestIncompleteFinalChunkPublishesNothing/remove-54
+=== RUN   TestIncompleteFinalChunkPublishesNothing/remove-55
+=== RUN   TestIncompleteFinalChunkPublishesNothing/remove-56
+=== RUN   TestIncompleteFinalChunkPublishesNothing/remove-57
+=== RUN   TestIncompleteFinalChunkPublishesNothing/remove-58
+=== RUN   TestIncompleteFinalChunkPublishesNothing/remove-59
+=== RUN   TestIncompleteFinalChunkPublishesNothing/remove-60
+=== RUN   TestIncompleteFinalChunkPublishesNothing/remove-61
+=== RUN   TestIncompleteFinalChunkPublishesNothing/remove-62
+=== RUN   TestIncompleteFinalChunkPublishesNothing/remove-63
+=== RUN   TestIncompleteFinalChunkPublishesNothing/remove-64
+=== RUN   TestIncompleteFinalChunkPublishesNothing/remove-65
+=== RUN   TestIncompleteFinalChunkPublishesNothing/remove-66
+=== RUN   TestIncompleteFinalChunkPublishesNothing/remove-67
+=== RUN   TestIncompleteFinalChunkPublishesNothing/remove-68
+=== RUN   TestIncompleteFinalChunkPublishesNothing/remove-69
+=== RUN   TestIncompleteFinalChunkPublishesNothing/remove-70
+=== RUN   TestIncompleteFinalChunkPublishesNothing/remove-71
+=== RUN   TestIncompleteFinalChunkPublishesNothing/remove-72
+=== RUN   TestIncompleteFinalChunkPublishesNothing/remove-73
+=== RUN   TestIncompleteFinalChunkPublishesNothing/remove-74
+=== RUN   TestIncompleteFinalChunkPublishesNothing/remove-75
+=== RUN   TestIncompleteFinalChunkPublishesNothing/remove-76
+=== RUN   TestIncompleteFinalChunkPublishesNothing/remove-77
+=== RUN   TestIncompleteFinalChunkPublishesNothing/remove-78
+=== RUN   TestIncompleteFinalChunkPublishesNothing/remove-79
+=== RUN   TestIncompleteFinalChunkPublishesNothing/remove-80
+--- PASS: TestIncompleteFinalChunkPublishesNothing (0.00s)
+    --- PASS: TestIncompleteFinalChunkPublishesNothing/remove-1 (0.00s)
+    --- PASS: TestIncompleteFinalChunkPublishesNothing/remove-2 (0.00s)
+    --- PASS: TestIncompleteFinalChunkPublishesNothing/remove-3 (0.00s)
+    --- PASS: TestIncompleteFinalChunkPublishesNothing/remove-4 (0.00s)
+    --- PASS: TestIncompleteFinalChunkPublishesNothing/remove-5 (0.00s)
+    --- PASS: TestIncompleteFinalChunkPublishesNothing/remove-6 (0.00s)
+    --- PASS: TestIncompleteFinalChunkPublishesNothing/remove-7 (0.00s)
+    --- PASS: TestIncompleteFinalChunkPublishesNothing/remove-8 (0.00s)
+    --- PASS: TestIncompleteFinalChunkPublishesNothing/remove-9 (0.00s)
+    --- PASS: TestIncompleteFinalChunkPublishesNothing/remove-10 (0.00s)
+    --- PASS: TestIncompleteFinalChunkPublishesNothing/remove-11 (0.00s)
+    --- PASS: TestIncompleteFinalChunkPublishesNothing/remove-12 (0.00s)
+    --- PASS: TestIncompleteFinalChunkPublishesNothing/remove-13 (0.00s)
+    --- PASS: TestIncompleteFinalChunkPublishesNothing/remove-14 (0.00s)
+    --- PASS: TestIncompleteFinalChunkPublishesNothing/remove-15 (0.00s)
+    --- PASS: TestIncompleteFinalChunkPublishesNothing/remove-16 (0.00s)
+    --- PASS: TestIncompleteFinalChunkPublishesNothing/remove-17 (0.00s)
+    --- PASS: TestIncompleteFinalChunkPublishesNothing/remove-18 (0.00s)
+    --- PASS: TestIncompleteFinalChunkPublishesNothing/remove-19 (0.00s)
+    --- PASS: TestIncompleteFinalChunkPublishesNothing/remove-20 (0.00s)
+    --- PASS: TestIncompleteFinalChunkPublishesNothing/remove-21 (0.00s)
+    --- PASS: TestIncompleteFinalChunkPublishesNothing/remove-22 (0.00s)
+    --- PASS: TestIncompleteFinalChunkPublishesNothing/remove-23 (0.00s)
+    --- PASS: TestIncompleteFinalChunkPublishesNothing/remove-24 (0.00s)
+    --- PASS: TestIncompleteFinalChunkPublishesNothing/remove-25 (0.00s)
+    --- PASS: TestIncompleteFinalChunkPublishesNothing/remove-26 (0.00s)
+    --- PASS: TestIncompleteFinalChunkPublishesNothing/remove-27 (0.00s)
+    --- PASS: TestIncompleteFinalChunkPublishesNothing/remove-28 (0.00s)
+    --- PASS: TestIncompleteFinalChunkPublishesNothing/remove-29 (0.00s)
+    --- PASS: TestIncompleteFinalChunkPublishesNothing/remove-30 (0.00s)
+    --- PASS: TestIncompleteFinalChunkPublishesNothing/remove-31 (0.00s)
+    --- PASS: TestIncompleteFinalChunkPublishesNothing/remove-32 (0.00s)
+    --- PASS: TestIncompleteFinalChunkPublishesNothing/remove-33 (0.00s)
+    --- PASS: TestIncompleteFinalChunkPublishesNothing/remove-34 (0.00s)
+    --- PASS: TestIncompleteFinalChunkPublishesNothing/remove-35 (0.00s)
+    --- PASS: TestIncompleteFinalChunkPublishesNothing/remove-36 (0.00s)
+    --- PASS: TestIncompleteFinalChunkPublishesNothing/remove-37 (0.00s)
+    --- PASS: TestIncompleteFinalChunkPublishesNothing/remove-38 (0.00s)
+    --- PASS: TestIncompleteFinalChunkPublishesNothing/remove-39 (0.00s)
+    --- PASS: TestIncompleteFinalChunkPublishesNothing/remove-40 (0.00s)
+    --- PASS: TestIncompleteFinalChunkPublishesNothing/remove-41 (0.00s)
+    --- PASS: TestIncompleteFinalChunkPublishesNothing/remove-42 (0.00s)
+    --- PASS: TestIncompleteFinalChunkPublishesNothing/remove-43 (0.00s)
+    --- PASS: TestIncompleteFinalChunkPublishesNothing/remove-44 (0.00s)
+    --- PASS: TestIncompleteFinalChunkPublishesNothing/remove-45 (0.00s)
+    --- PASS: TestIncompleteFinalChunkPublishesNothing/remove-46 (0.00s)
+    --- PASS: TestIncompleteFinalChunkPublishesNothing/remove-47 (0.00s)
+    --- PASS: TestIncompleteFinalChunkPublishesNothing/remove-48 (0.00s)
+    --- PASS: TestIncompleteFinalChunkPublishesNothing/remove-49 (0.00s)
+    --- PASS: TestIncompleteFinalChunkPublishesNothing/remove-50 (0.00s)
+    --- PASS: TestIncompleteFinalChunkPublishesNothing/remove-51 (0.00s)
+    --- PASS: TestIncompleteFinalChunkPublishesNothing/remove-52 (0.00s)
+    --- PASS: TestIncompleteFinalChunkPublishesNothing/remove-53 (0.00s)
+    --- PASS: TestIncompleteFinalChunkPublishesNothing/remove-54 (0.00s)
+    --- PASS: TestIncompleteFinalChunkPublishesNothing/remove-55 (0.00s)
+    --- PASS: TestIncompleteFinalChunkPublishesNothing/remove-56 (0.00s)
+    --- PASS: TestIncompleteFinalChunkPublishesNothing/remove-57 (0.00s)
+    --- PASS: TestIncompleteFinalChunkPublishesNothing/remove-58 (0.00s)
+    --- PASS: TestIncompleteFinalChunkPublishesNothing/remove-59 (0.00s)
+    --- PASS: TestIncompleteFinalChunkPublishesNothing/remove-60 (0.00s)
+    --- PASS: TestIncompleteFinalChunkPublishesNothing/remove-61 (0.00s)
+    --- PASS: TestIncompleteFinalChunkPublishesNothing/remove-62 (0.00s)
+    --- PASS: TestIncompleteFinalChunkPublishesNothing/remove-63 (0.00s)
+    --- PASS: TestIncompleteFinalChunkPublishesNothing/remove-64 (0.00s)
+    --- PASS: TestIncompleteFinalChunkPublishesNothing/remove-65 (0.00s)
+    --- PASS: TestIncompleteFinalChunkPublishesNothing/remove-66 (0.00s)
+    --- PASS: TestIncompleteFinalChunkPublishesNothing/remove-67 (0.00s)
+    --- PASS: TestIncompleteFinalChunkPublishesNothing/remove-68 (0.00s)
+    --- PASS: TestIncompleteFinalChunkPublishesNothing/remove-69 (0.00s)
+    --- PASS: TestIncompleteFinalChunkPublishesNothing/remove-70 (0.00s)
+    --- PASS: TestIncompleteFinalChunkPublishesNothing/remove-71 (0.00s)
+    --- PASS: TestIncompleteFinalChunkPublishesNothing/remove-72 (0.00s)
+    --- PASS: TestIncompleteFinalChunkPublishesNothing/remove-73 (0.00s)
+    --- PASS: TestIncompleteFinalChunkPublishesNothing/remove-74 (0.00s)
+    --- PASS: TestIncompleteFinalChunkPublishesNothing/remove-75 (0.00s)
+    --- PASS: TestIncompleteFinalChunkPublishesNothing/remove-76 (0.00s)
+    --- PASS: TestIncompleteFinalChunkPublishesNothing/remove-77 (0.00s)
+    --- PASS: TestIncompleteFinalChunkPublishesNothing/remove-78 (0.00s)
+    --- PASS: TestIncompleteFinalChunkPublishesNothing/remove-79 (0.00s)
+    --- PASS: TestIncompleteFinalChunkPublishesNothing/remove-80 (0.00s)
+=== RUN   TestDecoderReadFromChunkedReader
+--- PASS: TestDecoderReadFromChunkedReader (0.00s)
+=== RUN   Example
+--- PASS: Example (0.00s)
+PASS
+ok  	identityclaim	0.272s
