@@ -1,0 +1,13 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "call-eval"
+version = "1.0.0"
+description = "Exact offline evaluation of duty call plans with shared fault switches and discrete response delays"
+requires-python = ">=3.11"
+dependencies = []
+
+[tool.setuptools]
+packages = ["call_eval"]

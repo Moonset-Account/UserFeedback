@@ -1,0 +1,36 @@
+==============================================================================
+call_eval synthetic validation (offline, stdlib only)
+==============================================================================
+[PASS] tie: dp/enum curves identical
+[PASS] tie: C(2)=0 (receipt at minute 2 beats escalation) -- 0
+[PASS] tie: C(3)=1/2 -- 1/2
+[PASS] tie: P(none)=1/2 -- 1/2
+[PASS] tie deterministic d=2 -> no assembly
+[PASS] tie deterministic d=3 -> assembly at 3
+[PASS] shared switch: C(1)=1/2 (persistent draw, not per-call) -- 1/2
+[PASS] shared switch: C(10)=1/2
+[PASS] same person holding both roles -> C(10)=0
+[PASS] delay exactly 10 counts at horizon
+[PASS] delay 11 excluded at horizon 10
+[PASS] demo A C(2)=51/80 -- 51/80
+[PASS] demo A C(10)=209/240
+[PASS] demo B C(3)=19/80 -- 19/80
+[PASS] demo B C(8)=209/240
+[PASS] demo A dp/enum exact agreement
+------------------------------------------------------------------------------
+Monte Carlo cross-check of demo plan A ...
+  MC t= 1: empirical=+0.09792 exact=0.10000 |diff|=0.00208
+  MC t= 2: empirical=+0.63738 exact=0.63750 |diff|=0.00012
+  MC t= 3: empirical=+0.79032 exact=0.79167 |diff|=0.00135
+  MC t= 4: empirical=+0.79032 exact=0.79167 |diff|=0.00135
+  MC t= 5: empirical=+0.87052 exact=0.87083 |diff|=0.00031
+  MC t= 6: empirical=+0.87052 exact=0.87083 |diff|=0.00031
+  MC t= 7: empirical=+0.87052 exact=0.87083 |diff|=0.00031
+  MC t= 8: empirical=+0.87052 exact=0.87083 |diff|=0.00031
+  MC t= 9: empirical=+0.87052 exact=0.87083 |diff|=0.00031
+  MC t=10: empirical=+0.87052 exact=0.87083 |diff|=0.00031
+[PASS] monte carlo 100000 samples within 0.01 of exact curve (worst=0.00208) -- worst abs diff 0.00208
+------------------------------------------------------------------------------
+
+17/17 checks passed
+ALL VALIDATION CHECKS PASSED
