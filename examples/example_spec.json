@@ -1,0 +1,29 @@
+{
+  "name": "headline-two-bins-reconstruct-x0",
+  "dimensions": 3,
+  "bounds": [[0, 9], [0, 9], [0, 9]],
+  "sensitive": 0,
+  "markers": [
+    {
+      "type": "interval",
+      "weights": [1, 1, 0],
+      "lower": 4,
+      "upper": 6,
+      "label": "sum-bin: 4 <= x0+x1 < 6"
+    },
+    {
+      "type": "interval",
+      "weights": [1, -1, 0],
+      "lower": 1,
+      "upper": 3,
+      "label": "diff-bin: 1 <= x0-x1 < 3"
+    },
+    {
+      "type": "distance",
+      "center_a": [0, 0, 0],
+      "center_b": [10, 0, 0],
+      "relation": "lt",
+      "label": "distance-to-origin-closer-than-to-(10,0,0)"
+    }
+  ]
+}

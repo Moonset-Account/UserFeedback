@@ -1,0 +1,22 @@
+{
+  "name": "contradictory-two-unique-claims",
+  "dimensions": 2,
+  "bounds": [[0, 9], [0, 9]],
+  "sensitive": 0,
+  "markers": [
+    {
+      "type": "interval",
+      "weights": [1, 0],
+      "lower": 1,
+      "upper": 2,
+      "label": "claim-x0-equals-1"
+    },
+    {
+      "type": "interval",
+      "weights": [1, 0],
+      "lower": 2,
+      "upper": 3,
+      "label": "claim-x0-equals-2"
+    }
+  ]
+}
