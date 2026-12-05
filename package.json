@@ -1,0 +1,17 @@
+{
+  "name": "topic-rewrite-termination-check",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Pre-publication termination analysis for gateway topic head-rewrite rules",
+  "main": "src/termination.mjs",
+  "exports": {
+    ".": "./src/termination.mjs"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=24.15.0"
+  }
+}
