@@ -1,0 +1,44 @@
+{
+  "step_range": { "min": 0.08, "max": 0.12 },
+  "receipt": {
+    "markers": [
+      { "marker_id": "M0", "required": true },
+      { "marker_id": "M1", "required": true },
+      { "marker_id": "M2", "required": false },
+      { "marker_id": "M3", "required": true }
+    ],
+    "constraints": [
+      { "left": 0, "right": 1, "distance": 30.0 },
+      { "left": 1, "right": 2, "distance": 40.0 },
+      { "left": 0, "right": 3, "distance": 90.0 }
+    ]
+  },
+  "sessions": [
+    {
+      "session_id": "printer-A",
+      "events": [
+        { "line": 1, "steps": 100 },
+        { "line": 2, "steps": 200 },
+        { "line": 3, "steps": 300 },
+        { "line": 4, "steps": 400 },
+        { "line": 5, "steps": 500 },
+        { "line": 6, "steps": 600 },
+        { "line": 7, "steps": 700 },
+        { "line": 8, "steps": 800 },
+        { "line": 9, "steps": 900 },
+        { "line": 10, "steps": 1000 },
+        { "line": 11, "steps": 1100 }
+      ]
+    },
+    {
+      "session_id": "printer-B-backfeed",
+      "events": [
+        { "line": 1, "steps": 100 },
+        { "line": 2, "steps": 400 },
+        { "line": 3, "steps": 250 },
+        { "line": 4, "steps": 260 },
+        { "line": 5, "steps": 600 }
+      ]
+    }
+  ]
+}
