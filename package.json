@@ -1,0 +1,16 @@
+{
+  "name": "gateway-mute-protocol",
+  "version": "1.0.0",
+  "description": "Gateway mute protocol receiver and aggregation module for a confidential group call",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=24.15.0"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "test:node24": "node tools/run-canonical.mjs",
+    "test:shim": "node --experimental-loader ./tools/shim/loader.mjs ./tools/run-tests.mjs",
+    "smoke": "node tools/with-node24.mjs tools/smoke.mjs"
+  }
+}
