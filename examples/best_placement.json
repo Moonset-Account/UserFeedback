@@ -1,0 +1,9 @@
+{
+  "description": "Frozen rank-optimal 4-device arrangement for examples/synthetic_cabinet.json (found by `cabinet_capacity.cli solve`).",
+  "placement": [
+    {"device_id": "D2", "sockets": ["SC2", "TB2"]},
+    {"device_id": "D3", "sockets": ["SA1", "TC2"]},
+    {"device_id": "D4", "sockets": ["SB1", "TA1"]},
+    {"device_id": "D5", "sockets": ["SB2", "TA2"]}
+  ]
+}
