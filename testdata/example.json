@@ -1,0 +1,28 @@
+{
+  "candidates": {
+    "colours": {
+      "black": [0, 0, 0],
+      "grey": [0.5, 0.5, 0.5],
+      "white": [1, 1, 1],
+      "red": [1, 0, 0],
+      "blue": [0, 0, 1]
+    },
+    "labels": [
+      {"bands": ["black", "grey", "white"], "supplier": "S1"},
+      {"bands": ["red", "white", "blue"], "supplier": "S2"}
+    ]
+  },
+  "transforms": [
+    {"id": "identity", "kind": "channel_scale", "scaling": [1, 1, 1]},
+    {"id": "half", "kind": "channel_scale", "scaling": [0.5, 0.5, 0.5]}
+  ],
+  "calibrations": [
+    {"id": "cal-white", "ref": [1, 1, 1], "obs": {"low": [1, 1, 1], "high": [1, 1, 1]}}
+  ],
+  "samples": [
+    {"id": "i0", "ord": 0, "kind": "inside", "channel": {"low": [0, 0, 0], "high": [0, 0, 0]}},
+    {"id": "b0", "ord": 0, "kind": "boundary", "channel": {"low": [0.375, 0.375, 0.375], "high": [0.375, 0.375, 0.375]}, "spec": {"ratios": [0.25]}},
+    {"id": "i1", "ord": 1, "kind": "inside", "channel": {"low": [0.5, 0.5, 0.5], "high": [0.5, 0.5, 0.5]}},
+    {"id": "i2", "ord": 2, "kind": "inside", "channel": {"low": [1, 1, 1], "high": [1, 1, 1]}}
+  ]
+}
