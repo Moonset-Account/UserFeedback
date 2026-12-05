@@ -1,0 +1,30 @@
+{
+  "name": "telemetry-recurrence-engine",
+  "version": "1.0.0",
+  "description": "Segmented affine recurrence (a*x+b mod composite m) execution engine with forward reads and compact arithmetic-progression inverse sources.",
+  "type": "module",
+  "main": "./src/index.mjs",
+  "exports": {
+    ".": "./src/index.mjs",
+    "./engine": "./src/telemetry-engine.mjs",
+    "./telemetry-engine": "./src/telemetry-engine.mjs"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "verify": "node scripts/verify.mjs",
+    "demo": "node examples/basic.mjs"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "license": "MIT",
+  "keywords": [
+    "telemetry",
+    "recurrence",
+    "affine",
+    "modular-arithmetic",
+    "arithmetic-progression",
+    "inverse",
+    "bigint"
+  ]
+}
