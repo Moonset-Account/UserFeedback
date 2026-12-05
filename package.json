@@ -1,0 +1,14 @@
+{
+  "name": "safe-framing-planner",
+  "version": "1.0.0",
+  "description": "安全取景模块：在焦点框、禁区与平移上限约束下规划含过渡帧的取景轨迹",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=24.15.0"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs"
+  },
+  "license": "UNLICENSED"
+}
