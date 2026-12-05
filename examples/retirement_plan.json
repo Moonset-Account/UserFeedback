@@ -1,0 +1,135 @@
+{
+  "status": "optimal",
+  "total_cost": 11,
+  "destroyed_devices": [
+    {
+      "id": "device-A",
+      "cost": 10,
+      "strip_indices": [
+        0,
+        1
+      ],
+      "strip_ids": [
+        "strip-A0",
+        "strip-A1"
+      ]
+    },
+    {
+      "id": "device-B",
+      "cost": 1,
+      "strip_indices": [
+        2
+      ],
+      "strip_ids": [
+        "strip-B0"
+      ]
+    }
+  ],
+  "destroyed_device_ids": [
+    "device-A",
+    "device-B"
+  ],
+  "remaining_strip_indices": [
+    3,
+    4
+  ],
+  "remaining_strip_ids": [
+    "strip-C1",
+    "strip-partner-P"
+  ],
+  "query_reconstructions": [
+    {
+      "query_id": "account-column-1",
+      "coefficients": [
+        1,
+        0
+      ],
+      "coefficient_strip_indices": [
+        3,
+        4
+      ],
+      "coefficient_strip_ids": [
+        "strip-C1",
+        "strip-partner-P"
+      ],
+      "expression": "strip-C1",
+      "vector_verified": true,
+      "sample_evaluation": {
+        "query_value_sample_a": 1,
+        "query_value_sample_b": 1,
+        "reconstructed_value_sample_a": 1,
+        "reconstructed_value_sample_b": 1,
+        "matches_counterexample": true
+      }
+    },
+    {
+      "query_id": "account-column-2",
+      "coefficients": [
+        1,
+        1
+      ],
+      "coefficient_strip_indices": [
+        3,
+        4
+      ],
+      "coefficient_strip_ids": [
+        "strip-C1",
+        "strip-partner-P"
+      ],
+      "expression": "strip-C1 ⊕ strip-partner-P",
+      "vector_verified": true,
+      "sample_evaluation": {
+        "query_value_sample_a": 1,
+        "query_value_sample_b": 1,
+        "reconstructed_value_sample_a": 1,
+        "reconstructed_value_sample_b": 1,
+        "matches_counterexample": true
+      }
+    }
+  ],
+  "counterexample": {
+    "target_column": 0,
+    "sample_a": [
+      1,
+      1,
+      1
+    ],
+    "sample_b": [
+      0,
+      1,
+      1
+    ],
+    "target_value_a": 1,
+    "target_value_b": 0,
+    "difference_vector": [
+      1,
+      0,
+      0
+    ],
+    "remaining_strip_indices": [
+      3,
+      4
+    ],
+    "remaining_strip_ids": [
+      "strip-C1",
+      "strip-partner-P"
+    ],
+    "strip_values_a": [
+      1,
+      0
+    ],
+    "strip_values_b": [
+      1,
+      0
+    ],
+    "strips_identical": true,
+    "target_differs": true
+  },
+  "algorithm": "gf2-branch-and-bound-dfs",
+  "search_nodes": 9,
+  "notes": [
+    "All matrix arithmetic is over GF(2); XOR is addition modulo 2.",
+    "Permanent_strips remain in the retained set even when their owning device is destroyed.",
+    "The counterexample is synthetic and proves non-uniqueness of the target column."
+  ]
+}

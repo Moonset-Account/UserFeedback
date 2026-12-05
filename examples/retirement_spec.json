@@ -1,0 +1,46 @@
+{
+  "description": "Synthetic XOR-strip retirement example. Column 0 is the target column; all values are fabricated.",
+  "matrix": [
+    [1, 1, 0],
+    [0, 0, 1],
+    [1, 0, 1],
+    [0, 1, 0],
+    [0, 1, 1]
+  ],
+  "strip_ids": [
+    "strip-A0",
+    "strip-A1",
+    "strip-B0",
+    "strip-C1",
+    "strip-partner-P"
+  ],
+  "devices": [
+    {
+      "id": "device-A",
+      "cost": 10,
+      "strips": [0, 1]
+    },
+    {
+      "id": "device-B",
+      "cost": 1,
+      "strips": [2]
+    },
+    {
+      "id": "device-C",
+      "cost": 2,
+      "strips": [3]
+    }
+  ],
+  "queries": [
+    {
+      "id": "account-column-1",
+      "coefficients": [0, 1, 0]
+    },
+    {
+      "id": "account-column-2",
+      "coefficients": [0, 0, 1]
+    }
+  ],
+  "target_column": 0,
+  "permanent_strips": [4]
+}
