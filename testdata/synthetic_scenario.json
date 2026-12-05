@@ -1,0 +1,56 @@
+{
+  "name": "JSON 合成投递树（本地夹具）",
+  "notice": {
+    "subject": "JSON 读入的通知标题",
+    "from": "legal@example.test",
+    "headers": [
+      {"key": "Date", "value": "2026-12-06T08:00:00Z"}
+    ],
+    "paragraphs": [
+      "JSON 正文第一段：请核对。",
+      "JSON 正文第二段：请回复。"
+    ],
+    "to": ["team@example.test"],
+    "bcc": ["json-bcc@example.test"]
+  },
+  "events": [
+    {
+      "id": "j-deliver-group",
+      "kind": "deliver",
+      "deliver": {"ref": "g", "mailbox": "team@example.test"}
+    },
+    {
+      "id": "j-expand",
+      "kind": "expand",
+      "expand": {
+        "sourceRef": "g",
+        "members": [
+          {"ref": "a", "mailbox": "alice@example.test"},
+          {"ref": "b", "mailbox": "bob@example.test"}
+        ]
+      }
+    },
+    {
+      "id": "j-annotate",
+      "kind": "annotate",
+      "annotate": {
+        "targetRef": "g",
+        "annotation": {
+          "id": "j-note",
+          "text": "JSON 分支专属批注",
+          "header": {"key": "X-J-Branch", "value": "yes"}
+        }
+      }
+    },
+    {
+      "id": "j-open-a",
+      "kind": "open",
+      "open": {"ref": "a", "at": "2026-12-06T09:00:00Z"}
+    },
+    {
+      "id": "j-recall-b",
+      "kind": "recall",
+      "recall": {"ref": "b", "reason": "JSON 夹具中的误发撤回", "receiptId": "J-RCPT-B"}
+    }
+  ]
+}

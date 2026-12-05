@@ -1,0 +1,181 @@
+=== RUN   TestLoadScenarioJSONFixture
+--- PASS: TestLoadScenarioJSONFixture (0.00s)
+=== RUN   TestParseScenarioBadJSON
+--- PASS: TestParseScenarioBadJSON (0.00s)
+=== RUN   TestScenarioJSONRoundTrip
+--- PASS: TestScenarioJSONRoundTrip (0.00s)
+=== RUN   TestRenderStripsEnvelopeOnlyBCC
+--- PASS: TestRenderStripsEnvelopeOnlyBCC (0.00s)
+=== RUN   TestNormalizeMailbox
+--- PASS: TestNormalizeMailbox (0.00s)
+=== RUN   TestBasicLedgerDisplayedAndArrived
+--- PASS: TestBasicLedgerDisplayedAndArrived (0.00s)
+=== RUN   TestCutoffEventPrefixes
+--- PASS: TestCutoffEventPrefixes (0.00s)
+=== RUN   TestCutoffErrors
+--- PASS: TestCutoffErrors (0.00s)
+=== RUN   TestGroupExpansionSameMailboxDistinctVersions
+--- PASS: TestGroupExpansionSameMailboxDistinctVersions (0.00s)
+=== RUN   TestBranchScenarioCutoffInterleaving
+--- PASS: TestBranchScenarioCutoffInterleaving (0.00s)
+=== RUN   TestForwardInheritsOnlyVisibleSnapshot
+--- PASS: TestForwardInheritsOnlyVisibleSnapshot (0.00s)
+=== RUN   TestOpenAfterEffectiveRecallIsNotDisplayProof
+--- PASS: TestOpenAfterEffectiveRecallIsNotDisplayProof (0.00s)
+=== RUN   TestMultipleOpensProveDistinctVersions
+--- PASS: TestMultipleOpensProveDistinctVersions (0.00s)
+=== RUN   TestSameMailboxThreeOccurrencesIndependentCopies
+--- PASS: TestSameMailboxThreeOccurrencesIndependentCopies (0.00s)
+=== RUN   TestBuilderSeedInitial
+--- PASS: TestBuilderSeedInitial (0.00s)
+=== RUN   TestReplayValidationErrors
+=== RUN   TestReplayValidationErrors/unknown_kind
+=== RUN   TestReplayValidationErrors/open_missing_ref
+=== RUN   TestReplayValidationErrors/duplicate_copy_ref
+=== RUN   TestReplayValidationErrors/duplicate_event_id
+=== RUN   TestReplayValidationErrors/expand_missing_source
+=== RUN   TestReplayValidationErrors/annotate_missing_id
+=== RUN   TestReplayValidationErrors/forward_empty_targets
+=== RUN   TestReplayValidationErrors/missing_spec
+--- PASS: TestReplayValidationErrors (0.00s)
+    --- PASS: TestReplayValidationErrors/unknown_kind (0.00s)
+    --- PASS: TestReplayValidationErrors/open_missing_ref (0.00s)
+    --- PASS: TestReplayValidationErrors/duplicate_copy_ref (0.00s)
+    --- PASS: TestReplayValidationErrors/duplicate_event_id (0.00s)
+    --- PASS: TestReplayValidationErrors/expand_missing_source (0.00s)
+    --- PASS: TestReplayValidationErrors/annotate_missing_id (0.00s)
+    --- PASS: TestReplayValidationErrors/forward_empty_targets (0.00s)
+    --- PASS: TestReplayValidationErrors/missing_spec (0.00s)
+=== RUN   TestReportSnapshotsAreIndependent
+--- PASS: TestReportSnapshotsAreIndependent (0.00s)
+=== RUN   ExampleReplay_lawyerQuery
+--- PASS: ExampleReplay_lawyerQuery (0.00s)
+PASS
+ok  	mailreplay	0.606s
+=== RUN   TestRunDemo
+    main_test.go:74: 
+        ===== 邮件保全重放报告 =====
+        场景：律师保全重放-合成演示
+        原始标题：【合成演示】合同签署版本确认通知
+        截止点：重放全部 11 个事件
+        已应用事件：11；副本总数：5；涉及邮箱：alice@example.test, bob@example.test, counsel-secret@example.test, dave@example.test, legal-team@example.test
+        
+        ----- 邮箱 alice@example.test -----
+        [已展示 #1] 副本 COPY-0003（树上 Ref=alice）
+          展示依据事件：e4-open-alice-first（序号 5，打开标签=""）
+          后续撤回回执：RCPT-ALICE-FINAL 生效=false 判定=already-opened
+          实际展示内容（已剥离信封密送地址）：
+            标题：【合成演示】合同签署版本确认通知
+            信头：
+              From: legal@example.test
+              To: legal-team@example.test
+              X-Branch: legal-team
+            正文：
+            请收件人核对附件中的合同条款，并于 2026-12-10 前回复确认。
+            本通知的展示版本以投递保全记录为准。
+            〔分支批注 note-branch〕分支专属批注：本组适用《补充规则》第 2 条，请重点核对。
+          依据链：
+            - [expand] e2-expand-team#3 :: 扩组：组副本 COPY-0002（邮箱 legal-team@example.test）展开为成员 alice@example.test；成员继承父副本 COPY-0002 在本事件当时可见的信头与正文
+            - [inheritance] e2-expand-team#3 :: 副本由 expand 事件创建，仅快照继承父副本 COPY-0002 当时可见的信头与正文（父副本 Ref=group-legal）
+            - [annotate] e3-branch-note#4 :: 展示/到达版本包含分支专属批注 "note-branch"
+            - [open] e4-open-alice-first#5 :: 打开事件 e4-open-alice-first 直接证明副本 COPY-0003 的该版本已在截止点前展示
+            - [recall] e10-recall-alice#11 :: 撤回回执 RCPT-ALICE-FINAL 判定 already-opened：撤回晚于打开，不推翻已展示版本
+        [已展示 #2] 副本 COPY-0003（树上 Ref=alice）
+          展示依据事件：e9-open-alice-second（序号 10，打开标签=""）
+          后续撤回回执：RCPT-ALICE-FINAL 生效=false 判定=already-opened
+          实际展示内容（已剥离信封密送地址）：
+            标题：【合成演示】合同签署版本确认通知
+            信头：
+              From: legal@example.test
+              To: legal-team@example.test
+              X-Branch: legal-team
+            正文：
+            请收件人核对附件中的合同条款，并于 2026-12-10 前回复确认。
+            本通知的展示版本以投递保全记录为准。
+            〔分支批注 note-branch〕分支专属批注：本组适用《补充规则》第 2 条，请重点核对。
+            〔分支批注 note-alice-late〕给 alice 副本的后续批注：转投之后才追加，不应进入 dave 的快照。
+          依据链：
+            - [expand] e2-expand-team#3 :: 扩组：组副本 COPY-0002（邮箱 legal-team@example.test）展开为成员 alice@example.test；成员继承父副本 COPY-0002 在本事件当时可见的信头与正文
+            - [inheritance] e2-expand-team#3 :: 副本由 expand 事件创建，仅快照继承父副本 COPY-0002 当时可见的信头与正文（父副本 Ref=group-legal）
+            - [annotate] e3-branch-note#4 :: 展示/到达版本包含分支专属批注 "note-branch"
+            - [annotate] e7-alice-later-note#8 :: 展示/到达版本包含分支专属批注 "note-alice-late"
+            - [open] e9-open-alice-second#10 :: 打开事件 e9-open-alice-second 直接证明副本 COPY-0003 的该版本已在截止点前展示
+            - [recall] e10-recall-alice#11 :: 撤回回执 RCPT-ALICE-FINAL 判定 already-opened：撤回晚于打开，不推翻已展示版本
+        
+        ----- 邮箱 bob@example.test -----
+        [只证实到达 #1] 副本 COPY-0004（树上 Ref=bob）状态=recalled-before-open
+          到达依据事件：e2-expand-team（序号 3）
+          撤回回执：RECALL-RCPT-006 生效=true 判定=recalled-before-open
+          到达版本内容（渲染，已剥离信封密送地址）：
+            标题：【合成演示】合同签署版本确认通知
+            信头：
+              From: legal@example.test
+              To: legal-team@example.test
+            正文：
+            请收件人核对附件中的合同条款，并于 2026-12-10 前回复确认。
+            本通知的展示版本以投递保全记录为准。
+          依据链：
+            - [expand] e2-expand-team#3 :: 扩组：组副本 COPY-0002（邮箱 legal-team@example.test）展开为成员 bob@example.test；成员继承父副本 COPY-0002 在本事件当时可见的信头与正文
+            - [inheritance] e2-expand-team#3 :: 副本由 expand 事件创建，仅快照继承父副本 COPY-0002 当时可见的信头与正文（父副本 Ref=group-legal）
+            - [recall] e5-recall-bob#6 :: 撤回回执 RECALL-RCPT-006 判定 recalled-before-open：撤回在首次打开前生效，该副本仅能证明到达
+            - [classification] seq-11 :: 截止重放前缀内没有可证明该副本已展示的打开记录，故归入“只证实到达”
+        
+        ----- 邮箱 counsel-secret@example.test -----
+        [只证实到达 #1] 副本 COPY-0001（树上 Ref=bcc-secret）状态=arrived
+          到达依据事件：e0-deliver-bcc（序号 1）
+          到达版本内容（渲染，已剥离信封密送地址）：
+            标题：【合成演示】合同签署版本确认通知
+            信头：
+              From: legal@example.test
+              To: legal-team@example.test
+            正文：
+            请收件人核对附件中的合同条款，并于 2026-12-10 前回复确认。
+            本通知的展示版本以投递保全记录为准。
+          依据链：
+            - [deliver] e0-deliver-bcc#1 :: 原始通知副本投递至邮箱 counsel-secret@example.test
+            - [classification] seq-11 :: 截止重放前缀内没有可证明该副本已展示的打开记录，故归入“只证实到达”
+        
+        ----- 邮箱 dave@example.test -----
+        [已展示 #1] 副本 COPY-0005（树上 Ref=dave）
+          展示依据事件：e8-open-dave（序号 9，打开标签=""）
+          实际展示内容（已剥离信封密送地址）：
+            标题：【合成演示】合同签署版本确认通知
+            信头：
+              From: legal@example.test
+              To: legal-team@example.test
+              X-Branch: legal-team
+            正文：
+            请收件人核对附件中的合同条款，并于 2026-12-10 前回复确认。
+            本通知的展示版本以投递保全记录为准。
+            〔分支批注 note-branch〕分支专属批注：本组适用《补充规则》第 2 条，请重点核对。
+          依据链：
+            - [forward] e6-forward-alice-to-dave#7 :: 转投：父副本 COPY-0003（Ref=alice，邮箱=alice@example.test）转投至 dave@example.test；子副本只继承父副本在事件 e6-forward-alice-to-dave 当时可见的信头与正文快照，不继承其打开/撤回状态
+            - [inheritance] e6-forward-alice-to-dave#7 :: 副本由 forward 事件创建，仅快照继承父副本 COPY-0003 当时可见的信头与正文（父副本 Ref=alice）
+            - [annotate] e3-branch-note#4 :: 展示/到达版本包含分支专属批注 "note-branch"
+            - [open] e8-open-dave#9 :: 打开事件 e8-open-dave 直接证明副本 COPY-0005 的该版本已在截止点前展示
+        
+        ----- 邮箱 legal-team@example.test -----
+        [只证实到达 #1] 副本 COPY-0002（树上 Ref=group-legal）状态=arrived
+          到达依据事件：e1-group-deliver（序号 2）
+          到达版本内容（渲染，已剥离信封密送地址）：
+            标题：【合成演示】合同签署版本确认通知
+            信头：
+              From: legal@example.test
+              To: legal-team@example.test
+            正文：
+            请收件人核对附件中的合同条款，并于 2026-12-10 前回复确认。
+            本通知的展示版本以投递保全记录为准。
+          依据链：
+            - [deliver] e1-group-deliver#2 :: 原始通知副本投递至邮箱 legal-team@example.test
+            - [classification] seq-11 :: 截止重放前缀内没有可证明该副本已展示的打开记录，故归入“只证实到达”
+        
+        ===== 截止事件 e5-recall-bob 的速览 =====
+        - alice@example.test: displayed=1 arrived=0
+        - bob@example.test: displayed=0 arrived=1
+        - counsel-secret@example.test: displayed=0 arrived=1
+        - legal-team@example.test: displayed=0 arrived=1
+--- PASS: TestRunDemo (0.00s)
+=== RUN   TestRunFileFixture
+--- PASS: TestRunFileFixture (0.00s)
+PASS
+ok  	mailreplay/cmd/mailreplay-demo	0.603s
