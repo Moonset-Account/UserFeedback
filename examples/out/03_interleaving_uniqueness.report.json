@@ -1,0 +1,130 @@
+{
+  "title": "交错合成场景：块争抢与唯一性消解",
+  "feasible": true,
+  "complete_enumeration": true,
+  "truncated": false,
+  "solution_count": 1,
+  "summary": {
+    "declaration_count": 2,
+    "determined_count": 2,
+    "ambiguous_count": 0
+  },
+  "determined": [
+    {
+      "declaration_id": "D_A",
+      "primary_locator": {
+        "page": 2,
+        "column": 1,
+        "box": "PA2",
+        "block_id": "pre-a2",
+        "review_url": "notary-evidence://review?page=2&column=1&box=PA2&block=pre-a2",
+        "markdown_link": "[第2页·第1栏·框PA2](notary-evidence://review?page=2&column=1&box=PA2&block=pre-a2)"
+      },
+      "span_locators": [
+        {
+          "page": 2,
+          "column": 1,
+          "box": "PA2",
+          "block_id": "pre-a2",
+          "review_url": "notary-evidence://review?page=2&column=1&box=PA2&block=pre-a2",
+          "markdown_link": "[第2页·第1栏·框PA2](notary-evidence://review?page=2&column=1&box=PA2&block=pre-a2)"
+        },
+        {
+          "page": 3,
+          "column": 1,
+          "box": "Y0",
+          "block_id": "shared-y",
+          "review_url": "notary-evidence://review?page=3&column=1&box=Y0&block=shared-y",
+          "markdown_link": "[第3页·第1栏·框Y0](notary-evidence://review?page=3&column=1&box=Y0&block=shared-y)"
+        }
+      ],
+      "block_ids": [
+        "pre-a2",
+        "shared-y"
+      ],
+      "reconstructed_text": "甲方前置：共有条款内容。",
+      "body_edge_ids": [
+        "e-alt-da"
+      ],
+      "footnote_resolutions": [],
+      "footnote_mapping_variants": [
+        []
+      ],
+      "supporting_solution_count": 1,
+      "clickable_review": {
+        "primary_markdown": "[第2页·第1栏·框PA2](notary-evidence://review?page=2&column=1&box=PA2&block=pre-a2)",
+        "primary_url": "notary-evidence://review?page=2&column=1&box=PA2&block=pre-a2",
+        "span_markdown": [
+          "[第2页·第1栏·框PA2](notary-evidence://review?page=2&column=1&box=PA2&block=pre-a2)",
+          "[第3页·第1栏·框Y0](notary-evidence://review?page=3&column=1&box=Y0&block=shared-y)"
+        ]
+      },
+      "check_items": [
+        "逐字拼接 2 个物理块文本等于声明原文（12 字符，精确匹配）",
+        "物理块 pre-a2：第2页 第1栏 框PA2（可点击复核链接 notary-evidence://review?page=2&column=1&box=PA2&block=pre-a2）",
+        "物理块 shared-y：第3页 第1栏 框Y0（可点击复核链接 notary-evidence://review?page=3&column=1&box=Y0&block=shared-y）",
+        "栏流续接边 e-alt-da：pre-a2 → shared-y",
+        "该声明未引用注号（references 为空），无需脚注归属",
+        "该归属在 1 个可行全局解释中出现"
+      ]
+    },
+    {
+      "declaration_id": "D_B",
+      "primary_locator": {
+        "page": 1,
+        "column": 1,
+        "box": "X0",
+        "block_id": "shared-x",
+        "review_url": "notary-evidence://review?page=1&column=1&box=X0&block=shared-x",
+        "markdown_link": "[第1页·第1栏·框X0](notary-evidence://review?page=1&column=1&box=X0&block=shared-x)"
+      },
+      "span_locators": [
+        {
+          "page": 1,
+          "column": 1,
+          "box": "X0",
+          "block_id": "shared-x",
+          "review_url": "notary-evidence://review?page=1&column=1&box=X0&block=shared-x",
+          "markdown_link": "[第1页·第1栏·框X0](notary-evidence://review?page=1&column=1&box=X0&block=shared-x)"
+        },
+        {
+          "page": 1,
+          "column": 1,
+          "box": "Z0",
+          "block_id": "b-only-z",
+          "review_url": "notary-evidence://review?page=1&column=1&box=Z0&block=b-only-z",
+          "markdown_link": "[第1页·第1栏·框Z0](notary-evidence://review?page=1&column=1&box=Z0&block=b-only-z)"
+        }
+      ],
+      "block_ids": [
+        "shared-x",
+        "b-only-z"
+      ],
+      "reconstructed_text": "共有条款内容。乙方专项说明。",
+      "body_edge_ids": [],
+      "footnote_resolutions": [],
+      "footnote_mapping_variants": [
+        []
+      ],
+      "supporting_solution_count": 1,
+      "clickable_review": {
+        "primary_markdown": "[第1页·第1栏·框X0](notary-evidence://review?page=1&column=1&box=X0&block=shared-x)",
+        "primary_url": "notary-evidence://review?page=1&column=1&box=X0&block=shared-x",
+        "span_markdown": [
+          "[第1页·第1栏·框X0](notary-evidence://review?page=1&column=1&box=X0&block=shared-x)",
+          "[第1页·第1栏·框Z0](notary-evidence://review?page=1&column=1&box=Z0&block=b-only-z)"
+        ]
+      },
+      "check_items": [
+        "逐字拼接 2 个物理块文本等于声明原文（14 字符，精确匹配）",
+        "物理块 shared-x：第1页 第1栏 框X0（可点击复核链接 notary-evidence://review?page=1&column=1&box=X0&block=shared-x）",
+        "物理块 b-only-z：第1页 第1栏 框Z0（可点击复核链接 notary-evidence://review?page=1&column=1&box=Z0&block=b-only-z）",
+        "该声明未引用注号（references 为空），无需脚注归属",
+        "该归属在 1 个可行全局解释中出现"
+      ]
+    }
+  ],
+  "ambiguous": [],
+  "diagnostics": [],
+  "warnings": []
+}

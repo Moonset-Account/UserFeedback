@@ -1,0 +1,18 @@
+{
+  "title": "无解合成场景：不可消解的块争抢",
+  "feasible": false,
+  "complete_enumeration": true,
+  "truncated": false,
+  "solution_count": 0,
+  "summary": {
+    "declaration_count": 2,
+    "determined_count": 0,
+    "ambiguous_count": 0
+  },
+  "determined": [],
+  "ambiguous": [],
+  "diagnostics": [
+    "各声明局部均能还原，但不存在共同解释：同一物理块无法只归属一次。争抢情况：块 only-x（第1页第1栏框X0）被声明 ['D1', 'D2'] 的候选同时需要"
+  ],
+  "warnings": []
+}

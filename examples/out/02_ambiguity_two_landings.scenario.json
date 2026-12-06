@@ -1,0 +1,126 @@
+{
+  "title": "歧义合成场景：两处可核对落点",
+  "blocks": [
+    {
+      "id": "amb-x",
+      "page": 2,
+      "column": 1,
+      "box": "X1",
+      "text": "争议金额为人民币壹佰万元整[1]。",
+      "order": 0
+    },
+    {
+      "id": "amb-y",
+      "page": 3,
+      "column": 2,
+      "box": "Y1",
+      "text": "争议金额为人民币壹佰万元整[1]。",
+      "order": 0
+    },
+    {
+      "id": "fix-z",
+      "page": 4,
+      "column": 1,
+      "box": "Z1",
+      "text": "本确认书经双方签章后生效。[1]",
+      "order": 0
+    }
+  ],
+  "columns": [
+    {
+      "page": 2,
+      "column": 1,
+      "block_ids": [
+        "amb-x"
+      ]
+    },
+    {
+      "page": 3,
+      "column": 2,
+      "block_ids": [
+        "amb-y"
+      ]
+    },
+    {
+      "page": 4,
+      "column": 1,
+      "block_ids": [
+        "fix-z"
+      ]
+    }
+  ],
+  "edges": [],
+  "anchors": [
+    {
+      "id": "a-amb-x",
+      "block_id": "amb-x",
+      "label": "1",
+      "marker": "[1]",
+      "offset": null
+    },
+    {
+      "id": "a-amb-y",
+      "block_id": "amb-y",
+      "label": "1",
+      "marker": "[1]",
+      "offset": null
+    },
+    {
+      "id": "a-fix",
+      "block_id": "fix-z",
+      "label": "1",
+      "marker": "[1]",
+      "offset": null
+    }
+  ],
+  "footnotes": [
+    {
+      "id": "fn-amb-x",
+      "note_id": "N_AMB",
+      "page": 2,
+      "column": 1,
+      "box": "FX1",
+      "label": "1",
+      "text": "争议金额说明（定位记录候选甲）。"
+    },
+    {
+      "id": "fn-amb-y",
+      "note_id": "N_AMB",
+      "page": 3,
+      "column": 2,
+      "box": "FY1",
+      "label": "1",
+      "text": "争议金额说明（定位记录候选乙）。"
+    },
+    {
+      "id": "fn-fix",
+      "note_id": "N_FIX",
+      "page": 4,
+      "column": 1,
+      "box": "FZ1",
+      "label": "1",
+      "text": "生效条件说明。"
+    }
+  ],
+  "declarations": [
+    {
+      "id": "D_AMB",
+      "text": "争议金额为人民币壹佰万元整[1]。",
+      "references": [
+        "N_AMB"
+      ]
+    },
+    {
+      "id": "D_FIX",
+      "text": "本确认书经双方签章后生效。[1]",
+      "references": [
+        "N_FIX"
+      ]
+    }
+  ],
+  "options": {
+    "max_solutions": 20000,
+    "max_span_blocks": 16,
+    "require_same_column_namespace": true
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "title": "约束过滤场景：引用注释不一致",
+  "feasible": false,
+  "complete_enumeration": true,
+  "truncated": false,
+  "solution_count": 0,
+  "summary": {
+    "declaration_count": 1,
+    "determined_count": 0,
+    "ambiguous_count": 0
+  },
+  "determined": [],
+  "ambiguous": [],
+  "diagnostics": [
+    "声明 D1：有 1 个文本匹配序列，但没有满足实际引用注释 ['N_DECLARED'] 与脚注归属规则的组合。块序列 ['b1'] 文本匹配，但引用约束 要求 ['N_DECLARED']；锚点 a1(注号1,第1页第1栏框A1)可归属注释 ['N_PHYSICAL']"
+  ],
+  "warnings": []
+}

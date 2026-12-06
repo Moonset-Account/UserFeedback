@@ -1,0 +1,334 @@
+{
+  "title": "歧义合成场景：两处可核对落点",
+  "feasible": true,
+  "complete_enumeration": true,
+  "truncated": false,
+  "solution_count": 2,
+  "summary": {
+    "declaration_count": 2,
+    "determined_count": 1,
+    "ambiguous_count": 1
+  },
+  "determined": [
+    {
+      "declaration_id": "D_FIX",
+      "primary_locator": {
+        "page": 4,
+        "column": 1,
+        "box": "Z1",
+        "block_id": "fix-z",
+        "review_url": "notary-evidence://review?page=4&column=1&box=Z1&block=fix-z",
+        "markdown_link": "[第4页·第1栏·框Z1](notary-evidence://review?page=4&column=1&box=Z1&block=fix-z)"
+      },
+      "span_locators": [
+        {
+          "page": 4,
+          "column": 1,
+          "box": "Z1",
+          "block_id": "fix-z",
+          "review_url": "notary-evidence://review?page=4&column=1&box=Z1&block=fix-z",
+          "markdown_link": "[第4页·第1栏·框Z1](notary-evidence://review?page=4&column=1&box=Z1&block=fix-z)"
+        }
+      ],
+      "block_ids": [
+        "fix-z"
+      ],
+      "reconstructed_text": "本确认书经双方签章后生效。[1]",
+      "body_edge_ids": [],
+      "footnote_resolutions": [
+        {
+          "anchor_id": "a-fix",
+          "label": "1",
+          "note_id": "N_FIX",
+          "chain": {
+            "chain_id": "chain:fn-fix",
+            "note_id": "N_FIX",
+            "label": "1",
+            "head_id": "fn-fix",
+            "head_locator": {
+              "page": 4,
+              "column": 1,
+              "box": "FZ1",
+              "block_id": "fn-fix",
+              "review_url": "notary-evidence://review?page=4&column=1&box=FZ1&block=fn-fix",
+              "markdown_link": "[第4页·第1栏·框FZ1](notary-evidence://review?page=4&column=1&box=FZ1&block=fn-fix)"
+            },
+            "fragment_ids": [
+              "fn-fix"
+            ],
+            "edge_ids": [],
+            "text": "生效条件说明。"
+          }
+        }
+      ],
+      "footnote_mapping_variants": [
+        [
+          {
+            "anchor_id": "a-fix",
+            "label": "1",
+            "note_id": "N_FIX",
+            "chain": {
+              "chain_id": "chain:fn-fix",
+              "note_id": "N_FIX",
+              "label": "1",
+              "head_id": "fn-fix",
+              "head_locator": {
+                "page": 4,
+                "column": 1,
+                "box": "FZ1",
+                "block_id": "fn-fix",
+                "review_url": "notary-evidence://review?page=4&column=1&box=FZ1&block=fn-fix",
+                "markdown_link": "[第4页·第1栏·框FZ1](notary-evidence://review?page=4&column=1&box=FZ1&block=fn-fix)"
+              },
+              "fragment_ids": [
+                "fn-fix"
+              ],
+              "edge_ids": [],
+              "text": "生效条件说明。"
+            }
+          }
+        ]
+      ],
+      "supporting_solution_count": 2,
+      "clickable_review": {
+        "primary_markdown": "[第4页·第1栏·框Z1](notary-evidence://review?page=4&column=1&box=Z1&block=fix-z)",
+        "primary_url": "notary-evidence://review?page=4&column=1&box=Z1&block=fix-z",
+        "span_markdown": [
+          "[第4页·第1栏·框Z1](notary-evidence://review?page=4&column=1&box=Z1&block=fix-z)"
+        ]
+      },
+      "check_items": [
+        "逐字拼接 1 个物理块文本等于声明原文（16 字符，精确匹配）",
+        "物理块 fix-z：第4页 第1栏 框Z1（可点击复核链接 notary-evidence://review?page=4&column=1&box=Z1&block=fix-z）",
+        "注号锚点 a-fix（印刷注号 1）归属规范注释 N_FIX；脚注链 chain:fn-fix 含片段 fn-fix@第4页框FZ1",
+        "该归属在 2 个可行全局解释中出现"
+      ]
+    }
+  ],
+  "ambiguous": [
+    {
+      "declaration_id": "D_AMB",
+      "status": "ambiguous",
+      "distinct_attribution_count": 2,
+      "distinct_landing_count": 2,
+      "alternatives": [
+        {
+          "declaration_id": "D_AMB",
+          "primary_locator": {
+            "page": 2,
+            "column": 1,
+            "box": "X1",
+            "block_id": "amb-x",
+            "review_url": "notary-evidence://review?page=2&column=1&box=X1&block=amb-x",
+            "markdown_link": "[第2页·第1栏·框X1](notary-evidence://review?page=2&column=1&box=X1&block=amb-x)"
+          },
+          "span_locators": [
+            {
+              "page": 2,
+              "column": 1,
+              "box": "X1",
+              "block_id": "amb-x",
+              "review_url": "notary-evidence://review?page=2&column=1&box=X1&block=amb-x",
+              "markdown_link": "[第2页·第1栏·框X1](notary-evidence://review?page=2&column=1&box=X1&block=amb-x)"
+            }
+          ],
+          "block_ids": [
+            "amb-x"
+          ],
+          "reconstructed_text": "争议金额为人民币壹佰万元整[1]。",
+          "body_edge_ids": [],
+          "footnote_resolutions": [
+            {
+              "anchor_id": "a-amb-x",
+              "label": "1",
+              "note_id": "N_AMB",
+              "chain": {
+                "chain_id": "chain:fn-amb-x",
+                "note_id": "N_AMB",
+                "label": "1",
+                "head_id": "fn-amb-x",
+                "head_locator": {
+                  "page": 2,
+                  "column": 1,
+                  "box": "FX1",
+                  "block_id": "fn-amb-x",
+                  "review_url": "notary-evidence://review?page=2&column=1&box=FX1&block=fn-amb-x",
+                  "markdown_link": "[第2页·第1栏·框FX1](notary-evidence://review?page=2&column=1&box=FX1&block=fn-amb-x)"
+                },
+                "fragment_ids": [
+                  "fn-amb-x"
+                ],
+                "edge_ids": [],
+                "text": "争议金额说明（定位记录候选甲）。"
+              }
+            }
+          ],
+          "footnote_mapping_variants": [
+            [
+              {
+                "anchor_id": "a-amb-x",
+                "label": "1",
+                "note_id": "N_AMB",
+                "chain": {
+                  "chain_id": "chain:fn-amb-x",
+                  "note_id": "N_AMB",
+                  "label": "1",
+                  "head_id": "fn-amb-x",
+                  "head_locator": {
+                    "page": 2,
+                    "column": 1,
+                    "box": "FX1",
+                    "block_id": "fn-amb-x",
+                    "review_url": "notary-evidence://review?page=2&column=1&box=FX1&block=fn-amb-x",
+                    "markdown_link": "[第2页·第1栏·框FX1](notary-evidence://review?page=2&column=1&box=FX1&block=fn-amb-x)"
+                  },
+                  "fragment_ids": [
+                    "fn-amb-x"
+                  ],
+                  "edge_ids": [],
+                  "text": "争议金额说明（定位记录候选甲）。"
+                }
+              }
+            ]
+          ],
+          "supporting_solution_count": 1,
+          "clickable_review": {
+            "primary_markdown": "[第2页·第1栏·框X1](notary-evidence://review?page=2&column=1&box=X1&block=amb-x)",
+            "primary_url": "notary-evidence://review?page=2&column=1&box=X1&block=amb-x",
+            "span_markdown": [
+              "[第2页·第1栏·框X1](notary-evidence://review?page=2&column=1&box=X1&block=amb-x)"
+            ]
+          },
+          "check_items": [
+            "逐字拼接 1 个物理块文本等于声明原文（17 字符，精确匹配）",
+            "物理块 amb-x：第2页 第1栏 框X1（可点击复核链接 notary-evidence://review?page=2&column=1&box=X1&block=amb-x）",
+            "注号锚点 a-amb-x（印刷注号 1）归属规范注释 N_AMB；脚注链 chain:fn-amb-x 含片段 fn-amb-x@第2页框FX1",
+            "该归属在 1 个可行全局解释中出现"
+          ]
+        },
+        {
+          "declaration_id": "D_AMB",
+          "primary_locator": {
+            "page": 3,
+            "column": 2,
+            "box": "Y1",
+            "block_id": "amb-y",
+            "review_url": "notary-evidence://review?page=3&column=2&box=Y1&block=amb-y",
+            "markdown_link": "[第3页·第2栏·框Y1](notary-evidence://review?page=3&column=2&box=Y1&block=amb-y)"
+          },
+          "span_locators": [
+            {
+              "page": 3,
+              "column": 2,
+              "box": "Y1",
+              "block_id": "amb-y",
+              "review_url": "notary-evidence://review?page=3&column=2&box=Y1&block=amb-y",
+              "markdown_link": "[第3页·第2栏·框Y1](notary-evidence://review?page=3&column=2&box=Y1&block=amb-y)"
+            }
+          ],
+          "block_ids": [
+            "amb-y"
+          ],
+          "reconstructed_text": "争议金额为人民币壹佰万元整[1]。",
+          "body_edge_ids": [],
+          "footnote_resolutions": [
+            {
+              "anchor_id": "a-amb-y",
+              "label": "1",
+              "note_id": "N_AMB",
+              "chain": {
+                "chain_id": "chain:fn-amb-y",
+                "note_id": "N_AMB",
+                "label": "1",
+                "head_id": "fn-amb-y",
+                "head_locator": {
+                  "page": 3,
+                  "column": 2,
+                  "box": "FY1",
+                  "block_id": "fn-amb-y",
+                  "review_url": "notary-evidence://review?page=3&column=2&box=FY1&block=fn-amb-y",
+                  "markdown_link": "[第3页·第2栏·框FY1](notary-evidence://review?page=3&column=2&box=FY1&block=fn-amb-y)"
+                },
+                "fragment_ids": [
+                  "fn-amb-y"
+                ],
+                "edge_ids": [],
+                "text": "争议金额说明（定位记录候选乙）。"
+              }
+            }
+          ],
+          "footnote_mapping_variants": [
+            [
+              {
+                "anchor_id": "a-amb-y",
+                "label": "1",
+                "note_id": "N_AMB",
+                "chain": {
+                  "chain_id": "chain:fn-amb-y",
+                  "note_id": "N_AMB",
+                  "label": "1",
+                  "head_id": "fn-amb-y",
+                  "head_locator": {
+                    "page": 3,
+                    "column": 2,
+                    "box": "FY1",
+                    "block_id": "fn-amb-y",
+                    "review_url": "notary-evidence://review?page=3&column=2&box=FY1&block=fn-amb-y",
+                    "markdown_link": "[第3页·第2栏·框FY1](notary-evidence://review?page=3&column=2&box=FY1&block=fn-amb-y)"
+                  },
+                  "fragment_ids": [
+                    "fn-amb-y"
+                  ],
+                  "edge_ids": [],
+                  "text": "争议金额说明（定位记录候选乙）。"
+                }
+              }
+            ]
+          ],
+          "supporting_solution_count": 1,
+          "clickable_review": {
+            "primary_markdown": "[第3页·第2栏·框Y1](notary-evidence://review?page=3&column=2&box=Y1&block=amb-y)",
+            "primary_url": "notary-evidence://review?page=3&column=2&box=Y1&block=amb-y",
+            "span_markdown": [
+              "[第3页·第2栏·框Y1](notary-evidence://review?page=3&column=2&box=Y1&block=amb-y)"
+            ]
+          },
+          "check_items": [
+            "逐字拼接 1 个物理块文本等于声明原文（17 字符，精确匹配）",
+            "物理块 amb-y：第3页 第2栏 框Y1（可点击复核链接 notary-evidence://review?page=3&column=2&box=Y1&block=amb-y）",
+            "注号锚点 a-amb-y（印刷注号 1）归属规范注释 N_AMB；脚注链 chain:fn-amb-y 含片段 fn-amb-y@第3页框FY1",
+            "该归属在 1 个可行全局解释中出现"
+          ]
+        }
+      ],
+      "all_landings": [
+        {
+          "page": 2,
+          "column": 1,
+          "box": "X1",
+          "block_id": "amb-x",
+          "block_sequence": [
+            "amb-x"
+          ],
+          "supporting_solution_count": 1,
+          "review_url": "notary-evidence://review?page=2&column=1&box=X1&block=amb-x",
+          "markdown_link": "[第2页·第1栏·框X1](notary-evidence://review?page=2&column=1&box=X1&block=amb-x)"
+        },
+        {
+          "page": 3,
+          "column": 2,
+          "box": "Y1",
+          "block_id": "amb-y",
+          "block_sequence": [
+            "amb-y"
+          ],
+          "supporting_solution_count": 1,
+          "review_url": "notary-evidence://review?page=3&column=2&box=Y1&block=amb-y",
+          "markdown_link": "[第3页·第2栏·框Y1](notary-evidence://review?page=3&column=2&box=Y1&block=amb-y)"
+        }
+      ]
+    }
+  ],
+  "diagnostics": [],
+  "warnings": []
+}

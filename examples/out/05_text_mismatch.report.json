@@ -1,0 +1,18 @@
+{
+  "title": "无解合成场景：文本不匹配",
+  "feasible": false,
+  "complete_enumeration": true,
+  "truncated": false,
+  "solution_count": 0,
+  "summary": {
+    "declaration_count": 1,
+    "determined_count": 0,
+    "ambiguous_count": 0
+  },
+  "determined": [],
+  "ambiguous": [],
+  "diagnostics": [
+    "声明 D1：不存在可逐字还原其原文（16 字符）的块序列；所有拼接最长仅匹配前 0 字符"
+  ],
+  "warnings": []
+}

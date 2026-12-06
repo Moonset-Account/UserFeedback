@@ -1,0 +1,178 @@
+{
+  "title": "综合合成场景：栏流/重编号/跨页脚注",
+  "blocks": [
+    {
+      "id": "b-p1c1-1",
+      "page": 1,
+      "column": 1,
+      "box": "A01",
+      "text": "第一条 甲方应于三日内支付款项[1]。",
+      "order": 0
+    },
+    {
+      "id": "b-p1c1-2",
+      "page": 1,
+      "column": 1,
+      "box": "A02",
+      "text": "第三条 尾款[2]于验收后",
+      "order": 1
+    },
+    {
+      "id": "b-p1c2-1",
+      "page": 1,
+      "column": 2,
+      "box": "B01",
+      "text": "第二条 乙方应于七日内交付货物[1]。",
+      "order": 0
+    },
+    {
+      "id": "b-p2c1-1",
+      "page": 2,
+      "column": 1,
+      "box": "C01",
+      "text": "十日内结清。",
+      "order": 0
+    },
+    {
+      "id": "b-p2c1-2",
+      "page": 2,
+      "column": 1,
+      "box": "C02",
+      "text": "第四条 本合同自双方签署之日起生效。",
+      "order": 1
+    }
+  ],
+  "columns": [
+    {
+      "page": 1,
+      "column": 1,
+      "block_ids": [
+        "b-p1c1-1",
+        "b-p1c1-2"
+      ]
+    },
+    {
+      "page": 1,
+      "column": 2,
+      "block_ids": [
+        "b-p1c2-1"
+      ]
+    },
+    {
+      "page": 2,
+      "column": 1,
+      "block_ids": [
+        "b-p2c1-1",
+        "b-p2c1-2"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-body-d3",
+      "source": "b-p1c1-2",
+      "target": "b-p2c1-1",
+      "kind": "body"
+    },
+    {
+      "id": "fe-gamma",
+      "source": "fn-gamma-head",
+      "target": "fn-gamma-cont",
+      "kind": "footnote"
+    }
+  ],
+  "anchors": [
+    {
+      "id": "a-d1",
+      "block_id": "b-p1c1-1",
+      "label": "1",
+      "marker": "[1]",
+      "offset": null
+    },
+    {
+      "id": "a-d2",
+      "block_id": "b-p1c2-1",
+      "label": "1",
+      "marker": "[1]",
+      "offset": null
+    },
+    {
+      "id": "a-d3",
+      "block_id": "b-p1c1-2",
+      "label": "2",
+      "marker": "[2]",
+      "offset": null
+    }
+  ],
+  "footnotes": [
+    {
+      "id": "fn-alpha",
+      "note_id": "N_ALPHA",
+      "page": 1,
+      "column": 1,
+      "box": "F1",
+      "label": "1",
+      "text": "注一：付款账户以甲方书面通知为准。"
+    },
+    {
+      "id": "fn-beta",
+      "note_id": "N_BETA",
+      "page": 1,
+      "column": 2,
+      "box": "F3",
+      "label": "1",
+      "text": "注一（第二栏重新编号）：交货地点为乙方仓库。"
+    },
+    {
+      "id": "fn-gamma-head",
+      "note_id": "N_GAMMA",
+      "page": 1,
+      "column": 1,
+      "box": "F2",
+      "label": "2",
+      "text": "注二：尾款总额为人民币壹万元整。"
+    },
+    {
+      "id": "fn-gamma-cont",
+      "note_id": "N_GAMMA",
+      "page": 2,
+      "column": 1,
+      "box": "F4",
+      "label": null,
+      "text": "续注：验收期为收货后五个工作日。"
+    }
+  ],
+  "declarations": [
+    {
+      "id": "D1",
+      "text": "第一条 甲方应于三日内支付款项[1]。",
+      "references": [
+        "N_ALPHA"
+      ]
+    },
+    {
+      "id": "D2",
+      "text": "第二条 乙方应于七日内交付货物[1]。",
+      "references": [
+        "N_BETA"
+      ]
+    },
+    {
+      "id": "D3",
+      "text": "第三条 尾款[2]于验收后十日内结清。",
+      "references": [
+        "N_GAMMA"
+      ]
+    },
+    {
+      "id": "D4",
+      "text": "第四条 本合同自双方签署之日起生效。",
+      "references": []
+    }
+  ],
+  "options": {
+    "max_solutions": 20000,
+    "max_span_blocks": 16,
+    "require_same_column_namespace": true
+  }
+}

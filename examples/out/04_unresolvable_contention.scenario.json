@@ -1,0 +1,42 @@
+{
+  "title": "无解合成场景：不可消解的块争抢",
+  "blocks": [
+    {
+      "id": "only-x",
+      "page": 1,
+      "column": 1,
+      "box": "X0",
+      "text": "同一段唯一文本。",
+      "order": 0
+    }
+  ],
+  "columns": [
+    {
+      "page": 1,
+      "column": 1,
+      "block_ids": [
+        "only-x"
+      ]
+    }
+  ],
+  "edges": [],
+  "anchors": [],
+  "footnotes": [],
+  "declarations": [
+    {
+      "id": "D1",
+      "text": "同一段唯一文本。",
+      "references": []
+    },
+    {
+      "id": "D2",
+      "text": "同一段唯一文本。",
+      "references": []
+    }
+  ],
+  "options": {
+    "max_solutions": 20000,
+    "max_span_blocks": 16,
+    "require_same_column_namespace": true
+  }
+}

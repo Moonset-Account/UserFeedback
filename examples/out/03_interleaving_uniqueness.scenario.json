@@ -1,0 +1,97 @@
+{
+  "title": "交错合成场景：块争抢与唯一性消解",
+  "blocks": [
+    {
+      "id": "pre-a",
+      "page": 1,
+      "column": 1,
+      "box": "PA1",
+      "text": "甲方前置：",
+      "order": 0
+    },
+    {
+      "id": "shared-x",
+      "page": 1,
+      "column": 1,
+      "box": "X0",
+      "text": "共有条款内容。",
+      "order": 1
+    },
+    {
+      "id": "b-only-z",
+      "page": 1,
+      "column": 1,
+      "box": "Z0",
+      "text": "乙方专项说明。",
+      "order": 2
+    },
+    {
+      "id": "pre-a2",
+      "page": 2,
+      "column": 1,
+      "box": "PA2",
+      "text": "甲方前置：",
+      "order": 0
+    },
+    {
+      "id": "shared-y",
+      "page": 3,
+      "column": 1,
+      "box": "Y0",
+      "text": "共有条款内容。",
+      "order": 0
+    }
+  ],
+  "columns": [
+    {
+      "page": 1,
+      "column": 1,
+      "block_ids": [
+        "pre-a",
+        "shared-x",
+        "b-only-z"
+      ]
+    },
+    {
+      "page": 2,
+      "column": 1,
+      "block_ids": [
+        "pre-a2"
+      ]
+    },
+    {
+      "page": 3,
+      "column": 1,
+      "block_ids": [
+        "shared-y"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-alt-da",
+      "source": "pre-a2",
+      "target": "shared-y",
+      "kind": "body"
+    }
+  ],
+  "anchors": [],
+  "footnotes": [],
+  "declarations": [
+    {
+      "id": "D_A",
+      "text": "甲方前置：共有条款内容。",
+      "references": []
+    },
+    {
+      "id": "D_B",
+      "text": "共有条款内容。乙方专项说明。",
+      "references": []
+    }
+  ],
+  "options": {
+    "max_solutions": 20000,
+    "max_span_blocks": 16,
+    "require_same_column_namespace": true
+  }
+}
