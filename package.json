@@ -1,0 +1,23 @@
+{
+  "name": "privacy-aware-annotations",
+  "version": "1.0.0",
+  "description": "Privacy-aware versioned annotation publishing: intersection inheritance for replies, per-character authorization for quotes, current-permission re-check of old-version links, and auditor provenance tracing.",
+  "type": "module",
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./acl": "./src/acl.js",
+    "./text": "./src/text.js",
+    "./citation": "./src/citation.js",
+    "./studio": "./src/studio.js",
+    "./render": "./src/render.js"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "demo": "node examples/demo.mjs"
+  },
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "license": "MIT"
+}
