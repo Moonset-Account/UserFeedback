@@ -1,0 +1,68 @@
+test_diagnose_reports_feasible_with_minimum_packets (test_diagnosis.TestDiagnoseFeasible.test_diagnose_reports_feasible_with_minimum_packets) ... ok
+test_terminal_with_unfittable_tier_is_unreachable (test_diagnosis.TestNoSingleton.test_terminal_with_unfittable_tier_is_unreachable) ... ok
+test_terminal_without_any_registered_version (test_diagnosis.TestNoSingleton.test_terminal_without_any_registered_version) ... ok
+test_cap_equal_minimum_packets_is_feasible_boundary (test_diagnosis.TestPacketLimitDiagnosis.test_cap_equal_minimum_packets_is_feasible_boundary) ... ok
+test_conflict_triangle_plus_free_terminal_cap2 (test_diagnosis.TestPacketLimitDiagnosis.test_conflict_triangle_plus_free_terminal_cap2) ... ok
+test_every_terminal_alone_is_receivable_in_limit_failure (test_diagnosis.TestPacketLimitDiagnosis.test_every_terminal_alone_is_receivable_in_limit_failure) ... ok
+test_full_conflict_clique_cap_below_size (test_diagnosis.TestPacketLimitDiagnosis.test_full_conflict_clique_cap_below_size) ... ok
+test_minimal_obstruction_is_smallest_group_not_whole_team (test_diagnosis.TestPacketLimitDiagnosis.test_minimal_obstruction_is_smallest_group_not_whole_team) ... ok
+test_slot_capacity_group_obstruction_without_pair_conflict (test_diagnosis.TestPacketLimitDiagnosis.test_slot_capacity_group_obstruction_without_pair_conflict) ... ok
+test_version_disjoint_pair_cap1_names_pair (test_diagnosis.TestPacketLimitDiagnosis.test_version_disjoint_pair_cap1_names_pair) ... ok
+test_200_deterministic_cases_match_brute_force (test_oracle_random.TestRandomOracleCrossValidation.test_200_deterministic_cases_match_brute_force) ... ok
+test_n10_cases_match_brute_force (test_oracle_random.TestRandomOracleCrossValidation.test_n10_cases_match_brute_force) ... ok
+test_all_terminals_share_one_packet (test_planner_scenarios.TestBasicPlanning.test_all_terminals_share_one_packet) ... ok
+test_chooses_cheapest_supported_version_for_block (test_planner_scenarios.TestBasicPlanning.test_chooses_cheapest_supported_version_for_block) ... ok
+test_conflict_pair_forces_two_packets_and_sums_bytes (test_planner_scenarios.TestBasicPlanning.test_conflict_pair_forces_two_packets_and_sums_bytes) ... ok
+test_disjoint_version_support_forces_split (test_planner_scenarios.TestBasicPlanning.test_disjoint_version_support_forces_split) ... ok
+test_empty_terminal_set_yields_empty_plan (test_planner_scenarios.TestBasicPlanning.test_empty_terminal_set_yields_empty_plan) ... ok
+test_exact_tier_boundary (test_planner_scenarios.TestBasicPlanning.test_exact_tier_boundary) ... ok
+test_max_slots_forces_split (test_planner_scenarios.TestBasicPlanning.test_max_slots_forces_split) ... ok
+test_plan_dict_is_json_serializable (test_planner_scenarios.TestBasicPlanning.test_plan_dict_is_json_serializable) ... ok
+test_single_terminal_pads_to_shortest_tier (test_planner_scenarios.TestBasicPlanning.test_single_terminal_pads_to_shortest_tier) ... ok
+test_cap_one_is_infeasible_and_error_carries_diagnosis (test_planner_scenarios.TestInterleavedScenario.test_cap_one_is_infeasible_and_error_carries_diagnosis) ... ok
+test_cap_two_is_exactly_enough (test_planner_scenarios.TestInterleavedScenario.test_cap_two_is_exactly_enough) ... ok
+test_interleaved_optimal_partition_exact (test_planner_scenarios.TestInterleavedScenario.test_interleaved_optimal_partition_exact) ... ok
+test_16_clique_cap15_diagnosis_names_whole_clique (test_scale_n16.TestScaleN16.test_16_clique_cap15_diagnosis_names_whole_clique) ... ok
+test_16_clique_cap16_all_singletons (test_scale_n16.TestScaleN16.test_16_clique_cap16_all_singletons) ... ok
+test_exactly_16_single_packet_known_answer (test_scale_n16.TestScaleN16.test_exactly_16_single_packet_known_answer) ... ok
+test_multitier_n16_finds_cheap_split_hand_verified (test_scale_n16.TestScaleN16.test_multitier_n16_finds_cheap_split_hand_verified) ... ok
+test_symmetric_n16_matches_independent_size_dp (test_scale_n16.TestScaleN16.test_symmetric_n16_matches_independent_size_dp) ... ok
+test_tier_jump_capped15_known_optimum_is_one_big_packet (test_scale_n16.TestScaleN16.test_tier_jump_capped15_known_optimum_is_one_big_packet) ... ok
+test_assignment_mode_picks_lex_smallest_assignment_sequence (test_tiebreak.TestTieBreak.test_assignment_mode_picks_lex_smallest_assignment_sequence) ... ok
+test_blocks_mode_picks_lex_smallest_block_structure (test_tiebreak.TestTieBreak.test_blocks_mode_picks_lex_smallest_block_structure) ... ok
+test_default_tie_break_is_assignment (test_tiebreak.TestTieBreak.test_default_tie_break_is_assignment) ... ok
+test_fewer_packets_wins_when_bytes_equal (test_tiebreak.TestTieBreak.test_fewer_packets_wins_when_bytes_equal) ... ok
+test_tie_break_does_not_change_cost_or_packet_count (test_tiebreak.TestTieBreak.test_tie_break_does_not_change_cost_or_packet_count) ... ok
+test_bad_max_packets_rejected (test_validation.TestValidation.test_bad_max_packets_rejected) ... ok
+test_bad_tie_break_rejected (test_validation.TestValidation.test_bad_tie_break_rejected) ... ok
+test_bad_version_parameters_rejected (test_validation.TestValidation.test_bad_version_parameters_rejected) ... ok
+test_conflict_with_unknown_terminal_rejected (test_validation.TestValidation.test_conflict_with_unknown_terminal_rejected) ... ok
+test_duplicate_terminal_ids_rejected (test_validation.TestValidation.test_duplicate_terminal_ids_rejected) ... ok
+test_exactly_16_terminals_accepted (test_validation.TestValidation.test_exactly_16_terminals_accepted) ... ok
+test_from_dict_accepts_plain_mapping_versions (test_validation.TestValidation.test_from_dict_accepts_plain_mapping_versions) ... ok
+test_from_dict_round_trip (test_validation.TestValidation.test_from_dict_round_trip) ... ok
+test_more_than_16_terminals_rejected (test_validation.TestValidation.test_more_than_16_terminals_rejected) ... ok
+test_self_conflict_rejected (test_validation.TestValidation.test_self_conflict_rejected) ... ok
+test_terminal_tuple_form_accepted (test_validation.TestValidation.test_terminal_tuple_form_accepted) ... ok
+test_unknown_version_reference_rejected (test_validation.TestValidation.test_unknown_version_reference_rejected) ... ok
+test_below_smallest_tier_still_pads_up (test_version_math.TestVersionMath.test_below_smallest_tier_still_pads_up) ... ok
+test_exact_tier_boundary_uses_that_tier (test_version_math.TestVersionMath.test_exact_tier_boundary_uses_that_tier) ... ok
+test_max_slots_hard_cap (test_version_math.TestVersionMath.test_max_slots_hard_cap) ... ok
+test_over_largest_tier_returns_none (test_version_math.TestVersionMath.test_over_largest_tier_returns_none) ... ok
+test_pad_to_shortest_tier_that_fits (test_version_math.TestVersionMath.test_pad_to_shortest_tier_that_fits) ... ok
+test_raw_length_is_header_plus_per_recipient_cost (test_version_math.TestVersionMath.test_raw_length_is_header_plus_per_recipient_cost) ... ok
+test_unsorted_and_duplicate_tiers_are_handled_by_library_normalization (test_version_math.TestVersionMath.test_unsorted_and_duplicate_tiers_are_handled_by_library_normalization) ... ok
+test_zero_header_and_zero_slot_cost (test_version_math.TestVersionMath.test_zero_header_and_zero_slot_cost) ... ok
+
+----------------------------------------------------------------------
+Ran 55 tests in 23.661s
+
+OK
+
+[n=16 互斥团诊断] 耗时 2.32s
+
+[n=16 单档单包] 耗时 3.12s
+
+[n=16 对称档 DP 对照] 库耗时 6.60s；独立 size-DP 最优 bytes=576 packets=2；库方案 bytes=576 packets=2
+
+[n=16 档位跳变 cap15] 耗时 3.18s

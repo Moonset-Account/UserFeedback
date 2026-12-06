@@ -1,0 +1,144 @@
+=== 可安排场景 ===
+{
+  "total_bytes": 256,
+  "packet_count": 2,
+  "tie_break": "assignment",
+  "canonical_assignment": [
+    0,
+    0,
+    1,
+    1
+  ],
+  "packets": [
+    {
+      "version": "compact",
+      "members": [
+        1,
+        2
+      ],
+      "recipient_count": 2,
+      "header_len": 16,
+      "slot_cost": 32,
+      "raw_length": 80,
+      "tier": 128,
+      "wire_bytes": 128
+    },
+    {
+      "version": "wide",
+      "members": [
+        3,
+        4
+      ],
+      "recipient_count": 2,
+      "header_len": 48,
+      "slot_cost": 8,
+      "raw_length": 64,
+      "tier": 128,
+      "wire_bytes": 128
+    }
+  ]
+}
+
+=== 包数上限不足场景 ===
+包数上限为 2（实际生效 2），但终端组 [1, 2, 3] 已经无法安排：该组至少需要 3 个包。其中终端 1、2、3 共 3 台两两不能同包（存在直接冲突对，或没有共同可用且档长/槽数足够的版本），它们必须各自占用一个包，仅这个互斥组就需要 3 个包，超过上限 2。
+{
+  "code": "packet_limit_exceeded",
+  "feasible": false,
+  "message": "包数上限为 2（实际生效 2），但终端组 [1, 2, 3] 已经无法安排：该组至少需要 3 个包。其中终端 1、2、3 共 3 台两两不能同包（存在直接冲突对，或没有共同可用且档长/槽数足够的版本），它们必须各自占用一个包，仅这个互斥组就需要 3 个包，超过上限 2。",
+  "packet_limit": 2,
+  "minimum_packets": 3,
+  "obstruction_group": [
+    1,
+    2,
+    3
+  ],
+  "obstruction_required_packets": 3,
+  "conflict_pairs_within": [
+    [
+      1,
+      2
+    ],
+    [
+      1,
+      3
+    ],
+    [
+      2,
+      3
+    ]
+  ],
+  "forced_separation_clique": [
+    1,
+    2,
+    3
+  ],
+  "forced_separation_reasons": [
+    {
+      "a": 1,
+      "b": 2,
+      "reason": "conflict_pair"
+    },
+    {
+      "a": 1,
+      "b": 3,
+      "reason": "conflict_pair"
+    },
+    {
+      "a": 2,
+      "b": 3,
+      "reason": "conflict_pair"
+    }
+  ],
+  "witness_partition": [
+    [
+      1
+    ],
+    [
+      2
+    ],
+    [
+      3
+    ]
+  ],
+  "unreachable_terminals": [],
+  "details": {
+    "effective_packet_limit": 2,
+    "obstruction_kind": "obstruction_is_pairwise_clique",
+    "minimal_obstruction": {
+      "group": [
+        1,
+        2,
+        3
+      ],
+      "required_packets": 3,
+      "witness_partition": [
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ]
+      ]
+    },
+    "pairwise_separation": [
+      {
+        "a": 1,
+        "b": 2,
+        "reason": "conflict_pair"
+      },
+      {
+        "a": 1,
+        "b": 3,
+        "reason": "conflict_pair"
+      },
+      {
+        "a": 2,
+        "b": 3,
+        "reason": "conflict_pair"
+      }
+    ]
+  }
+}
