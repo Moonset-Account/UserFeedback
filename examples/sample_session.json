@@ -1,0 +1,12 @@
+{
+  "session": "S1",
+  "packets": [
+    {"seq": 1, "start": 0, "count": 20},
+    {"seq": 2, "start": 20, "count": 10},
+    {"seq": 2, "start": 20, "count": 10}
+  ],
+  "controls": [
+    {"record_id": "p1", "kind": "pause", "role": "hotline", "pause_start": 8, "pause_end": 12},
+    {"record_id": "e1", "kind": "end", "role": "recorder", "end_position": 30}
+  ]
+}
