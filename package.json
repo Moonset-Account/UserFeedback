@@ -1,0 +1,10 @@
+{
+  "name": "confidential-excerpt",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "保密搜索结果摘录组件：受限段替换为固定占位符，公开高亮坐标，内部审核映射",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs"
+  }
+}
