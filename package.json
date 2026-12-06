@@ -1,0 +1,10 @@
+{
+  "name": "ci-fixture-scheduler",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Optimal two-executor CI pipeline scheduler with warm-fixture reuse, dirty re-initialization and inter-machine fixture moves.",
+  "main": "src/scheduler.js",
+  "scripts": {
+    "test": "node --test"
+  }
+}
