@@ -1,0 +1,23 @@
+{
+  "now": 1000,
+  "tree": {
+    "nodes": [
+      {"id": "root", "parent": null},
+      {"id": "a", "parent": "root"},
+      {"id": "b", "parent": "root"},
+      {"id": "a1", "parent": "a"},
+      {"id": "a2", "parent": "a"},
+      {"id": "b1", "parent": "b"},
+      {"id": "a11", "parent": "a1"},
+      {"id": "a12", "parent": "a1"},
+      {"id": "b11", "parent": "b1"},
+      {"id": "b12", "parent": "b1"}
+    ]
+  },
+  "authorized_leaves": ["a11", "a12", "b11", "b12"],
+  "old_tokens": [
+    {"token_id": "t-a1", "node": "a1", "expires_at": 2000},
+    {"token_id": "t-b1", "node": "b1", "expires_at": 2000},
+    {"token_id": "t-stale", "node": "root", "expires_at": 500}
+  ]
+}
