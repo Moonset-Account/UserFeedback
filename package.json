@@ -1,0 +1,21 @@
+{
+  "name": "standin-typesetter",
+  "version": "1.0.0",
+  "description": "Offline stand-in typesetting planner: replace customer proper names with distinct public pseudonyms, reproduce the original manuscript line-end logical words, minimize total replacement characters, and emit per-line width credentials.",
+  "type": "module",
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./metrics": "./src/metrics.js",
+    "./layout": "./src/layout.js",
+    "./solve": "./src/solve.js"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "demo": "node examples/demo.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT"
+}
