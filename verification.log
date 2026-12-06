@@ -1,0 +1,113 @@
+=== RUN   TestAnalyzeHandComputedSeam
+--- PASS: TestAnalyzeHandComputedSeam (0.00s)
+=== RUN   TestSaturationMergesManyStartingValues
+--- PASS: TestSaturationMergesManyStartingValues (0.00s)
+=== RUN   TestDiscontinuousIntervalsPreservedWhenStartIndexUnknown
+--- PASS: TestDiscontinuousIntervalsPreservedWhenStartIndexUnknown (0.00s)
+=== RUN   TestWitnessOrderDoesNotMatter
+--- PASS: TestWitnessOrderDoesNotMatter (0.00s)
+=== RUN   TestAnalysisValidation
+=== RUN   TestAnalysisValidation/code_out_of_range
+=== RUN   TestAnalysisValidation/negative_witness_error
+=== RUN   TestAnalysisValidation/witness_before_timeline
+=== RUN   TestAnalysisValidation/witness_after_timeline
+=== RUN   TestAnalysisValidation/inverted_start_range
+=== RUN   TestAnalysisValidation/start_sample_outside_bounds
+=== RUN   TestAnalysisValidation/start_index_outside_bounds
+--- PASS: TestAnalysisValidation (0.00s)
+    --- PASS: TestAnalysisValidation/code_out_of_range (0.00s)
+    --- PASS: TestAnalysisValidation/negative_witness_error (0.00s)
+    --- PASS: TestAnalysisValidation/witness_before_timeline (0.00s)
+    --- PASS: TestAnalysisValidation/witness_after_timeline (0.00s)
+    --- PASS: TestAnalysisValidation/inverted_start_range (0.00s)
+    --- PASS: TestAnalysisValidation/start_sample_outside_bounds (0.00s)
+    --- PASS: TestAnalysisValidation/start_index_outside_bounds (0.00s)
+=== RUN   TestEmptySegmentsAreHandled
+--- PASS: TestEmptySegmentsAreHandled (0.00s)
+=== RUN   TestNewContradictoryWitnessExcludesWholeSeam
+--- PASS: TestNewContradictoryWitnessExcludesWholeSeam (0.00s)
+=== RUN   TestExactWitnessShrinksSeamAndDiffReports
+--- PASS: TestExactWitnessShrinksSeamAndDiffReports (0.00s)
+=== RUN   TestCombinedEvidenceOnlyExclusion
+--- PASS: TestCombinedEvidenceOnlyExclusion (0.00s)
+=== RUN   TestExplainAdditionsNoRemoval
+--- PASS: TestExplainAdditionsNoRemoval (0.00s)
+=== RUN   TestIntervalSolverMatchesBruteForce
+--- PASS: TestIntervalSolverMatchesBruteForce (0.00s)
+=== RUN   TestDefaultTablesMatchCanonicalIMA
+--- PASS: TestDefaultTablesMatchCanonicalIMA (0.00s)
+=== RUN   TestHandComputedVectorsAtIndexZero
+=== RUN   TestHandComputedVectorsAtIndexZero/code0
+=== RUN   TestHandComputedVectorsAtIndexZero/code1
+=== RUN   TestHandComputedVectorsAtIndexZero/code2
+=== RUN   TestHandComputedVectorsAtIndexZero/code3
+=== RUN   TestHandComputedVectorsAtIndexZero/code4
+=== RUN   TestHandComputedVectorsAtIndexZero/code5
+=== RUN   TestHandComputedVectorsAtIndexZero/code6
+=== RUN   TestHandComputedVectorsAtIndexZero/code7
+=== RUN   TestHandComputedVectorsAtIndexZero/code8
+=== RUN   TestHandComputedVectorsAtIndexZero/code9
+=== RUN   TestHandComputedVectorsAtIndexZero/code10
+=== RUN   TestHandComputedVectorsAtIndexZero/code11
+=== RUN   TestHandComputedVectorsAtIndexZero/code12
+=== RUN   TestHandComputedVectorsAtIndexZero/code13
+=== RUN   TestHandComputedVectorsAtIndexZero/code14
+=== RUN   TestHandComputedVectorsAtIndexZero/code15
+--- PASS: TestHandComputedVectorsAtIndexZero (0.00s)
+    --- PASS: TestHandComputedVectorsAtIndexZero/code0 (0.00s)
+    --- PASS: TestHandComputedVectorsAtIndexZero/code1 (0.00s)
+    --- PASS: TestHandComputedVectorsAtIndexZero/code2 (0.00s)
+    --- PASS: TestHandComputedVectorsAtIndexZero/code3 (0.00s)
+    --- PASS: TestHandComputedVectorsAtIndexZero/code4 (0.00s)
+    --- PASS: TestHandComputedVectorsAtIndexZero/code5 (0.00s)
+    --- PASS: TestHandComputedVectorsAtIndexZero/code6 (0.00s)
+    --- PASS: TestHandComputedVectorsAtIndexZero/code7 (0.00s)
+    --- PASS: TestHandComputedVectorsAtIndexZero/code8 (0.00s)
+    --- PASS: TestHandComputedVectorsAtIndexZero/code9 (0.00s)
+    --- PASS: TestHandComputedVectorsAtIndexZero/code10 (0.00s)
+    --- PASS: TestHandComputedVectorsAtIndexZero/code11 (0.00s)
+    --- PASS: TestHandComputedVectorsAtIndexZero/code12 (0.00s)
+    --- PASS: TestHandComputedVectorsAtIndexZero/code13 (0.00s)
+    --- PASS: TestHandComputedVectorsAtIndexZero/code14 (0.00s)
+    --- PASS: TestHandComputedVectorsAtIndexZero/code15 (0.00s)
+=== RUN   TestUpdateOrderSampleUsesOldIndexThenIndexTable
+--- PASS: TestUpdateOrderSampleUsesOldIndexThenIndexTable (0.00s)
+=== RUN   TestSaturationAndIndexTruncationBoundaries
+=== RUN   TestSaturationAndIndexTruncationBoundaries/positive_saturation_high_code
+=== RUN   TestSaturationAndIndexTruncationBoundaries/positive_saturation_sign_bit_low
+=== RUN   TestSaturationAndIndexTruncationBoundaries/negative_saturation
+=== RUN   TestSaturationAndIndexTruncationBoundaries/index_lower_truncation
+=== RUN   TestSaturationAndIndexTruncationBoundaries/positive_max_magnitude_saturates_from_zero
+=== RUN   TestSaturationAndIndexTruncationBoundaries/negative_max_magnitude_saturates_from_zero
+=== RUN   TestSaturationAndIndexTruncationBoundaries/code0_at_max_index_keeps_base_step/8
+=== RUN   TestSaturationAndIndexTruncationBoundaries/code8_at_max_index_negative_base
+--- PASS: TestSaturationAndIndexTruncationBoundaries (0.00s)
+    --- PASS: TestSaturationAndIndexTruncationBoundaries/positive_saturation_high_code (0.00s)
+    --- PASS: TestSaturationAndIndexTruncationBoundaries/positive_saturation_sign_bit_low (0.00s)
+    --- PASS: TestSaturationAndIndexTruncationBoundaries/negative_saturation (0.00s)
+    --- PASS: TestSaturationAndIndexTruncationBoundaries/index_lower_truncation (0.00s)
+    --- PASS: TestSaturationAndIndexTruncationBoundaries/positive_max_magnitude_saturates_from_zero (0.00s)
+    --- PASS: TestSaturationAndIndexTruncationBoundaries/negative_max_magnitude_saturates_from_zero (0.00s)
+    --- PASS: TestSaturationAndIndexTruncationBoundaries/code0_at_max_index_keeps_base_step/8 (0.00s)
+    --- PASS: TestSaturationAndIndexTruncationBoundaries/code8_at_max_index_negative_base (0.00s)
+=== RUN   TestReplayRejectsInvalidCodesAndBadRule
+--- PASS: TestReplayRejectsInvalidCodesAndBadRule (0.00s)
+=== RUN   TestNibblePackingRoundTripAndOrder
+--- PASS: TestNibblePackingRoundTripAndOrder (0.00s)
+=== RUN   TestSyntheticSeededReplay
+--- PASS: TestSyntheticSeededReplay (0.00s)
+=== RUN   TestSyntheticStorylineExclusionEndToEnd
+    synthetic_test.go:175: synthetic storyline true seam state: {Sample:1232 Index:19}
+--- PASS: TestSyntheticStorylineExclusionEndToEnd (0.00s)
+PASS
+ok  	adpcmseam	0.269s
+=== RUN   TestRunDemoPrintsFeasibleAndExplanation
+--- PASS: TestRunDemoPrintsFeasibleAndExplanation (0.00s)
+=== RUN   TestRunCaseJSONWithAddedEvidence
+--- PASS: TestRunCaseJSONWithAddedEvidence (0.00s)
+=== RUN   TestRunMissingCaseReturnsError
+--- PASS: TestRunMissingCaseReturnsError (0.00s)
+=== RUN   TestRunHelpReturnsZero
+--- PASS: TestRunHelpReturnsZero (0.00s)
+PASS
+ok  	adpcmseam/cmd/seamcheck	0.259s

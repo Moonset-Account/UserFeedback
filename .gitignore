@@ -1,0 +1,7 @@
+# Go build artifacts
+/seamcheck
+*.test
+*.out
+
+# Local scratch output
+.tmp-*

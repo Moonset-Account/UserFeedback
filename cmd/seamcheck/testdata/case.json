@@ -1,0 +1,23 @@
+{
+  "rule": "ima",
+  "first": {
+    "name": "exhibit-A-seam-before",
+    "codes": [12]
+  },
+  "second": {
+    "name": "exhibit-B-seam-after",
+    "codes": [4]
+  },
+  "start": {
+    "sampleLo": -2,
+    "sampleHi": 2,
+    "index": 0
+  },
+  "witnesses": [
+    {"id": "w-seam", "at": 1, "value": -7, "error": 2, "note": "接缝采样旁证"},
+    {"id": "w-post-1", "at": 2, "value": 3, "error": 2, "note": "接缝后首个采样旁证"}
+  ],
+  "added": [
+    {"id": "w-new-exact-post", "at": 2, "value": 2, "error": 0, "note": "新增的高精度接缝后旁证"}
+  ]
+}
