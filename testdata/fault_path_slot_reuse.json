@@ -1,0 +1,100 @@
+{
+  "name": "younger-fault-branch-flush-slot-reuse-stale-response",
+  "config": {
+    "queue_capacity": 3
+  },
+  "actions": [
+    {
+      "type": "submit",
+      "inst": {
+        "seq": 1,
+        "op": "load",
+        "reads": [ { "id": "R1", "addr": 16 } ]
+      }
+    },
+    {
+      "type": "submit",
+      "inst": {
+        "seq": 2,
+        "op": "branch",
+        "branch_taken": true,
+        "target": 100
+      }
+    },
+    {
+      "type": "submit",
+      "inst": {
+        "seq": 3,
+        "op": "load",
+        "reads": [ { "id": "R3", "addr": 48 } ]
+      }
+    },
+    {
+      "type": "complete",
+      "completion": {
+        "request_id": "R3",
+        "ok": false,
+        "fault": { "code": "bus_error", "message": "synthetic early fault on younger instruction" }
+      }
+    },
+    { "type": "drain" },
+    {
+      "type": "complete",
+      "completion": { "request_id": "R1", "ok": true, "data": 1 }
+    },
+    { "type": "drain" },
+    {
+      "type": "submit",
+      "inst": {
+        "seq": 4,
+        "op": "load",
+        "reads": [ { "id": "R4", "addr": 64 } ]
+      }
+    },
+    {
+      "type": "submit",
+      "inst": {
+        "seq": 5,
+        "op": "load",
+        "reads": [ { "id": "R5", "addr": 80 } ]
+      }
+    },
+    {
+      "type": "submit",
+      "inst": {
+        "seq": 6,
+        "op": "load",
+        "reads": [ { "id": "R6", "addr": 96 } ]
+      }
+    },
+    {
+      "type": "complete",
+      "completion": { "request_id": "R3", "generation": 1, "ok": true, "data": 4294967295 }
+    },
+    {
+      "type": "complete",
+      "completion": { "request_id": "R3", "ok": true, "data": 48879 }
+    },
+    {
+      "type": "drain"
+    },
+    {
+      "type": "complete",
+      "completion": { "request_id": "R5", "ok": true, "data": 5 }
+    },
+    { "type": "drain"
+    },
+    {
+      "type": "complete",
+      "completion": { "request_id": "R4", "ok": true, "data": 4 }
+    },
+    { "type": "drain"
+    },
+    {
+      "type": "complete",
+      "completion": { "request_id": "R6", "ok": true, "data": 6 }
+    },
+    { "type": "drain"
+    }
+  ]
+}

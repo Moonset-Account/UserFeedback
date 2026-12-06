@@ -1,0 +1,62 @@
+{
+  "name": "ordering-and-peripheral-side-effects",
+  "config": {
+    "queue_capacity": 8,
+    "initial_regs": { "r1": 4660, "r2": 65535 },
+    "initial_device": { "32": 85 }
+  },
+  "actions": [
+    {
+      "type": "submit",
+      "inst": {
+        "seq": 1,
+        "op": "load",
+        "reads": [ { "id": "R1", "addr": 16, "size": 4 } ]
+      }
+    },
+    {
+      "type": "submit",
+      "inst": {
+        "seq": 2,
+        "op": "periph_write",
+        "addr": 256,
+        "data": 170
+      }
+    },
+    {
+      "type": "submit",
+      "inst": {
+        "seq": 3,
+        "op": "periph_read",
+        "addr": 32,
+        "clear_regs": [ "r1" ]
+      }
+    },
+    {
+      "type": "submit",
+      "inst": {
+        "seq": 4,
+        "op": "load",
+        "reads": [
+          { "id": "R4a", "addr": 64, "size": 4 },
+          { "id": "R4b", "addr": 72, "size": 4 }
+        ]
+      }
+    },
+    { "type": "drain" },
+    {
+      "type": "complete",
+      "completion": { "request_id": "R4b", "ok": true, "data": 20 }
+    },
+    {
+      "type": "complete",
+      "completion": { "request_id": "R1", "ok": true, "data": 1 }
+    },
+    { "type": "drain" },
+    {
+      "type": "complete",
+      "completion": { "request_id": "R4a", "ok": true, "data": 21 }
+    },
+    { "type": "drain" }
+  ]
+}
