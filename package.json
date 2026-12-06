@@ -1,0 +1,19 @@
+{
+  "name": "duty-rhythm-registry",
+  "version": "1.0.0",
+  "description": "Conflict judgement and atomic commit for duty-station tap-rhythm template registration (offline, zero dependencies)",
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./src/*": "./src/*"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "license": "MIT",
+  "private": true
+}
