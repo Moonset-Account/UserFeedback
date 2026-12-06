@@ -1,0 +1,106 @@
+=== RUN   TestCanonicalEncoding_TypedLengthFraming
+--- PASS: TestCanonicalEncoding_TypedLengthFraming (0.00s)
+=== RUN   TestBinding_Deterministic
+--- PASS: TestBinding_Deterministic (0.00s)
+=== RUN   TestBinding_RoleSymmetricFromBothEndpoints
+--- PASS: TestBinding_RoleSymmetricFromBothEndpoints (0.00s)
+=== RUN   TestBinding_SensitiveToRecordedFields
+=== RUN   TestBinding_SensitiveToRecordedFields/generation
+=== RUN   TestBinding_SensitiveToRecordedFields/initiator_nonce
+=== RUN   TestBinding_SensitiveToRecordedFields/responder_nonce
+=== RUN   TestBinding_SensitiveToRecordedFields/choice_value
+=== RUN   TestBinding_SensitiveToRecordedFields/extension_payload
+=== RUN   TestBinding_SensitiveToRecordedFields/extension_version
+=== RUN   TestBinding_SensitiveToRecordedFields/extension_order
+--- PASS: TestBinding_SensitiveToRecordedFields (0.00s)
+    --- PASS: TestBinding_SensitiveToRecordedFields/generation (0.00s)
+    --- PASS: TestBinding_SensitiveToRecordedFields/initiator_nonce (0.00s)
+    --- PASS: TestBinding_SensitiveToRecordedFields/responder_nonce (0.00s)
+    --- PASS: TestBinding_SensitiveToRecordedFields/choice_value (0.00s)
+    --- PASS: TestBinding_SensitiveToRecordedFields/extension_payload (0.00s)
+    --- PASS: TestBinding_SensitiveToRecordedFields/extension_version (0.00s)
+    --- PASS: TestBinding_SensitiveToRecordedFields/extension_order (0.00s)
+=== RUN   TestVerifyBinding
+--- PASS: TestVerifyBinding (0.00s)
+=== RUN   TestNewContext_ValidationAndDedup
+--- PASS: TestNewContext_ValidationAndDedup (0.00s)
+=== RUN   TestFirstByteDifference
+--- PASS: TestFirstByteDifference (0.00s)
+=== RUN   TestNewNonce
+--- PASS: TestNewNonce (0.00s)
+=== RUN   TestChannel_OpenAndBinding
+--- PASS: TestChannel_OpenAndBinding (0.00s)
+=== RUN   TestChannel_RenegotiationBoundUntilBothConfirm
+--- PASS: TestChannel_RenegotiationBoundUntilBothConfirm (0.00s)
+=== RUN   TestChannel_ConfirmationOrderInterleaving
+--- PASS: TestChannel_ConfirmationOrderInterleaving (0.00s)
+=== RUN   TestChannel_AbortDiscardsCandidate
+--- PASS: TestChannel_AbortDiscardsCandidate (0.00s)
+=== RUN   TestChannel_ProposalGuards
+--- PASS: TestChannel_ProposalGuards (0.00s)
+=== RUN   TestChannel_CandidateMutationDoesNotAffectChannel
+--- PASS: TestChannel_CandidateMutationDoesNotAffectChannel (0.00s)
+=== RUN   TestChannel_MixedLoginPinningInterleaving
+--- PASS: TestChannel_MixedLoginPinningInterleaving (0.00s)
+=== RUN   TestChannel_ConcurrentStressWithRenegotiationAndLogins
+--- PASS: TestChannel_ConcurrentStressWithRenegotiationAndLogins (0.00s)
+=== RUN   TestAssembleFragments_ScatteredInterleavedAndDedup
+--- PASS: TestAssembleFragments_ScatteredInterleavedAndDedup (0.00s)
+=== RUN   TestAssembleFragments_ErrorClasses
+--- PASS: TestAssembleFragments_ErrorClasses (0.00s)
+=== RUN   TestSplitExtension_RoundTrip
+--- PASS: TestSplitExtension_RoundTrip (0.00s)
+=== RUN   TestLogin_EmptyIDRejected
+--- PASS: TestLogin_EmptyIDRejected (0.00s)
+=== RUN   TestLogin_PinsGenerationAndRebindsOnRetirement
+--- PASS: TestLogin_PinsGenerationAndRebindsOnRetirement (0.00s)
+=== RUN   TestLogin_RebindSkipsToLatestGenerationAfterMultipleRenegotiations
+--- PASS: TestLogin_RebindSkipsToLatestGenerationAfterMultipleRenegotiations (0.00s)
+=== RUN   TestLogin_ConcurrentCompletionsAllRebind
+--- PASS: TestLogin_ConcurrentCompletionsAllRebind (0.00s)
+=== RUN   TestLogin_CompleteAfterAbortStaysPinned
+--- PASS: TestLogin_CompleteAfterAbortStaysPinned (0.00s)
+=== RUN   TestLogin_UnknownPinnedGenerationIsError
+--- PASS: TestLogin_UnknownPinnedGenerationIsError (0.00s)
+=== RUN   TestTranscript_OppositeDirectionsRecomputeSameBinding
+--- PASS: TestTranscript_OppositeDirectionsRecomputeSameBinding (0.00s)
+=== RUN   TestTranscript_FirstInconsistencyCases
+=== RUN   TestTranscript_FirstInconsistencyCases/missing_event_in_right_log
+=== RUN   TestTranscript_FirstInconsistencyCases/extra_event_in_right_log
+=== RUN   TestTranscript_FirstInconsistencyCases/nonce_payload_tamper
+=== RUN   TestTranscript_FirstInconsistencyCases/choice_payload_tamper
+=== RUN   TestTranscript_FirstInconsistencyCases/direction_annotation_flip
+=== RUN   TestTranscript_FirstInconsistencyCases/reordered_records
+=== RUN   TestTranscript_FirstInconsistencyCases/same_recorder_role
+=== RUN   TestTranscript_FirstInconsistencyCases/nil_transcript
+=== RUN   TestTranscript_FirstInconsistencyCases/comparison_orientation_both_flag_divergence
+--- PASS: TestTranscript_FirstInconsistencyCases (0.00s)
+    --- PASS: TestTranscript_FirstInconsistencyCases/missing_event_in_right_log (0.00s)
+    --- PASS: TestTranscript_FirstInconsistencyCases/extra_event_in_right_log (0.00s)
+    --- PASS: TestTranscript_FirstInconsistencyCases/nonce_payload_tamper (0.00s)
+    --- PASS: TestTranscript_FirstInconsistencyCases/choice_payload_tamper (0.00s)
+    --- PASS: TestTranscript_FirstInconsistencyCases/direction_annotation_flip (0.00s)
+    --- PASS: TestTranscript_FirstInconsistencyCases/reordered_records (0.00s)
+    --- PASS: TestTranscript_FirstInconsistencyCases/same_recorder_role (0.00s)
+    --- PASS: TestTranscript_FirstInconsistencyCases/nil_transcript (0.00s)
+    --- PASS: TestTranscript_FirstInconsistencyCases/comparison_orientation_both_flag_divergence (0.00s)
+=== RUN   TestTranscript_RecomputeErrors
+--- PASS: TestTranscript_RecomputeErrors (0.00s)
+=== RUN   TestTranscript_UnackedExtensionExcludedFromBinding
+--- PASS: TestTranscript_UnackedExtensionExcludedFromBinding (0.00s)
+=== RUN   TestFirstContextDifference_LocatesFirstField
+=== RUN   TestFirstContextDifference_LocatesFirstField/generation
+=== RUN   TestFirstContextDifference_LocatesFirstField/nonce
+=== RUN   TestFirstContextDifference_LocatesFirstField/choice_value
+=== RUN   TestFirstContextDifference_LocatesFirstField/extension_order
+=== RUN   TestFirstContextDifference_LocatesFirstField/extension_data
+=== RUN   TestFirstContextDifference_LocatesFirstField/extension_count
+--- PASS: TestFirstContextDifference_LocatesFirstField (0.00s)
+    --- PASS: TestFirstContextDifference_LocatesFirstField/generation (0.00s)
+    --- PASS: TestFirstContextDifference_LocatesFirstField/nonce (0.00s)
+    --- PASS: TestFirstContextDifference_LocatesFirstField/choice_value (0.00s)
+    --- PASS: TestFirstContextDifference_LocatesFirstField/extension_order (0.00s)
+    --- PASS: TestFirstContextDifference_LocatesFirstField/extension_data (0.00s)
+    --- PASS: TestFirstContextDifference_LocatesFirstField/extension_count (0.00s)
+PASS
+ok  	channelbinding	0.235s
