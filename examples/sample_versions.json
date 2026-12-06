@@ -1,0 +1,16 @@
+{
+  "format": "pseudonym-perm-versions/1",
+  "versions": [
+    {
+      "version": "demo-small-v1",
+      "lo": 100,
+      "hi": 109,
+      "reserved": [
+        100,
+        104,
+        108
+      ],
+      "key_hex": "73796e7468657469632d64656d6f2d686d61632d6b65792d323032362d31322d3037"
+    }
+  ]
+}
