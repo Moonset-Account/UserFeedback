@@ -1,0 +1,41 @@
+{
+  "name": "example_period_alias",
+  "period_range": [8, 24],
+  "beat_range": [1, 12],
+  "segments": [
+    {
+      "name": "clip_a",
+      "role": "segment",
+      "rows": [
+        {"t": 8, "y": 1},
+        {"t": 9, "y": 1},
+        {"t": 10, "y": 1},
+        {"t": 11, "y": 0},
+        {"t": 12, "y": 0},
+        {"t": 13, "y": 0, "occluded": true, "note": "遮挡行：标签任意也不参与判定"}
+      ]
+    },
+    {
+      "name": "clip_b",
+      "role": "segment",
+      "rows": [
+        {"time_us": 8, "bright": "亮"},
+        {"time_us": 9, "bright": "亮"},
+        {"time_us": 10, "bright": "亮"},
+        {"time_us": 11, "bright": "暗"},
+        {"time_us": 12, "bright": "暗"}
+      ]
+    }
+  ],
+  "calibration": {
+    "name": "calibration",
+    "role": "calibration",
+    "rows": [
+      {"time_us": 8, "label": true},
+      {"time_us": 9, "label": true},
+      {"time_us": 10, "label": true},
+      {"time_us": 11, "label": false},
+      {"time_us": 12, "label": false}
+    ]
+  }
+}

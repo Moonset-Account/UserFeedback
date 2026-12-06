@@ -1,0 +1,44 @@
+test_exhaustive_tiny_label_patterns (test_engine_oracle.OracleCrossCheckTests.test_exhaustive_tiny_label_patterns)
+对固定小时间点集枚举全部 2^5 种明暗序列，逐案与暴力预言机比对。 ... ok
+test_exhaustive_tiny_patterns_with_occlusion (test_engine_oracle.OracleCrossCheckTests.test_exhaustive_tiny_patterns_with_occlusion)
+同样的穷尽比对，但把第 2、4 行标为遮挡（标签随机仍应被忽略）。 ... ok
+test_random_arbitrary_labels_match_brute_force (test_engine_oracle.OracleCrossCheckTests.test_random_arbitrary_labels_match_brute_force)
+随机明暗标签（含大量矛盾/空解）：枚举结果也必须与暴力解一致。 ... ok
+test_random_consistent_bundles_match_brute_force (test_engine_oracle.OracleCrossCheckTests.test_random_consistent_bundles_match_brute_force)
+由真实 (P,k,跨零相位) 生成的随机三段案件：必须与暴力解完全相同。 ... ok
+test_cli_subprocess_module_entry (test_io_cli.CliTests.test_cli_subprocess_module_entry) ... ok
+test_demo_script_subprocess (test_io_cli.CliTests.test_demo_script_subprocess) ... ok
+test_inspect_json_main_with_phase_override (test_io_cli.CliTests.test_inspect_json_main_with_phase_override) ... ok
+test_verify_json_main (test_io_cli.CliTests.test_verify_json_main) ... ok
+test_verify_text_main_and_out_file (test_io_cli.CliTests.test_verify_text_main_and_out_file) ... ok
+test_default_beat_bounds_json_round_trip (test_io_cli.InputNormalizationTests.test_default_beat_bounds_json_round_trip)
+默认拍数范围序列化为 [1, null]，重载后 hi=None 且可正常校验。 ... ok
+test_flexible_keys_and_chinese_labels (test_io_cli.InputNormalizationTests.test_flexible_keys_and_chinese_labels) ... ok
+test_json_round_trip_and_example_file (test_io_cli.InputNormalizationTests.test_json_round_trip_and_example_file) ... ok
+test_missing_file_is_format_error (test_io_cli.InputNormalizationTests.test_missing_file_is_format_error) ... ok
+test_alias_case_matches_brute_force (test_scenarios.AliasGroupTests.test_alias_case_matches_brute_force) ... ok
+test_distinct_periods_equivalent_on_observations_are_grouped (test_scenarios.AliasGroupTests.test_distinct_periods_equivalent_on_observations_are_grouped)
+P=10 与 P=20 在同一组现有观测上等价，必须同组报告而非单选。 ... ok
+test_naive_minimum_residual_cannot_single_out_period (test_scenarios.AliasGroupTests.test_naive_minimum_residual_cannot_single_out_period)
+所有报告候选残差均为 0；逐候选 best_phases 验证最小残差并列。 ... ok
+test_beat_bounds_restrict_enumeration (test_scenarios.NegativeAndBoundaryTests.test_beat_bounds_restrict_enumeration) ... ok
+test_inspect_rejects_unknown_candidate_and_bad_phase (test_scenarios.NegativeAndBoundaryTests.test_inspect_rejects_unknown_candidate_and_bad_phase) ... ok
+test_mismatched_devices_have_no_common_candidate (test_scenarios.NegativeAndBoundaryTests.test_mismatched_devices_have_no_common_candidate) ... ok
+test_negative_times_use_cyclic_residues (test_scenarios.NegativeAndBoundaryTests.test_negative_times_use_cyclic_residues)
+负时刻按整数环取模，跨零模型同样成立。 ... ok
+test_period_range_endpoints_inclusive (test_scenarios.NegativeAndBoundaryTests.test_period_range_endpoints_inclusive) ... ok
+test_period_range_validation (test_scenarios.NegativeAndBoundaryTests.test_period_range_validation) ... ok
+test_all_rows_occluded_raises (test_scenarios.OcclusionTests.test_all_rows_occluded_raises) ... ok
+test_non_occluded_conflicting_residue_rejects_period (test_scenarios.OcclusionTests.test_non_occluded_conflicting_residue_rejects_period) ... ok
+test_occluded_rows_are_excluded_even_with_contradictory_labels (test_scenarios.OcclusionTests.test_occluded_rows_are_excluded_even_with_contradictory_labels) ... ok
+test_dense_case_recovers_unique_true_pair_and_phases (test_scenarios.SameDeviceRecoveryTests.test_dense_case_recovers_unique_true_pair_and_phases)
+稠密余数覆盖下，真实 (P=100,K=37) 与三段独立跨零相位唯一恢复。 ... ok
+test_narrative_same_device_case_true_candidate_and_inspection (test_scenarios.SameDeviceRecoveryTests.test_narrative_same_device_case_true_candidate_and_inspection)
+演示用真实 µs 尺度合成案件：真实候选在全量集合中且相位可查。 ... ok
+test_wrap_bright_block_crosses_period_zero (test_scenarios.SameDeviceRecoveryTests.test_wrap_bright_block_crosses_period_zero)
+亮区跨过周期零点：P=10,K=3,s=8 的窗口 {8,9,0} 必须精确命中。 ... ok
+
+----------------------------------------------------------------------
+Ran 28 tests in 3.036s
+
+OK

@@ -1,0 +1,3931 @@
+{
+  "name": "example_real_scale_ambiguous",
+  "period_range": [
+    16640,
+    16690
+  ],
+  "beat_range": [
+    1,
+    null
+  ],
+  "segments": [
+    {
+      "name": "segment_a",
+      "role": "segment",
+      "rows": [
+        {
+          "time_us": 367,
+          "bright": true,
+          "occluded": false
+        },
+        {
+          "time_us": 839,
+          "bright": true,
+          "occluded": true
+        },
+        {
+          "time_us": 1221,
+          "bright": true,
+          "occluded": false
+        },
+        {
+          "time_us": 1584,
+          "bright": true,
+          "occluded": false
+        },
+        {
+          "time_us": 2172,
+          "bright": true,
+          "occluded": false
+        },
+        {
+          "time_us": 3005,
+          "bright": true,
+          "occluded": false
+        },
+        {
+          "time_us": 3215,
+          "bright": true,
+          "occluded": false
+        },
+        {
+          "time_us": 3829,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 4375,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 4904,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 5263,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 5847,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 6476,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 6732,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 7499,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 7967,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 8485,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 8980,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 9715,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 10179,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 10739,
+          "bright": false,
+          "occluded": true
+        },
+        {
+          "time_us": 11111,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 11618,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 12074,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 12415,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 13252,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 13476,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 14046,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 14718,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 15133,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 15836,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 16336,
+          "bright": true,
+          "occluded": false
+        },
+        {
+          "time_us": 16664,
+          "bright": true,
+          "occluded": false
+        },
+        {
+          "time_us": 17319,
+          "bright": true,
+          "occluded": false
+        },
+        {
+          "time_us": 17487,
+          "bright": true,
+          "occluded": false
+        },
+        {
+          "time_us": 18429,
+          "bright": true,
+          "occluded": false
+        },
+        {
+          "time_us": 18512,
+          "bright": true,
+          "occluded": false
+        },
+        {
+          "time_us": 19250,
+          "bright": true,
+          "occluded": false
+        },
+        {
+          "time_us": 19667,
+          "bright": true,
+          "occluded": false
+        },
+        {
+          "time_us": 20449,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 20895,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 21509,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 21610,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 22258,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 22656,
+          "bright": false,
+          "occluded": true
+        },
+        {
+          "time_us": 23581,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 23958,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 24417,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 24983,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 25187,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 25725,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 26417,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 26904,
+          "bright": false,
+          "occluded": true
+        },
+        {
+          "time_us": 27386,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 28006,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 28421,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 28772,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 29260,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 29851,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 30392,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 30773,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 31718,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 31946,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 32586,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 32866,
+          "bright": true,
+          "occluded": false
+        },
+        {
+          "time_us": 33351,
+          "bright": true,
+          "occluded": false
+        },
+        {
+          "time_us": 33903,
+          "bright": true,
+          "occluded": false
+        },
+        {
+          "time_us": 34517,
+          "bright": true,
+          "occluded": false
+        },
+        {
+          "time_us": 34984,
+          "bright": true,
+          "occluded": false
+        },
+        {
+          "time_us": 35606,
+          "bright": true,
+          "occluded": false
+        },
+        {
+          "time_us": 36091,
+          "bright": true,
+          "occluded": false
+        },
+        {
+          "time_us": 36568,
+          "bright": true,
+          "occluded": false
+        },
+        {
+          "time_us": 36929,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 37879,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 38456,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 38598,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 39221,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 39900,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 40014,
+          "bright": false,
+          "occluded": true
+        },
+        {
+          "time_us": 40888,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 41359,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 41892,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 42551,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 42744,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 43370,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 43761,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 44480,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 44995,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 45247,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 45857,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 46489,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 47171,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 47427,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 48128,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 48674,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 49179,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 49324,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 49965,
+          "bright": true,
+          "occluded": false
+        },
+        {
+          "time_us": 50744,
+          "bright": true,
+          "occluded": false
+        },
+        {
+          "time_us": 51210,
+          "bright": true,
+          "occluded": false
+        },
+        {
+          "time_us": 51538,
+          "bright": true,
+          "occluded": false
+        },
+        {
+          "time_us": 51883,
+          "bright": true,
+          "occluded": false
+        },
+        {
+          "time_us": 52478,
+          "bright": true,
+          "occluded": false
+        },
+        {
+          "time_us": 53244,
+          "bright": true,
+          "occluded": false
+        },
+        {
+          "time_us": 53477,
+          "bright": true,
+          "occluded": false
+        },
+        {
+          "time_us": 54134,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 54448,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 55135,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 55870,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 56361,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 56447,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 56991,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 57949,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 58135,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 58842,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 59024,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 59778,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 60150,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 60807,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 61340,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 61700,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 62174,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 62674,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 63243,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 63892,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 64276,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 65127,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 65576,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 66148,
+          "bright": true,
+          "occluded": false
+        },
+        {
+          "time_us": 66561,
+          "bright": true,
+          "occluded": false
+        },
+        {
+          "time_us": 66758,
+          "bright": true,
+          "occluded": false
+        },
+        {
+          "time_us": 67293,
+          "bright": true,
+          "occluded": false
+        },
+        {
+          "time_us": 68000,
+          "bright": true,
+          "occluded": false
+        },
+        {
+          "time_us": 68289,
+          "bright": true,
+          "occluded": false
+        },
+        {
+          "time_us": 69108,
+          "bright": true,
+          "occluded": false
+        },
+        {
+          "time_us": 69597,
+          "bright": true,
+          "occluded": false
+        },
+        {
+          "time_us": 70141,
+          "bright": true,
+          "occluded": false
+        },
+        {
+          "time_us": 70642,
+          "bright": false,
+          "occluded": true
+        },
+        {
+          "time_us": 70937,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 71350,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 72056,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 72457,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 73284,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 73553,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 74143,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 74796,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 75023,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 75610,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 76125,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 76694,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 77250,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 77593,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 78313,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 78498,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 79387,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 79608,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 80332,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 80781,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 81345,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 81938,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 82260,
+          "bright": false,
+          "occluded": true
+        },
+        {
+          "time_us": 82813,
+          "bright": true,
+          "occluded": false
+        },
+        {
+          "time_us": 83277,
+          "bright": true,
+          "occluded": true
+        },
+        {
+          "time_us": 83615,
+          "bright": true,
+          "occluded": false
+        },
+        {
+          "time_us": 84542,
+          "bright": true,
+          "occluded": false
+        },
+        {
+          "time_us": 84651,
+          "bright": true,
+          "occluded": false
+        },
+        {
+          "time_us": 85558,
+          "bright": true,
+          "occluded": true
+        },
+        {
+          "time_us": 86012,
+          "bright": true,
+          "occluded": false
+        },
+        {
+          "time_us": 86243,
+          "bright": true,
+          "occluded": true
+        },
+        {
+          "time_us": 86775,
+          "bright": true,
+          "occluded": false
+        },
+        {
+          "time_us": 87465,
+          "bright": false,
+          "occluded": true
+        },
+        {
+          "time_us": 88111,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 88229,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 89017,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 89537,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 89879,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 90653,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 90920,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 91551,
+          "bright": false,
+          "occluded": true
+        },
+        {
+          "time_us": 92145,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 92320,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 93255,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 93379,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 93973,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 94560,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 95134,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 95510,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 96058,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 96612,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 96953,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 97915,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 98262,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 98831,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 99039,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 99718,
+          "bright": true,
+          "occluded": false
+        },
+        {
+          "time_us": 100394,
+          "bright": true,
+          "occluded": false
+        },
+        {
+          "time_us": 100872,
+          "bright": true,
+          "occluded": false
+        },
+        {
+          "time_us": 101521,
+          "bright": true,
+          "occluded": false
+        },
+        {
+          "time_us": 101581,
+          "bright": true,
+          "occluded": false
+        },
+        {
+          "time_us": 102487,
+          "bright": true,
+          "occluded": false
+        },
+        {
+          "time_us": 102896,
+          "bright": true,
+          "occluded": false
+        },
+        {
+          "time_us": 103318,
+          "bright": true,
+          "occluded": false
+        },
+        {
+          "time_us": 103989,
+          "bright": false,
+          "occluded": true
+        },
+        {
+          "time_us": 104267,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 105042,
+          "bright": false,
+          "occluded": true
+        },
+        {
+          "time_us": 105423,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 106084,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 106335,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 106955,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 107670,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 107834,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 108348,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 108743,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 109685,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 109751,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 110489,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 110828,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 111786,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 112061,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 112660,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 113013,
+          "bright": false,
+          "occluded": true
+        },
+        {
+          "time_us": 113435,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 113924,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 114605,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 115058,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 115797,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 116330,
+          "bright": true,
+          "occluded": false
+        },
+        {
+          "time_us": 116723,
+          "bright": true,
+          "occluded": false
+        },
+        {
+          "time_us": 116936,
+          "bright": true,
+          "occluded": true
+        },
+        {
+          "time_us": 117468,
+          "bright": true,
+          "occluded": false
+        },
+        {
+          "time_us": 118057,
+          "bright": true,
+          "occluded": false
+        },
+        {
+          "time_us": 118529,
+          "bright": true,
+          "occluded": false
+        },
+        {
+          "time_us": 119388,
+          "bright": true,
+          "occluded": false
+        },
+        {
+          "time_us": 119506,
+          "bright": true,
+          "occluded": false
+        },
+        {
+          "time_us": 120072,
+          "bright": true,
+          "occluded": false
+        },
+        {
+          "time_us": 120937,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 121054,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 121783,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 122489,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 123049,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 123413,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 124001,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 124239,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 124900,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 125599,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 125937,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 126218,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 127144,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 127389,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 127949,
+          "bright": false,
+          "occluded": true
+        },
+        {
+          "time_us": 128602,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 128951,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 129496,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 130225,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 130528,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 131186,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 131439,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 132070,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 132787,
+          "bright": true,
+          "occluded": false
+        },
+        {
+          "time_us": 133230,
+          "bright": true,
+          "occluded": false
+        }
+      ]
+    },
+    {
+      "name": "segment_b",
+      "role": "segment",
+      "rows": [
+        {
+          "time_us": 395,
+          "bright": true,
+          "occluded": false
+        },
+        {
+          "time_us": 942,
+          "bright": true,
+          "occluded": false
+        },
+        {
+          "time_us": 1032,
+          "bright": true,
+          "occluded": false
+        },
+        {
+          "time_us": 1747,
+          "bright": true,
+          "occluded": false
+        },
+        {
+          "time_us": 2205,
+          "bright": true,
+          "occluded": false
+        },
+        {
+          "time_us": 2572,
+          "bright": true,
+          "occluded": false
+        },
+        {
+          "time_us": 3222,
+          "bright": true,
+          "occluded": false
+        },
+        {
+          "time_us": 4074,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 4575,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 4874,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 5607,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 5770,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 6337,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 7094,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 7601,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 8038,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 8304,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 8905,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 9649,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 10239,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 10655,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 10907,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 11676,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 12287,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 12820,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 13287,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 13529,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 14105,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 14557,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 15143,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 15478,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 16162,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 16611,
+          "bright": true,
+          "occluded": false
+        },
+        {
+          "time_us": 17314,
+          "bright": true,
+          "occluded": false
+        },
+        {
+          "time_us": 17790,
+          "bright": true,
+          "occluded": false
+        },
+        {
+          "time_us": 18196,
+          "bright": true,
+          "occluded": false
+        },
+        {
+          "time_us": 18776,
+          "bright": true,
+          "occluded": false
+        },
+        {
+          "time_us": 19394,
+          "bright": true,
+          "occluded": false
+        },
+        {
+          "time_us": 19980,
+          "bright": true,
+          "occluded": false
+        },
+        {
+          "time_us": 20273,
+          "bright": true,
+          "occluded": false
+        },
+        {
+          "time_us": 20695,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 21211,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 21740,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 22542,
+          "bright": false,
+          "occluded": true
+        },
+        {
+          "time_us": 23012,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 23186,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 23703,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 24484,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 25065,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 25584,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 26025,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 26619,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 26778,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 27307,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 27885,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 28703,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 29016,
+          "bright": false,
+          "occluded": true
+        },
+        {
+          "time_us": 29702,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 29894,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 30449,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 31233,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 31598,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 31967,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 32782,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 33130,
+          "bright": true,
+          "occluded": false
+        },
+        {
+          "time_us": 33824,
+          "bright": true,
+          "occluded": false
+        },
+        {
+          "time_us": 34276,
+          "bright": true,
+          "occluded": false
+        },
+        {
+          "time_us": 34463,
+          "bright": true,
+          "occluded": false
+        },
+        {
+          "time_us": 35091,
+          "bright": true,
+          "occluded": false
+        },
+        {
+          "time_us": 35663,
+          "bright": true,
+          "occluded": false
+        },
+        {
+          "time_us": 36180,
+          "bright": true,
+          "occluded": false
+        },
+        {
+          "time_us": 36667,
+          "bright": true,
+          "occluded": false
+        },
+        {
+          "time_us": 37179,
+          "bright": false,
+          "occluded": true
+        },
+        {
+          "time_us": 37813,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 38285,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 38837,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 39154,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 39672,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 40246,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 40557,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 41066,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 41655,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 42474,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 42813,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 43473,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 43655,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 44319,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 44799,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 45452,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 45975,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 46637,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 47059,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 47205,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 47748,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 48501,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 48763,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 49296,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 50144,
+          "bright": true,
+          "occluded": false
+        },
+        {
+          "time_us": 50336,
+          "bright": true,
+          "occluded": false
+        },
+        {
+          "time_us": 51247,
+          "bright": true,
+          "occluded": false
+        },
+        {
+          "time_us": 51653,
+          "bright": true,
+          "occluded": false
+        },
+        {
+          "time_us": 51831,
+          "bright": true,
+          "occluded": false
+        },
+        {
+          "time_us": 52573,
+          "bright": true,
+          "occluded": false
+        },
+        {
+          "time_us": 53000,
+          "bright": true,
+          "occluded": false
+        },
+        {
+          "time_us": 53676,
+          "bright": true,
+          "occluded": false
+        },
+        {
+          "time_us": 54201,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 54788,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 55256,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 55741,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 56185,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 56772,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 57309,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 57652,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 58014,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 58614,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 59377,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 59703,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 60274,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 60724,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 61519,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 62032,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 62297,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 62733,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 63086,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 63681,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 64189,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 64721,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 65251,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 65883,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 66255,
+          "bright": true,
+          "occluded": false
+        },
+        {
+          "time_us": 67086,
+          "bright": true,
+          "occluded": false
+        },
+        {
+          "time_us": 67599,
+          "bright": true,
+          "occluded": false
+        },
+        {
+          "time_us": 68014,
+          "bright": true,
+          "occluded": false
+        },
+        {
+          "time_us": 68701,
+          "bright": true,
+          "occluded": false
+        },
+        {
+          "time_us": 68995,
+          "bright": true,
+          "occluded": false
+        },
+        {
+          "time_us": 69575,
+          "bright": true,
+          "occluded": false
+        },
+        {
+          "time_us": 69888,
+          "bright": true,
+          "occluded": false
+        },
+        {
+          "time_us": 70359,
+          "bright": true,
+          "occluded": false
+        },
+        {
+          "time_us": 70844,
+          "bright": false,
+          "occluded": true
+        },
+        {
+          "time_us": 71374,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 71874,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 72603,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 72974,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 73460,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 74193,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 74635,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 75374,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 75431,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 76080,
+          "bright": false,
+          "occluded": true
+        },
+        {
+          "time_us": 76733,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 77347,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 77702,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 78357,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 78603,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 79280,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 79630,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 80106,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 80715,
+          "bright": false,
+          "occluded": true
+        },
+        {
+          "time_us": 81340,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 81756,
+          "bright": false,
+          "occluded": true
+        },
+        {
+          "time_us": 82150,
+          "bright": false,
+          "occluded": true
+        },
+        {
+          "time_us": 82991,
+          "bright": true,
+          "occluded": false
+        },
+        {
+          "time_us": 83151,
+          "bright": true,
+          "occluded": false
+        },
+        {
+          "time_us": 84022,
+          "bright": true,
+          "occluded": false
+        },
+        {
+          "time_us": 84254,
+          "bright": true,
+          "occluded": false
+        },
+        {
+          "time_us": 84899,
+          "bright": true,
+          "occluded": false
+        },
+        {
+          "time_us": 85507,
+          "bright": true,
+          "occluded": false
+        },
+        {
+          "time_us": 85678,
+          "bright": true,
+          "occluded": false
+        },
+        {
+          "time_us": 86396,
+          "bright": true,
+          "occluded": false
+        },
+        {
+          "time_us": 87139,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 87325,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 88138,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 88669,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 89204,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 89554,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 90227,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 90317,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 91193,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 91733,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 91921,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 92720,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 93215,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 93646,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 94204,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 94509,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 95274,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 95877,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 96296,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 96439,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 97046,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 97675,
+          "bright": false,
+          "occluded": true
+        },
+        {
+          "time_us": 97978,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 98613,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 99167,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 99726,
+          "bright": true,
+          "occluded": false
+        },
+        {
+          "time_us": 100497,
+          "bright": true,
+          "occluded": false
+        },
+        {
+          "time_us": 100806,
+          "bright": true,
+          "occluded": false
+        },
+        {
+          "time_us": 101193,
+          "bright": true,
+          "occluded": false
+        },
+        {
+          "time_us": 101556,
+          "bright": true,
+          "occluded": false
+        },
+        {
+          "time_us": 102178,
+          "bright": true,
+          "occluded": false
+        },
+        {
+          "time_us": 102653,
+          "bright": true,
+          "occluded": false
+        },
+        {
+          "time_us": 103194,
+          "bright": true,
+          "occluded": false
+        },
+        {
+          "time_us": 103655,
+          "bright": true,
+          "occluded": false
+        },
+        {
+          "time_us": 104410,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 104785,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 105186,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 105734,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 106156,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 106896,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 107216,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 107899,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 108497,
+          "bright": false,
+          "occluded": true
+        },
+        {
+          "time_us": 108912,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 109691,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 110252,
+          "bright": false,
+          "occluded": true
+        },
+        {
+          "time_us": 110560,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 111138,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 111718,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 112180,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 112425,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 112857,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 113716,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 114345,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 114405,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 115121,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 115581,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 116124,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 116488,
+          "bright": true,
+          "occluded": false
+        },
+        {
+          "time_us": 117140,
+          "bright": true,
+          "occluded": false
+        },
+        {
+          "time_us": 117656,
+          "bright": true,
+          "occluded": false
+        },
+        {
+          "time_us": 118216,
+          "bright": true,
+          "occluded": true
+        },
+        {
+          "time_us": 118973,
+          "bright": true,
+          "occluded": false
+        },
+        {
+          "time_us": 119099,
+          "bright": true,
+          "occluded": false
+        },
+        {
+          "time_us": 119513,
+          "bright": true,
+          "occluded": false
+        },
+        {
+          "time_us": 120238,
+          "bright": true,
+          "occluded": false
+        },
+        {
+          "time_us": 120685,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 121270,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 122053,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 122082,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 122709,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 123438,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 123902,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 124490,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 124851,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 125433,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 125691,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 126668,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 127011,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 127232,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 127807,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 128372,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 128721,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 129511,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 130053,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 130335,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 130927,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 131321,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 132182,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 132744,
+          "bright": false,
+          "occluded": false
+        },
+        {
+          "time_us": 132936,
+          "bright": true,
+          "occluded": false
+        }
+      ]
+    }
+  ],
+  "calibration": {
+    "name": "calibration",
+    "role": "calibration",
+    "rows": [
+      {
+        "time_us": 404,
+        "bright": true,
+        "occluded": false
+      },
+      {
+        "time_us": 580,
+        "bright": true,
+        "occluded": false
+      },
+      {
+        "time_us": 1424,
+        "bright": true,
+        "occluded": false
+      },
+      {
+        "time_us": 1598,
+        "bright": true,
+        "occluded": false
+      },
+      {
+        "time_us": 2099,
+        "bright": true,
+        "occluded": true
+      },
+      {
+        "time_us": 2582,
+        "bright": true,
+        "occluded": false
+      },
+      {
+        "time_us": 3277,
+        "bright": true,
+        "occluded": false
+      },
+      {
+        "time_us": 4039,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 4429,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 4777,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 5317,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 6110,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 6615,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 6986,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 7298,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 7826,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 8510,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 9125,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 9374,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 10056,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 10573,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 10837,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 11371,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 11865,
+        "bright": false,
+        "occluded": true
+      },
+      {
+        "time_us": 12521,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 13066,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 13590,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 14203,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 14723,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 15171,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 15659,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 16394,
+        "bright": true,
+        "occluded": false
+      },
+      {
+        "time_us": 16577,
+        "bright": true,
+        "occluded": false
+      },
+      {
+        "time_us": 17110,
+        "bright": true,
+        "occluded": false
+      },
+      {
+        "time_us": 17557,
+        "bright": true,
+        "occluded": false
+      },
+      {
+        "time_us": 18397,
+        "bright": true,
+        "occluded": false
+      },
+      {
+        "time_us": 18695,
+        "bright": true,
+        "occluded": false
+      },
+      {
+        "time_us": 19450,
+        "bright": true,
+        "occluded": false
+      },
+      {
+        "time_us": 19744,
+        "bright": true,
+        "occluded": false
+      },
+      {
+        "time_us": 20344,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 20640,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 21450,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 21689,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 22468,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 22599,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 23298,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 24020,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 24460,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 25095,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 25341,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 26136,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 26229,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 26753,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 27297,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 28036,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 28416,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 28731,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 29442,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 29905,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 30309,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 31226,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 31504,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 31917,
+        "bright": false,
+        "occluded": true
+      },
+      {
+        "time_us": 32388,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 32985,
+        "bright": true,
+        "occluded": false
+      },
+      {
+        "time_us": 33648,
+        "bright": true,
+        "occluded": false
+      },
+      {
+        "time_us": 33993,
+        "bright": true,
+        "occluded": false
+      },
+      {
+        "time_us": 34735,
+        "bright": true,
+        "occluded": false
+      },
+      {
+        "time_us": 35157,
+        "bright": true,
+        "occluded": false
+      },
+      {
+        "time_us": 35540,
+        "bright": true,
+        "occluded": false
+      },
+      {
+        "time_us": 35964,
+        "bright": true,
+        "occluded": false
+      },
+      {
+        "time_us": 36620,
+        "bright": true,
+        "occluded": false
+      },
+      {
+        "time_us": 36981,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 37802,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 38172,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 38511,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 39198,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 39556,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 40095,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 40792,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 41103,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 41738,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 42220,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 42987,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 43570,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 43690,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 44110,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 45031,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 45206,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 45961,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 46478,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 47153,
+        "bright": false,
+        "occluded": true
+      },
+      {
+        "time_us": 47191,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 47887,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 48549,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 49142,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 49271,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 49868,
+        "bright": true,
+        "occluded": false
+      },
+      {
+        "time_us": 50681,
+        "bright": true,
+        "occluded": false
+      },
+      {
+        "time_us": 50889,
+        "bright": true,
+        "occluded": false
+      },
+      {
+        "time_us": 51769,
+        "bright": true,
+        "occluded": false
+      },
+      {
+        "time_us": 52199,
+        "bright": true,
+        "occluded": true
+      },
+      {
+        "time_us": 52742,
+        "bright": true,
+        "occluded": false
+      },
+      {
+        "time_us": 52886,
+        "bright": true,
+        "occluded": false
+      },
+      {
+        "time_us": 53482,
+        "bright": true,
+        "occluded": false
+      },
+      {
+        "time_us": 54215,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 54659,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 55237,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 55868,
+        "bright": false,
+        "occluded": true
+      },
+      {
+        "time_us": 56407,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 56723,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 57057,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 57801,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 58179,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 58685,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 59365,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 59899,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 60167,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 60682,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 61532,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 61973,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 62348,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 63034,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 63574,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 63602,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 64221,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 64793,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 65443,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 65959,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 66543,
+        "bright": true,
+        "occluded": false
+      },
+      {
+        "time_us": 66773,
+        "bright": true,
+        "occluded": false
+      },
+      {
+        "time_us": 67648,
+        "bright": true,
+        "occluded": false
+      },
+      {
+        "time_us": 68034,
+        "bright": true,
+        "occluded": false
+      },
+      {
+        "time_us": 68631,
+        "bright": true,
+        "occluded": false
+      },
+      {
+        "time_us": 68792,
+        "bright": true,
+        "occluded": false
+      },
+      {
+        "time_us": 69693,
+        "bright": true,
+        "occluded": false
+      },
+      {
+        "time_us": 70137,
+        "bright": true,
+        "occluded": false
+      },
+      {
+        "time_us": 70485,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 70850,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 71765,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 72180,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 72356,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 73191,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 73631,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 74000,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 74531,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 75131,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 75713,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 76181,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 76654,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 76927,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 77509,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 78004,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 78734,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 79262,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 79944,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 80109,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 80530,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 81443,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 81657,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 82133,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 82662,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 83347,
+        "bright": true,
+        "occluded": false
+      },
+      {
+        "time_us": 83738,
+        "bright": true,
+        "occluded": false
+      },
+      {
+        "time_us": 84316,
+        "bright": true,
+        "occluded": false
+      },
+      {
+        "time_us": 84959,
+        "bright": true,
+        "occluded": false
+      },
+      {
+        "time_us": 85559,
+        "bright": true,
+        "occluded": false
+      },
+      {
+        "time_us": 85918,
+        "bright": true,
+        "occluded": false
+      },
+      {
+        "time_us": 86577,
+        "bright": true,
+        "occluded": false
+      },
+      {
+        "time_us": 86821,
+        "bright": true,
+        "occluded": false
+      },
+      {
+        "time_us": 87225,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 87984,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 88680,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 89009,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 89490,
+        "bright": false,
+        "occluded": true
+      },
+      {
+        "time_us": 89917,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 90416,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 91004,
+        "bright": false,
+        "occluded": true
+      },
+      {
+        "time_us": 91420,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 92239,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 92555,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 93288,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 93480,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 94010,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 94544,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 95161,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 95521,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 96195,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 96790,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 97046,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 97438,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 98272,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 98835,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 99395,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 99906,
+        "bright": true,
+        "occluded": false
+      },
+      {
+        "time_us": 100038,
+        "bright": true,
+        "occluded": false
+      },
+      {
+        "time_us": 100634,
+        "bright": true,
+        "occluded": false
+      },
+      {
+        "time_us": 101205,
+        "bright": true,
+        "occluded": false
+      },
+      {
+        "time_us": 101573,
+        "bright": true,
+        "occluded": false
+      },
+      {
+        "time_us": 102182,
+        "bright": true,
+        "occluded": false
+      },
+      {
+        "time_us": 102626,
+        "bright": true,
+        "occluded": false
+      },
+      {
+        "time_us": 103087,
+        "bright": true,
+        "occluded": false
+      },
+      {
+        "time_us": 104090,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 104588,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 105086,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 105316,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 106110,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 106410,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 107075,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 107301,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 107857,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 108277,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 109051,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 109284,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 109937,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 110298,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 110872,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 111719,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 111820,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 112368,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 113265,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 113430,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 114155,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 114839,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 114973,
+        "bright": false,
+        "occluded": true
+      },
+      {
+        "time_us": 115743,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 116130,
+        "bright": true,
+        "occluded": false
+      },
+      {
+        "time_us": 116509,
+        "bright": true,
+        "occluded": false
+      },
+      {
+        "time_us": 116927,
+        "bright": true,
+        "occluded": false
+      },
+      {
+        "time_us": 117762,
+        "bright": true,
+        "occluded": false
+      },
+      {
+        "time_us": 118439,
+        "bright": true,
+        "occluded": false
+      },
+      {
+        "time_us": 118710,
+        "bright": true,
+        "occluded": false
+      },
+      {
+        "time_us": 119304,
+        "bright": true,
+        "occluded": false
+      },
+      {
+        "time_us": 119606,
+        "bright": true,
+        "occluded": false
+      },
+      {
+        "time_us": 120332,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 120732,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 121101,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 121801,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 122105,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 122609,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 123512,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 123959,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 124457,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 124787,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 125562,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 125810,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 126477,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 126705,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 127671,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 128183,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 128356,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 128862,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 129510,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 130094,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 130744,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 131048,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 131396,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 131912,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 132343,
+        "bright": false,
+        "occluded": false
+      },
+      {
+        "time_us": 133143,
+        "bright": true,
+        "occluded": false
+      }
+    ]
+  }
+}
