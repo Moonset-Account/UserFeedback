@@ -1,0 +1,95 @@
+
+=== direct_only ===
+heap=[0x1000,0x2000) optimal=True trampoline_bytes=0 trampolines=0 nodes=4
+  objects:
+    A         addr=0x1000 size=128 align=8   movable base=cage0
+    B         addr=0x10c0 size=128 align=8   movable base=cage0
+    C         addr=0x1080 size= 64 align=16  movable base=cage0
+    PIN       addr=0x1f00 size= 16 align=16  fixed   base=cage0
+  ref r1   A->B mode=direct     base=cage0 offset=   192 reached=0x10c0
+  ref r2   A->C mode=direct     base=cage0 offset=   128 reached=0x1080
+  ref r3   B->PIN mode=direct     base=cage0 offset=  3840 reached=0x1f00
+  ref r4   C->A mode=direct     base=cage0 offset=     0 reached=0x1000
+  ref r5   A->A mode=direct     base=cage0 offset=     0 reached=0x1000
+  byte rebuild + identity verification: PASS (5 references, 4 identity cookies)
+
+=== boundary8 ===
+heap=[0x1000,0x1100) optimal=True trampoline_bytes=0 trampolines=0 nodes=2
+  objects:
+    SRC       addr=0x1008 size= 64 align=8   movable base=b8
+    EDGE_LO   addr=0x1000 size=  1 align=1   fixed   base=b8
+    EDGE_HI   addr=0x10ff size=  1 align=1   fixed   base=b8
+  ref e_lo SRC->EDGE_LO mode=direct     base=b8 offset=  -128 reached=0x1000
+  ref e_hi SRC->EDGE_HI mode=direct     base=b8 offset=   127 reached=0x10ff
+  byte rebuild + identity verification: PASS (2 references, 1 identity cookies)
+
+=== boundary_conflict ===
+heap=[0x1000,0x1200) optimal=True trampoline_bytes=8 trampolines=1 nodes=4
+  objects:
+    SRC       addr=0x1008 size= 64 align=8   movable base=b8
+    EDGE_LO   addr=0x1000 size=  1 align=1   fixed   base=b8
+    EDGE_HI   addr=0x10ff size=  1 align=1   fixed   base=b8
+    FAR       addr=0x1100 size=  8 align=8   fixed   base=b8
+  trampoline tramp-0 addr=0x1048 size=8 -> target=FAR serves=c_far
+  ref c_lo SRC->EDGE_LO mode=direct     base=b8 offset=  -128 reached=0x1000
+  ref c_hi SRC->EDGE_HI mode=direct     base=b8 offset=   127 reached=0x10ff
+  ref c_far SRC->FAR mode=trampoline base=b8 offset=   -56 reached=0x1048 tramp=tramp-0
+  byte rebuild + identity verification: PASS (3 references, 1 identity cookies)
+
+=== interleaved_gaps ===
+heap=[0x2000,0x2400) optimal=True trampoline_bytes=16 trampolines=2 nodes=7
+  objects:
+    S1        addr=0x2020 size= 48 align=16  movable base=BA
+    S2        addr=0x2050 size= 48 align=16  movable base=BB
+    S3        addr=0x2080 size= 32 align=16  movable base=BA
+    F1        addr=0x2000 size= 32 align=16  fixed   base=BA
+    F2        addr=0x2100 size= 64 align=16  fixed   base=BA
+    F3        addr=0x2300 size= 32 align=16  fixed   base=BA
+  trampoline tramp-0 addr=0x20a0 size=8 -> target=F2 serves=e2
+  trampoline tramp-1 addr=0x2140 size=8 -> target=F3 serves=e4
+  ref e1   S1->F1 mode=direct     base=BA offset=  -128 reached=0x2000
+  ref e2   S1->F2 mode=trampoline base=BA offset=    32 reached=0x20a0 tramp=tramp-0
+  ref e3   S2->F2 mode=direct     base=BB offset=  -128 reached=0x2100
+  ref e4   S2->F3 mode=trampoline base=BB offset=   -64 reached=0x2140 tramp=tramp-1
+  ref e5   S3->F1 mode=direct     base=BA offset=  -128 reached=0x2000
+  ref e6   S3->S1 mode=direct     base=BA offset=   -96 reached=0x2020
+  byte rebuild + identity verification: PASS (6 references, 6 identity cookies)
+
+=== alignment_mix ===
+heap=[0x0,0x400) optimal=True trampoline_bytes=0 trampolines=0 nodes=5
+  objects:
+    O1        addr=0x00af size=  7 align=1   movable base=MAIN
+    O2        addr=0x00a2 size= 13 align=2   movable base=MAIN
+    O3        addr=0x0080 size= 33 align=4   movable base=MAIN
+    O4        addr=0x0100 size= 64 align=16  fixed   base=MAIN
+    O5        addr=0x0000 size=128 align=64  movable base=MAIN
+  ref a1   O1->O2 mode=direct     base=MAIN offset=   162 reached=0xa2
+  ref a2   O2->O3 mode=direct     base=MAIN offset=   128 reached=0x80
+  ref a3   O3->O4 mode=direct     base=MAIN offset=   256 reached=0x100
+  ref a4   O4->O5 mode=direct     base=MAIN offset=     0 reached=0x0
+  ref a5   O5->O1 mode=direct     base=MAIN offset=   175 reached=0xaf
+  byte rebuild + identity verification: PASS (5 references, 5 identity cookies)
+
+=== mixed_widths ===
+heap=[0x4000,0x4200) optimal=True trampoline_bytes=0 trampolines=0 nodes=2
+  objects:
+    NARROW    addr=0x4008 size= 32 align=8   movable base=tiny
+    T1        addr=0x4000 size=  8 align=8   fixed   base=tiny
+    T2        addr=0x40f0 size=  8 align=8   fixed   base=tiny
+  ref w1   NARROW->T1 mode=direct     base=tiny offset=  -128 reached=0x4000
+  ref w2   NARROW->T2 mode=direct     base=tiny offset=   112 reached=0x40f0
+  byte rebuild + identity verification: PASS (2 references, 1 identity cookies)
+
+=== cycle_and_self ===
+heap=[0x8000,0x8800) optimal=True trampoline_bytes=0 trampolines=0 nodes=4
+  objects:
+    P         addr=0x8000 size= 64 align=8   movable base=C
+    Q         addr=0x8040 size= 64 align=8   movable base=C
+    R         addr=0x8080 size= 64 align=8   movable base=C
+  ref cyc1 P->Q mode=direct     base=C offset=    64 reached=0x8040
+  ref cyc2 Q->R mode=direct     base=C offset=   128 reached=0x8080
+  ref cyc3 R->P mode=direct     base=C offset=     0 reached=0x8000
+  ref self P->P mode=direct     base=C offset=     0 reached=0x8000
+  byte rebuild + identity verification: PASS (4 references, 3 identity cookies)
+
+All demo scenarios planned, rebuilt and identity-verified.
