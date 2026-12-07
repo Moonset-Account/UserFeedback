@@ -1,0 +1,114 @@
+{
+  "status": "optimal",
+  "message": "optimal bottleneck 2; issued 8/8 codewords",
+  "codeword_count_limit": 8,
+  "max_expansion": 2,
+  "min_words_per_vector": 2,
+  "bottleneck": 2,
+  "used_codewords": 8,
+  "search_nodes": 47,
+  "word_vectors": {
+    "archive": [
+      4,
+      0
+    ],
+    "library": [
+      0,
+      4
+    ],
+    "catalog": [
+      2,
+      2
+    ],
+    "index": [
+      2,
+      2
+    ]
+  },
+  "encoded_category_counts": {
+    "0": [
+      2,
+      0
+    ],
+    "1": [
+      2,
+      0
+    ],
+    "2": [
+      0,
+      2
+    ],
+    "3": [
+      0,
+      2
+    ],
+    "4": [
+      0,
+      2
+    ],
+    "5": [
+      2,
+      0
+    ],
+    "6": [
+      0,
+      2
+    ],
+    "7": [
+      2,
+      0
+    ]
+  },
+  "reverse_query_table": {
+    "archive": [
+      0,
+      1
+    ],
+    "library": [
+      2,
+      3
+    ],
+    "catalog": [
+      4,
+      5
+    ],
+    "index": [
+      6,
+      7
+    ]
+  },
+  "codeword_owner": {
+    "0": "archive",
+    "1": "archive",
+    "2": "library",
+    "3": "library",
+    "4": "catalog",
+    "5": "catalog",
+    "6": "index",
+    "7": "index"
+  },
+  "vector_support": [
+    {
+      "vector": [
+        0,
+        2
+      ],
+      "words": [
+        "catalog",
+        "index",
+        "library"
+      ]
+    },
+    {
+      "vector": [
+        2,
+        0
+      ],
+      "words": [
+        "archive",
+        "catalog",
+        "index"
+      ]
+    }
+  ]
+}

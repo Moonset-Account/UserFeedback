@@ -1,0 +1,11 @@
+{
+  "word_vectors": {
+    "archive": [4, 0],
+    "library": [0, 4],
+    "catalog": [2, 2],
+    "index": [2, 2]
+  },
+  "codeword_count": 8,
+  "max_expansion": 2,
+  "min_words_per_vector": 2
+}
