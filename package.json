@@ -1,0 +1,23 @@
+{
+  "name": "multicast-tree-fragmenter",
+  "version": "1.0.0",
+  "description": "Exact multicast-tree frame fragmenter: hierarchical boundary refinement with per-fragment headers and last-fragment alignment padding.",
+  "type": "module",
+  "main": "src/index.js",
+  "bin": {
+    "multicast-fragmenter": "bin/multicast-fragmenter.mjs"
+  },
+  "exports": {
+    ".": "./src/index.js",
+    "./fragmenter": "./src/fragmenter.js",
+    "./reference": "./src/reference.js"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "demo": "node examples/scenario.mjs"
+  },
+  "engines": {
+    "node": ">=24.15.0"
+  },
+  "license": "MIT"
+}
