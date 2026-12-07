@@ -1,0 +1,21 @@
+// 公开入口：replayable-signoff
+export {
+  SIGN_OFF_FORMAT,
+  SIGN_OFF_SNAPSHOT_VERSION,
+  DEFAULT_POLICY,
+  EVENT_TYPES,
+  SignoffError,
+  SignoffEngine,
+  createSignoffEngine,
+  replaySignoff,
+  restoreSnapshot,
+  evaluateEventLog,
+  canonicalStringify,
+  contentDigest,
+  buildDependencyGraph,
+  dependencyClosure,
+  normalizeFieldDefs,
+  judgeConfirmation,
+  computeIssuance,
+  default,
+} from './src/signoff.mjs';

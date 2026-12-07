@@ -1,0 +1,19 @@
+{
+  "name": "replayable-signoff",
+  "version": "1.0.0",
+  "description": "可重放的表单签认模块：版本化字段、依赖快照、三类终端事件与最小复核集合归因",
+  "type": "module",
+  "main": "./index.mjs",
+  "exports": {
+    ".": "./index.mjs",
+    "./signoff": "./src/signoff.mjs"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "demo": "node examples/roundtrip-demo.mjs"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "license": "MIT"
+}
