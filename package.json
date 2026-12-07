@@ -1,0 +1,15 @@
+{
+  "name": "shared-braille-terminal",
+  "version": "1.0.0",
+  "description": "Editable shared Braille terminal: abbreviation-to-cell conversion with longest-match, cross-word matches, punctuation boundaries, and privacy placeholder masking with bidirectional cell/source mapping.",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "license": "MIT",
+  "private": true
+}
