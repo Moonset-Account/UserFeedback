@@ -1,0 +1,17 @@
+{
+  "name": "migration-binding-decider",
+  "version": "1.0.0",
+  "description": "Binding decision library for migrated identity directories: forced bindings, two legal alternatives per ambiguous batch, and scoped expiry reinterpretation.",
+  "type": "module",
+  "main": "src/index.mjs",
+  "exports": {
+    ".": "./src/index.mjs"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=24.15.0"
+  },
+  "license": "UNLICENSED"
+}
