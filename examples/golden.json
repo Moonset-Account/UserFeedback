@@ -1,0 +1,7 @@
+{
+  "name": "golden-2bit-four-addresses-bounds-1..2",
+  "addresses": ["00", "01", "10", "11"],
+  "minDevices": 1,
+  "maxDevices": 2,
+  "cost": { "model": "trie-distance", "windowCost": 1, "bitCost": 1 }
+}

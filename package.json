@@ -1,0 +1,24 @@
+{
+  "name": "prefix-enumeration-planner",
+  "version": "1.0.0",
+  "description": "Adaptive binary-prefix enumeration planner: exact minimax query-tree optimizer for a single shared response window",
+  "type": "module",
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./cost": "./src/cost.js",
+    "./prefix": "./src/prefix.js",
+    "./planner": "./src/planner.js",
+    "./simulate": "./src/simulate.js",
+    "./baselines": "./src/baselines.js"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "demo": "node src/cli.js demo",
+    "cli": "node src/cli.js"
+  },
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "license": "MIT"
+}
