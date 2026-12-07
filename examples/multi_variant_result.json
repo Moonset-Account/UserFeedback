@@ -1,0 +1,271 @@
+{
+  "instance_name": "multi-variant-disk",
+  "status": "optimal",
+  "disk": {
+    "total_bytes": 340,
+    "variants": [
+      {
+        "layer_id": "L1",
+        "variant_id": "L1-orig",
+        "kind": "original",
+        "stored_bytes": 100,
+        "output_bytes": 1000,
+        "dictionary_id": null
+      },
+      {
+        "layer_id": "L1",
+        "variant_id": "L1-dict",
+        "kind": "dict",
+        "stored_bytes": 10,
+        "output_bytes": 1000,
+        "dictionary_id": "D"
+      },
+      {
+        "layer_id": "L2",
+        "variant_id": "L2-orig",
+        "kind": "original",
+        "stored_bytes": 100,
+        "output_bytes": 1000,
+        "dictionary_id": null
+      },
+      {
+        "layer_id": "L2",
+        "variant_id": "L2-dict",
+        "kind": "dict",
+        "stored_bytes": 10,
+        "output_bytes": 1000,
+        "dictionary_id": "D"
+      }
+    ],
+    "dictionaries": [
+      {
+        "dict_id": "D",
+        "size_bytes": 120
+      }
+    ],
+    "artifact_keys": [
+      "D:D",
+      "V:L1-dict",
+      "V:L1-orig",
+      "V:L2-dict",
+      "V:L2-orig"
+    ]
+  },
+  "infeasible_machines": [],
+  "machine_reports": {
+    "cap-machine": {
+      "machine_id": "cap-machine",
+      "temp_space": 2200,
+      "download_cap": 150,
+      "existing": [],
+      "order": [
+        "L1",
+        "L2"
+      ],
+      "selected_variant_ids": [
+        "L1-dict",
+        "L2-dict"
+      ],
+      "feasible": true,
+      "result": {
+        "machine_id": "cap-machine",
+        "assignment": [
+          {
+            "layer_id": "L1",
+            "variant_id": "L1-dict"
+          },
+          {
+            "layer_id": "L2",
+            "variant_id": "L2-dict"
+          }
+        ],
+        "steps": [
+          {
+            "index": 0,
+            "layer_id": "L1",
+            "variant_id": "L1-dict",
+            "kind": "dict",
+            "stored_bytes": 10,
+            "output_bytes": 1000,
+            "dictionary_id": "D",
+            "dict_closure": [
+              "D"
+            ],
+            "resident_dicts": [
+              "D"
+            ],
+            "resident_dict_bytes": 120,
+            "persistent_before_bytes": 0,
+            "input_bytes": 10,
+            "peak_bytes": 1130,
+            "capacity_bytes": 2200,
+            "space_fits": true,
+            "excess_bytes": 0,
+            "download_step_bytes": 130,
+            "download_cumulative_bytes": 130,
+            "loaded_dicts": [
+              "D"
+            ],
+            "released_dicts": [],
+            "persistent_after_bytes": 1000,
+            "settled_occupancy_bytes": 1120
+          },
+          {
+            "index": 1,
+            "layer_id": "L2",
+            "variant_id": "L2-dict",
+            "kind": "dict",
+            "stored_bytes": 10,
+            "output_bytes": 1000,
+            "dictionary_id": "D",
+            "dict_closure": [
+              "D"
+            ],
+            "resident_dicts": [
+              "D"
+            ],
+            "resident_dict_bytes": 120,
+            "persistent_before_bytes": 1000,
+            "input_bytes": 10,
+            "peak_bytes": 2130,
+            "capacity_bytes": 2200,
+            "space_fits": true,
+            "excess_bytes": 0,
+            "download_step_bytes": 10,
+            "download_cumulative_bytes": 140,
+            "loaded_dicts": [],
+            "released_dicts": [
+              "D"
+            ],
+            "persistent_after_bytes": 2000,
+            "settled_occupancy_bytes": 2000
+          }
+        ],
+        "used_dictionaries": [
+          "D"
+        ],
+        "required_artifacts": [
+          "D:D",
+          "V:L1-dict",
+          "V:L2-dict"
+        ],
+        "total_download_bytes": 140,
+        "download_cap_bytes": 150,
+        "download_fits": true,
+        "space_fits": true,
+        "feasible": true,
+        "max_peak_bytes": 2130,
+        "min_headroom_bytes": 70,
+        "base_existing_bytes": 0,
+        "first_failure": null
+      },
+      "diagnosis_reason": null,
+      "diagnosis_message": null
+    },
+    "space-machine": {
+      "machine_id": "space-machine",
+      "temp_space": 2100,
+      "download_cap": 200,
+      "existing": [],
+      "order": [
+        "L1",
+        "L2"
+      ],
+      "selected_variant_ids": [
+        "L1-orig",
+        "L2-orig"
+      ],
+      "feasible": true,
+      "result": {
+        "machine_id": "space-machine",
+        "assignment": [
+          {
+            "layer_id": "L1",
+            "variant_id": "L1-orig"
+          },
+          {
+            "layer_id": "L2",
+            "variant_id": "L2-orig"
+          }
+        ],
+        "steps": [
+          {
+            "index": 0,
+            "layer_id": "L1",
+            "variant_id": "L1-orig",
+            "kind": "original",
+            "stored_bytes": 100,
+            "output_bytes": 1000,
+            "dictionary_id": null,
+            "dict_closure": [],
+            "resident_dicts": [],
+            "resident_dict_bytes": 0,
+            "persistent_before_bytes": 0,
+            "input_bytes": 100,
+            "peak_bytes": 1100,
+            "capacity_bytes": 2100,
+            "space_fits": true,
+            "excess_bytes": 0,
+            "download_step_bytes": 100,
+            "download_cumulative_bytes": 100,
+            "loaded_dicts": [],
+            "released_dicts": [],
+            "persistent_after_bytes": 1000,
+            "settled_occupancy_bytes": 1000
+          },
+          {
+            "index": 1,
+            "layer_id": "L2",
+            "variant_id": "L2-orig",
+            "kind": "original",
+            "stored_bytes": 100,
+            "output_bytes": 1000,
+            "dictionary_id": null,
+            "dict_closure": [],
+            "resident_dicts": [],
+            "resident_dict_bytes": 0,
+            "persistent_before_bytes": 1000,
+            "input_bytes": 100,
+            "peak_bytes": 2100,
+            "capacity_bytes": 2100,
+            "space_fits": true,
+            "excess_bytes": 0,
+            "download_step_bytes": 100,
+            "download_cumulative_bytes": 200,
+            "loaded_dicts": [],
+            "released_dicts": [],
+            "persistent_after_bytes": 2000,
+            "settled_occupancy_bytes": 2000
+          }
+        ],
+        "used_dictionaries": [],
+        "required_artifacts": [
+          "V:L1-orig",
+          "V:L2-orig"
+        ],
+        "total_download_bytes": 200,
+        "download_cap_bytes": 200,
+        "download_fits": true,
+        "space_fits": true,
+        "feasible": true,
+        "max_peak_bytes": 2100,
+        "min_headroom_bytes": 0,
+        "base_existing_bytes": 0,
+        "first_failure": null
+      },
+      "diagnosis_reason": null,
+      "diagnosis_message": null
+    }
+  },
+  "stats": {
+    "sequences_evaluated": 8,
+    "feasible_options": {
+      "cap-machine": 1,
+      "space-machine": 1
+    },
+    "dfs_nodes": 2,
+    "dfs_leaves": 0,
+    "dfs_pruned": 1,
+    "enumeration_limit": 500000
+  }
+}

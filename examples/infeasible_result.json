@@ -1,0 +1,407 @@
+{
+  "instance_name": "infeasible-machines",
+  "status": "infeasible",
+  "disk": {
+    "total_bytes": 100,
+    "variants": [
+      {
+        "layer_id": "app",
+        "variant_id": "app-orig",
+        "kind": "original",
+        "stored_bytes": 100,
+        "output_bytes": 1000,
+        "dictionary_id": null
+      }
+    ],
+    "dictionaries": [],
+    "artifact_keys": [
+      "V:app-orig"
+    ]
+  },
+  "infeasible_machines": [
+    {
+      "machine_id": "bad-space",
+      "reason": "temp_space",
+      "message": "机器 bad-space 在全部 2 种版本组合下都无法满足临时空间：最小可能展开峰值 2600 字节 > 临时空间 2000 字节（参考账本见 space_best）。",
+      "candidate_count": 2,
+      "space_best": {
+        "machine_id": "bad-space",
+        "assignment": [
+          {
+            "layer_id": "app",
+            "variant_id": "app-orig"
+          }
+        ],
+        "steps": [
+          {
+            "index": 0,
+            "layer_id": "app",
+            "variant_id": "app-orig",
+            "kind": "original",
+            "stored_bytes": 100,
+            "output_bytes": 1000,
+            "dictionary_id": null,
+            "dict_closure": [],
+            "resident_dicts": [],
+            "resident_dict_bytes": 0,
+            "persistent_before_bytes": 1500,
+            "input_bytes": 100,
+            "peak_bytes": 2600,
+            "capacity_bytes": 2000,
+            "space_fits": false,
+            "excess_bytes": 600,
+            "download_step_bytes": 100,
+            "download_cumulative_bytes": 100,
+            "loaded_dicts": [],
+            "released_dicts": [],
+            "persistent_after_bytes": 2500,
+            "settled_occupancy_bytes": 2500
+          }
+        ],
+        "used_dictionaries": [],
+        "required_artifacts": [
+          "V:app-orig"
+        ],
+        "total_download_bytes": 100,
+        "download_cap_bytes": 10000,
+        "download_fits": true,
+        "space_fits": false,
+        "feasible": false,
+        "max_peak_bytes": 2600,
+        "min_headroom_bytes": -600,
+        "base_existing_bytes": 1500,
+        "first_failure": {
+          "code": "temp_space",
+          "message": "机器 bad-space 第 1 步安装层 app （版本 app-orig）：展开峰值 2600 字节 = 持续占用 1500 + 驻留字典 0 (无) + 输入 100 + 输出 1000，超过临时空间 2000 （超出 600）",
+          "step": 0,
+          "peak": 2600,
+          "capacity": 2000,
+          "excess": 600,
+          "download": null,
+          "download_cap": null
+        }
+      },
+      "download_best": {
+        "machine_id": "bad-space",
+        "assignment": [
+          {
+            "layer_id": "app",
+            "variant_id": "app-orig"
+          }
+        ],
+        "steps": [
+          {
+            "index": 0,
+            "layer_id": "app",
+            "variant_id": "app-orig",
+            "kind": "original",
+            "stored_bytes": 100,
+            "output_bytes": 1000,
+            "dictionary_id": null,
+            "dict_closure": [],
+            "resident_dicts": [],
+            "resident_dict_bytes": 0,
+            "persistent_before_bytes": 1500,
+            "input_bytes": 100,
+            "peak_bytes": 2600,
+            "capacity_bytes": 2000,
+            "space_fits": false,
+            "excess_bytes": 600,
+            "download_step_bytes": 100,
+            "download_cumulative_bytes": 100,
+            "loaded_dicts": [],
+            "released_dicts": [],
+            "persistent_after_bytes": 2500,
+            "settled_occupancy_bytes": 2500
+          }
+        ],
+        "used_dictionaries": [],
+        "required_artifacts": [
+          "V:app-orig"
+        ],
+        "total_download_bytes": 100,
+        "download_cap_bytes": 10000,
+        "download_fits": true,
+        "space_fits": false,
+        "feasible": false,
+        "max_peak_bytes": 2600,
+        "min_headroom_bytes": -600,
+        "base_existing_bytes": 1500,
+        "first_failure": {
+          "code": "temp_space",
+          "message": "机器 bad-space 第 1 步安装层 app （版本 app-orig）：展开峰值 2600 字节 = 持续占用 1500 + 驻留字典 0 (无) + 输入 100 + 输出 1000，超过临时空间 2000 （超出 600）",
+          "step": 0,
+          "peak": 2600,
+          "capacity": 2000,
+          "excess": 600,
+          "download": null,
+          "download_cap": null
+        }
+      }
+    },
+    {
+      "machine_id": "bad-baseline",
+      "reason": "existing_over_capacity",
+      "message": "机器 bad-baseline 即使选择任意版本都无法装完：原有不可删除层的展开占用 1500 字节已超过临时空间 1000 字节；必须减少既有层或增大临时空间。",
+      "candidate_count": 2,
+      "space_best": {
+        "machine_id": "bad-baseline",
+        "assignment": [
+          {
+            "layer_id": "app",
+            "variant_id": "app-orig"
+          }
+        ],
+        "steps": [],
+        "used_dictionaries": [],
+        "required_artifacts": [
+          "V:app-orig"
+        ],
+        "total_download_bytes": 100,
+        "download_cap_bytes": 10000,
+        "download_fits": true,
+        "space_fits": false,
+        "feasible": false,
+        "max_peak_bytes": 1500,
+        "min_headroom_bytes": -500,
+        "base_existing_bytes": 1500,
+        "first_failure": {
+          "code": "existing_over_capacity",
+          "message": "机器 bad-baseline: 原有不可删除层占用 1500 字节，已超过临时空间 1000 字节",
+          "step": null,
+          "peak": 1500,
+          "capacity": 1000,
+          "excess": 500,
+          "download": null,
+          "download_cap": null
+        }
+      },
+      "download_best": {
+        "machine_id": "bad-baseline",
+        "assignment": [
+          {
+            "layer_id": "app",
+            "variant_id": "app-orig"
+          }
+        ],
+        "steps": [],
+        "used_dictionaries": [],
+        "required_artifacts": [
+          "V:app-orig"
+        ],
+        "total_download_bytes": 100,
+        "download_cap_bytes": 10000,
+        "download_fits": true,
+        "space_fits": false,
+        "feasible": false,
+        "max_peak_bytes": 1500,
+        "min_headroom_bytes": -500,
+        "base_existing_bytes": 1500,
+        "first_failure": {
+          "code": "existing_over_capacity",
+          "message": "机器 bad-baseline: 原有不可删除层占用 1500 字节，已超过临时空间 1000 字节",
+          "step": null,
+          "peak": 1500,
+          "capacity": 1000,
+          "excess": 500,
+          "download": null,
+          "download_cap": null
+        }
+      }
+    }
+  ],
+  "machine_reports": {
+    "bad-space": {
+      "machine_id": "bad-space",
+      "temp_space": 2000,
+      "download_cap": 10000,
+      "existing": [
+        "base"
+      ],
+      "order": [
+        "app"
+      ],
+      "selected_variant_ids": null,
+      "feasible": false,
+      "result": {
+        "machine_id": "bad-space",
+        "assignment": [
+          {
+            "layer_id": "app",
+            "variant_id": "app-orig"
+          }
+        ],
+        "steps": [
+          {
+            "index": 0,
+            "layer_id": "app",
+            "variant_id": "app-orig",
+            "kind": "original",
+            "stored_bytes": 100,
+            "output_bytes": 1000,
+            "dictionary_id": null,
+            "dict_closure": [],
+            "resident_dicts": [],
+            "resident_dict_bytes": 0,
+            "persistent_before_bytes": 1500,
+            "input_bytes": 100,
+            "peak_bytes": 2600,
+            "capacity_bytes": 2000,
+            "space_fits": false,
+            "excess_bytes": 600,
+            "download_step_bytes": 100,
+            "download_cumulative_bytes": 100,
+            "loaded_dicts": [],
+            "released_dicts": [],
+            "persistent_after_bytes": 2500,
+            "settled_occupancy_bytes": 2500
+          }
+        ],
+        "used_dictionaries": [],
+        "required_artifacts": [
+          "V:app-orig"
+        ],
+        "total_download_bytes": 100,
+        "download_cap_bytes": 10000,
+        "download_fits": true,
+        "space_fits": false,
+        "feasible": false,
+        "max_peak_bytes": 2600,
+        "min_headroom_bytes": -600,
+        "base_existing_bytes": 1500,
+        "first_failure": {
+          "code": "temp_space",
+          "message": "机器 bad-space 第 1 步安装层 app （版本 app-orig）：展开峰值 2600 字节 = 持续占用 1500 + 驻留字典 0 (无) + 输入 100 + 输出 1000，超过临时空间 2000 （超出 600）",
+          "step": 0,
+          "peak": 2600,
+          "capacity": 2000,
+          "excess": 600,
+          "download": null,
+          "download_cap": null
+        }
+      },
+      "diagnosis_reason": "temp_space",
+      "diagnosis_message": "机器 bad-space 在全部 2 种版本组合下都无法满足临时空间：最小可能展开峰值 2600 字节 > 临时空间 2000 字节（参考账本见 space_best）。"
+    },
+    "bad-baseline": {
+      "machine_id": "bad-baseline",
+      "temp_space": 1000,
+      "download_cap": 10000,
+      "existing": [
+        "base"
+      ],
+      "order": [
+        "app"
+      ],
+      "selected_variant_ids": null,
+      "feasible": false,
+      "result": {
+        "machine_id": "bad-baseline",
+        "assignment": [
+          {
+            "layer_id": "app",
+            "variant_id": "app-orig"
+          }
+        ],
+        "steps": [],
+        "used_dictionaries": [],
+        "required_artifacts": [
+          "V:app-orig"
+        ],
+        "total_download_bytes": 100,
+        "download_cap_bytes": 10000,
+        "download_fits": true,
+        "space_fits": false,
+        "feasible": false,
+        "max_peak_bytes": 1500,
+        "min_headroom_bytes": -500,
+        "base_existing_bytes": 1500,
+        "first_failure": {
+          "code": "existing_over_capacity",
+          "message": "机器 bad-baseline: 原有不可删除层占用 1500 字节，已超过临时空间 1000 字节",
+          "step": null,
+          "peak": 1500,
+          "capacity": 1000,
+          "excess": 500,
+          "download": null,
+          "download_cap": null
+        }
+      },
+      "diagnosis_reason": "existing_over_capacity",
+      "diagnosis_message": "机器 bad-baseline 即使选择任意版本都无法装完：原有不可删除层的展开占用 1500 字节已超过临时空间 1000 字节；必须减少既有层或增大临时空间。"
+    },
+    "good": {
+      "machine_id": "good",
+      "temp_space": 5000,
+      "download_cap": 10000,
+      "existing": [],
+      "order": [
+        "app"
+      ],
+      "selected_variant_ids": [
+        "app-orig"
+      ],
+      "feasible": true,
+      "result": {
+        "machine_id": "good",
+        "assignment": [
+          {
+            "layer_id": "app",
+            "variant_id": "app-orig"
+          }
+        ],
+        "steps": [
+          {
+            "index": 0,
+            "layer_id": "app",
+            "variant_id": "app-orig",
+            "kind": "original",
+            "stored_bytes": 100,
+            "output_bytes": 1000,
+            "dictionary_id": null,
+            "dict_closure": [],
+            "resident_dicts": [],
+            "resident_dict_bytes": 0,
+            "persistent_before_bytes": 0,
+            "input_bytes": 100,
+            "peak_bytes": 1100,
+            "capacity_bytes": 5000,
+            "space_fits": true,
+            "excess_bytes": 0,
+            "download_step_bytes": 100,
+            "download_cumulative_bytes": 100,
+            "loaded_dicts": [],
+            "released_dicts": [],
+            "persistent_after_bytes": 1000,
+            "settled_occupancy_bytes": 1000
+          }
+        ],
+        "used_dictionaries": [],
+        "required_artifacts": [
+          "V:app-orig"
+        ],
+        "total_download_bytes": 100,
+        "download_cap_bytes": 10000,
+        "download_fits": true,
+        "space_fits": true,
+        "feasible": true,
+        "max_peak_bytes": 1100,
+        "min_headroom_bytes": 3900,
+        "base_existing_bytes": 0,
+        "first_failure": null
+      },
+      "diagnosis_reason": null,
+      "diagnosis_message": null
+    }
+  },
+  "stats": {
+    "sequences_evaluated": 6,
+    "feasible_options": {
+      "good": 2
+    },
+    "dfs_nodes": 1,
+    "dfs_leaves": 0,
+    "dfs_pruned": 1,
+    "enumeration_limit": 500000
+  }
+}
