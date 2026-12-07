@@ -1,0 +1,17 @@
+{
+  "name": "stream-tree-query",
+  "version": "1.0.0",
+  "description": "Streaming tree query over ordered open/text/close node events with resumable cursors",
+  "type": "module",
+  "main": "src/stream-query.mjs",
+  "exports": {
+    ".": "./src/stream-query.mjs"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "license": "MIT"
+}
