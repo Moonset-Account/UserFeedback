@@ -1,0 +1,19 @@
+{
+  "name": "visitor-credential-weekly-schedule",
+  "version": "1.0.0",
+  "description": "Timezone-aware weekly visitor credential issuance and admission validation (synthetic offline data only).",
+  "type": "module",
+  "main": "./index.mjs",
+  "exports": {
+    ".": "./index.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "demo": "node examples/demo.mjs"
+  },
+  "license": "UNLICENSED",
+  "private": true
+}
