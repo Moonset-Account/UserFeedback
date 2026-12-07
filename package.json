@@ -1,0 +1,20 @@
+{
+  "name": "vocab-switch-gateway",
+  "version": "1.0.0",
+  "description": "Deterministic ordered-pair BPE merge engine and streaming vocabulary-switch planner for an inference gateway.",
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./src/merge.js": "./src/merge.js",
+    "./src/tokenizer.js": "./src/tokenizer.js",
+    "./src/switch.js": "./src/switch.js"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=24.15.0"
+  },
+  "license": "MIT"
+}
