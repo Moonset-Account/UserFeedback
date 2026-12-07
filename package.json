@@ -1,0 +1,13 @@
+{
+  "name": "directed-graph-privacy-selector",
+  "version": "1.0.0",
+  "description": "Minimum-cost edge-direction hiding selector with in-degree bounds and acyclic constraints",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
