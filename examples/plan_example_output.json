@@ -1,0 +1,117 @@
+{
+  "fan_in": 4,
+  "temp_peak_bytes": 4096,
+  "codec": "VarintRLECodec",
+  "trivial_single_run": false,
+  "initial_temp_bytes": 45,
+  "peak_temp_bytes": 57,
+  "total_read_bytes": 57,
+  "total_write_bytes": 36,
+  "total_bytes": 93,
+  "final_counts": {
+    "1": 17,
+    "2": 14,
+    "3": 10,
+    "7": 11,
+    "8": 2,
+    "9": 8,
+    "10": 1,
+    "11": 3
+  },
+  "steps": [
+    {
+      "seq": 1,
+      "kind": "intermediate",
+      "inputs": [
+        "run:r1",
+        "run:r3"
+      ],
+      "output": "merge:1",
+      "output_mask": 10,
+      "fan_in_used": 2,
+      "read_bytes": 18,
+      "write_bytes": 12,
+      "io_bytes": 30,
+      "temp_space_before_bytes": 45,
+      "temp_space_peak_bytes": 57,
+      "temp_space_after_bytes": 39
+    },
+    {
+      "seq": 2,
+      "kind": "final",
+      "inputs": [
+        "run:r0",
+        "run:r2",
+        "merge:1",
+        "run:r4"
+      ],
+      "output": "merge:2",
+      "output_mask": 31,
+      "fan_in_used": 4,
+      "read_bytes": 39,
+      "write_bytes": 24,
+      "io_bytes": 63,
+      "temp_space_before_bytes": 39,
+      "temp_space_peak_bytes": 39,
+      "temp_space_after_bytes": 24
+    }
+  ],
+  "tree": {
+    "node_id": "merge:2",
+    "is_leaf": false,
+    "leaf_index": null,
+    "mask": 31,
+    "size_bytes": 24,
+    "children": [
+      {
+        "node_id": "run:r0",
+        "is_leaf": true,
+        "leaf_index": 0,
+        "mask": 1,
+        "size_bytes": 9,
+        "children": []
+      },
+      {
+        "node_id": "run:r2",
+        "is_leaf": true,
+        "leaf_index": 2,
+        "mask": 4,
+        "size_bytes": 9,
+        "children": []
+      },
+      {
+        "node_id": "merge:1",
+        "is_leaf": false,
+        "leaf_index": null,
+        "mask": 10,
+        "size_bytes": 12,
+        "children": [
+          {
+            "node_id": "run:r1",
+            "is_leaf": true,
+            "leaf_index": 1,
+            "mask": 2,
+            "size_bytes": 9,
+            "children": []
+          },
+          {
+            "node_id": "run:r3",
+            "is_leaf": true,
+            "leaf_index": 3,
+            "mask": 8,
+            "size_bytes": 9,
+            "children": []
+          }
+        ]
+      },
+      {
+        "node_id": "run:r4",
+        "is_leaf": true,
+        "leaf_index": 4,
+        "mask": 16,
+        "size_bytes": 9,
+        "children": []
+      }
+    ]
+  }
+}
