@@ -1,0 +1,5 @@
+# blocksolve uses only the Python 3.11 standard library.
+# No third-party dependencies are required; nothing to install.
+#
+# Tested with: Python 3.11.6
+# Run tests:    python3 -m unittest discover -s tests -v

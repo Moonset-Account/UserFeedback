@@ -1,0 +1,20 @@
+{
+  "description": "Minimal recomputation fixture: edges 0->1,0->3,1->2,1->4,2->3. With 3 slots the exact optimum solves block 3 twice (6 solves for 5 blocks). Two integer RHS columns.",
+  "blocks": [
+    [[[2]], [[1]], null, [[1]], null],
+    [null, [[3]], [[1]], null, [[1]]],
+    [null, null, [[4]], [[1]], null],
+    [null, null, null, [[5]], null],
+    [null, null, null, null, [[6]]]
+  ],
+  "rhs_blocks": [
+    [[8, 1]],
+    [[14, 2]],
+    [[16, 3]],
+    [[20, 4]],
+    [[30, 5]]
+  ],
+  "requests": [0],
+  "slots": 3,
+  "method": "exact"
+}

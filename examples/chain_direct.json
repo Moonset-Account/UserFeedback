@@ -1,0 +1,14 @@
+{
+  "description": "Tiny 3-block scalar chain without a slot limit: direct exact backward substitution, request block 0 (answer 7/24).",
+  "blocks": [
+    [[[2]], [[1]], null],
+    [null, [[3]], [[1]]],
+    [null, null, [[4]]]
+  ],
+  "rhs_blocks": [
+    [[1]],
+    [[2]],
+    [[3]]
+  ],
+  "requests": [0]
+}

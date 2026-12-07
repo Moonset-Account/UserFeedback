@@ -1,0 +1,20 @@
+{
+  "description": "Shared-dependency diamond: 0->1,0->2,1->3,1->4,2->3,2->4. K=3 passes the per-block fan-out bound (max deps=2 -> 3 slots) but is globally infeasible even with recomputation; K=4 solves each block once.",
+  "blocks": [
+    [[[2]], [[1]], [[1]], null, null],
+    [null, [[3]], null, [[1]], [[1]]],
+    [null, null, [[4]], [[1]], [[1]]],
+    [null, null, null, [[5]], null],
+    [null, null, null, null, [[6]]]
+  ],
+  "rhs_blocks": [
+    [[7]],
+    [[9]],
+    [[10]],
+    [[20]],
+    [[30]]
+  ],
+  "requests": [0],
+  "slots": 3,
+  "method": "exact"
+}
