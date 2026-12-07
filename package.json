@@ -1,0 +1,23 @@
+{
+  "name": "layout-release-check",
+  "version": "1.0.0",
+  "description": "Publication gate for binary record layouts: keep secret type choices ambiguous to external repair parties.",
+  "type": "module",
+  "private": true,
+  "bin": {
+    "release-check": "./bin/release-check.mjs"
+  },
+  "exports": {
+    ".": "./src/index.mjs",
+    "./layout": "./src/layout.mjs",
+    "./observe": "./src/observe.mjs",
+    "./check": "./src/check.mjs"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "license": "MIT"
+}

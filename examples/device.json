@@ -1,0 +1,52 @@
+{
+  "registry": {
+    "u8": {
+      "kind": "basic",
+      "name": "u8",
+      "size": 1,
+      "align": 1
+    },
+    "u32": {
+      "kind": "basic",
+      "name": "u32",
+      "size": 4,
+      "align": 4
+    },
+    "Device": {
+      "kind": "record",
+      "name": "Device",
+      "fields": [
+        {
+          "name": "id",
+          "type": "u8",
+          "public": true
+        },
+        {
+          "name": "slot",
+          "type": "S",
+          "public": false
+        },
+        {
+          "name": "seq",
+          "type": "u8",
+          "public": true
+        }
+      ]
+    }
+  },
+  "secrets": {
+    "S": {
+      "candidates": [
+        "u8",
+        "u32"
+      ]
+    }
+  },
+  "published": [],
+  "release": [
+    "Device"
+  ],
+  "truth": {
+    "S": "u32"
+  }
+}

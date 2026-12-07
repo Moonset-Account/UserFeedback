@@ -1,0 +1,21 @@
+{
+  "registry": {
+    "u8": { "kind": "basic", "name": "u8", "size": 1, "align": 1 },
+    "Holder": {
+      "kind": "record",
+      "fields": [
+        { "name": "tag", "type": "u8", "public": true },
+        { "name": "body", "type": "H", "public": false },
+        { "name": "end", "type": "u8", "public": true }
+      ]
+    }
+  },
+  "secrets": {
+    "H": {
+      "candidates": ["u8", { "kind": "array", "element": "u8", "length": 1 }]
+    }
+  },
+  "published": [],
+  "release": ["Holder"],
+  "truth": { "H": "u8" }
+}
