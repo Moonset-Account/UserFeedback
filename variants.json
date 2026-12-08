@@ -1,0 +1,7 @@
+{
+  "variants": [
+    { "name": "default",   "order": ["alpha", "beta", "gamma", "delta"], "gaps": [2, 0, 5] },
+    { "name": "reordered", "order": ["delta", "gamma", "alpha", "beta"], "gaps": [1, 3, 0] },
+    { "name": "wide-gaps", "order": ["gamma", "delta", "beta", "alpha"], "gaps": [7, 1, 4] }
+  ]
+}

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>拼接资源诊断定位</title>
+  <link rel="stylesheet" href="public/style.css">
+</head>
+<body>
+  <main>
+    <h1>拼接资源诊断定位</h1>
+    <p class="desc">
+      四个独立编译单元按顺序拼接成一个 bundle（段间空行数可变）。
+      诊断先经轻量清单索引定位到单元，再<b>只为报错单元懒加载</b>其定位表，
+      恢复单元名与原始行列。段间空行不归属任何单元。
+    </p>
+
+    <section class="controls">
+      <label>变体（段顺序 / 空行数）：
+        <select id="variant"></select>
+      </label>
+      <button id="run">运行诊断</button>
+      <button id="selfcheck">全量边界自检</button>
+    </section>
+
+    <section id="summary" class="panel" hidden></section>
+
+    <section class="panel">
+      <h2>诊断与原始定位</h2>
+      <table id="diags">
+        <thead>
+          <tr>
+            <th>bundle 位置</th><th>诊断</th><th>单元</th>
+            <th>原始位置</th><th>原始源码行</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <p id="empty" class="muted">尚未运行。</p>
+    </section>
+
+    <section class="panel">
+      <h2>自检结果</h2>
+      <pre id="checklog" class="muted">尚未运行。</pre>
+    </section>
+  </main>
+  <script type="module" src="public/app.js"></script>
+</body>
+</html>
