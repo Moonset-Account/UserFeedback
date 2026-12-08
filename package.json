@@ -1,0 +1,7 @@
+{
+  "name": "pattern-pagination-preview",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "纸样分页预览：真实排版测量 + 批处理布局预算 + 纯 JS 分页（纯静态，无依赖）"
+}

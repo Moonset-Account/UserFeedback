@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>纸样分页预览 · 两种版宽</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <h1>纸样分页预览</h1>
+    <button class="width-btn active" id="btn-wide" type="button">标准版宽 720px</button>
+    <button class="width-btn" id="btn-narrow" type="button">缩窄版宽 480px</button>
+    <div class="stats">
+      <span>测量布局次数：<b id="stat-layouts">0</b></span>
+      <span>页数：<b id="stat-pages">0</b></span>
+      <span>不变量自检：<b id="stat-invariants">–</b></span>
+    </div>
+  </header>
+
+  <main id="preview"></main>
+
+  <!-- 离屏测量宿主：真实排版、不可见 -->
+  <div id="measure-host" aria-hidden="true"></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
