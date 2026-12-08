@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>签批层矩形落印 · 浏览器逐像素自检</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --panel: #111c33;
+      --ink: #e2e8f0;
+      --muted: #94a3b8;
+      --ok: #22c55e;
+      --bad: #ef4444;
+      --accent: #38bdf8;
+      --line: #1e2e4d;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      padding: 28px 20px 64px;
+    }
+    .wrap { max-width: 980px; margin: 0 auto; }
+    h1 { font-size: 22px; margin: 0 0 6px; }
+    .sub { color: var(--muted); font-size: 13px; line-height: 1.7; margin: 0 0 20px; }
+    #summary {
+      display: inline-block;
+      font-size: 16px;
+      font-weight: 700;
+      padding: 10px 18px;
+      border-radius: 10px;
+      margin-bottom: 18px;
+      border: 1px solid var(--line);
+      background: var(--panel);
+    }
+    #summary.pass { color: var(--ok); border-color: rgba(34,197,94,.45); }
+    #summary.fail { color: var(--bad); border-color: rgba(239,68,68,.45); }
+    .grid { display: grid; grid-template-columns: 220px 1fr; gap: 20px; align-items: start; }
+    @media (max-width: 720px) { .grid { grid-template-columns: 1fr; } }
+    .canvas-card, .list-card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 16px;
+    }
+    .canvas-card h2, .list-card h2 { font-size: 14px; margin: 0 0 12px; color: var(--accent); }
+    #probe-canvas {
+      width: 192px; height: 192px;
+      image-rendering: pixelated;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: #fff;
+      display: block;
+    }
+    .canvas-meta { font-size: 12px; color: var(--muted); margin-top: 10px; line-height: 1.7; word-break: break-all; }
+    ul#results { list-style: none; margin: 0; padding: 0; }
+    li.check {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      font-size: 13px;
+      line-height: 1.55;
+      background: rgba(255,255,255,.02);
+    }
+    li.check .head { display: flex; gap: 8px; align-items: baseline; }
+    .badge { flex: none; font-weight: 800; font-size: 12px; padding: 1px 7px; border-radius: 999px; }
+    .badge.pass { color: #052e16; background: var(--ok); }
+    .badge.fail { color: #450a0a; background: var(--bad); }
+    .cat { color: var(--accent); font-size: 11px; border: 1px solid var(--line); border-radius: 6px; padding: 0 6px; flex: none; }
+    .detail { color: var(--muted); margin-top: 4px; font-size: 12px; }
+    li.check.fail .detail { color: #fca5a5; }
+    pre#raw {
+      margin-top: 16px; background: #0b1426; border: 1px solid var(--line); border-radius: 10px;
+      padding: 12px; font-size: 12px; color: #cbd5e1; overflow-x: auto; white-space: pre-wrap;
+    }
+    a { color: var(--accent); }
+  </style>
+</head>
+<body data-status="running">
+  <div class="wrap">
+    <h1>签批层矩形落印 · 浏览器真实 Canvas 逐像素自检</h1>
+    <p class="sub">
+      本页与 <a href="../index.html">交互应用入口</a> 共用同一套零依赖核心与检查套件
+      （<code>src/core.js</code>、<code>tests/checks.js</code>）。
+      除逻辑断言外，还会把 32 笔场景真实绘制到 <code>&lt;canvas&gt;</code> 并通过
+      <code>getImageData</code> 回读，逐像素比对画布输出。全部输入为固定合成数据，仅访问 localhost。
+    </p>
+    <div id="summary">正在运行核验…</div>
+    <div class="grid">
+      <section class="canvas-card">
+        <h2>真实 Canvas 回读</h2>
+        <canvas id="probe-canvas" width="128" height="128"></canvas>
+        <div class="canvas-meta" id="canvas-meta">准备中…</div>
+      </section>
+      <section class="list-card">
+        <h2>检查项（正常 + 边界 + 体积 + 性能）</h2>
+        <ul id="results"></ul>
+      </section>
+    </div>
+    <pre id="raw"></pre>
+  </div>
+
+  <script type="module">
+    import { runChecks, referenceRenderOpaque } from './checks.js';
+    import {
+      SignoffHistory,
+      createBaseLayer,
+      makeThirtyTwoStamps,
+      diffBuffers,
+      encodeArchive,
+      decodeArchive,
+      ARCHIVE_LIMIT_BYTES,
+    } from '../src/core.js';
+
+    const resultsEl = document.getElementById('results');
+    const summaryEl = document.getElementById('summary');
+    const rawEl = document.getElementById('raw');
+    const metaEl = document.getElementById('canvas-meta');
+    const canvas = document.getElementById('probe-canvas');
+    const ctx = canvas.getContext('2d', { willReadFrequently: true });
+
+    const extra = [];
+    function addExtra(name, ok, detail) { extra.push({ category: '浏览器Canvas', name, ok, detail }); }
+
+    try {
+      // —— 真实浏览器 Canvas 路径核验：32 笔场景 putImageData → getImageData ——
+      const base = createBaseLayer(128, 128);
+      const stamps = makeThirtyTwoStamps();
+      const doc = new SignoffHistory(128, 128, base);
+      doc.loadStamps(stamps);
+      const modelBuffer = doc.render();
+      const imageData = new ImageData(new Uint8ClampedArray(modelBuffer), 128, 128);
+      ctx.putImageData(imageData, 0, 0);
+      const readback = ctx.getImageData(0, 0, 128, 128).data;
+      const canvasVsModel = diffBuffers(readback, modelBuffer, 128, 128);
+      addExtra('Canvas putImageData 回读与核心缓冲逐像素一致',
+        canvasVsModel.mismatchedPixels === 0,
+        `失配像素 ${canvasVsModel.mismatchedPixels}/${canvasVsModel.totalPixels}`);
+
+      const reference = referenceRenderOpaque(base.data, stamps);
+      const canvasVsRef = diffBuffers(readback, reference, 128, 128);
+      addExtra('Canvas 画面与独立参考渲染逐像素一致',
+        canvasVsRef.mismatchedPixels === 0,
+        `失配像素 ${canvasVsRef.mismatchedPixels}/${canvasVsRef.totalPixels}`);
+
+      // 撤销末笔后的真实 Canvas 回读
+      doc.undo();
+      const afterUndo = doc.render();
+      ctx.putImageData(new ImageData(new Uint8ClampedArray(afterUndo), 128, 128), 0, 0);
+      const readbackUndo = ctx.getImageData(0, 0, 128, 128).data;
+      const ref31 = referenceRenderOpaque(base.data, stamps.slice(0, 31));
+      const undoDiff = diffBuffers(readbackUndo, ref31, 128, 128);
+      addExtra('浏览器 Canvas 撤销末笔后露出笔迹且与前31笔参考一致',
+        undoDiff.mismatchedPixels === 0,
+        `失配像素 ${undoDiff.mismatchedPixels}/${undoDiff.totalPixels}`);
+
+      // 浏览器内存档上限（32 与 45）
+      const a32 = encodeArchive({ width: 128, height: 128, stamps });
+      addExtra('浏览器内编码 32 笔存档 ≤ 24KiB', a32.byteLength <= ARCHIVE_LIMIT_BYTES,
+        `${a32.byteLength} B / ${ARCHIVE_LIMIT_BYTES} B`);
+      const decoded32 = decodeArchive(a32);
+      addExtra('浏览器内存档解码命令数=32', decoded32.stamps.length === 32, `count=${decoded32.stamps.length}`);
+
+      metaEl.textContent = `Canvas 已绘制 32 笔场景（左图为撤销末笔后的状态）。` +
+        ` 回读失配：满序列 ${canvasVsModel.mismatchedPixels}；撤销后 ${undoDiff.mismatchedPixels}。`;
+      // 画布最终展示撤销后状态（露出末笔下方笔迹）
+      ctx.putImageData(new ImageData(new Uint8ClampedArray(afterUndo), 128, 128), 0, 0);
+    } catch (e) {
+      addExtra('浏览器 Canvas 核验执行异常', false, e && e.message ? e.message : String(e));
+      metaEl.textContent = 'Canvas 核验异常：' + (e && e.message ? e.message : String(e));
+    }
+
+    const checks = runChecks();
+    const all = [...checks, ...extra];
+    const failed = all.filter((r) => !r.ok);
+
+    for (const r of all) {
+      const li = document.createElement('li');
+      li.className = 'check' + (r.ok ? '' : ' fail');
+      const head = document.createElement('div');
+      head.className = 'head';
+      const badge = document.createElement('span');
+      badge.className = 'badge ' + (r.ok ? 'pass' : 'fail');
+      badge.textContent = r.ok ? 'PASS' : 'FAIL';
+      const cat = document.createElement('span');
+      cat.className = 'cat';
+      cat.textContent = r.category;
+      const name = document.createElement('span');
+      name.textContent = r.name;
+      head.append(badge, cat, name);
+      const detail = document.createElement('div');
+      detail.className = 'detail';
+      detail.textContent = r.detail || (r.ok ? '' : '（无详情）');
+      li.append(head, detail);
+      resultsEl.appendChild(li);
+    }
+
+    const passCount = all.length - failed.length;
+    summaryEl.className = failed.length ? 'fail' : 'pass';
+    summaryEl.textContent = failed.length
+      ? `核验未通过：${passCount}/${all.length} 项通过，${failed.length} 项失败`
+      : `全部通过：${passCount}/${all.length} 项检查（含真实 Canvas 逐像素回读）`;
+    document.body.dataset.status = failed.length ? 'fail' : 'pass';
+    document.title = failed.length ? `自检失败 ${failed.length} 项` : `自检全部通过 ${passCount}/${all.length}`;
+    window.__SIGNOFF_VERIFY__ = {
+      status: document.body.dataset.status,
+      total: all.length,
+      passed: passCount,
+      failed: failed.map((r) => ({ category: r.category, name: r.name, detail: r.detail })),
+      results: all,
+    };
+    rawEl.textContent = JSON.stringify(window.__SIGNOFF_VERIFY__, null, 2);
+  </script>
+</body>
+</html>

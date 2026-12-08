@@ -1,0 +1,17 @@
+{
+  "name": "signoff-rect-history",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "签批层矩形落印：32/45 笔命令式撤销历史，独立存档 ≤24KiB，128×128 逐像素核验",
+  "scripts": {
+    "test": "node tests/core.test.mjs",
+    "artifacts": "node scripts/build-artifacts.mjs",
+    "serve": "node scripts/serve.mjs",
+    "verify": "node tests/core.test.mjs && node scripts/build-artifacts.mjs"
+  },
+  "engines": {
+    "node": ">=16"
+  },
+  "license": "MIT"
+}

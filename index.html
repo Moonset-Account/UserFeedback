@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>签批层 · 矩形落印撤销历史（128×128 逐像素核验）</title>
+  <meta name="description" content="签批层连续矩形落印：命令式撤销/重做与旧分支截断，撤销历史独立存档 ≤24KiB，128×128 画布逐像素核验。" />
+  <link rel="stylesheet" href="./src/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">▦</span>
+      <div>
+        <h1>签批层 · 矩形落印撤销台</h1>
+        <p class="tagline">32 笔不透明色块连续叠画 · 撤销末笔露出原有笔迹 · 撤销后新画截断旧分支 · 历史存档 ≤ 24 KiB · 128×128 逐像素核验</p>
+      </div>
+    </div>
+    <nav class="top-links">
+      <a href="./tests/browser.html" target="_blank" rel="noopener">浏览器自检页 ↗</a>
+      <a href="./tests/core.test.mjs" target="_blank" rel="noopener">自动化测试源码 ↗</a>
+      <a href="./README.md" target="_blank" rel="noopener">运行与核验说明 ↗</a>
+    </nav>
+  </header>
+
+  <main class="layout">
+    <!-- 左：画布与绘制工具 -->
+    <section class="card stage-card" aria-label="画布区">
+      <div class="card-head">
+        <h2>128 × 128 签批画布</h2>
+        <span class="chip" id="canvas-state-chip">底层原有笔迹</span>
+      </div>
+
+      <div class="stage-wrap" id="stage-wrap">
+        <canvas id="stage" width="128" height="128" role="img"
+          aria-label="128乘128签批画布，可按住拖动盖矩形落印，单击盖1乘1色块"></canvas>
+        <canvas id="overlay" width="128" height="128" aria-hidden="true"></canvas>
+        <div class="stage-hint" id="stage-hint">按住拖动 = 矩形落印；单击 = 1×1 落印</div>
+      </div>
+
+      <div class="toolrow">
+        <div class="swatches" id="swatches" role="group" aria-label="落印颜色">
+          <button type="button" class="swatch" data-color="#D7263D" style="--sw:#D7263D" aria-label="红色"></button>
+          <button type="button" class="swatch" data-color="#F46036" style="--sw:#F46036" aria-label="橙色"></button>
+          <button type="button" class="swatch" data-color="#F2C14E" style="--sw:#F2C14E" aria-label="黄色"></button>
+          <button type="button" class="swatch" data-color="#2A9D8F" style="--sw:#2A9D8F" aria-label="青色"></button>
+          <button type="button" class="swatch" data-color="#457B9D" style="--sw:#457B9D" aria-label="蓝色"></button>
+          <button type="button" class="swatch" data-color="#8338EC" style="--sw:#8338EC" aria-label="紫色"></button>
+          <button type="button" class="swatch active" data-color="#E63946" style="--sw:#E63946" aria-label="题面末笔红"></button>
+          <label class="color-picker" title="自定义颜色">
+            <input type="color" id="color-picker" value="#E63946" aria-label="自定义落印颜色" />
+          </label>
+        </div>
+        <div class="probe" id="probe" title="指针下像素的 RGBA">坐标 — &nbsp; RGBA —</div>
+      </div>
+
+      <div class="button-grid">
+        <button type="button" class="btn primary" id="btn-flow">▶ 一键演练题面流程（32笔→撤销→补一笔）</button>
+        <button type="button" class="btn" id="btn-load32">载入 32 笔场景</button>
+        <button type="button" class="btn" id="btn-load45">载入 45 笔重叠场景</button>
+        <button type="button" class="btn warn" id="btn-undo" disabled>↶ 撤销末笔 (⌘/Ctrl+Z)</button>
+        <button type="button" class="btn" id="btn-redo" disabled>↷ 重做 (⌘/Ctrl+Shift+Z)</button>
+        <button type="button" class="btn ghost" id="btn-reset">重置回底层笔迹</button>
+        <button type="button" class="btn ghost" id="btn-export">导出撤销存档 .rsg</button>
+      </div>
+    </section>
+
+    <!-- 右：状态、核验、日志 -->
+    <aside class="side">
+      <section class="card" aria-label="历史与存档体积">
+        <div class="card-head"><h2>撤销历史 · 独立存档</h2><span class="chip ok" id="archive-chip">达标</span></div>
+        <dl class="stats">
+          <div><dt>当前生效命令</dt><dd id="stat-stamps">0 笔</dd></div>
+          <div><dt>可重做（旧分支）</dt><dd id="stat-redo">0 笔</dd></div>
+          <div><dt>本次渲染耗时</dt><dd id="stat-render">— ms</dd></div>
+        </dl>
+        <div class="archive-meter">
+          <div class="meter-label">
+            <span>RSG1 命令存档</span>
+            <strong id="stat-archive">0 B / 24576 B</strong>
+          </div>
+          <div class="bar"><div class="bar-fill" id="archive-bar" style="width:0%"></div></div>
+          <p class="meter-note" id="stat-archive-pct">占用上限 0.00%</p>
+        </div>
+        <div class="naive-note">
+          旧做法对照：每笔存一张 128×128×4 全帧快照，32 笔 =
+          <code id="stat-naive">2,097,152 B（2.00 MiB）</code>；
+          本实现只存可复述的矩形命令，存档与画面重放等价。
+        </div>
+      </section>
+
+      <section class="card" aria-label="逐像素核验">
+        <div class="card-head">
+          <h2>逐像素核验面板</h2>
+          <button type="button" class="btn mini" id="btn-selfcheck">运行自检</button>
+        </div>
+        <div id="selfcheck-summary" class="selfcheck-summary">尚未运行（打开页面时自动运行一次）</div>
+        <ul id="selfcheck-list" class="selfcheck-list" aria-live="polite"></ul>
+        <p class="fineprint">
+          核验对 128×128 = 16384 个像素逐一比较 RGBA；完整结果也可在
+          <a href="./tests/browser.html" target="_blank" rel="noopener">浏览器自检页</a>
+          查看（含真实 Canvas getImageData 回读），命令行可运行 <code>npm test</code>。
+        </p>
+      </section>
+
+      <section class="card" aria-label="操作日志">
+        <div class="card-head">
+          <h2>演练日志</h2>
+          <button type="button" class="btn mini ghost" id="btn-clear-log">清空</button>
+        </div>
+        <ol id="log" class="log"></ol>
+      </section>
+    </aside>
+  </main>
+
+  <footer class="footer">
+    <p>
+      纯前端零依赖实现 · 合成固定输入 · 仅绑定 localhost · 不联网、不读取凭据。
+      启动方式：<code>node scripts/serve.mjs 8123</code> 或 <code>python3 -m http.server 8123</code>，
+      然后打开 <code>http://127.0.0.1:8123/</code>。详见 <a href="./README.md" target="_blank" rel="noopener">README.md</a>。
+    </p>
+  </footer>
+
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>
