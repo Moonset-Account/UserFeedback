@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>双站点共享旧脚本 · 本地防御性核验仪表盘</title>
+  <link rel="stylesheet" href="/dashboard.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>双站点共享旧脚本 · 防御性数据最小化核验</h1>
+    <p class="subtitle">全部为本机合成数据 · 仅访问 127.0.0.1 · 不联网、不含外部凭据</p>
+  </header>
+
+  <main id="app">
+    <section class="panel" id="control-panel">
+      <div class="row">
+        <button id="run-btn" type="button">重新运行全部核验</button>
+        <span id="run-state" class="state">等待运行…</span>
+      </div>
+      <div id="summary" class="summary hidden"></div>
+    </section>
+
+    <section class="panel">
+      <h2>A. 公开下载逐项核对</h2>
+      <div id="group-a" class="results"></div>
+    </section>
+
+    <section class="panel">
+      <h2>B. 下载脚本真实运行（正常 + 边界）</h2>
+      <div id="group-b" class="results"></div>
+    </section>
+
+    <section class="panel">
+      <h2>C. 私有定位文件公开成功响应数必须为零</h2>
+      <div id="group-c" class="results"></div>
+    </section>
+
+    <section class="panel">
+      <h2>D. 内部解析资格（同内容不继承）</h2>
+      <div id="group-d" class="results"></div>
+    </section>
+
+    <section class="panel">
+      <h2>E. 防御性数据最小化</h2>
+      <div id="group-e" class="results"></div>
+    </section>
+
+    <section class="panel">
+      <h2>F. 本地性能</h2>
+      <div id="group-f" class="results"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    入口必须经本地 HTTP 服务打开（file:// 下 fetch 会被浏览器拦截）。
+  </footer>
+
+  <script src="/dashboard.js"></script>
+</body>
+</html>

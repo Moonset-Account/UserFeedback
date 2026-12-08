@@ -1,0 +1,100 @@
+:root {
+  --bg: #0f1420;
+  --panel: #182031;
+  --panel-border: #26324a;
+  --text: #e6ebf5;
+  --muted: #96a3bd;
+  --pass: #34d399;
+  --fail: #f87171;
+  --accent: #60a5fa;
+  --warn: #fbbf24;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 14px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+        "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+}
+
+.topbar {
+  padding: 24px 28px 16px;
+  border-bottom: 1px solid var(--panel-border);
+  background: linear-gradient(180deg, #141c2e, #0f1420);
+}
+
+.topbar h1 { margin: 0 0 6px; font-size: 20px; }
+.subtitle { margin: 0; color: var(--muted); font-size: 13px; }
+
+#app { max-width: 1080px; margin: 0 auto; padding: 20px; }
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  border-radius: 10px;
+  padding: 16px 18px;
+  margin-bottom: 16px;
+}
+
+.panel h2 { margin: 0 0 12px; font-size: 15px; color: var(--accent); }
+
+.row { display: flex; align-items: center; gap: 12px; }
+
+button {
+  background: var(--accent);
+  color: #08111f;
+  border: 0;
+  border-radius: 8px;
+  padding: 8px 18px;
+  font-weight: 600;
+  cursor: pointer;
+}
+button:disabled { opacity: 0.55; cursor: wait; }
+
+.state { color: var(--muted); }
+
+.summary {
+  margin-top: 12px;
+  padding: 12px;
+  border-radius: 8px;
+  background: #101828;
+  border: 1px solid var(--panel-border);
+  font-family: var(--mono);
+  white-space: pre-wrap;
+}
+.hidden { display: none; }
+
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th, td {
+  text-align: left;
+  padding: 7px 10px;
+  border-bottom: 1px solid var(--panel-border);
+  vertical-align: top;
+}
+th { color: var(--muted); font-weight: 600; }
+td.code { font-family: var(--mono); font-size: 12px; word-break: break-all; }
+
+.badge {
+  display: inline-block;
+  min-width: 46px;
+  text-align: center;
+  border-radius: 999px;
+  padding: 1px 10px;
+  font-weight: 700;
+  font-size: 12px;
+}
+.badge.pass { background: rgba(52, 211, 153, 0.15); color: var(--pass); }
+.badge.fail { background: rgba(248, 113, 113, 0.15); color: var(--fail); }
+.badge.info { background: rgba(96, 165, 250, 0.15); color: var(--accent); }
+
+.metric { color: var(--warn); font-family: var(--mono); }
+.footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+  padding: 18px;
+}
