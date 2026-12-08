@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <title>产品示意图说明 · 32 款可选产品</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <main class="page">
+    <header class="app-header">
+      <h1>产品示意图说明</h1>
+      <p class="subtitle">32 款可选产品 · 缩略态 96px / 放大态 384px 按需解码，未查看的产品不传输图片</p>
+    </header>
+
+    <section class="viewer-card" aria-label="商品示意图查看器">
+      <div class="viewer-meta">
+        <div>
+          <h2 id="current-name">示例产品 01</h2>
+          <p class="viewer-spec" id="current-spec" data-testid="current-spec">缩略态 · 96px</p>
+        </div>
+        <button id="zoom-toggle" class="zoom-btn" type="button"
+                aria-pressed="false" data-mode="thumb" data-testid="zoom-toggle">
+          放大查看 384px
+        </button>
+      </div>
+
+      <div id="stage" class="stage" data-testid="stage" aria-live="polite"></div>
+
+      <div class="viewer-nav">
+        <button id="prev-btn" class="nav-btn" type="button" data-testid="prev-btn">‹ 上一款</button>
+        <span id="position" class="position" data-testid="position">1 / 32</span>
+        <button id="next-btn" class="nav-btn" type="button" data-testid="next-btn">下一款 ›</button>
+      </div>
+
+      <p id="load-status" class="load-status" role="status" data-testid="load-status">
+        正在解码首张示意图…
+      </p>
+    </section>
+
+    <section class="picker" aria-label="可选产品列表">
+      <div class="picker-head">
+        <h2>选择产品</h2>
+        <span class="picker-count">共 32 款</span>
+      </div>
+      <p class="stats" data-testid="stats">
+        已请求图片规格 <b id="stat-specs" data-testid="stat-specs">1</b> / 64
+        · 已查看产品 <b id="stat-products" data-testid="stat-products">1</b> / 32
+      </p>
+      <ol id="product-list" class="product-list" data-testid="product-list"></ol>
+    </section>
+
+    <footer class="app-footer">
+      合成示意图（本地 SVG）· 仅用于前端功能与性能核验 · 全部资源来自 localhost
+    </footer>
+  </main>
+
+  <script src="assets/js/products.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

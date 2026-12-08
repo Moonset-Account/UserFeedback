@@ -1,0 +1,264 @@
+/* 移动端产品示意图说明页 —— 移动优先，无任何外部字体/图片依赖 */
+* { box-sizing: border-box; }
+
+:root {
+  --ink: #0f172a;
+  --muted: #64748b;
+  --line: #e2e8f0;
+  --card: #ffffff;
+  --stage-bg: #f1f5f9;
+  --accent: #1d4ed8;
+  --radius: 16px;
+}
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
+    "Microsoft YaHei", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color: var(--ink);
+  background: #e9edf3;
+  line-height: 1.5;
+}
+
+.page {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 16px 16px 40px;
+}
+
+.app-header h1 {
+  margin: 4px 0 6px;
+  font-size: 22px;
+  letter-spacing: 0.5px;
+}
+
+.app-header .subtitle {
+  margin: 0 0 16px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* ---------- 查看器 ---------- */
+.viewer-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+}
+
+.viewer-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px 10px;
+}
+
+.viewer-meta h2 {
+  margin: 0;
+  font-size: 17px;
+}
+
+.viewer-spec {
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.zoom-btn {
+  flex: 0 0 auto;
+  min-height: 44px;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.12s ease, background 0.12s ease;
+}
+
+.zoom-btn:active { transform: scale(0.96); }
+.zoom-btn[aria-pressed="true"] { background: var(--accent); }
+
+.stage {
+  min-height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    linear-gradient(45deg, #e8edf4 25%, transparent 25%, transparent 75%, #e8edf4 75%),
+    linear-gradient(45deg, #e8edf4 25%, var(--stage-bg) 25%, var(--stage-bg) 75%, #e8edf4 75%);
+  background-size: 18px 18px;
+  background-position: 0 0, 9px 9px;
+  background-color: var(--stage-bg);
+}
+
+/* 关键：两张规格图各自保持真实解码像素宽度；
+   96 态按 96 CSS px 显示，384 态按 384 CSS px 显示，窄屏等比收敛但 naturalWidth 不变 */
+.shot {
+  display: block;
+  margin: 0;
+  height: auto;
+}
+.shot-96  { width: 96px; }
+.shot-384 { width: 384px; max-width: 100%; }
+
+.viewer-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 16px 6px;
+}
+
+.nav-btn {
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #f8fafc;
+  color: var(--ink);
+  font-size: 14px;
+  cursor: pointer;
+}
+.nav-btn:disabled { opacity: 0.4; cursor: default; }
+.nav-btn:not(:disabled):active { background: #eef2f7; }
+
+.position {
+  font-size: 13px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.load-status {
+  margin: 0;
+  padding: 4px 16px 14px;
+  font-size: 12px;
+  color: var(--muted);
+  min-height: 20px;
+  word-break: break-all;
+}
+
+/* ---------- 产品选择列表（只有文字按钮，不含任何图片） ---------- */
+.picker { margin-top: 22px; }
+
+.picker-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 0 2px 10px;
+}
+.picker-head h2 { margin: 0; font-size: 16px; }
+.picker-count { font-size: 12px; color: var(--muted); }
+
+.stats {
+  margin: 0 2px 12px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: #f8fafc;
+  border: 1px dashed var(--line);
+  font-size: 12px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.stats b { color: var(--ink); }
+
+.product-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.product-option {
+  --c: var(--accent);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 54px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.12s ease, box-shadow 0.12s ease, transform 0.12s ease;
+}
+.product-option:active { transform: scale(0.98); }
+
+.product-option.is-active {
+  border-color: var(--c);
+  box-shadow: 0 0 0 1px var(--c);
+}
+
+.product-option .num-chip {
+  flex: 0 0 auto;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--c);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.product-option .opt-text { min-width: 0; flex: 1 1 auto; }
+.product-option .opt-name {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.product-option .opt-spec {
+  display: block;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.product-option .viewed-mark {
+  flex: 0 0 auto;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: var(--c);
+  color: #fff;
+  font-size: 11px;
+  line-height: 1;
+}
+.product-option.is-viewed .viewed-mark { display: flex; }
+
+.app-footer {
+  margin-top: 28px;
+  text-align: center;
+  font-size: 12px;
+  color: #94a3b8;
+}
+
+button:focus-visible {
+  outline: 3px solid rgba(29, 78, 216, 0.45);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
