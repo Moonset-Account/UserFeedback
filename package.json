@@ -1,0 +1,16 @@
+{
+  "name": "material-card-batch-verify",
+  "version": "1.0.0",
+  "private": true,
+  "description": "离线素材卡双入口检索与同批交换/轮换、原子撤回、写事务预算（32/45 卡 ≤4）的纯前端核验台",
+  "type": "module",
+  "scripts": {
+    "test": "node tests/run-node.mjs",
+    "serve": "python3 -m http.server 8000 --bind 127.0.0.1",
+    "verify": "bash scripts/verify.sh"
+  },
+  "engines": {
+    "node": ">=16"
+  },
+  "license": "UNLICENSED"
+}

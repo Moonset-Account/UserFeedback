@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>测试 · 离线素材卡核验台（浏览器同套用例）</title>
+  <link rel="stylesheet" href="./src/styles.css" />
+  <style>
+    body { background: var(--bg); }
+    .test-page { max-width: 980px; }
+    .test-actions { display: flex; gap: 10px; flex-wrap: wrap; margin: 14px 0; }
+  </style>
+</head>
+<body>
+  <div class="test-page">
+    <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+      <h1 style="font-size:20px; margin:0;">核心逻辑测试（浏览器执行）</h1>
+      <a class="btn sm" href="./index.html">← 返回核验台入口</a>
+    </div>
+    <p class="test-meta" id="test-meta">正在加载用例…</p>
+    <div class="test-actions">
+      <button class="btn primary sm" id="btn-rerun" type="button">重新运行</button>
+      <span class="test-meta">同一套用例也可在终端运行：<code>node tests/run-node.mjs</code></span>
+    </div>
+    <div id="summary" class="test-summary">运行中…</div>
+    <ul class="test-list" id="test-list"></ul>
+    <p class="test-meta" style="margin-top:18px;">
+      覆盖：合成数据与双入口检索、普通改名、同批交换（2 环）、32/45 卡轮换环、
+      空批次/未知编号/重复键/别名冲突/超长等边界、事务提交与逐级撤回、
+      题面 129 写事务对照、三阶段 ≤4 预算（32 与 45）、性能基准。全部使用合成输入，无网络请求。
+    </p>
+  </div>
+  <script type="module" src="./tests/browser.js"></script>
+</body>
+</html>

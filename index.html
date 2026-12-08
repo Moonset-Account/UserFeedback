@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>离线素材卡 · 双入口检索与批次改名核验台</title>
+  <link rel="stylesheet" href="./src/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap;">
+        <h1>离线素材卡 · 双入口检索与批次改名核验台</h1>
+        <span id="self-check-badge" class="self-check-badge pending">内置自检运行中…</span>
+      </div>
+      <p class="sub">业务编号 / 别名两个检索入口共享同一套已提交状态；同批可交换两个已占用名称；批次原子提交与撤回；写事务计数按题面预算核验。</p>
+      <div class="meta-row">
+        <span class="pill"><span class="dot"></span>纯前端 · 零依赖</span>
+        <span class="pill">仅合成输入</span>
+        <span class="pill">仅访问 localhost 静态服务</span>
+        <span class="pill">不联网安装 · 无外部请求 · 无凭据</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- ============ 验收演练 ============ -->
+    <section class="block" id="drills">
+      <div class="section-head">
+        <h2>题面验收演练</h2>
+        <span class="hint">演练使用独立的合成台账实例，计数与下方手工工作台互不干扰；所有数字均由 src/core.js 真实执行得出。</span>
+      </div>
+      <div class="grid-2">
+        <article class="card">
+          <h3>验收一 · 32 张卡同一轮改名与回退</h3>
+          <p class="card-desc">整轮别名轮换作为一个原子批次提交，再撤回恢复；同时运行旧实现逐条自动提交对照，复现题面记录的 129 个写事务。</p>
+          <div class="toolbar" style="margin-top:0;">
+            <button class="btn primary" id="btn-drill-a" type="button">重新运行 32 卡改名 + 回退</button>
+          </div>
+          <div id="drill-a-result" class="result-box placeholder">页面加载后自动运行…</div>
+        </article>
+
+        <article class="card">
+          <h3>验收二 · 三阶段写事务预算（最多 4 个）</h3>
+          <p class="card-desc">阶段 1 轮换别名 → 阶段 2 撤回一批 → 阶段 3 再成功轮换。切换规模查看 32 / 45 / 1000 的实测事务数。</p>
+          <div class="toolbar" style="margin-top:0;">
+            <button class="btn sm active" type="button" data-drill-n="32">32 张</button>
+            <button class="btn sm" type="button" data-drill-n="45">45 张</button>
+            <button class="btn sm" type="button" data-drill-n="1000">1000 张压力</button>
+            <span class="spacer"></span>
+            <span id="drill-b-current" class="badge info">当前：32 张</span>
+          </div>
+          <div id="drill-b-result" class="result-box placeholder">页面加载后自动运行…</div>
+          <div id="scale-table"></div>
+          <div id="perf-line" class="hint" style="margin-top:8px;"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ 双入口检索 ============ -->
+    <section class="block" id="search-section">
+      <div class="section-head">
+        <h2>两个检索入口（读同一份已提交台账）</h2>
+        <span class="hint">在下方工作台提交/撤回批次后，这里的结果与台账同步刷新。</span>
+      </div>
+      <div class="grid-2">
+        <article class="card">
+          <h3>入口一 · 按业务编号检索</h3>
+          <p class="card-desc">输入业务编号（如 YW-0001，大小写与首尾空格不敏感），读取该卡当前别名与最终所有者。</p>
+          <div class="field-row">
+            <input class="input mono" id="search-biz-input" type="text" placeholder="例如 YW-0001" autocomplete="off" />
+            <button class="btn primary" id="btn-search-biz" type="button">检索</button>
+          </div>
+          <div class="chips" id="biz-chips"></div>
+          <div id="search-biz-result" class="result-box placeholder">输入业务编号后点击检索。</div>
+        </article>
+
+        <article class="card">
+          <h3>入口二 · 按别名检索</h3>
+          <p class="card-desc">输入别名（如 主视觉-春），读取当前持有该名称的卡——即该名称的最终所有者。</p>
+          <div class="field-row">
+            <input class="input" id="search-alias-input" type="text" placeholder="例如 主视觉-春" autocomplete="off" />
+            <button class="btn primary" id="btn-search-alias" type="button">检索</button>
+          </div>
+          <div class="chips" id="alias-chips"></div>
+          <div id="search-alias-result" class="result-box placeholder">输入别名后点击检索。</div>
+        </article>
+      </div>
+      <div id="search-consistency" style="margin-top:12px;"></div>
+    </section>
+
+    <!-- ============ 批次工作台 ============ -->
+    <section class="block" id="workbench">
+      <div class="section-head">
+        <h2>批次改名工作台（8 张可手工操作的合成卡）</h2>
+        <span class="hint">把「目标别名已被其他卡占用、且该卡也在本批中让出原名」的交换/轮换加入同一批次，即可整批通过。</span>
+      </div>
+      <div class="grid-2">
+        <article class="card">
+          <h3>1. 组装改名意图</h3>
+          <p class="card-desc">选择卡片并填写目标别名，加入批次；可一键填入交换示例或整批轮换。</p>
+          <label class="field-label" for="batch-biz-select">选择卡片（业务编号）</label>
+          <div class="field-row">
+            <select class="input" id="batch-biz-select" style="flex:1 1 200px;"></select>
+            <input class="input" id="batch-alias-input" type="text" maxlength="40" placeholder="目标别名，例如 主视觉-秋" style="flex:1 1 200px;" />
+            <button class="btn" id="btn-add-row" type="button">加入批次</button>
+          </div>
+          <div class="toolbar">
+            <button class="btn sm" id="btn-fill-swap" type="button">填入交换示例：YW-0001 ⇄ YW-0002</button>
+            <button class="btn sm" id="btn-fill-rotate" type="button">填入整批轮换（8 张环）</button>
+            <button class="btn sm danger-ghost" id="btn-clear-draft" type="button">清空草稿</button>
+          </div>
+          <ul class="draft-list" id="draft-list"></ul>
+        </article>
+
+        <article class="card">
+          <h3>2. 校验、提交与撤回</h3>
+          <p class="card-desc">校验只做整批计划、不产生写事务；提交在单个写事务内完成主表与双索引；撤回恢复最近批次前快照。</p>
+          <div class="toolbar" style="margin-top:0;">
+            <button class="btn" id="btn-preview" type="button">校验计划（不写入）</button>
+            <button class="btn primary" id="btn-commit" type="button">原子提交批次（1 个写事务）</button>
+            <button class="btn ok" id="btn-withdraw" type="button">撤回最近批次</button>
+          </div>
+          <div id="plan-result" class="result-box placeholder">尚未校验。先组装意图，再点「校验计划」查看交换/轮换环与冲突详情。</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ 台账 ============ -->
+    <section class="block" id="cards-section">
+      <div class="section-head">
+        <h2>素材卡台账（手工工作台实例）</h2>
+        <span class="hint" id="cards-count-hint"></span>
+      </div>
+      <div class="card" style="padding:14px;">
+        <div class="table-scroll">
+          <table class="data" id="cards-table">
+            <thead>
+              <tr>
+                <th>业务编号（入口一）</th>
+                <th>别名（入口二）</th>
+                <th>当前所有者</th>
+                <th>素材标题</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="cards-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 写事务台账 ============ -->
+    <section class="block" id="ledger-section">
+      <div class="section-head">
+        <h2>写事务台账（手工工作台实例）</h2>
+        <span class="hint">每个 BEGIN/COMMIT 边界计 1 个写事务；事务内每条落库动作计为写语句。</span>
+      </div>
+      <div class="card">
+        <div class="ledger-stats" id="ledger-stats"></div>
+        <div class="table-scroll">
+          <table class="data">
+            <thead>
+              <tr>
+                <th>事务 ID</th>
+                <th>类型</th>
+                <th>标签</th>
+                <th>所属批次</th>
+                <th>写语句数</th>
+                <th>状态</th>
+                <th>时间 (UTC)</th>
+              </tr>
+            </thead>
+            <tbody id="ledger-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="links">
+        <a href="./tests.html" target="_blank" rel="noopener">浏览器测试页 tests.html（同一份 53 项用例）</a>
+        <a href="./README.md" target="_blank" rel="noopener">README · 运行与核验说明</a>
+      </div>
+      <span>入口：<code>python3 -m http.server 8000</code> → <code>http://localhost:8000/</code></span>
+      <span>Node 测试：<code>node tests/run-node.mjs</code></span>
+    </footer>
+  </main>
+
+  <div id="toast-root" aria-live="polite"></div>
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>
