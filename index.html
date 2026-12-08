@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>帧缓存两步处理与移交核验（纯本地合成数据）</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <h1>两步图像处理 · 帧缓存移交核验</h1>
+    <p class="subtitle">
+      32 个 64KiB 合成帧在两个处理者之间往返：第一步改动首字节并移交，第二步读取首尾校验值并回交。
+      核验返回次序与帧编号对应，以及每次移交后上一持有者旧缓存的可读字节数。
+    </p>
+    <p class="mechanism">本环境转移机制：<code id="mechanism"></code>（transfer 模式下源 ArrayBuffer 会被分离）</p>
+  </header>
+
+  <main>
+    <section class="panel">
+      <h2>运行参数</h2>
+      <div class="controls">
+        <label>帧数量
+          <input id="frame-count" type="number" min="0" step="1" value="32" />
+        </label>
+        <label>帧长（字节）
+          <input id="frame-length" type="number" min="0" step="1" value="65536" />
+        </label>
+        <label>返回次序
+          <select id="order">
+            <option value="sequence">顺序 sequence（0→N-1）</option>
+            <option value="reverse">反序 reverse（N-1→0）</option>
+          </select>
+        </label>
+        <label>移交模式
+          <select id="mode">
+            <option value="transfer">transfer（所有权转移，旧缓存分离）</option>
+            <option value="copy">copy（复制，旧缓存保留 —— 对照用）</option>
+          </select>
+        </label>
+        <div class="buttons">
+          <button id="run-pipeline" type="button">运行</button>
+          <button id="run-compare" type="button">同参数 transfer / copy 对照</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="summary" class="panel" aria-live="polite"></section>
+
+    <section class="panel">
+      <h2>核验清单</h2>
+      <ul id="checks" class="checks"></ul>
+    </section>
+
+    <section id="results" class="panel"></section>
+    <section id="handoffs" class="panel"></section>
+
+    <section class="panel">
+      <h2>内置真实测试（正常 / 对照 / 边界）</h2>
+      <div class="test-bar">
+        <button id="run-tests" type="button">重新运行测试</button>
+        <span id="test-summary" class="summary"></span>
+      </div>
+      <pre id="test-output" class="test-output"></pre>
+    </section>
+  </main>
+
+  <footer>
+    <p>全部输入为脚本生成的合成字节，仅监听 127.0.0.1，不访问任何外部目标，不读取凭据或上传数据。</p>
+  </footer>
+
+  <script type="module" src="index.js"></script>
+  <script type="module" src="tests/browser-test.js"></script>
+</body>
+</html>

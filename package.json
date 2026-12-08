@@ -1,0 +1,11 @@
+{
+  "name": "frame-handoff-verification",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "两步图像处理帧缓存移交的前端功能与性能验证（合成数据，纯本地运行，无外部依赖）",
+  "scripts": {
+    "test": "node tests/node-run.js",
+    "serve": "python3 -m http.server 8000 --bind 127.0.0.1"
+  }
+}
