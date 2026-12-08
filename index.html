@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>法定条号保留 · 有序清单本地验证</title>
+  <link rel="stylesheet" href="./src/styles.css">
+</head>
+<body>
+  <h1>法定条号保留 · 有序清单本地验证</h1>
+  <p>
+    审核删除内部条目后，外部读者仍看到原始法定条号。覆盖：隐藏内部条目、倒序清单、
+    指定起始值、中途重置条号、嵌套清单独立编号、防御性数据最小化。全部输入为本地合成数据。
+  </p>
+
+  <h2>一、32 条：每四条隐藏一项（可见 24 条，法定编号不错位）</h2>
+  <div id="demo-32" class="demo-box"></div>
+
+  <h2>二、45 条倒序回放（起始值 45，可见 34 条）</h2>
+  <div id="demo-reverse45" class="demo-box"></div>
+
+  <h2>三、嵌套清单独立编号（不向外层借号）</h2>
+  <div id="demo-nested" class="demo-box"></div>
+
+  <h2>四、指定起始值与中途重置条号</h2>
+  <div id="demo-reset" class="demo-box"></div>
+
+  <h2>五、边界输入（空清单 / 全部内部 / 畸形条目 / 重置后倒序）</h2>
+  <div id="demo-defensive"></div>
+
+  <h2>六、标记注入防御（载荷仅作文本显示，不执行）</h2>
+  <div id="demo-injection" class="demo-box"></div>
+
+  <!-- 浏览器 DOM 测试的离屏舞台（不参与演示展示） -->
+  <div id="dom-stage" hidden></div>
+
+  <div id="test-panel">
+    <p id="test-summary">测试运行中……</p>
+    <p class="meta">DOM 渲染性能（10000 条）：<span id="perf-ms">未测量</span></p>
+    <ul id="test-results"></ul>
+  </div>
+
+  <script type="module" src="./src/main.mjs"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "name": "legal-ordinal-list",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "本地合成数据验证：审核删除内部条目后保留原始法定条号（倒序/起始值/重置/嵌套独立编号/数据最小化）",
+  "scripts": {
+    "test": "node tests/node-runner.mjs",
+    "start": "node tools/server.mjs"
+  },
+  "engines": {
+    "node": ">=16"
+  }
+}
