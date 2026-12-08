@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>版本化地图块缓存 · 32/45 块交替核验</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="title-block">
+      <h1>地图连续放大 · 横移 · 缩回：新旧底图同坐标交替的字节级缓存核验</h1>
+      <p class="subtitle">
+        缓存键 = <code>(坐标, 版本)</code>；每次显示逐字节对应当轮版本；
+        整个过程从图源取回的数据 ≤ 不重复 <code>(坐标,版本)</code> 总字节数。
+        全部为合成 64 字节块与 localhost 静态服务，无外部网络。
+      </p>
+    </div>
+    <div class="header-badge" id="global-verdict">待运行</div>
+  </header>
+
+  <section class="control-bar" aria-label="场景与播放控制">
+    <label class="control">
+      <span>场景</span>
+      <select id="scenario-select">
+        <option value="tiles-32">样本一：32 块 · 三轮 · 中间轮 8 块换版（题面 3072 复现）</option>
+        <option value="tiles-45-pan">样本二：45 块 · 平移访问顺序 · 中间轮 12 块换版</option>
+      </select>
+    </label>
+
+    <label class="control">
+      <span>缓存策略</span>
+      <select id="strategy-select">
+        <option value="versioned">按 (坐标,版本) 去重缓存（修复）</option>
+        <option value="coordinate-only">仅按坐标单槽缓存（题面现状）</option>
+        <option value="no-cache">无缓存（对照）</option>
+      </select>
+    </label>
+
+    <label class="control control-speed">
+      <span>步进间隔 <b id="speed-value">90ms</b></span>
+      <input id="speed-range" type="range" min="0" max="300" step="10" value="90" />
+    </label>
+
+    <div class="button-group">
+      <button id="btn-run-all" class="btn btn-primary" type="button">▶ 跑完三轮</button>
+      <button id="btn-play" class="btn" type="button">播放</button>
+      <button id="btn-step" class="btn" type="button">单步</button>
+      <button id="btn-reset" class="btn" type="button">重置</button>
+    </div>
+
+    <div class="view-controls" aria-label="地图视图变换">
+      <button id="btn-zoom-in" class="btn btn-icon" type="button" title="放大">＋</button>
+      <button id="btn-zoom-out" class="btn btn-icon" type="button" title="缩小">－</button>
+      <button id="btn-view-reset" class="btn" type="button">视图复位</button>
+    </div>
+  </section>
+
+  <main class="layout">
+    <section class="map-panel">
+      <div class="round-track" id="round-track">
+        <div class="round-chip" data-round="0"><span class="round-dot"></span><span class="round-label">第1轮</span><span class="round-state">未开始</span></div>
+        <div class="round-chip" data-round="1"><span class="round-dot"></span><span class="round-label">第2轮</span><span class="round-state">未开始</span></div>
+        <div class="round-chip" data-round="2"><span class="round-dot"></span><span class="round-label">第3轮</span><span class="round-state">未开始</span></div>
+      </div>
+      <div id="map-view-mount" class="map-mount"></div>
+      <div class="map-legend">
+        <span class="legend-item"><i class="swatch swatch-v1"></i>v1 旧底图（角标蓝色）</span>
+        <span class="legend-item"><i class="swatch swatch-v2"></i>v2 新底图（角标琥珀色）</span>
+        <span class="legend-hint">灰色 8×8 像素即 64 字节负载的逐字节指纹；可拖拽平移、滚轮缩放</span>
+      </div>
+    </section>
+
+    <aside class="side-panel">
+      <section class="stats-card">
+        <h2>图源取数核算（本轮全过程）</h2>
+        <div class="stat-grid">
+          <div class="stat stat-highlight">
+            <div class="stat-label">从图源取回字节</div>
+            <div class="stat-value"><span id="stat-bytes">—</span><small>B</small></div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">不重复 (坐标,版本) 上限</div>
+            <div class="stat-value"><span id="stat-budget">—</span><small>B</small></div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">图源请求次数</div>
+            <div class="stat-value"><span id="stat-fetches">—</span><small>次</small></div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">缓存命中 / 合并</div>
+            <div class="stat-value"><span id="stat-hits">—</span></div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">显示步骤 / 逐字节通过</div>
+            <div class="stat-value"><span id="stat-steps">—</span></div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">缓存保留条目</div>
+            <div class="stat-value"><span id="stat-pairs">—</span><small>份</small></div>
+          </div>
+        </div>
+        <div id="verdict-line" class="verdict-line">选择场景与策略后点击“跑完三轮”。</div>
+        <div id="reference-line" class="reference-line"></div>
+      </section>
+
+      <section class="log-card">
+        <h2>逐块访问与核验日志 <button id="btn-clear-log" class="btn btn-mini" type="button">清空</button></h2>
+        <div class="log-head">
+          <span>#</span><span>轮</span><span>坐标</span><span>版本</span><span>来源</span><span>字节校验</span>
+        </div>
+        <div id="log-body" class="log-body" aria-live="polite">
+          <div class="log-empty">尚无访问记录。</div>
+        </div>
+      </section>
+    </aside>
+  </main>
+
+  <footer class="app-footer">
+    <span>入口：<code>index.html</code>（经 <code>node tools/serve.js</code> 提供的 http://127.0.0.1:8123/ 打开）</span>
+    <span>自动化测试页：<code>browser-tests.html</code> ｜ Node 用例：<code>node tools/run-node-tests.js</code></span>
+  </footer>
+
+  <script type="module" src="./src/app/main.js"></script>
+</body>
+</html>

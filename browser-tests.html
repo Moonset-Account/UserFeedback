@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>浏览器自动化测试 · 版本化地图块缓存</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body class="test-page">
+  <h1 class="test-title">浏览器真实环境测试（同一套核心用例 + HTTP 端到端 + Canvas 字节往返）</h1>
+  <p class="test-intro">
+    本页由 <code>tools/run-browser-tests.js</code> 通过 Chrome DevTools Protocol 自动打开并读取
+    <code>window.__TEST_REPORT__</code>；也可以直接用浏览器打开查看结果。所有请求仅指向本机静态服务。
+  </p>
+  <div id="test-report">
+    <div class="report-banner">测试运行中…</div>
+  </div>
+  <script type="module" src="./src/tests/browser-suite.js"></script>
+</body>
+</html>

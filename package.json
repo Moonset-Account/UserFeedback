@@ -1,0 +1,19 @@
+{
+  "name": "versioned-map-tile-cache",
+  "version": "1.0.0",
+  "private": true,
+  "description": "地图新旧底图交替时的按(坐标,版本)去重缓存：逐字节对应轮次版本，图源取回量不超过不重复(坐标,版本)总字节数",
+  "type": "module",
+  "scripts": {
+    "start": "node tools/serve.js",
+    "serve": "node tools/serve.js",
+    "generate": "node tools/generate-tiles.js",
+    "test": "node tools/run-node-tests.js && node tools/run-browser-tests.js",
+    "test:node": "node tools/run-node-tests.js",
+    "test:browser": "node tools/run-browser-tests.js"
+  },
+  "engines": {
+    "node": ">=16"
+  },
+  "license": "MIT"
+}

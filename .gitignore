@@ -1,0 +1,5 @@
+.DS_Store
+node_modules/
+*.log
+test-results/chrome-headless.log
+tiles/manifest.json
