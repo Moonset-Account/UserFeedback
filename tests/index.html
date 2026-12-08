@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>自动化测试 · 八段音量曲线调度器</title>
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <header>
+    <h1>自动化测试（真实 Web Audio 离线渲染）</h1>
+    <p class="sub">
+      页面加载后自动运行：5 个合成场景 × 44.1k/48k × 单/双声道 + naive 症状复现。
+      断言结果写入 <code>#summary</code> 与 <code>document.title</code>，
+      无头浏览器可直接机器读取。
+    </p>
+    <p><a class="buttonlike" href="../index.html">← 返回核验台</a></p>
+  </header>
+
+  <div id="summary" class="summary">运行中…</div>
+  <div id="results"></div>
+
+  <script type="module" src="./browser-tests.js"></script>
+</body>
+</html>

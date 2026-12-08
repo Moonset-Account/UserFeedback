@@ -1,0 +1,12 @@
+{
+  "name": "eight-segment-volume-curve",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "八段音量曲线 AudioParam 调度核验台（纯前端，无依赖）",
+  "scripts": {
+    "test": "node tests/node-tests.mjs",
+    "serve": "python3 -m http.server 8731 --bind 127.0.0.1",
+    "headless": "bash tools/headless-check.sh"
+  }
+}

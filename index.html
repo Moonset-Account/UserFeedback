@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>八段音量曲线调度器 · 离线试听核验台</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <h1>八段音量曲线 · 调度事件核验台</h1>
+    <p class="sub">
+      八段等斜率/恒定曲线连成一段，相邻段允许瞬间跳变；恒幅输入离线试听，逐采样比较。
+      全部合成数据，仅在本机 localhost 运行，无外部请求。
+    </p>
+  </header>
+
+  <section class="panel">
+    <div class="controls">
+      <label>场景
+        <select id="scenario"></select>
+      </label>
+      <label>采样率
+        <select id="rate">
+          <option value="44100">44.1 kHz</option>
+          <option value="48000">48 kHz</option>
+        </select>
+      </label>
+      <label>声道
+        <select id="channels">
+          <option value="2">双声道</option>
+          <option value="1">单声道</option>
+        </select>
+      </label>
+      <button id="replan">重新规划</button>
+      <button id="preview" class="primary">在线试听（440Hz 恒幅载波）</button>
+      <button id="stop" disabled>停止</button>
+      <a class="buttonlike" href="tests/index.html">打开测试页（自动断言）</a>
+    </div>
+
+    <table class="metrics">
+      <thead>
+        <tr><th>指标</th><th>compact（达标方案）</th><th>naive（逐采样点，症状复现）</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>每声道音量事件数</td><td id="m-compact-count">–</td><td id="m-naive-count">–</td></tr>
+        <tr><td>单声道预算（≤24/轮）</td><td id="m-compact-budget">–</td><td id="m-naive-budget">–</td></tr>
+        <tr><td>事件构成</td><td id="m-compact-detail">–</td><td id="m-naive-detail">–</td></tr>
+      </tbody>
+    </table>
+
+    <canvas id="plot" width="980" height="360"></canvas>
+    <p class="hint">
+      蓝线＝参考包络（逐采样）；橙点＝compact 调度事件锚点；红色竖虚线＝跨段边界；
+      仅占 2 个采样点的短段以黄色底纹标出。
+    </p>
+
+    <div id="offline" class="offline-box">点击“重新规划”后在此显示一次离线渲染核验结果。</div>
+  </section>
+
+  <footer>
+    <span>纯原生 ES Modules + Web Audio · 无构建步骤 · 无网络依赖</span>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
