@@ -1,0 +1,17 @@
+{
+  "name": "feishu-chunked-draft-preview",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "草稿正文 48 字节分段投递本地预览端：断点续传、版本隔离、1824 字节事故基线与 45 段回放核验（纯前端、零依赖、合成输入）",
+  "scripts": {
+    "check:samples": "node scripts/check-samples.mjs",
+    "test": "node tests/run-tests.mjs",
+    "serve": "python3 -m http.server 8123",
+    "browser-test": "bash tools/browser-check.sh"
+  },
+  "engines": {
+    "node": ">=16"
+  },
+  "license": "MIT"
+}

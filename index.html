@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>草稿分段投递 · 本地预览端｜48B 分段 · 断点续传 · 版本隔离</title>
+  <meta name="description" content="浏览器把草稿正文按每段 48 字节发送给本地预览端的纯前端演示：32 段拼回、中断检查点恢复、两版本隔离与 45 段回放核验。">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <svg class="brand-mark" width="38" height="38" viewBox="0 0 38 38" aria-hidden="true">
+        <rect x="1" y="1" width="36" height="36" rx="9" fill="#3370ff"></rect>
+        <rect x="8" y="9" width="22" height="4" rx="2" fill="#fff" opacity="0.95"></rect>
+        <rect x="8" y="17" width="22" height="4" rx="2" fill="#fff" opacity="0.75"></rect>
+        <rect x="8" y="25" width="14" height="4" rx="2" fill="#fff" opacity="0.55"></rect>
+      </svg>
+      <div>
+        <h1>草稿分段投递 · 本地预览工作台</h1>
+        <p class="subtitle">浏览器 → 本地预览端 · 每段 48 字节 · ACK 检查点续传 · 版本命名空间隔离 · 仅合成输入与 localhost</p>
+      </div>
+    </div>
+    <div class="badges" aria-label="题面关键数字">
+      <span class="badge">每段 <b>48 B</b></span>
+      <span class="badge">32 段 = <b>1536 B</b></span>
+      <span class="badge warn">事故多传 <b>1824 B</b></span>
+      <span class="badge ok">两版预算 <b>3072 B</b></span>
+      <span class="badge">45 段 = <b>2160 B</b></span>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- 左列：输入与场景控制 -->
+    <section class="col col-left">
+      <div class="card">
+        <h2><span class="step-no">1</span>草稿与发送控制</h2>
+        <label class="field-label" for="sample-select">合成样本</label>
+        <select id="sample-select" class="control"></select>
+
+        <label class="field-label" for="draft-text">草稿正文（按 UTF-8 字节切分，可直接编辑）</label>
+        <textarea id="draft-text" class="control draft-area" rows="8" spellcheck="false"
+          aria-label="草稿正文"></textarea>
+
+        <div class="row controls-row">
+          <label class="inline-field" for="break-after">中断点：接收端确认
+            <input id="break-after" class="control narrow" type="number" min="0" step="1" value="12">
+            段后断开（0 = 不中断）
+          </label>
+          <label class="inline-field" for="speed-select">动画速度
+            <select id="speed-select" class="control narrow">
+              <option value="140">慢</option>
+              <option value="45" selected>中</option>
+              <option value="0">快</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="button-grid">
+          <button id="btn-send" class="btn primary" type="button">发送并在中断点断开</button>
+          <button id="btn-resume" class="btn" type="button" disabled>恢复 · 检查点逐段续传</button>
+        </div>
+
+        <div class="button-grid scenario-grid">
+          <button id="btn-incident" class="btn danger-outline" type="button">回放事故线路（朴素重传 +1824 B）</button>
+          <button id="btn-two" class="btn primary-outline" type="button">两版本各中断一次验收</button>
+          <button id="btn-replay45" class="btn primary-outline" type="button">45 段回放</button>
+          <button id="btn-perf" class="btn ghost" type="button">1 MiB 性能自测</button>
+        </div>
+        <p class="hint">链路为页面内确定性模拟（与命令行测试共用 <code>src/</code> 协议实现），不发起任何网络请求。</p>
+      </div>
+
+      <div class="card" id="budget-card" hidden>
+        <h2><span class="step-no">2</span>验收核算</h2>
+        <div id="budget-body" class="budget-body"></div>
+      </div>
+
+      <div class="card" id="perf-card" hidden>
+        <h2>前端性能自测结果</h2>
+        <div id="perf-body" class="perf-body"></div>
+      </div>
+
+      <div class="card">
+        <h2>运行与核验说明</h2>
+        <ol class="run-steps">
+          <li>在本目录执行 <code>python3 -m http.server 8123</code>，浏览器打开 <code>http://localhost:8123/</code>。</li>
+          <li>命令行验收：<code>node tests/run-tests.mjs</code>（21 组正常 / 边界 / 反例 / 性能用例）。</li>
+          <li>浏览器内同一套测试：打开 <code>http://localhost:8123/tests/browser-tests.html</code>。</li>
+          <li>无头浏览器核验：<code>bash tools/browser-check.sh</code>（本机 Chrome）。</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 中列：指标、段位图、日志 -->
+    <section class="col col-center">
+      <div class="card metrics-card" aria-label="传输指标">
+        <div class="metric"><span class="metric-label">原文字节</span><strong id="m-original" class="metric-value">—</strong></div>
+        <div class="metric"><span class="metric-label">分段数</span><strong id="m-segments" class="metric-value">—</strong></div>
+        <div class="metric"><span class="metric-label">线路正文<br><small>帧载荷累计</small></span><strong id="m-wire" class="metric-value">—</strong></div>
+        <div class="metric"><span class="metric-label">接收端唯一正文</span><strong id="m-unique" class="metric-value">—</strong></div>
+        <div class="metric"><span class="metric-label">重复 / 拒绝帧</span><strong id="m-dup" class="metric-value">—</strong></div>
+        <div class="metric"><span class="metric-label">相对原文多传</span><strong id="m-extra" class="metric-value extra-zero">—</strong></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>段位图 <span id="grid-version" class="version-chip">未开始</span></h2>
+          <div class="legend" aria-label="图例">
+            <span><i class="dot pending"></i>待发</span>
+            <span><i class="dot sent"></i>已发</span>
+            <span><i class="dot ack"></i>已确认</span>
+            <span><i class="dot dup"></i>重复</span>
+            <span><i class="dot nak"></i>校验失败</span>
+          </div>
+        </div>
+        <div id="segment-grid" class="segment-grid" aria-label="分段状态网格"></div>
+        <div id="break-banner" class="break-banner" hidden role="status"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>本地链路事件日志</h2>
+          <button id="btn-clear-log" class="btn tiny ghost" type="button">清空日志</button>
+        </div>
+        <div id="event-log" class="event-log" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- 右列：预览端与数字对照 -->
+    <section class="col col-right">
+      <div class="card preview-card">
+        <div class="card-head">
+          <h2>本地预览端</h2>
+          <div id="version-tabs" class="version-tabs" role="tablist" aria-label="版本切换"></div>
+        </div>
+        <div class="preview-status">
+          <span id="preview-status" class="status-pill idle">等待发送</span>
+          <span id="preview-meta" class="dim"></span>
+        </div>
+        <pre id="preview-text" class="preview-text">拼回的草稿正文将显示在这里。
+请选择样本并点击「发送并在中断点断开」。</pre>
+        <div id="isolation-check" class="isolation-check"></div>
+      </div>
+
+      <div class="card">
+        <h2>题面数字与本实现的对应</h2>
+        <table class="facts-table">
+          <tbody>
+            <tr><td>每段大小</td><td><b>48 字节</b>（UTF-8 字节块）</td></tr>
+            <tr><td>32 段样本</td><td>拼回原文 = <b>1536 B</b></td></tr>
+            <tr><td>线路多传</td><td><b class="bad-text">1824 B = 38×48</b>，朴素策略 70 帧</td></tr>
+            <tr><td>恢复要求</td><td>按 ACK 检查点逐段补齐，不重发已确认段</td></tr>
+            <tr><td>版本要求</td><td><code>(versionId, index)</code> 命名空间，同序段不跨版</td></tr>
+            <tr><td>两版预算</td><td>成功正文 ≤ <b>3072 B = 2 份原文</b></td></tr>
+            <tr><td>45 段回放</td><td>45 帧 / <b>2160 B</b>，含中断标记仍完整</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    纯前端零依赖 · 全部为人工合成输入 · 仅访问 localhost 静态服务 · 不联网安装、不访问外部目标、不读取凭据、不上传
+  </footer>
+
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>浏览器验收测试 · 草稿分段投递</title>
+  <style>
+    :root { --blue:#3370ff; --green:#1a9c5b; --red:#d83931; --ink:#1f2329; --line:#e5e6eb; --bg:#f2f3f5; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif; background:var(--bg); color:var(--ink); padding:28px; }
+    h1 { font-size:22px; margin:0 0 4px; }
+    .sub { color:#4e5969; font-size:13px; margin-bottom:18px; }
+    #summary { display:flex; gap:12px; margin-bottom:18px; flex-wrap:wrap; }
+    .pill { border-radius:999px; padding:6px 16px; font-weight:700; font-size:14px; background:#fff; border:1px solid var(--line); }
+    .pill.pass { color:var(--green); border-color:#9ad9bd; background:#e6f6ee; }
+    .pill.fail { color:var(--red); border-color:#f0aaa6; background:#fdeceb; }
+    #results { background:#fff; border:1px solid var(--line); border-radius:12px; overflow:hidden; }
+    .row { display:flex; gap:10px; align-items:flex-start; padding:9px 16px; border-bottom:1px solid #f0f1f3; font-size:13.5px; }
+    .row:last-child { border-bottom:none; }
+    .mark { font-weight:800; width:46px; flex:none; }
+    .row.pass .mark { color:var(--green); }
+    .row.fail .mark { color:var(--red); }
+    .name { flex:1; }
+    .ms { color:#86909c; font-family:ui-monospace,Menlo,monospace; font-size:12px; flex:none; }
+    .err { width:100%; color:var(--red); font-family:ui-monospace,Menlo,monospace; font-size:12px; white-space:pre-wrap; margin:4px 0 0; }
+    #perf { margin-top:18px; background:#1e2128; color:#c9d1d9; border-radius:12px; padding:14px 18px; font-family:ui-monospace,Menlo,monospace; font-size:12.5px; white-space:pre-wrap; }
+    #final-result { margin-top:18px; font-size:16px; font-weight:800; }
+    #iframe-host { position:fixed; right:-1200px; bottom:0; width:1200px; height:800px; pointer-events:none; opacity:0.01; }
+    .pending-note { color:#86909c; font-size:13px; }
+  </style>
+</head>
+<body>
+  <h1>浏览器验收测试 · 草稿分段投递 / 本地预览端</h1>
+  <div class="sub">与 <code>node tests/run-tests.mjs</code> 共用 <code>tests/suite.js</code> 与 <code>src/</code>；末尾附加对 <code>../index.html</code> 的真实 iframe 入口冒烟。全部使用合成输入与 localhost。</div>
+  <div id="summary">
+    <span id="pill-total" class="pill">运行中…</span>
+    <span id="pill-pass" class="pill pass" hidden></span>
+    <span id="pill-fail" class="pill fail" hidden></span>
+  </div>
+  <div id="results"></div>
+  <div id="perf" hidden></div>
+  <div id="final-result" class="pending-note">正在执行测试…</div>
+  <div id="iframe-host" aria-hidden="true"></div>
+
+  <script type="module" src="./browser-tests.js"></script>
+</body>
+</html>
