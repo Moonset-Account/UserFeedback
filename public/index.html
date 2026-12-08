@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <title>搜索建议 · 防抖与乱序防护演示</title>
+  <style>
+    body { font-family: -apple-system, "PingFang SC", sans-serif; max-width: 640px; margin: 2rem auto; padding: 0 1rem; }
+    input { width: 100%; box-sizing: border-box; padding: 0.6rem; font-size: 1rem; }
+    ul { list-style: none; padding: 0; margin: 0.5rem 0; border: 1px solid #ddd; border-radius: 6px; }
+    li { padding: 0.5rem 0.75rem; border-bottom: 1px solid #eee; }
+    li:last-child { border-bottom: none; }
+    .meta { color: #666; font-size: 0.85rem; margin: 0.5rem 0; }
+    .panel { background: #f6f8fa; border-radius: 6px; padding: 0.75rem; font-size: 0.85rem; white-space: pre-wrap; }
+    a { color: #0969da; }
+  </style>
+</head>
+<body>
+  <h1>搜索建议演示</h1>
+  <p class="meta">
+    连续输入会被合并为一次远端查询；乱序/跨窗口的迟到响应不会覆盖当前输入的结果；清空后旧候选不会复现。
+    自动化场景验证见 <a href="/test.html">/test.html</a>。
+  </p>
+  <input id="q" type="search" placeholder="输入查询，试试快速连续输入后清空…" autocomplete="off" />
+  <div class="meta" id="status">状态: idle</div>
+  <ul id="suggestions"></ul>
+  <h2>远端接收统计（localhost 模拟）</h2>
+  <div class="panel" id="stats">加载中…</div>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

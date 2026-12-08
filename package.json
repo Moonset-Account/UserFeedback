@@ -1,0 +1,10 @@
+{
+  "name": "suggest-debounce-race-demo",
+  "private": true,
+  "type": "module",
+  "description": "搜索建议：防抖合并、乱序响应防护、清空不复现（纯前端 + localhost 模拟远端）",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node test/controller.test.mjs && node test/integration.test.mjs"
+  }
+}

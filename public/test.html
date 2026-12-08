@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <title>自动化场景测试 · 搜索建议</title>
+  <style>
+    body { font-family: -apple-system, "PingFang SC", sans-serif; max-width: 720px; margin: 2rem auto; padding: 0 1rem; }
+    .pass { color: #1a7f37; }
+    .fail { color: #cf222e; }
+    li { margin: 0.25rem 0; }
+    #sandbox { border: 1px dashed #ccc; border-radius: 6px; padding: 0.75rem; margin: 1rem 0; }
+    #sandbox input { width: 100%; box-sizing: border-box; padding: 0.4rem; }
+    #sandbox ul { list-style: none; padding: 0; }
+    #summary { font-size: 1.1rem; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <h1>自动化场景测试（真实 HTTP，localhost）</h1>
+  <p>场景：三个有间歇的输入窗口各连续输入 32 段（朴素实现会让远端收到 96 次查询），窗口 3 末尾清空再重新输入；另用强制延迟模拟乱序与跨窗口响应。</p>
+  <div id="sandbox">
+    <input id="t-q" type="search" autocomplete="off" placeholder="测试沙盒输入框" />
+    <div id="t-status"></div>
+    <ul id="t-list"></ul>
+  </div>
+  <div id="summary">运行中…</div>
+  <ol id="results"></ol>
+  <script type="module" src="/browser-test.js"></script>
+</body>
+</html>
