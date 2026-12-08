@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>并行诊断因果卡 · FDC1 最小化导出工作台</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">FDC</div>
+      <div class="brand-text">
+        <h1>并行诊断因果卡 · 最小化导出工作台</h1>
+        <p class="subtitle">浏览器并行处理产生因果诊断卡 → Web Worker 脱敏与紧凑编码 → 公开读者按原顺序展开、识别共用原因与回指</p>
+      </div>
+    </div>
+    <div class="top-badges">
+      <span class="badge badge-local">仅合成输入 · localhost</span>
+      <span class="badge badge-secure">内部堆栈 / 主机备注 不外发</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="panel toolbar" aria-label="数据集与导出操作">
+      <div class="toolbar-row">
+        <div class="field">
+          <label for="dataset-select">验收数据集</label>
+          <select id="dataset-select"></select>
+        </div>
+        <div class="field field-grow" id="twin-toggle-wrap" hidden>
+          <label class="switch">
+            <input type="checkbox" id="swap-twins">
+            <span class="switch-track" aria-hidden="true"></span>
+            <span>互换两个同名原因「<span id="twin-name-label">内存压力</span>」的行序（身份按稳定 id 保持）</span>
+          </label>
+        </div>
+      </div>
+      <div class="toolbar-row actions-row">
+        <button id="export-btn" class="btn btn-primary" type="button">通过 Worker 导出并下载紧凑包</button>
+        <button id="copy-btn" class="btn" type="button">复制包文本</button>
+        <label class="btn btn-file" for="import-file">导入 .fdc.txt 读回
+          <input type="file" id="import-file" accept=".txt,.fdc,text/plain" hidden>
+        </label>
+        <a class="btn btn-link" href="./selftest.html" target="_blank" rel="noopener">浏览器自检页</a>
+        <span id="worker-status" class="worker-status" role="status" aria-live="polite">就绪：导出流水线将在模块 Web Worker 中执行（公开投影 → FDC1 编码 → UTF-8 统计 → 外泄扫描）。</span>
+      </div>
+    </section>
+
+    <section id="stats-grid" class="stats-grid" aria-label="统计与预算"></section>
+
+    <div class="layout">
+      <section class="board-column" aria-label="诊断卡板">
+        <div class="panel-head">
+          <h2>诊断卡板 <span class="head-note">按入口原顺序排列</span></h2>
+          <div class="panel-actions">
+            <button class="btn btn-small" id="expand-all" type="button">全部展开</button>
+            <button class="btn btn-small" id="collapse-all" type="button">全部收起</button>
+            <button class="btn btn-small" id="clear-filter" type="button" hidden>清除原因筛选</button>
+          </div>
+        </div>
+        <div id="board" class="card-board"></div>
+      </section>
+
+      <aside class="side-column">
+        <section class="panel" id="cause-panel">
+          <div class="panel-head"><h2>共用原因与身份</h2></div>
+          <div id="cause-legend" class="cause-legend"></div>
+          <p class="hint">点击原因可筛选左侧卡片；彩色圆点与编号是稳定身份，同名原因也不会因名称或行序混淆。再次点击取消筛选。</p>
+        </section>
+
+        <section class="panel" id="checklist-panel">
+          <div class="panel-head"><h2>读回与防御核验</h2></div>
+          <ul id="checklist" class="checklist">
+            <li class="muted">导出或导入后，这里显示关系读回、预算与脱敏扫描的逐项结果。</li>
+          </ul>
+        </section>
+
+        <section class="panel" id="package-panel" hidden>
+          <div class="panel-head">
+            <h2>下载包文本 <span class="head-note">FDC1 · UTF-8</span></h2>
+            <button class="btn btn-small" id="toggle-preview" type="button">查看文本</button>
+          </div>
+          <pre id="package-preview" class="package-preview" hidden></pre>
+        </section>
+      </aside>
+    </div>
+
+    <section class="readback-section" id="readback-section" hidden>
+      <div class="panel-head">
+        <h2>公开读者读回视图 <span id="readback-source" class="source-tag"></span></h2>
+        <div class="panel-actions">
+          <button class="btn btn-small" id="readback-expand-all" type="button">全部展开</button>
+          <button class="btn btn-small" id="readback-collapse-all" type="button">全部收起</button>
+        </div>
+      </div>
+      <p class="hint">本视图只由下载包文本解码得到：按包内记录顺序展开每一项；原因引用与回指均解析到真实记录，点击回指可跳到先前卡片。</p>
+      <div id="readback" class="card-board readback-board"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>本地前端功能 · 性能（6KiB 预算）· 防御性数据最小化验证 ｜ 仅合成输入，无网络安装、无外部请求、不读取凭据</p>
+    <p class="code-hint">启动静态服务：<code>node scripts/serve.mjs</code>（或 <code>python3 -m http.server 8123 --bind 127.0.0.1</code>）→ 打开 <code>http://127.0.0.1:8123/web/index.html</code>；测试 <code>npm test</code>；核验 <code>npm run verify</code>；浏览器真机检查 <code>npm run browser-check</code></p>
+  </footer>
+
+  <script type="application/json" id="autotest-report">{"ok":false,"steps":[]}</script>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

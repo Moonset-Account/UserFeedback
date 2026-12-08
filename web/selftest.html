@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FDC 工作台 · 浏览器自检</title>
+  <link rel="stylesheet" href="./styles.css">
+  <style>
+    body { background: #f4f6fb; }
+  </style>
+</head>
+<body>
+  <div class="selftest-wrap">
+    <h1 style="font-size:20px;margin:0 0 4px;">FDC1 诊断卡 · 浏览器自检</h1>
+    <p class="hint" style="margin:0 0 12px;">与 <code>npm test</code> 使用同一份断言（test/checks.js），包含真实模块 Web Worker 导出用例。仅访问本机静态服务与合成数据。</p>
+    <div id="selftest-summary" class="selftest-summary">正在运行…</div>
+    <pre id="selftest-output">running…</pre>
+    <p style="margin-top:14px;"><a class="btn btn-link" href="./index.html">← 返回工作台</a></p>
+  </div>
+  <script type="application/json" id="selftest-report">{"ok":false,"total":0,"passed":0,"failed":0,"results":[]}</script>
+  <script type="module" src="./selftest.js"></script>
+</body>
+</html>

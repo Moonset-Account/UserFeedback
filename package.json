@@ -1,0 +1,18 @@
+{
+  "name": "fdc-diagnostic-cards",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "浏览器并行诊断因果卡：Worker 数据最小化紧凑导出 FDC1（32 入口包 <= 6KiB）与公开读回验证",
+  "engines": {
+    "node": ">=16.0.0"
+  },
+  "scripts": {
+    "test": "node test/run-tests.mjs",
+    "verify": "node scripts/verify.mjs",
+    "serve": "node scripts/serve.mjs",
+    "measure": "node scripts/measure.mjs",
+    "browser-check": "node scripts/browser-check.mjs"
+  },
+  "license": "MIT"
+}

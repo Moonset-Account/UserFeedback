@@ -1,0 +1,9 @@
+# 本地核验产物（由 npm run verify / browser-check 生成）
+.verify-out/
+
+# 依赖（本项目零运行时依赖，无需安装）
+node_modules/
+
+# 系统/编辑器杂项
+.DS_Store
+*.log

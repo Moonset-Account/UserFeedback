@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>FDC 诊断卡工作台 · 入口跳转</title>
+  <meta http-equiv="refresh" content="0; url=./web/index.html">
+  <link rel="canonical" href="./web/index.html">
+  <style>
+    body { font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; background: #f4f6fb; color: #16203a; display: grid; place-items: center; min-height: 100vh; margin: 0; }
+    .card { background: #fff; border: 1px solid #dfe6f2; border-radius: 14px; padding: 28px 34px; box-shadow: 0 10px 30px rgba(15,23,42,.1); text-align: center; }
+    a { color: #2f5fe0; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <p>正在进入 FDC1 并行诊断因果卡工作台…</p>
+    <p>如未自动跳转，请打开 <a href="./web/index.html">web/index.html</a>（自检页：<a href="./web/selftest.html">web/selftest.html</a>）。</p>
+    <p style="color:#7c88a6;font-size:13px;">请通过本地 HTTP 静态服务访问（例如 <code>python3 -m http.server 8123 --bind 127.0.0.1</code>），不要用 file:// 直接打开。</p>
+  </div>
+  <script>
+    // 双保险：meta refresh 与脚本跳转。
+    location.replace('./web/index.html');
+  </script>
+</body>
+</html>
