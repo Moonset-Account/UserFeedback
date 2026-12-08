@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>异步帧阅读器 · 竞态守卫与位图内存治理</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <div>
+        <h1>异步图片帧阅读器</h1>
+        <p class="tagline">晚到解码的代次守卫 · 已完成位图持有上限 2 张 · 32 / 45 帧场景核验</p>
+      </div>
+      <nav class="header-links">
+        <a class="link-btn" href="./tests/browser-tests.html" target="_blank" rel="noreferrer">打开自动化测试页</a>
+        <a class="link-btn ghost" href="./README.md" target="_blank" rel="noreferrer">运行与核验说明</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap layout">
+    <!-- 左：画布与控制 -->
+    <section class="card stage-card" aria-label="帧画布与播放控制">
+      <div class="canvas-shell">
+        <canvas id="main-canvas" width="480" height="320" aria-label="当前帧画布"></canvas>
+        <div class="canvas-overlay top-left">
+          <span id="frame-badge" class="frame-badge">FRAME 01 / 32</span>
+        </div>
+        <div class="canvas-overlay top-right">
+          <span id="status-dot" class="status-dot loading"></span>
+          <span id="status-text" class="status-text">准备中…</span>
+        </div>
+        <div class="canvas-overlay bottom-bar">
+          <span class="color-chip">
+            <i id="target-swatch" class="swatch" style="background:#3b82f6"></i>
+            目标 <b id="target-color-text">#3b82f6</b>
+          </span>
+          <span class="color-chip">
+            <i id="sampled-swatch" class="swatch" style="background:#111827"></i>
+            画布采样 <b id="sampled-color-text">—</b>
+          </span>
+          <span id="color-match" class="color-match pending">待采样</span>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button id="btn-first" class="btn" type="button" title="第一帧（Home）">⏮ 首帧</button>
+        <button id="btn-prev" class="btn" type="button" title="上一帧（←）">◀ 上一帧</button>
+        <input id="range-frame" class="range" type="range" min="0" max="31" value="0"
+               aria-label="帧号定位滑块" />
+        <button id="btn-next" class="btn" type="button" title="下一帧（→）">下一帧 ▶</button>
+        <button id="btn-last" class="btn" type="button" title="最后一帧（End）">末帧 ⏭</button>
+        <button id="btn-play" class="btn primary" type="button">▶ 自动翻阅</button>
+      </div>
+
+      <div class="scenario-row">
+        <div class="scenario-group">
+          <label class="field-label" for="select-count">帧集合</label>
+          <select id="select-count" class="select">
+            <option value="32" selected>32 帧</option>
+            <option value="45">45 帧</option>
+            <option value="12">12 帧（常规）</option>
+          </select>
+        </div>
+        <button id="btn-scenario-32" class="btn scenario" type="button">
+          场景 A · 连续跨过 32 帧
+        </button>
+        <button id="btn-scenario-45" class="btn scenario danger" type="button">
+          场景 B · 45 帧 · 颠倒完成顺序
+        </button>
+      </div>
+
+      <div id="scenario-report" class="scenario-report" aria-live="polite">
+        <p class="muted">
+          点击上方场景按钮可复现题面过程：突发连续定位后，解码器按受控顺序完成真实位图解码；
+          右侧面板实时显示代次、画布颜色与位图持有账本。
+        </p>
+      </div>
+    </section>
+
+    <!-- 右：实时核验面板 + 基线对照 + 题面 -->
+    <aside class="side">
+      <section class="card panel" aria-label="实时内存与竞态核验">
+        <h2>实时核验账本</h2>
+        <div id="invariant-banner" class="invariant ok">不变量：已完成位图持有峰值 ≤ 2</div>
+        <div class="stat-grid">
+          <div class="stat">
+            <span class="stat-label">当前帧</span>
+            <span id="stat-current" class="stat-value">—</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">最后定位</span>
+            <span id="stat-target" class="stat-value">—</span>
+          </div>
+          <div class="stat highlight">
+            <span class="stat-label">持有已完成位图</span>
+            <span class="stat-value"><b id="stat-held">0</b><small> / 上限 2</small></span>
+            <span class="hold-bar"><i id="hold-bar-fill" style="width:0%"></i></span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">过程峰值</span>
+            <span id="stat-peak" class="stat-value">0</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">累计创建位图</span>
+            <span id="stat-created" class="stat-value">0</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">已释放 close()</span>
+            <span id="stat-closed" class="stat-value">0</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">迟到过期丢弃</span>
+            <span id="stat-stale" class="stat-value warn">0</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">导航次数 / 代次</span>
+            <span id="stat-nav" class="stat-value">0</span>
+          </div>
+        </div>
+        <div class="order-block">
+          <span class="stat-label">最近解码完成顺序（帧号 1-based）</span>
+          <div id="stat-order" class="order-chips"><span class="muted">尚无完成记录</span></div>
+        </div>
+      </section>
+
+      <section class="card panel" aria-label="朴素实现基线对照">
+        <h2>缺陷基线对照（朴素实现）</h2>
+        <p class="muted small">
+          同一批合成帧交给“无代次守卫 + 全量缓存不释放”的朴素阅读器，
+          复现题面描述的症状，用于证明核验判据有判别力。
+        </p>
+        <button id="btn-baseline" class="btn full" type="button">运行基线对照（32-FIFO 与 45-逆序）</button>
+        <div class="baseline-grid">
+          <figure class="baseline-item">
+            <canvas id="naive-canvas-32" width="192" height="128"></canvas>
+            <figcaption>
+              <b>朴素 · 32 帧 · 顺序完成</b>
+              <span id="naive-32-held" class="naive-held">持有 0 张</span>
+              <span id="naive-32-result" class="naive-result muted">未运行</span>
+            </figcaption>
+          </figure>
+          <figure class="baseline-item">
+            <canvas id="naive-canvas-45" width="192" height="128"></canvas>
+            <figcaption>
+              <b>朴素 · 45 帧 · 逆序完成</b>
+              <span id="naive-45-held" class="naive-held">持有 0 张</span>
+              <span id="naive-45-result" class="naive-result muted">未运行</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="card panel problem-panel">
+        <h2>原始题面</h2>
+        <blockquote class="problem-text">
+          异步图片帧可晚于用户的后一次定位才解码完成。最后画面的颜色正确，32个已完成的位图却全部仍在内存中。读者连续跨过32个帧号，最后画布颜色须始终属于最后一次定位；过程中仍被持有且尚未释放的已完成位图最多两张。切换到45帧并颠倒完成顺序后，迟到的帧仍不能改变最终画面或滞留在解码内存中。
+        </blockquote>
+        <p class="muted small">
+          实现约束：仅使用页面内 Canvas 合成输入与 localhost；无网络安装、无外部目标、无凭据。
+          测试与核验步骤见仓库 <code>README.md</code> 与 <code>scripts/verify.sh</code>。
+        </p>
+      </section>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>异步帧阅读器实验台 · 原生 ES Modules + Canvas + ImageBitmap，零运行时依赖</span>
+      <span id="selftest-result" class="selftest-result" hidden></span>
+    </div>
+  </footer>
+
+  <script type="module" src="./src/ui/app.js"></script>
+</body>
+</html>

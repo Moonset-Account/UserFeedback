@@ -1,0 +1,17 @@
+{
+  "name": "async-frame-reader-lab",
+  "version": "1.0.0",
+  "private": true,
+  "description": "异步图片帧阅读器：晚到解码的代次守卫与已完成位图持有上限（合成输入 / 纯前端 / 零依赖）",
+  "type": "module",
+  "scripts": {
+    "test": "node tests/node-tests.mjs",
+    "test:node": "node tests/node-tests.mjs",
+    "test:browser": "bash scripts/run-browser-tests.sh",
+    "serve": "python3 -m http.server 8123 --bind 127.0.0.1",
+    "verify": "bash scripts/verify.sh"
+  },
+  "engines": {
+    "node": ">=16"
+  }
+}
