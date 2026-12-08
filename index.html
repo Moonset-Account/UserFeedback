@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>线上故障卡聚类 · 诊断点归并与紧凑摘要导出</title>
+<style>
+  body { font-family: -apple-system, "PingFang SC", "Helvetica Neue", sans-serif;
+         margin: 2rem auto; max-width: 960px; padding: 0 1rem; color: #222; }
+  h1 { font-size: 1.3rem; }
+  h2 { font-size: 1.05rem; margin-top: 1.6rem; }
+  table { border-collapse: collapse; width: 100%; margin-top: .5rem; }
+  th, td { border: 1px solid #ccc; padding: .35rem .6rem; font-size: .85rem; text-align: left; }
+  th { background: #f3f3f3; }
+  pre { background: #f7f7f7; border: 1px solid #ddd; padding: .6rem; overflow-x: auto;
+        font-size: .78rem; white-space: pre-wrap; word-break: break-all; }
+  .pass { color: #0a7a2f; font-weight: 600; }
+  .fail { color: #b00020; font-weight: 600; }
+  .panel { border: 1px solid #ddd; border-radius: 6px; padding: .8rem 1rem; margin-top: .6rem; }
+  button, select { font-size: .9rem; padding: .3rem .7rem; }
+</style>
+</head>
+<body>
+<h1>线上故障卡聚类：按原始诊断点归并，导出 ≤ 1 KiB 的聚类摘要</h1>
+<p>
+  归并规则：分组键 = <code>业务分支 + 文件 + 消息文字</code>。相同消息文字、同名文件但来自不同业务分支的记录分别计数；
+  行号/列号不参与分组 —— 两个独立构建中同一处业务诊断移动了行数，回放后仍聚成原来的业务点。
+  导出摘要只包含发生过的组及计数。
+</p>
+
+<label>数据集：
+  <select id="dataset-select">
+    <option value="32">32 条诊断（两个独立构建）</option>
+    <option value="45">45 条乱序重复记录</option>
+  </select>
+</label>
+<p id="dataset-desc"></p>
+
+<h2>聚类结果（业务诊断点 → 次数）</h2>
+<table>
+  <thead><tr><th>业务分支</th><th>文件</th><th>消息文字</th><th>次数</th></tr></thead>
+  <tbody id="groups-body"></tbody>
+</table>
+
+<h2>导出的聚类摘要</h2>
+<div class="panel">
+  <pre id="summary-json"></pre>
+  <p>摘要大小：<strong id="summary-size"></strong>　<span id="summary-verdict"></span></p>
+  <p id="naive-size"></p>
+  <p id="minimization"></p>
+  <p id="order-check"></p>
+  <button id="download-btn">下载摘要 JSON</button>
+</div>
+
+<script src="src/grouping.js"></script>
+<script src="data/sample-data.js"></script>
+<script src="src/app.js"></script>
+</body>
+</html>
