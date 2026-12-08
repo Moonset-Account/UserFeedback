@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>字幕缓存 · 浏览器断言测试</title>
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <header>
+    <h1>真实断言测试（浏览器内运行）</h1>
+    <p class="sub">
+      所有请求都发往当前 localhost 静态服务，断言失败即标红；未使用任何 mock 或写死的通过值。
+    </p>
+  </header>
+
+  <section class="panel">
+    <div class="row">
+      <button id="run">运行全部场景测试</button>
+      <a class="link" href="./index.html">← 返回手动演示页</a>
+    </div>
+    <div id="summary" class="summary">尚未运行</div>
+    <div id="reports"></div>
+  </section>
+
+  <script type="module" src="./js/browser_test.js"></script>
+</body>
+</html>

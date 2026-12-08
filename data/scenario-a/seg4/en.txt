@@ -1,0 +1,1 @@
+Scenario A cue 4: announcement says next station stop is nearby.

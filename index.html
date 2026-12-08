@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>字幕分段按需加载与缓存验证</title>
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <header>
+    <h1>字幕分段按需加载 · 缓存验证台</h1>
+    <p class="sub">4 段不等长字幕 × 中英文两份；每份文件恰好 64 字节，全部为本地合成数据。</p>
+  </header>
+
+  <section class="panel">
+    <div class="row">
+      <label>场景
+        <select id="scenario">
+          <option value="scenario-a">scenario-a（段长 8/9/12/11）</option>
+          <option value="scenario-b">scenario-b（段长 5/9/8/13，跳转顺序改变）</option>
+        </select>
+      </label>
+      <label>语言
+        <select id="language">
+          <option value="zh">中文 zh</option>
+          <option value="en">英文 en</option>
+        </select>
+      </label>
+      <label>存储
+        <select id="storeMode">
+          <option value="cached">按需加载 + 缓存（达标实现）</option>
+          <option value="naive">无缓存（朴素基线 4096B）</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="row seek-row">
+      <input type="range" id="seek" min="0" max="40" step="0.001" value="8" aria-label="播放进度拖动条" />
+      <span id="timeLabel">t = 8.000s</span>
+    </div>
+    <div class="row">
+      <button id="runPlan">执行 32 次拖动计划</button>
+      <button id="resetMeter">重置读取计数</button>
+      <a class="link" href="./tests.html">打开完整断言测试页 →</a>
+    </div>
+
+    <div class="cues">
+      <div class="cue previous">
+        <h3>落点前一句</h3>
+        <p id="prevText" class="cue-text">—</p>
+        <p id="prevMeta" class="meta"></p>
+      </div>
+      <div class="cue current">
+        <h3>当前句</h3>
+        <p id="curText" class="cue-text">—</p>
+        <p id="curMeta" class="meta"></p>
+      </div>
+    </div>
+
+    <table class="meter">
+      <thead>
+        <tr><th>指标</th><th>值</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>外部读取请求数</td><td id="mReq">0</td></tr>
+        <tr><td>外部读取字节数（仅字幕 .txt）</td><td id="mBytes">0</td></tr>
+        <tr><td>已请求文件</td><td id="mUrls" class="urls"></td></tr>
+      </tbody>
+    </table>
+    <div id="planLog" class="plan-log" aria-live="polite"></div>
+  </section>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

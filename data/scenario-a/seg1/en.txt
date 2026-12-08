@@ -1,0 +1,1 @@
+Scenario A cue 1: the early train arrives while passengers queue

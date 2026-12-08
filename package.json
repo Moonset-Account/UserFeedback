@@ -1,0 +1,7 @@
+{
+  "name": "subtitle-cache-verification",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Synthetic subtitle segmented on-demand loading and cache verification (localhost only, no dependencies)."
+}

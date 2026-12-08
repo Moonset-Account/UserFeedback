@@ -1,0 +1,7 @@
+{
+  "scenario": "scenario-a",
+  "segmentCount": 4,
+  "boundaries": [0, 8, 17, 29, 40],
+  "languages": ["zh", "en"],
+  "fileBytes": 64
+}
