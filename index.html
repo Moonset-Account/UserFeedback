@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23ede9e0'/%3E%3Crect x='2' y='3' width='7' height='5' fill='%23d6403a' fill-opacity='.72'/%3E%3Crect x='7' y='8' width='7' height='5' fill='%2336a874' fill-opacity='.72'/%3E%3Ccircle cx='11' cy='5' r='1.4' fill='%232f5fd0'/%3E%3C/svg%3E" />
+    <title>批量像素取样器 · 256×256 合成画层边缘</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <div>
+          <h1>半透明画层边缘 · 批量像素取样器</h1>
+          <p class="subtitle">
+            256×256 合成画布 ｜ 32 / 45 次点选 ｜ 回读调用 ≤ 8 次 ｜ 整批回读面积 ≤ 96 像素 ｜
+            RGBA 逐点一致 · 保持点击顺序
+          </p>
+        </div>
+        <div class="header-badges" aria-hidden="true">
+          <span class="pill">零依赖纯前端</span>
+          <span class="pill">合成输入 · localhost</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap layout">
+      <section class="card canvas-card" aria-label="画布与操作">
+        <div class="card-head">
+          <h2>合成画布（内部分辨率 256×256，CSS 放大显示）</h2>
+          <div class="button-group">
+            <button id="btn-scenario-a" class="btn primary" type="button">运行场景 A · 32 点 / 8 带</button>
+            <button id="btn-scenario-b" class="btn primary" type="button">运行场景 B · 45 点 / 错开带</button>
+          </div>
+        </div>
+
+        <div class="canvas-stage" id="canvas-stage">
+          <canvas id="scene-canvas" width="256" height="256"
+                  aria-label="256×256 合成画布，包含多层半透明颜料"></canvas>
+          <canvas id="overlay-canvas" width="256" height="256" aria-hidden="true"></canvas>
+          <div id="canvas-tooltip" class="canvas-tooltip" hidden></div>
+        </div>
+
+        <div class="toolbar">
+          <label class="toggle">
+            <input type="checkbox" id="chk-click-mode" />
+            <span>手动点选模式（点击画布追加坐标）</span>
+          </label>
+          <label class="toggle">
+            <input type="checkbox" id="chk-show-labels" checked />
+            <span>显示点击序号</span>
+          </label>
+          <label class="toggle">
+            <input type="checkbox" id="chk-show-rects" checked />
+            <span>显示回读矩形</span>
+          </label>
+          <button id="btn-sample-manual" class="btn" type="button" disabled>
+            采样手动批次（<span id="manual-count">0</span> 点）
+          </button>
+          <button id="btn-clear-manual" class="btn ghost" type="button">清空手动点</button>
+          <button id="btn-clear-overlay" class="btn ghost" type="button">清除标注</button>
+        </div>
+
+        <p class="hint" id="canvas-hint">
+          点击上方按钮运行题面两个规定批次；未开启手动模式时，单击画布可对该点执行一次单点采样（1 次 1×1 回读）。
+          也可以开启“手动点选模式”，在画层边缘附近连续点选后批量采样。场景画布本身始终保持纯净，所有标记与回读矩形都画在独立的覆盖层上；鼠标移动可查看该像素的实时 RGBA。
+        </p>
+
+        <details class="layers-list">
+          <summary>画层清单与边缘坐标（1 层底色 + 3 块不透明衬板 + 10 层半透明颜料）</summary>
+          <ul id="layer-list" class="layer-list"></ul>
+        </details>
+      </section>
+
+      <aside class="side-column">
+        <section class="card metrics-card" aria-label="回读指标">
+          <h2>本批回读核验</h2>
+          <div class="metric-grid">
+            <div class="metric">
+              <span class="metric-value" id="m-clicks">–</span>
+              <span class="metric-label">点击坐标数</span>
+            </div>
+            <div class="metric">
+              <span class="metric-value" id="m-bands">–</span>
+              <span class="metric-label">扫描带数</span>
+            </div>
+            <div class="metric budget-metric" id="m-calls-card">
+              <span class="metric-value"><b id="m-calls">–</b><i class="limit">/ 8 次</i></span>
+              <span class="metric-label">回读调用</span>
+              <span class="badge pending" id="badge-calls">待运行</span>
+            </div>
+            <div class="metric budget-metric" id="m-area-card">
+              <span class="metric-value"><b id="m-area">–</b><i class="limit">/ 96 px</i></span>
+              <span class="metric-label">回读面积</span>
+              <span class="badge pending" id="badge-area">待运行</span>
+            </div>
+          </div>
+          <div class="verify-line" id="verify-line">页面加载后将自动运行场景 A。</div>
+          <div class="timing-line" id="timing-line"></div>
+        </section>
+
+        <section class="card compare-card" aria-label="读法对比">
+          <h2>三种回读读法对比</h2>
+          <div class="table-scroll narrow">
+            <table class="compare-table">
+              <thead>
+                <tr><th>读法</th><th>调用</th><th>面积(px)</th><th>逐点正确</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>整画布回读<br /><span class="muted">题面中的 65536 反例</span></td>
+                  <td>1</td><td>65536</td>
+                  <td class="ok-text" id="cmp-whole-ok">–</td>
+                </tr>
+                <tr>
+                  <td>逐点 1×1 读取<br /><span class="muted">每次点击一次调用</span></td>
+                  <td id="cmp-per-call">–</td><td id="cmp-per-area">–</td>
+                  <td class="ok-text" id="cmp-per-ok">–</td>
+                </tr>
+                <tr class="hero-row">
+                  <td>带内去重 + 相邻游程合并<br /><span class="muted">本题方案</span></td>
+                  <td id="cmp-opt-call">–</td><td id="cmp-opt-area">–</td>
+                  <td class="ok-text" id="cmp-opt-ok">–</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="hint" id="compare-saving">运行批次后显示相对整画布回读的面积压缩比例。</p>
+        </section>
+      </aside>
+    </main>
+
+    <section class="card results-card wrap" aria-label="返回结果">
+      <div class="card-head">
+        <h2>返回 RGBA（严格按点击顺序）</h2>
+        <div class="result-meta" id="result-meta"></div>
+      </div>
+      <div class="table-scroll">
+        <table class="rgba-table">
+          <thead>
+            <tr>
+              <th>#</th><th>坐标 (x, y)</th><th>扫描带</th>
+              <th>R</th><th>G</th><th>B</th><th>A</th>
+              <th>与画面核验</th>
+            </tr>
+          </thead>
+          <tbody id="rgba-tbody">
+            <tr><td colspan="8" class="empty-row">正在初始化…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card tests-card wrap" aria-label="自动化测试报告">
+      <div class="card-head">
+        <h2>自动化测试 · 正常 / 边界条件 + 真实浏览器 Canvas 核验</h2>
+        <div class="test-actions">
+          <span id="test-summary" class="test-summary pending">测试运行中…</span>
+          <button id="btn-rerun-tests" class="btn" type="button">重新运行全部测试</button>
+        </div>
+      </div>
+      <ul class="test-list" id="test-list"></ul>
+    </section>
+
+    <footer class="site-footer wrap">
+      <p>
+        纯前端、零第三方依赖，仅使用合成输入与 localhost；不联网安装、不访问外部目标、不读取凭据、不上传。
+        运行核验：<code>python3 -m http.server 8123</code> 后打开
+        <a href="http://127.0.0.1:8123/" target="_self">http://127.0.0.1:8123/</a>；
+        命令行测试：<code>node tests/run-node.mjs</code>。详见 <code>README.md</code>。
+      </p>
+    </footer>
+
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>

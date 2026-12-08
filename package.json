@@ -1,0 +1,16 @@
+{
+  "name": "feishu-batch-pixel-sampler",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "256x256 合成画布半透明画层边缘的批量像素取样器：带内去重+相邻游程合并回读，32/45 点批次满足调用<=8、面积<=96，RGBA 逐点一致且保持点击顺序。",
+  "scripts": {
+    "test": "node tests/run-node.mjs",
+    "serve": "python3 -m http.server 8123 --bind 127.0.0.1",
+    "serve:node": "node scripts/serve.mjs"
+  },
+  "engines": {
+    "node": ">=16"
+  },
+  "license": "MIT"
+}
