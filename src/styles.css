@@ -1,0 +1,152 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  background: #f5f6f8;
+  color: #1f2430;
+  line-height: 1.5;
+}
+
+header {
+  padding: 20px 24px 8px;
+}
+
+h1 { margin: 0 0 4px; font-size: 22px; }
+.subtitle { margin: 0; color: #5b6472; font-size: 13px; }
+
+.tabs {
+  display: flex;
+  gap: 8px;
+  padding: 12px 24px 0;
+  flex-wrap: wrap;
+}
+
+.tab {
+  padding: 8px 14px;
+  border: 1px solid #c6ccd6;
+  border-radius: 8px 8px 0 0;
+  background: #eceff3;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.tab.active {
+  background: #2456d6;
+  border-color: #2456d6;
+  color: #fff;
+}
+
+.status-panel {
+  margin: 0 24px;
+  padding: 10px 16px;
+  background: #fff;
+  border: 1px solid #d8dde5;
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+.status-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin: 0;
+}
+
+.status-list dt { color: #5b6472; }
+.status-list dd { margin: 0; font-weight: 600; }
+
+.pager {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 24px 0;
+}
+
+.pager button {
+  padding: 6px 14px;
+  border: 1px solid #2456d6;
+  border-radius: 6px;
+  background: #fff;
+  color: #2456d6;
+  cursor: pointer;
+}
+
+.pager button:disabled { opacity: .4; cursor: default; }
+
+.preview {
+  margin: 16px 24px;
+  padding: 16px;
+  background: #fff;
+  border: 1px solid #d8dde5;
+  border-radius: 10px;
+}
+
+.fragment {
+  padding: 12px 14px;
+  margin-bottom: 14px;
+  border: 1px solid #e2e6ec;
+  border-radius: 8px;
+  background: #fbfcfe;
+}
+
+.fragment h3 {
+  margin: 0 0 8px;
+  font-size: 15px;
+  color: #2456d6;
+}
+
+.row { margin-bottom: 10px; }
+
+.row label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 4px;
+  cursor: pointer;
+}
+
+.row input {
+  width: 100%;
+  max-width: 360px;
+  padding: 7px 10px;
+  border: 1px solid #aab2c0;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.row input:focus {
+  outline: 2px solid #2456d6;
+  outline-offset: 1px;
+}
+
+.help-note {
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: #5b6472;
+}
+
+.naive-merge .fragment,
+.naive-merge .vendor-fragment {
+  padding: 12px 14px;
+  margin-bottom: 14px;
+  border: 1px dashed #d08000;
+  border-radius: 8px;
+  background: #fff8ec;
+}
+
+.explainer {
+  margin: 8px 24px 40px;
+  padding: 14px 18px;
+  background: #fff;
+  border: 1px solid #d8dde5;
+  border-radius: 10px;
+  font-size: 13px;
+}
+
+.explainer code {
+  background: #eef1f6;
+  padding: 1px 5px;
+  border-radius: 4px;
+}

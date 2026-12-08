@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>惰性表单片段合并 · 公开预览（本地合成数据）</title>
+  <link rel="stylesheet" href="./src/styles.css" />
+</head>
+<body>
+  <header>
+    <h1>惰性表单片段合并 · 公开预览</h1>
+    <p class="subtitle">所有数据均为本地合成；仅通过 localhost 静态服务访问，不发起任何外部请求。</p>
+  </header>
+
+  <nav class="tabs" aria-label="场景切换">
+    <button type="button" class="tab active" data-scene="safe32">安全合并 · 32 片段</button>
+    <button type="button" class="tab" data-scene="safe45">改名冲突扩展 · 45 片段（分页）</button>
+    <button type="button" class="tab" data-scene="naive">问题复现 · 原样拼接（焦点跳错）</button>
+  </nav>
+
+  <section class="status-panel" aria-live="polite">
+    <dl id="statusList" class="status-list"></dl>
+  </section>
+
+  <section id="pager" class="pager" hidden>
+    <button type="button" id="prevPage">上一页</button>
+    <span id="pageIndicator"></span>
+    <button type="button" id="nextPage">下一页</button>
+  </section>
+
+  <main id="preview" class="preview" aria-label="合并后的公开预览"></main>
+
+  <section class="explainer">
+    <h2>核验要点</h2>
+    <ol>
+      <li>每个标签点击后聚焦<strong>本片段</strong>的输入框（label.control 指向作用域化后的唯一 id）。</li>
+      <li>每个片段的两条辅助说明按 order 1 → 2 的先后保留。</li>
+      <li>私有校验备注（<code>data-private</code> / <code>.private-note</code>）在解析阶段剥离，DOM 中不存在。</li>
+      <li>32 片段的公开控件 id/name 全局唯一；45 片段分页后跨页也不串焦点（非当前页不挂载到文档）。</li>
+    </ol>
+    <p>自动化核验：浏览器打开
+      <a href="./tests/browser-tests.html">tests/browser-tests.html</a>（DOM 行为 21 项）或
+      <a href="./tests/core-tests.html">tests/core-tests.html</a>（核心逻辑 14 项）；
+      命令行可运行 <code>npm run verify</code>。</p>
+  </section>
+
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>

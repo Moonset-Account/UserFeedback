@@ -1,0 +1,16 @@
+{
+  "name": "inert-form-merge-preview",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "本地合成数据演示：多个惰性表单片段（首字段均为 q）合并后的公开预览，作用域化 id 修复标签焦点跳错，剥离私有校验备注。",
+  "scripts": {
+    "serve": "node scripts/static-server.mjs 8123",
+    "test:node": "node tests/node-tests.mjs",
+    "verify": "sh scripts/verify.sh"
+  },
+  "engines": {
+    "node": ">=16"
+  },
+  "license": "UNLICENSED"
+}
