@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>测试与核验 · 仪表连续读数回放台</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="test-wrap">
+    <header class="test-header">
+      <h1>🧪 真实测试与核验（浏览器运行）</h1>
+      <p class="test-meta" style="font-size:13.5px;max-width:760px">
+        本页在真实浏览器中执行与 Node <code>npm test</code> 完全相同的核心用例，
+        并额外对 <code>index.html</code> 使用的渲染函数做 DOM 集成断言。
+        全部输入为本地合成数据，无网络请求、无第三方依赖。
+        返回 <a href="./index.html">仪表页面 →</a>；命令行核验见 <code>README.md</code> 与 <code>bash scripts/verify.sh</code>。
+      </p>
+    </header>
+
+    <div id="testSummary" class="test-summary" data-all-pass="pending">
+      <span class="test-badge">运行中…</span>
+    </div>
+
+    <ol id="testList" class="test-list" aria-label="测试用例结果"></ol>
+
+    <footer class="page-footer" style="margin-top:28px">
+      <div>用例文件：<code>tests/cases.js</code>（核心）、<code>tests/dom-cases.js</code>（DOM）、<code>tests/browser-entry.js</code>（入口）</div>
+      <div>Node 运行：<code>node tests/run-tests.js</code>（退出码非 0 即失败）</div>
+    </footer>
+  </div>
+
+  <script type="module" src="./tests/browser-entry.js"></script>
+</body>
+</html>

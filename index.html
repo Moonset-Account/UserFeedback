@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>仪表连续读数回放台 · 严格序号 / 代际换号 / 16 字节增量核验</title>
+  <meta name="description" content="飞书题面实现：32 次更新连续读数、半程设备重新编号隔离、当前代完整序列、16 字节增量传输与 4352/512 字节核验。" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-row">
+      <div>
+        <h1>仪表页面 · 连续读数回放台</h1>
+        <p class="subtitle">
+          只接受上一序号之后的连续读数；半程设备重新编号后，旧一代尾数独立封存、绝不混入新一代；
+          每个更新点整体显示当前代完整序列；每条读数固定 16 字节，无丢包回放的总传输等于新增读数总量。
+        </p>
+      </div>
+      <a class="top-link" href="./tests.html">🧪 浏览器测试与核验</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 控制条 -->
+    <section class="toolbar" aria-label="回放控制">
+      <div class="toolbar-row">
+        <label class="field" for="scenarioSelect">回放场景
+          <select id="scenarioSelect">
+            <option value="preset-32" selected>题面回放：32 次更新（16 + 16 半程换号）</option>
+            <option value="preset-45">扩展回放：45 次更新（22 + 23 半程换号）</option>
+            <option value="boundary">边界条件演练：18 步脚本注入</option>
+            <option value="custom">自定义更新次数…</option>
+          </select>
+        </label>
+        <label class="field" for="customN">N =
+          <input id="customN" type="number" min="1" max="200" value="32" inputmode="numeric" />
+        </label>
+        <button id="btnLoadCustom" class="btn-ghost" type="button">载入自定义 N</button>
+        <span style="flex:1"></span>
+        <span id="statusPill" class="status-pill status-idle">待开始</span>
+        <label class="field" for="speedSelect">速度
+          <select id="speedSelect">
+            <option value="0.5">0.5×</option>
+            <option value="1" selected>1×</option>
+            <option value="2">2×</option>
+            <option value="4">4×</option>
+            <option value="8">8×</option>
+          </select>
+        </label>
+        <button id="btnReset" type="button">↺ 重置</button>
+        <button id="btnStep" class="btn-step" type="button">⏭ 单步</button>
+        <button id="btnPlay" class="btn-primary" type="button">▶ 播放</button>
+      </div>
+      <div class="toolbar-row" style="margin-top:12px">
+        <div class="progress-wrap">
+          <div class="progress-text"><span>回放进度</span><span id="progressText">更新点 0 / 32</span></div>
+          <div class="progress-track"><div id="progressBarFill" class="progress-fill"></div></div>
+        </div>
+      </div>
+      <p class="toolbar-hint">
+        数据全部由 <code>src/scenario.js</code> / <code>src/boundary.js</code> 本地合成（确定性），不发起任何网络请求。
+        推荐用本地静态服务打开：<code>python3 -m http.server 8000</code> 后访问 <code>http://localhost:8000/</code>。
+      </p>
+    </section>
+
+    <!-- 指标卡 -->
+    <section class="stats-grid" aria-label="传输与接收指标">
+      <div class="stat-card accent-brand">
+        <div class="stat-label">页面实际接收字节（链路口径）</div>
+        <div class="stat-value"><span id="wireValue">0</span><span class="unit">B</span></div>
+        <div class="stat-sub" id="wireSub">实际收到 0 个更新帧</div>
+      </div>
+      <div class="stat-card accent-good">
+        <div class="stat-label">已接受新增读数</div>
+        <div class="stat-value"><span id="acceptedValue">0</span><span class="unit">条</span></div>
+        <div class="stat-sub" id="acceptedSub">新增读数折合 0 B（每条 16 B）</div>
+      </div>
+      <div class="stat-card accent-bad">
+        <div class="stat-label">拒绝记录（重复 / 跳号 / 乱序 / 代际等）</div>
+        <div class="stat-value"><span id="rejectValue">0</span><span class="unit">条</span></div>
+        <div class="stat-sub" id="rejectSub">全部帧符合连续规则</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">题面基线对照（32 次场景）</div>
+        <div class="stat-value" style="font-size:24px;line-height:1.35">
+          <span style="color:var(--green)">512 B</span>
+          <span style="color:var(--ink-soft);font-size:15px;font-weight:600"> 增量</span>
+          <span style="color:var(--ink-soft);font-size:18px"> / </span>
+          <span style="color:var(--amber)">4352 B</span>
+          <span style="color:var(--ink-soft);font-size:15px;font-weight:600"> 快照</span>
+        </div>
+        <div class="stat-sub">4352 = 16 × [(1+…+16) + (1+…+16)]，即题面记录的异常接收量</div>
+      </div>
+    </section>
+
+    <!-- 结论横幅 -->
+    <div id="verdictBanner" class="verdict verdict-idle" role="status" aria-live="polite"></div>
+
+    <!-- 不变量核验条 -->
+    <div id="invariantStrip" class="invariant-strip" aria-label="实时不变量核验"></div>
+
+    <!-- 主区域：当前代完整序列 + 日志/拒绝 -->
+    <section class="grid-main">
+      <div class="panel">
+        <div class="panel-head">
+          <h2 id="currentTitle">当前代完整序列</h2>
+          <span class="hint">每个更新点都按当前代重新整体渲染</span>
+        </div>
+        <div class="table-wrap">
+          <table aria-label="当前代完整读数序列">
+            <thead>
+              <tr>
+                <th style="width:72px">代内序号</th>
+                <th style="width:76px">设备代</th>
+                <th style="width:110px">tick</th>
+                <th style="width:110px;text-align:right">测量值</th>
+                <th>16 字节帧（十六进制，末 2 字节 CRC16）</th>
+                <th style="width:96px">校验</th>
+              </tr>
+            </thead>
+            <tbody id="currentRows"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <aside class="side-stack">
+        <div class="panel">
+          <div class="panel-head"><h3>更新事件日志</h3><span class="hint">按更新点</span></div>
+          <ul id="logList" class="log-list" aria-live="polite"></ul>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h3>拒绝明细</h3><span class="hint">严格连续规则</span></div>
+          <div id="rejectionPanel"></div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- 代际档案 -->
+    <section class="panel" style="margin-bottom:16px">
+      <div class="panel-head">
+        <h2>代际档案（各代完整序列独立保存，互不混入）</h2>
+        <span class="hint">换号即封存旧代；主表永远只显示当前代</span>
+      </div>
+      <div id="archivePanel" class="archive-grid"></div>
+    </section>
+
+    <!-- 传输放大核验 -->
+    <section class="panel" style="margin-bottom:16px">
+      <div class="panel-head">
+        <h2>传输量与历史长度关系核验</h2>
+        <span class="hint">增量 O(新增) · 全序列快照 O(历史²/代)</span>
+      </div>
+      <div id="modePanel"></div>
+      <div id="chartPanel"></div>
+    </section>
+
+    <footer class="page-footer">
+      <div class="frame-legend">
+        <span>16 字节帧布局：</span>
+        <span class="frame-byte">gen u16 [0:2]</span>
+        <span class="frame-byte">seq u32 [2:6]</span>
+        <span class="frame-byte">tick u32 [6:10]</span>
+        <span class="frame-byte">value f32 [10:14]</span>
+        <span class="frame-byte">CRC16 [14:16]</span>
+      </div>
+      <div>纯前端实现 · 合成输入与 localhost · 无第三方依赖 · <a href="./tests.html">运行测试</a></div>
+    </footer>
+  </main>
+
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>

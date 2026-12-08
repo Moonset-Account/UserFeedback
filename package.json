@@ -1,0 +1,17 @@
+{
+  "name": "instrument-sequence-replay",
+  "version": "1.0.0",
+  "private": true,
+  "description": "仪表连续读数回放页：严格序号接收、半程代际换号隔离、16 字节增量传输核验",
+  "type": "module",
+  "scripts": {
+    "test": "node tests/run-tests.js",
+    "perf": "node scripts/perf.js",
+    "serve": "python3 -m http.server 8000 --bind 127.0.0.1",
+    "verify": "bash scripts/verify.sh"
+  },
+  "engines": {
+    "node": ">=16"
+  },
+  "license": "UNLICENSED"
+}
