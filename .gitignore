@@ -1,0 +1,5 @@
+# 本地浏览器配置与核验产物
+.chrome-profile-*
+.verify/
+node_modules/
+.DS_Store

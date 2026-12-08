@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>索引尺 · 浏览器真实 DOM 测试</title>
+    <link rel="stylesheet" href="../assets/styles.css" />
+  </head>
+  <body class="test-page-body">
+    <main class="test-page">
+      <h1>索引尺 · 浏览器真实 DOM 自测</h1>
+      <p class="test-intro">
+        本页在真实浏览器布局中渲染同一份 32 标题合成文档，执行纯算法边界用例、
+        真实几何 vs 布局预言核对、同高末位、折叠前后批次、预算台账与朴素对照。
+        结果同时写入 <code>#browser-test-result</code>（JSON）与下方日志，供
+        <code>node tools/run-headless-tests.mjs</code> 或手动打开核验。
+      </p>
+
+      <div id="test-summary">测试运行中…</div>
+
+      <!-- 与主页面相同的滚动容器；render-document.js 会注入 .doc-content -->
+      <div id="test-scroller"></div>
+
+      <h2 style="font-size:16px;margin:20px 0 8px;">测试日志</h2>
+      <pre id="test-output">（等待测试执行）</pre>
+
+      <pre id="browser-test-result">{}</pre>
+    </main>
+
+    <script type="module" src="./browser-test.js"></script>
+  </body>
+</html>

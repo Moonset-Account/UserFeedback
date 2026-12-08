@@ -1,0 +1,20 @@
+{
+  "name": "index-ruler-feishu-round1",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "索引尺：滚动位置前最近标题、同高末位、折叠双状态几何读取预算（纯前端 + 零依赖测试）",
+  "scripts": {
+    "test": "node tests/core.test.mjs",
+    "serve": "node tools/serve.mjs 8123",
+    "serve:node": "node tools/serve.mjs",
+    "serve:python": "python3 -m http.server 8123 --bind 127.0.0.1",
+    "serve:sh": "./tools/serve.sh",
+    "verify:browser": "node tools/run-headless-tests.mjs"
+  },
+  "engines": {
+    "node": ">=16"
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}

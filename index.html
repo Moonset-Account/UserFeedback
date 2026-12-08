@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>索引尺 · 滚动位置最近标题与几何读取预算核验</title>
+    <meta
+      name="description"
+      content="索引尺：回答当前滚动位置之前最近的标题；同高取文档中最后一个；两折叠状态几何读取预算 1984，每标题合计至多读取两次，45 查询仍守预算。纯前端合成输入，本地静态服务运行。"
+    />
+    <link rel="stylesheet" href="assets/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">尺</span>
+        <div>
+          <h1>索引尺 · 滚动位置之前最近的标题</h1>
+          <p class="subtitle">
+            同高标题以文档中最后一个为准 ｜ 两折叠状态几何读取预算 1984 ｜ 每标题两状态合计至多读取 2 次 ｜ 查询增至 45 仍守预算
+          </p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button id="header-collapse" class="btn btn-ghost" type="button" aria-pressed="false">
+          折叠折叠区
+        </button>
+        <button id="run-verification" class="btn btn-ghost" type="button">重新运行核验</button>
+        <a class="btn btn-ghost" href="tests/browser.html" target="_blank" rel="noopener">浏览器自测页</a>
+      </div>
+    </header>
+
+    <main class="page">
+      <div class="workspace-grid">
+        <!-- 左：索引尺 -->
+        <aside class="card panel-pad" aria-label="索引尺面板">
+          <div class="panel-head">
+            <h2>索引尺</h2>
+            <span id="state-badge" class="badge badge-expanded">折叠区：展开</span>
+          </div>
+
+          <div class="ruler-current">
+            <div class="rc-label">当前滚动位置之前最近的标题</div>
+            <div id="current-title" class="rc-title is-empty">尚未越过第一个标题</div>
+            <div id="current-meta" class="rc-meta">scrollTop = 0 px ｜ 缓存解析 0 次</div>
+          </div>
+
+          <ol id="ruler-list" class="ruler-list" aria-label="文档标题索引（点击定位）"></ol>
+
+          <div class="ruler-foot">
+            <span>点击任一条目可滚动定位</span>
+            <span id="live-reads">实时尺几何读取：0 次</span>
+          </div>
+        </aside>
+
+        <!-- 右：合成文档 -->
+        <section class="card doc-card" aria-label="合成文档">
+          <div class="doc-toolbar">
+            <div>
+              <h2>合成文档（32 个标题）</h2>
+              <div class="doc-meta">
+                含同高组 H07/H08/H09（同一高度，裁决取 H09）与折叠区 H12（折叠后主体消失，H13 起共上移 448px）
+              </div>
+            </div>
+            <span class="badge" id="scroll-hint-badge">在文档内滚动以驱动索引尺</span>
+          </div>
+
+          <div id="doc-scroll"></div>
+
+          <div class="doc-footbar">
+            <span>scrollTop：<b id="scroll-y">0</b> px</span>
+            <span>当前答案：<b id="live-answer">—</b></span>
+            <span>实时尺快照读取：<b id="live-read-count">0</b> 次标题几何</span>
+          </div>
+        </section>
+      </div>
+
+      <!-- 核验台 -->
+      <section class="card report-card" aria-label="核验报告">
+        <div class="report-head">
+          <div>
+            <h2>功能与性能核验台（真实 DOM 实测）</h2>
+            <p class="hint">
+              协议：折叠前测量一次 → 32/45 次定位走缓存二分；切换折叠 → 折叠后测量一次 → 同样批次核对；
+              另跑朴素全量读取作为超预算对照。页面加载后自动执行一次（URL 带 <code>?autorun=1</code> 供无头核验）。
+            </p>
+          </div>
+          <span id="verify-status">等待核验…</span>
+        </div>
+        <div id="report-root">
+          <p class="placeholder">正在准备核验…</p>
+        </div>
+        <script type="application/json" id="app-report-json">{}</script>
+      </section>
+    </main>
+
+    <footer class="page-foot">
+      <span>纯合成输入 · 仅 localhost · 零第三方依赖 · 不联网安装 · 不访问外部目标</span>
+      <span>
+        入口 <code>index.html</code> ｜ 自测 <code>tests/browser.html</code> ｜ Node 测试
+        <code>node tests/core.test.mjs</code>
+      </span>
+    </footer>
+
+    <script type="module" src="src/app.js"></script>
+  </body>
+</html>
