@@ -1,0 +1,26 @@
+{
+  "name": "feishu-share-slots-defensive-preview",
+  "version": "1.0.0",
+  "private": true,
+  "description": "飞书分享组件：具名/无名插槽顺序保持、后备文案替换、内部草稿数据最小化导出的纯本地验证台（零依赖、合成数据）",
+  "type": "module",
+  "scripts": {
+    "test": "node scripts/run-tests.mjs",
+    "test:unit": "node --test tests/core.test.mjs",
+    "export": "node scripts/export.mjs",
+    "serve": "bash serve.sh",
+    "verify": "bash scripts/verify.sh"
+  },
+  "engines": {
+    "node": ">=16"
+  },
+  "keywords": [
+    "feishu",
+    "share-component",
+    "slots",
+    "order",
+    "data-minimization",
+    "local-verification"
+  ],
+  "license": "MIT"
+}

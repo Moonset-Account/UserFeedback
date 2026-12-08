@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>飞书分享组件 · 插槽顺序与草稿数据最小化预览台</title>
+    <meta
+      name="description"
+      content="32 个合成分享组件的具名/无名插槽顺序预览、后备文案替换、内部草稿最小化导出与本地核验入口。"
+    />
+    <link rel="stylesheet" href="./src/styles.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="page-header">
+        <div>
+          <h1>分享组件预览台 · 插槽顺序 × 草稿最小化</h1>
+          <p class="subtitle">
+            具名插槽 <code>title</code> 与无名插槽 <code>default</code> 严格按出口顺序呈现；
+            已分发内容取代后备文案；未分发的内部草稿不进入屏幕与公开文本，
+            仅在导出的 32 个组件中保留可找回的草稿标记。全部为本地合成数据。
+          </p>
+        </div>
+      </header>
+
+      <section class="toolbar" aria-label="预览工具栏">
+        <div class="toolbar__group">
+          <span class="toolbar__label">当前插槽顺序</span>
+          <span class="order-chips" id="order-chips" aria-live="polite">加载中…</span>
+        </div>
+        <div class="toolbar__group">
+          <button type="button" class="btn btn--ghost" id="swap-order" aria-pressed="false">
+            交换插槽顺序
+          </button>
+          <button type="button" class="btn btn--primary" id="export-json">
+            导出 32 个组件（公开副本 JSON）
+          </button>
+          <button type="button" class="btn btn--ghost" id="rerun-checks">
+            重新运行核验
+          </button>
+        </div>
+        <div class="toolbar__spacer"></div>
+        <div class="perf-meter" id="perf-meter" title="32 张卡片一次完整渲染耗时">渲染耗时：—</div>
+      </section>
+
+      <section class="selfcheck" id="selfcheck" data-status="running" aria-label="本地核验结果">
+        <button type="button" class="selfcheck__banner" id="selfcheck-banner" aria-expanded="false">
+          <span class="selfcheck__dot" aria-hidden="true"></span>
+          <span class="selfcheck__summary" id="selfcheck-summary">正在运行本地核验…</span>
+          <span class="selfcheck__count" id="selfcheck-count"></span>
+          <span class="selfcheck__toggle" id="selfcheck-toggle">展开明细</span>
+        </button>
+        <div class="selfcheck__body" id="selfcheck-body">
+          <ul class="check-list" id="check-list"></ul>
+        </div>
+      </section>
+
+      <div class="section-title">
+        <h2>32 个分享组件实时预览</h2>
+        <span id="grid-meta">偶数编号省略标题 → 显示合法后备标题；奇数编号显示已分发标题</span>
+      </div>
+
+      <main id="preview-mount" aria-live="polite"></main>
+
+      <footer class="page-footer">
+        <p>
+          运行方式：在本目录执行 <code>python3 -m http.server 8123</code> 后打开
+          <code>http://127.0.0.1:8123/index.html</code>（ES 模块需经 HTTP 访问，不要用 file:// 直接打开）。
+        </p>
+        <p>
+          自动化核验：<code>node scripts/run-tests.mjs</code>（Node 断言 + 导出物磁盘核验）；
+          浏览器内同套断言见 <code>tests/browser.html</code>；一键端到端核验见 <code>bash scripts/verify.sh</code>。
+        </p>
+      </footer>
+    </div>
+
+    <!-- headless 自动核验写入的结果标记；普通浏览时隐藏 -->
+    <div id="autotest-result" data-result="pending" aria-hidden="true">AUTOTEST_RESULT: PENDING</div>
+
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>

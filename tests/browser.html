@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>浏览器内验收套件 · 分享组件插槽与草稿最小化</title>
+    <link rel="stylesheet" href="../src/styles.css" />
+  </head>
+  <body>
+    <div class="page test-page">
+      <header class="page-header">
+        <div>
+          <h1>浏览器内验收套件（真实浏览器引擎执行）</h1>
+          <p class="subtitle">
+            与 <code>node scripts/run-tests.mjs</code> 执行同一份
+            <code>tests/suite.mjs</code> 断言：正常路径、边界条件、插槽顺序交换、
+            草稿零泄漏、32 个导出标记与性能预算。
+          </p>
+        </div>
+      </header>
+
+      <div id="browser-suite-result" class="test-result-banner" data-result="pending">
+        BROWSER_SUITE_RESULT: PENDING
+      </div>
+
+      <pre id="browser-suite-output">正在加载并执行套件…</pre>
+
+      <p class="page-footer" style="border-top:none; margin-top:18px;">
+        返回 <a href="../index.html">预览台 index.html</a> ·
+        命令行运行 <code>node scripts/run-tests.mjs</code> ·
+        一键核验 <code>bash ../scripts/verify.sh</code>
+      </p>
+    </div>
+
+    <script type="module" src="./browser-run.js"></script>
+  </body>
+</html>
