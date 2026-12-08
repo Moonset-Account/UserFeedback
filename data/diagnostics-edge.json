@@ -1,0 +1,74 @@
+{
+  "scenarioId": "edge",
+  "title": "场景 C · 正常 + 边界条件样例（6 卡）",
+  "description": "覆盖未知发布版本、无映射行、非法坐标、损坏 Source Map、超范围行与一张正常卡；管线必须结构化降级而不是崩溃。",
+  "cardCount": 6,
+  "cards": [
+    {
+      "id": "ERR-C-0001",
+      "releaseId": "vX-unknown",
+      "fileName": "bundle.js",
+      "generated": { "line": 12, "column": 3 },
+      "message": "Error: 来自未登记灰度版本的合成诊断",
+      "level": "error",
+      "occurredAt": "2026-12-09T08:00:00.100Z",
+      "arrivalDelayMs": 10,
+      "expected": null
+    },
+    {
+      "id": "ERR-C-0002",
+      "releaseId": "v1",
+      "fileName": "bundle.js",
+      "generated": { "line": 7, "column": 1 },
+      "message": "TypeError: 诊断落在没有映射的生成行（合成边界）",
+      "level": "error",
+      "occurredAt": "2026-12-09T08:00:00.200Z",
+      "arrivalDelayMs": 20,
+      "expected": null
+    },
+    {
+      "id": "ERR-C-0003",
+      "releaseId": "v2",
+      "fileName": "bundle.js",
+      "generated": { "line": 0, "column": 1 },
+      "message": "Error: 上报坐标异常（line=0，合成边界）",
+      "level": "error",
+      "occurredAt": "2026-12-09T08:00:00.300Z",
+      "arrivalDelayMs": 30,
+      "expected": null
+    },
+    {
+      "id": "ERR-C-0004",
+      "releaseId": "bad-map",
+      "fileName": "bundle.js",
+      "generated": { "line": 12, "column": 3 },
+      "message": "Error: 该版本定位资料损坏（合成边界）",
+      "level": "error",
+      "occurredAt": "2026-12-09T08:00:00.400Z",
+      "arrivalDelayMs": 40,
+      "expected": null
+    },
+    {
+      "id": "ERR-C-0005",
+      "releaseId": "v1",
+      "fileName": "bundle.js",
+      "generated": { "line": 12, "column": 3 },
+      "message": "TypeError: Cannot read properties of null (reading 'id')",
+      "level": "error",
+      "occurredAt": "2026-12-09T08:00:06.850Z",
+      "arrivalDelayMs": 125,
+      "expected": { "source": "src/checkout.js", "line": 13, "column": 10, "name": "checkout" }
+    },
+    {
+      "id": "ERR-C-0006",
+      "releaseId": "v3",
+      "fileName": "bundle.js",
+      "generated": { "line": 999, "column": 1 },
+      "message": "RangeError: 生成行超出 source map 范围（合成边界）",
+      "level": "error",
+      "occurredAt": "2026-12-09T08:00:00.600Z",
+      "arrivalDelayMs": 60,
+      "expected": null
+    }
+  ]
+}

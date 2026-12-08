@@ -1,0 +1,62 @@
+/* synthetic generated bundle · release v1.0.0 · 灰度两代脚本同名 bundle.js */
+'use strict';
+/* 本文件为随题合成的生成脚本样例；诊断卡中的生成行列通过 data/maps/v1/bundle.js.map 还原。 */
+var __bundle_v1_runtime = {};
+function __filler_v1(n) { return n + 1; }
+var __bundle_v1_line_006 = __filler_v1(6);
+var __bundle_v1_line_007 = __filler_v1(7);
+var __bundle_v1_line_008 = __filler_v1(8);
+var __bundle_v1_line_009 = __filler_v1(9);
+var __bundle_v1_line_010 = __filler_v1(10);
+var __bundle_v1_line_011 = __filler_v1(11);
+  throw new Error('synthetic diagnostic anchor checkout@v1');
+var __bundle_v1_line_013 = __filler_v1(13);
+var __bundle_v1_line_014 = __filler_v1(14);
+var __bundle_v1_line_015 = __filler_v1(15);
+var __bundle_v1_line_016 = __filler_v1(16);
+var __bundle_v1_line_017 = __filler_v1(17);
+var __bundle_v1_line_018 = __filler_v1(18);
+                 throw new Error('synthetic diagnostic anchor calcTotal@v1');
+var __bundle_v1_line_020 = __filler_v1(20);
+var __bundle_v1_line_021 = __filler_v1(21);
+var __bundle_v1_line_022 = __filler_v1(22);
+var __bundle_v1_line_023 = __filler_v1(23);
+var __bundle_v1_line_024 = __filler_v1(24);
+var __bundle_v1_line_025 = __filler_v1(25);
+var __bundle_v1_line_026 = __filler_v1(26);
+      throw new Error('synthetic diagnostic anchor applyCoupon@v1');
+var __bundle_v1_line_028 = __filler_v1(28);
+var __bundle_v1_line_029 = __filler_v1(29);
+var __bundle_v1_line_030 = __filler_v1(30);
+var __bundle_v1_line_031 = __filler_v1(31);
+var __bundle_v1_line_032 = __filler_v1(32);
+var __bundle_v1_line_033 = __filler_v1(33);
+var __bundle_v1_line_034 = __filler_v1(34);
+          throw new Error('synthetic diagnostic anchor charge@v1');
+var __bundle_v1_line_036 = __filler_v1(36);
+var __bundle_v1_line_037 = __filler_v1(37);
+var __bundle_v1_line_038 = __filler_v1(38);
+var __bundle_v1_line_039 = __filler_v1(39);
+var __bundle_v1_line_040 = __filler_v1(40);
+var __bundle_v1_line_041 = __filler_v1(41);
+var __bundle_v1_line_042 = __filler_v1(42);
+var __bundle_v1_line_043 = __filler_v1(43);
+    throw new Error('synthetic diagnostic anchor formatMoney@v1');
+var __bundle_v1_line_045 = __filler_v1(45);
+var __bundle_v1_line_046 = __filler_v1(46);
+var __bundle_v1_line_047 = __filler_v1(47);
+var __bundle_v1_line_048 = __filler_v1(48);
+var __bundle_v1_line_049 = __filler_v1(49);
+var __bundle_v1_line_050 = __filler_v1(50);
+var __bundle_v1_line_051 = __filler_v1(51);
+var __bundle_v1_line_052 = __filler_v1(52);
+                     throw new Error('synthetic diagnostic anchor submitOrder@v1');
+var __bundle_v1_line_054 = __filler_v1(54);
+var __bundle_v1_line_055 = __filler_v1(55);
+var __bundle_v1_line_056 = __filler_v1(56);
+var __bundle_v1_line_057 = __filler_v1(57);
+var __bundle_v1_line_058 = __filler_v1(58);
+var __bundle_v1_line_059 = __filler_v1(59);
+var __bundle_v1_line_060 = __filler_v1(60);
+/* end of synthetic v1 bundle */
+//# sourceMappingURL=bundle.js.map

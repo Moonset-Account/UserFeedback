@@ -1,0 +1,43 @@
+{
+  "schema": "feedback-studio.synthetic-releases/v1",
+  "note": "全部为随题合成的本地样例；v1/v2/v3 的生成脚本同名 bundle.js，但地图与原始行列互不相同。",
+  "releases": [
+    {
+      "releaseId": "v1",
+      "label": "灰度版本 v1.0.0（两版同名脚本之旧版）",
+      "version": "1.0.0",
+      "fileName": "bundle.js",
+      "mapPath": "maps/v1/bundle.js.map",
+      "bundlePath": "bundles/v1/bundle.js",
+      "sourceFile": "src/checkout.js"
+    },
+    {
+      "releaseId": "v2",
+      "label": "灰度版本 v2.0.0（两版同名脚本之新版，已重构）",
+      "version": "2.0.0",
+      "fileName": "bundle.js",
+      "mapPath": "maps/v2/bundle.js.map",
+      "bundlePath": "bundles/v2/bundle.js",
+      "sourceFile": "src/checkout.js"
+    },
+    {
+      "releaseId": "v3",
+      "label": "灰度版本 v3.1.0（第三个发布版本，TS 迁移）",
+      "version": "3.1.0",
+      "fileName": "bundle.js",
+      "mapPath": "maps/v3/bundle.js.map",
+      "bundlePath": "bundles/v3/bundle.js",
+      "sourceFile": "src/order/checkout.ts"
+    },
+    {
+      "releaseId": "bad-map",
+      "label": "损坏地图样例（边界）",
+      "version": "broken",
+      "fileName": "bundle.js",
+      "mapPath": "maps/bad/bundle.js.map",
+      "bundlePath": null,
+      "sourceFile": "src/broken.js",
+      "defensive": true
+    }
+  ]
+}

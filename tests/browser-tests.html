@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>浏览器测试 · 灰度版本定位还原台</title>
+  <link rel="stylesheet" href="../src/styles.css" />
+  <style>
+    body { background: #eef1f7; }
+    .test-wrap { max-width: 1200px; margin: 0 auto; padding: 24px 20px 60px; }
+    .test-head h1 { font-size: 20px; margin: 0 0 6px; }
+    .test-head p { color: #5b6675; margin: 0 0 16px; }
+    .test-head a { color: #2f54eb; }
+    #ui-host { margin: 0 0 24px; }
+    #summary {
+      white-space: pre-wrap; word-break: break-word;
+      font-family: ui-monospace, Menlo, Consolas, monospace;
+      font-size: 12.5px; line-height: 1.6;
+      background: #0f172a; color: #e2e8f0;
+      padding: 16px 18px; border-radius: 10px;
+      max-height: 72vh; overflow: auto; margin: 0;
+    }
+    #summary[data-status="passed"] { border-left: 6px solid #22c55e; }
+    #summary[data-status="failed"] { border-left: 6px solid #ef4444; }
+    #summary[data-status="running"] { border-left: 6px solid #f59e0b; }
+  </style>
+</head>
+<body>
+  <div class="test-wrap">
+    <header class="test-head">
+      <h1>浏览器真实执行：核心用例（与 Node 共用）+ 界面 DOM 用例</h1>
+      <p>
+        本页通过本地 HTTP 加载 <code>data/</code> 合成样例，在真实浏览器中运行全部断言并挂载真实 <code>src/ui/app.js</code>。
+        返回 <a href="./index.html">应用入口 index.html</a> · 核验脚本 <code>npm run verify</code> 会用无头 Chrome 抓取本页结果。
+      </p>
+    </header>
+
+    <div id="ui-host"></div>
+    <pre id="summary" data-status="running">正在加载并执行浏览器测试…</pre>
+  </div>
+
+  <script type="module">
+    import { createHarness } from './harness.js';
+    import { registerCoreTests } from './core-cases.js';
+    import { mountApp } from '../src/ui/app.js';
+
+    const summaryEl = document.getElementById('summary');
+    const h = createHarness();
+
+    // 浏览器侧样例加载器：相对 /tests/ 目录解析到站点根的 data/
+    const loadJson = async (relPath) => {
+      const url = new URL(`../${relPath}`, import.meta.url);
+      const res = await fetch(url);
+      if (!res.ok) throw new Error(`浏览器加载 ${relPath} 失败 HTTP ${res.status}`);
+      return res.json();
+    };
+
+    try {
+      await registerCoreTests(h, { loadJson });
+
+      // ---------- 真实 UI 挂载与 DOM 断言 ----------
+      const host = document.getElementById('ui-host');
+      const app = mountApp(host);
+
+      await h.test('浏览器 UI：初始控件完整挂载', () => {
+        h.ok(host.querySelector('#run-btn'), '运行按钮存在');
+        h.eq(host.querySelectorAll('.scenario-btn').length, 3, '三个场景按钮');
+        h.eq(host.querySelectorAll('.mode-btn').length, 2, '两种实现模式');
+        h.ok(host.querySelector('#active-release')?.options.length >= 3, '版本选择器');
+        h.ok(host.querySelector('.empty-hint'), '初始空态提示');
+      });
+
+      await h.test('浏览器 UI：场景 A 正确回放渲染 32 行、零串版、读取芯片 v1×1/v2×1', async () => {
+        const report = await app.runScenario('alternating', { mode: 'correct', fast: true });
+        h.eq(report.cardCount, 32);
+        h.eq(report.summary.matched, 32);
+        h.eq(report.summary.unmatched, 0);
+        h.eq(report.readStats.totalSuccessfulReads, 2);
+        h.eq(host.querySelectorAll('.card-row').length, 32, 'DOM 卡片行数');
+        h.eq(host.querySelectorAll('.card-row.is-match').length, 32, '全部为一致样式');
+        h.eq(host.querySelectorAll('.card-row.is-mismatch').length, 0);
+        h.eq(host.querySelector('#stat-arrived').textContent, '32');
+        h.eq(host.querySelector('#stat-mismatch').textContent, '0');
+        h.eq(host.querySelector('#stat-reads').textContent, '2');
+        const chips = [...host.querySelectorAll('.read-chip')].map((e) => e.textContent.replace(/\s+/g, ''));
+        h.ok(chips.some((t) => t.includes('v1') && t.includes('×1')), `v1 芯片 ${JSON.stringify(chips)}`);
+        h.ok(chips.some((t) => t.includes('v2') && t.includes('×1')), `v2 芯片 ${JSON.stringify(chips)}`);
+        const logText = host.querySelector('#event-log').textContent;
+        h.ok(host.querySelectorAll('#event-log .log-line').length >= 7, '事件日志含启动/读取/解析/切换/完成记录');
+        h.ok(logText.includes('完整读取定位资料') && logText.includes('回放完成'), '日志包含读取与完成语义');
+        h.eq(host.querySelectorAll('.cache-row.is-cached').length, 2, 'v1/v2 缓存行标记已缓存');
+        // 到达顺序不保证与输入顺序一致，断言 DOM 中“存在”v1 锚点坐标行即可
+        const hasV1Anchor = [...host.querySelectorAll('.card-row')]
+          .some((r) => r.textContent.includes('src/checkout.js:13:10'));
+        h.ok(hasV1Anchor, 'DOM 中存在 v1 卡还原到 src/checkout.js:13:10');
+      });
+
+      await h.test('浏览器 UI：场景 B 三版交错 + 过半切 v3，32 行全对且三版各读一次', async () => {
+        const report = await app.runScenario('threeway', {
+          mode: 'correct', fast: true, autoSwitchTo: 'v3',
+        });
+        h.eq(report.summary.matched, 32);
+        h.eq(report.summary.unmatched, 0);
+        h.eq(report.readStats.totalSuccessfulReads, 3);
+        h.eq(host.querySelectorAll('.card-row').length, 32);
+        h.eq(host.querySelectorAll('.card-row.is-match').length, 32);
+        const chips = [...host.querySelectorAll('.read-chip')].map((e) => e.textContent.replace(/\s+/g, ''));
+        for (const id of ['v1', 'v2', 'v3']) {
+          h.ok(chips.some((t) => t.includes(id) && t.includes('×1')), `${id} 芯片 ×1：${JSON.stringify(chips)}`);
+        }
+        h.ok(report.switches.some((s) => s.releaseId === 'v3'), '报告记录切换到 v3');
+        h.eq(host.querySelector('#active-release').value, 'v3', '选择器同步为 v3（仅演示指针）');
+        const v3Row = [...host.querySelectorAll('.card-row.rel-v3')].find((r) => r.textContent.includes('src/order/checkout.ts:12:17'));
+        h.ok(Boolean(v3Row), 'DOM 中存在 v3 卡片还原到 src/order/checkout.ts:12:17');
+      });
+
+      await h.test('浏览器 UI：旧逻辑对照渲染出 32 次重读与 16 张串版行', async () => {
+        const report = await app.runScenario('alternating', {
+          mode: 'legacy', fast: true, initialActive: 'v1', autoSwitchTo: 'v2',
+        });
+        h.eq(report.legacyReads, 32, '旧逻辑读取 32 次');
+        // fast 模式下 32 个解析在同一同步派发批次内全部捕获当前指针 v1，切换发生在结算回调中
+        h.eq(report.legacyByRelease.v1, 32);
+        h.eq(report.summary.unmatched, 16, '16 张 v2 卡被挂到 v1 地图');
+        h.eq(host.querySelectorAll('.card-row.is-mismatch').length, 16, 'DOM 串版行数');
+        h.eq(host.querySelector('#stat-reads').textContent, '32');
+        h.eq(host.querySelectorAll('.cache-row.is-legacy').length, 4, '四个版本行均为无缓存旧逻辑样式');
+        h.ok(host.querySelector('#mode-note').classList.contains('is-legacy'), '旧逻辑说明条高亮');
+      });
+
+      await h.test('浏览器 UI：边界场景六卡状态正确并全部渲染', async () => {
+        const report = await app.runScenario('edge', { mode: 'correct', fast: true, autoSwitchTo: null });
+        const statuses = new Map(report.ordered.map((c) => [c.id, c.status]));
+        h.eq(statuses.get('ERR-C-0001'), 'unknown_release');
+        h.eq(statuses.get('ERR-C-0002'), 'unmapped');
+        h.eq(statuses.get('ERR-C-0003'), 'invalid_position');
+        h.eq(statuses.get('ERR-C-0004'), 'map_load_failed');
+        h.eq(statuses.get('ERR-C-0005'), 'resolved');
+        h.eq(statuses.get('ERR-C-0006'), 'unmapped');
+        h.eq(host.querySelectorAll('.card-row').length, 6);
+        h.eq(host.querySelectorAll('.card-row.is-warn').length, 5);
+        h.ok(host.querySelector('.card-row[data-card-id="ERR-C-0004"] .status-map_load_failed'), '坏地图卡显示失败状态');
+      });
+    } catch (err) {
+      await h.test('测试页自身异常', async () => { throw err; });
+    }
+
+    const s = h.summary();
+    summaryEl.textContent = h.textReport();
+    summaryEl.dataset.status = s.failed === 0 ? 'passed' : 'failed';
+    window.__BROWSER_TEST_RESULT__ = s;
+    document.title = s.failed === 0 ? 'BROWSER_TESTS_PASSED' : 'BROWSER_TESTS_FAILED';
+  </script>
+</body>
+</html>

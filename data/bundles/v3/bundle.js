@@ -1,0 +1,62 @@
+/* synthetic generated bundle · release v3.1.0 · 第三个灰度版本，生成文件名仍为 bundle.js */
+'use strict';
+/* 本文件为随题合成的生成脚本样例；v3 迁移到 TypeScript 源码 src/order/checkout.ts，定位以 data/maps/v3/bundle.js.map 为准。 */
+var __bundle_v3_runtime = {};
+function __filler_v3(n) { return { n: n, ok: true }; }
+var __bundle_v3_line_006 = __filler_v3(6);
+var __bundle_v3_line_007 = __filler_v3(7);
+var __bundle_v3_line_008 = __filler_v3(8);
+var __bundle_v3_line_009 = __filler_v3(9);
+var __bundle_v3_line_010 = __filler_v3(10);
+var __bundle_v3_line_011 = __filler_v3(11);
+  throw new Error('synthetic diagnostic anchor checkout@v3');
+var __bundle_v3_line_013 = __filler_v3(13);
+var __bundle_v3_line_014 = __filler_v3(14);
+var __bundle_v3_line_015 = __filler_v3(15);
+var __bundle_v3_line_016 = __filler_v3(16);
+var __bundle_v3_line_017 = __filler_v3(17);
+var __bundle_v3_line_018 = __filler_v3(18);
+                 throw new Error('synthetic diagnostic anchor calcTotal@v3');
+var __bundle_v3_line_020 = __filler_v3(20);
+var __bundle_v3_line_021 = __filler_v3(21);
+var __bundle_v3_line_022 = __filler_v3(22);
+var __bundle_v3_line_023 = __filler_v3(23);
+var __bundle_v3_line_024 = __filler_v3(24);
+var __bundle_v3_line_025 = __filler_v3(25);
+var __bundle_v3_line_026 = __filler_v3(26);
+      throw new Error('synthetic diagnostic anchor applyCoupon@v3');
+var __bundle_v3_line_028 = __filler_v3(28);
+var __bundle_v3_line_029 = __filler_v3(29);
+var __bundle_v3_line_030 = __filler_v3(30);
+var __bundle_v3_line_031 = __filler_v3(31);
+var __bundle_v3_line_032 = __filler_v3(32);
+var __bundle_v3_line_033 = __filler_v3(33);
+var __bundle_v3_line_034 = __filler_v3(34);
+          throw new Error('synthetic diagnostic anchor charge@v3');
+var __bundle_v3_line_036 = __filler_v3(36);
+var __bundle_v3_line_037 = __filler_v3(37);
+var __bundle_v3_line_038 = __filler_v3(38);
+var __bundle_v3_line_039 = __filler_v3(39);
+var __bundle_v3_line_040 = __filler_v3(40);
+var __bundle_v3_line_041 = __filler_v3(41);
+var __bundle_v3_line_042 = __filler_v3(42);
+var __bundle_v3_line_043 = __filler_v3(43);
+    throw new Error('synthetic diagnostic anchor formatMoney@v3');
+var __bundle_v3_line_045 = __filler_v3(45);
+var __bundle_v3_line_046 = __filler_v3(46);
+var __bundle_v3_line_047 = __filler_v3(47);
+var __bundle_v3_line_048 = __filler_v3(48);
+var __bundle_v3_line_049 = __filler_v3(49);
+var __bundle_v3_line_050 = __filler_v3(50);
+var __bundle_v3_line_051 = __filler_v3(51);
+var __bundle_v3_line_052 = __filler_v3(52);
+                     throw new Error('synthetic diagnostic anchor submitOrder@v3');
+var __bundle_v3_line_054 = __filler_v3(54);
+var __bundle_v3_line_055 = __filler_v3(55);
+var __bundle_v3_line_056 = __filler_v3(56);
+var __bundle_v3_line_057 = __filler_v3(57);
+var __bundle_v3_line_058 = __filler_v3(58);
+var __bundle_v3_line_059 = __filler_v3(59);
+var __bundle_v3_line_060 = __filler_v3(60);
+/* end of synthetic v3 bundle */
+//# sourceMappingURL=bundle.js.map

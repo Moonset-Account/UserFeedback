@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light" />
+  <title>灰度错误卡 · 多版本 Source Map 定位还原台（本地合成样例）</title>
+  <link rel="stylesheet" href="./src/styles.css" />
+</head>
+<body>
+  <div id="app"></div>
+
+  <!-- 无头浏览器核验时输出机器可读报告：index.html?verify=all -->
+  <pre id="verify-report" data-status="pending" hidden></pre>
+
+  <script type="module">
+    import { mountApp } from './src/ui/app.js';
+
+    const app = mountApp(document.getElementById('app'));
+    const params = new URLSearchParams(window.location.search);
+
+    // 便于截图/演示：?autorun=alternating|threeway|edge[&fast=1]
+    const autorun = params.get('autorun');
+    if (autorun && ['alternating', 'threeway', 'edge'].includes(autorun)) {
+      const fast = params.has('fast');
+      // 等首帧渲染后再启动
+      requestAnimationFrame(() => {
+        app.runScenario(autorun, { fast }).catch((err) => console.error(err));
+      });
+    }
+
+    // 核验模式：顺序跑 正确A / 正确B(切v3) / 旧逻辑A(切v2) / 边界C，写 #verify-report
+    if (params.get('verify') === 'all') {
+      app.runVerifySuite().then((report) => {
+        document.title = report.status === 'passed' ? 'VERIFY_PASSED' : 'VERIFY_FAILED';
+      }).catch((err) => {
+        const el = document.getElementById('verify-report');
+        el.hidden = false;
+        el.setAttribute('data-status', 'failed');
+        el.textContent = `verify suite threw: ${err && err.stack ? err.stack : String(err)}`;
+        document.title = 'VERIFY_ERROR';
+      });
+    }
+  </script>
+</body>
+</html>

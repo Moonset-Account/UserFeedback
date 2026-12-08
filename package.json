@@ -1,0 +1,17 @@
+{
+  "name": "gray-release-location-restore",
+  "version": "1.0.0",
+  "private": true,
+  "description": "灰度期间同名脚本多版本诊断的版本键控 Source Map 定位还原（本地合成样例，零依赖）",
+  "type": "module",
+  "scripts": {
+    "build:fixtures": "node scripts/build-fixtures.mjs",
+    "test": "node tests/run-tests.mjs",
+    "serve": "node scripts/serve.mjs",
+    "verify": "node scripts/verify.mjs"
+  },
+  "engines": {
+    "node": ">=16"
+  },
+  "license": "MIT"
+}
