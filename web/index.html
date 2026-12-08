@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>离屏预览 · 实时演示</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+<main>
+  <h1>离屏预览实时演示（真实 requestAnimationFrame）</h1>
+  <p class="meta">
+    动画进度只按实际可见时间累计；暂停期间冻结，恢复后首帧停在正确位置。
+    同一显示帧之前到达的多个状态更新只呈现最后一个，每个可见检查区间最多提交一次绘制。
+  </p>
+  <nav class="nav">
+    <a href="./index.html">实时演示</a>
+    <a href="./tests.html">测试核验报告</a>
+  </nav>
+
+  <section class="panel">
+    <canvas id="stage" width="240" height="120"></canvas>
+    <div>
+      <button id="toggle-visible" class="primary">暂停（模拟隐藏）</button>
+      <button id="burst">注入 30 个同帧状态更新</button>
+      <button id="reset">重置</button>
+    </div>
+    <p class="note">
+      点击“注入 30 个同帧状态更新”后，提交次数只增加 1（下一显示帧），
+      “被合并丢弃的更新数”增加 29，方块颜色直接变为第 30 个更新的颜色。
+      暂停后再注入更新，恢复前不会产生任何绘制，恢复首帧一次性呈现最终值。
+      切换浏览器标签页也会触发真实的 <code>visibilitychange</code> 暂停。
+    </p>
+  </section>
+
+  <section class="panel">
+    <h2>实时遥测</h2>
+    <div id="stats"></div>
+  </section>
+</main>
+<script type="module" src="./demo.js"></script>
+</body>
+</html>

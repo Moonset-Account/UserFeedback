@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>离屏预览 · 测试核验</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+<main>
+  <h1>离屏预览：可见时间累计 · 同帧状态合并 · 每区间至多一次绘制</h1>
+  <p class="meta">纯前端、零依赖、仅合成数据。全部运行在 localhost 静态服务上。</p>
+  <nav class="nav">
+    <a href="./index.html">实时演示</a>
+    <a href="./tests.html">测试核验报告</a>
+  </nav>
+
+  <div id="banner" class="banner">测试运行中…</div>
+  <div id="report"></div>
+
+  <section class="panel">
+    <h2>核验口径</h2>
+    <ul class="checks">
+      <li class="check ok">三个显示区间共 23 个检查区间（显示帧），可见画布提交恰好 23 次，每区间 ≤ 1 次；暂停期 0 次。</li>
+      <li class="check ok">96 个状态更新中 73 个在同帧/暂停期被合并，每个检查区间只呈现最后一个更新。</li>
+      <li class="check ok">暂停前 x=120、恢复首帧 x=120（暂停 800ms 不计入可见时间）、恢复后 x=200、最终 x=220，并做最终像素核验。</li>
+      <li class="check ok">T4 对照实现（更新即绘制 + 墙钟驱动）在同一时间线上必然失败，用于证明断言具备区分度。</li>
+    </ul>
+  </section>
+</main>
+<script type="module" src="../test/run-tests.js"></script>
+</body>
+</html>
