@@ -1,0 +1,184 @@
+:root {
+  --bg: #0f1420;
+  --panel: #182033;
+  --panel-2: #1f2a42;
+  --text: #e6ebf5;
+  --muted: #9aa7bd;
+  --accent: #5aa7ff;
+  --ok: #46c98c;
+  --warn: #e8b34b;
+  --danger: #ef6a6a;
+  --border: #2a3650;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.9rem 1.4rem;
+  background: var(--panel);
+  border-bottom: 1px solid var(--border);
+}
+
+.topbar h1 { font-size: 1.05rem; margin: 0; }
+.topbar nav a { color: var(--accent); text-decoration: none; margin-left: 0.4rem; }
+
+.layout {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  padding: 1.2rem 1.4rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1rem 1.1rem;
+}
+.card.wide { grid-column: 1 / -1; }
+.card h2 { font-size: 0.95rem; margin: 0 0 0.7rem; color: var(--accent); }
+
+.kv { display: grid; grid-template-columns: 9rem 1fr; gap: 0.25rem 0.6rem; margin: 0; }
+.kv dt { color: var(--muted); }
+.kv dd { margin: 0; }
+
+.totals { color: var(--muted); font-size: 0.85rem; margin: 0.6rem 0 0; }
+.hint { color: var(--muted); font-size: 0.8rem; margin: 0.5rem 0 0; }
+
+.form-row { display: flex; flex-wrap: wrap; gap: 0.7rem; align-items: center; }
+label { font-size: 0.85rem; color: var(--muted); }
+input, select, button {
+  font: inherit;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  background: var(--panel-2);
+  color: var(--text);
+  padding: 0.35rem 0.55rem;
+}
+button { cursor: pointer; }
+button:hover { border-color: var(--accent); }
+button.warn { border-color: var(--warn); }
+button.danger { border-color: var(--danger); }
+
+.list { margin: 0; padding-left: 1.1rem; font-size: 0.85rem; }
+.list li { margin: 0.2rem 0; }
+
+.log {
+  background: #0b1020;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.7rem;
+  min-height: 10rem;
+  max-height: 18rem;
+  overflow: auto;
+  font-size: 0.78rem;
+  white-space: pre-wrap;
+  margin: 0;
+}
+
+.console-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1.2rem 1.4rem;
+}
+
+.frame-wrap {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.8rem;
+}
+.frame-wrap h2 { font-size: 0.9rem; margin: 0 0 0.5rem; }
+.frame-wrap iframe {
+  width: 100%;
+  height: 420px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #fff;
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.1rem 0.45rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  border: 1px solid var(--border);
+}
+.badge.old { color: var(--warn); border-color: var(--warn); }
+.badge.new { color: var(--ok); border-color: var(--ok); }
+
+table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+th, td { text-align: left; padding: 0.4rem 0.5rem; border-bottom: 1px solid var(--border); }
+th { color: var(--muted); font-weight: 600; }
+
+#testResults .pass { color: var(--ok); }
+#testResults .fail { color: var(--danger); }
+#testSummary { font-weight: 600; margin: 0.5rem 0; }
+
+/* 结构工具类（替代内联样式，满足 style-src 'self' 的严格 CSP） */
+.page-main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1.2rem 1.4rem;
+}
+.page-card {
+  max-width: 1200px;
+  margin: 1.2rem auto 0;
+}
+.page-card-bottom {
+  margin: 0 auto 1.4rem;
+}
+.frame-actions {
+  margin-top: 0.6rem;
+}
+.state-grid {
+  padding: 0;
+}
+.state-heading {
+  color: var(--accent);
+}
+.input-unit {
+  width: 8rem;
+}
+.input-num {
+  width: 5rem;
+}
+.col-result {
+  width: 3rem;
+}
+.col-layer {
+  width: 9rem;
+}
+.col-time {
+  width: 7rem;
+}
+.scenario-list {
+  color: var(--text);
+}
+.global-summary {
+  margin: 0 0 0.8rem;
+}
+#testResults pre {
+  margin: 0;
+  white-space: pre-wrap;
+  font-size: 0.75rem;
+  max-height: 9rem;
+  overflow: auto;
+}

@@ -1,0 +1,13 @@
+# 依赖与构建产物（本项目零依赖，正常不会生成）
+node_modules/
+dist/
+build/
+
+# 系统/编辑器杂项
+.DS_Store
+*.log
+.vscode/
+.idea/
+
+# 本地临时检查目录
+.syntax-check/

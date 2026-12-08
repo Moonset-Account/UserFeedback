@@ -1,0 +1,11 @@
+{
+  "name": "diag-persistent-cache-studio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "本地合成演示：两版页面、持久诊断缓存与私有定位单元生命周期（仅 localhost，零依赖）",
+  "scripts": {
+    "test": "node test/node-tests.js",
+    "serve": "python3 -m http.server 8080"
+  }
+}

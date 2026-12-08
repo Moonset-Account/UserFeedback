@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'none'; form-action 'none'"
+  />
+  <title>持久诊断缓存 · 本地演示控制台</title>
+  <link rel="stylesheet" href="/styles/app.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>持久诊断缓存 · 两版页面生命周期演示（仅 localhost / 合成数据）</h1>
+    <nav><a href="/tests.html">打开自动化测试</a> · <a href="/page.html?page=solo-old&amp;version=old-1.0">独立旧版页面</a></nav>
+  </header>
+
+  <main>
+    <section class="card page-card">
+      <h2>题面场景操作顺序</h2>
+      <ol class="hint scenario-list">
+        <li>下方两个 iframe 即“两个打开的页面”：<span class="badge old">旧版 old-1.0</span> 与 <span class="badge new">新版 new-2.0</span>，启动后持久缓存中共有八份资料、八个私有诊断单元。</li>
+        <li>在旧版页面点击“清理构建缓存”：八份资料被清空，但两版八个定位表保留，两版仍都能定位报错。</li>
+        <li>点击“关闭并卸载旧版页面”：iframe 真实卸载（pagehide），旧版四个专用单元被回收；八份资料仍留在 IndexedDB；新版四个单元保持可定位。</li>
+        <li>稳定后持久缓存中的定位表最多四份；若页面切换版本，按页面“实际持有”的版本核对与收敛。</li>
+      </ol>
+      <div class="form-row">
+        <button id="btnReset" type="button" class="danger">重置全部持久状态</button>
+        <button id="btnReloadFrames" type="button">重新载入两个页面</button>
+        <button id="btnRefreshState" type="button">刷新缓存视图</button>
+      </div>
+    </section>
+
+    <section class="console-grid">
+      <div class="frame-wrap">
+        <h2><span class="badge old">旧版</span> 页面 A（old-1.0）</h2>
+        <iframe id="frameOld" title="旧版页面"></iframe>
+        <div class="form-row frame-actions">
+          <button id="btnCloseOld" type="button" class="danger">关闭并卸载旧版页面</button>
+        </div>
+      </div>
+      <div class="frame-wrap">
+        <h2><span class="badge new">新版</span> 页面 B（new-2.0）</h2>
+        <iframe id="frameNew" title="新版页面"></iframe>
+      </div>
+    </section>
+
+    <section class="card page-card page-card-bottom">
+      <h2>持久缓存实时视图（最小化元数据，无正文/无映射细节）</h2>
+      <div id="stateView" class="hint">点击“刷新缓存视图”加载…</div>
+    </section>
+  </main>
+
+  <script type="module" src="/src/browser/console-app.js"></script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'none'; form-action 'none'"
+  />
+  <title>自动化测试 · 持久诊断缓存</title>
+  <link rel="stylesheet" href="/styles/app.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>自动化测试（同构逻辑 + 浏览器真实存储）</h1>
+    <nav><a href="/index.html">返回演示控制台</a></nav>
+  </header>
+
+  <main class="page-main">
+    <div class="card">
+      <h2>运行说明</h2>
+      <p class="hint">
+        点击“运行全部测试”。测试开始前会清空本站点的 IndexedDB 与 localStorage 测试状态，
+        全部数据均为本地合成数据，不发起任何网络请求。iframe 阶段会真实加载并卸载
+        <code>/page.html</code> 页面实例，卸载即触发 <code>pagehide</code>。
+      </p>
+      <button id="btnRun" type="button">运行全部测试</button>
+      <p id="testSummary">尚未运行</p>
+    </div>
+
+    <section class="card wide">
+      <h2>结果</h2>      <table id="testResults">
+        <thead>
+          <tr><th class="col-result">结果</th><th class="col-layer">层级</th><th>用例</th><th class="col-time">耗时</th><th>细节 / 错误</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+  </main>
+
+  <!-- 隐藏的 iframe 承载区：真实页面实例在此创建与卸载 -->
+  <div id="frameStage" hidden></div>
+
+  <script type="module" src="/test/browser-runner.js"></script>
+</body>
+</html>

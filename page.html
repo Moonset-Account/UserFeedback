@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; frame-ancestors 'self'; base-uri 'none'; form-action 'none'"
+  />
+  <title>诊断页面（单版本实例）</title>
+  <link rel="stylesheet" href="/styles/app.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>诊断页面实例</h1>
+    <nav><a href="/index.html">返回演示控制台</a> · <a href="/tests.html">自动化测试</a></nav>
+  </header>
+
+  <main class="layout">
+    <section class="card">
+      <h2>页面状态</h2>
+      <dl class="kv">
+        <dt>页面实例</dt><dd id="pageId">-</dd>
+        <dt>实际持有版本</dt><dd id="heldVersion">-</dd>
+        <dt>当前被持有版本</dt><dd id="holderList">-</dd>
+      </dl>
+      <p class="totals" id="totals">-</p>
+    </section>
+
+    <section class="card">
+      <h2>定位报错</h2>
+      <div class="form-row">
+        <label>单元 ID <input id="unitId" value="diag-unit-1" class="input-unit" /></label>
+        <label>行 <input id="line" type="number" value="2" min="1" class="input-num" /></label>
+        <label>列 <input id="column" type="number" value="0" min="0" class="input-num" /></label>
+        <button id="btnLocate" type="button">定位</button>
+      </div>
+      <p class="hint">精确点与边界回退点可在演示控制台“查询样例”中查看。</p>
+    </section>
+
+    <section class="card">
+      <h2>页面动作</h2>
+      <div class="form-row">
+        <label>切换版本
+          <select id="switchVersion">
+            <option value="old-1.0">old-1.0（旧版）</option>
+            <option value="new-2.0">new-2.0（新版）</option>
+          </select>
+        </label>
+        <button id="btnSwitch" type="button">切换实际持有版本</button>
+        <button id="btnClearBuild" type="button" class="warn">清理构建缓存</button>
+        <button id="btnClose" type="button" class="danger">关闭本页</button>
+        <button id="btnRefresh" type="button">刷新视图</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>持久缓存中的私有定位表</h2>
+      <ul id="unitList" class="list"><li>加载中…</li></ul>
+    </section>
+
+    <section class="card">
+      <h2>持久缓存中的构建资料</h2>
+      <ul id="resourceList" class="list"><li>加载中…</li></ul>
+    </section>
+
+    <section class="card wide">
+      <h2>操作日志</h2>
+      <pre id="log" class="log"></pre>
+    </section>
+  </main>
+
+  <script type="module" src="/src/browser/page-app.js"></script>
+</body>
+</html>
