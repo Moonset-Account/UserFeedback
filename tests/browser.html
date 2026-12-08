@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>浏览器测试报告 · 多边形热区缺口穿透</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 4h16v9l-6 3-4-2-6 3V4Z' fill='%23f59e0b' fill-opacity='.6' stroke='%23d97706' stroke-width='1.4'/%3E%3Cpath d='M4 13l6-3 4 2 6-3v7H4z' fill='%234f46e5' fill-opacity='.55'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body class="test-page">
+  <h1>浏览器真实运行报告</h1>
+  <p class="lead">
+    本页通过本地 HTTP 加载，执行 <code>tests/suite.js</code> 同一套断言（Node 与浏览器共用），
+    并在下方 iframe 中加载真实入口 <code>index.html</code>，派发 PointerEvent 验证悬停编号、缺口穿透与空白清空。
+  </p>
+
+  <div id="summary" data-result="pending">
+    <span id="summary-text">正在运行测试…</span>
+    <span id="suite-result" data-result="pending" hidden></span>
+    <span class="counts" id="summary-counts"></span>
+  </div>
+
+  <section class="perf-cards" id="perf-cards"></section>
+
+  <section class="e2e-frame-wrap">
+    <h2>真实入口集成（iframe + PointerEvent）</h2>
+    <iframe id="app-frame" src="about:blank" title="index.html 集成测试iframe"></iframe>
+    <div id="e2e-log">等待集成测试启动…</div>
+  </section>
+
+  <ul class="check-list" id="check-list"></ul>
+
+  <a class="back-link" href="../index.html">← 返回画布入口 index.html</a>
+
+  <script type="module" src="./browser.js"></script>
+</body>
+</html>

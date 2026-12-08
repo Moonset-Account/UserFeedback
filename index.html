@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>交叠多边形热区 · 透明缺口穿透命中（32/45 栏核验）</title>
+  <meta name="description" content="画布每栏上下两个交叠多边形热区，顶层透明缺口将鼠标交给下层；有界精确轮廓命中（平均每点至多两次）与边界测试。">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 4h16v9l-6 3-4-2-6 3V4Z' fill='%23f59e0b' fill-opacity='.6' stroke='%23d97706' stroke-width='1.4'/%3E%3Cpath d='M4 13l6-3 4 2 6-3v7H4z' fill='%234f46e5' fill-opacity='.55'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+          <path d="M4 4h16v9l-6 3-4-2-6 3V4Z" fill="#f59e0b" fill-opacity="0.55" stroke="#d97706" stroke-width="1.4" stroke-linejoin="round"/>
+          <path d="M4 13l6-3 4 2 6-3v7H4v-3Z" fill="#4f46e5" fill-opacity="0.45" stroke="#4f46e5" stroke-width="1.4" stroke-linejoin="round"/>
+        </svg>
+      </span>
+      <div>
+        <h1>交叠多边形热区 · 透明缺口穿透</h1>
+        <p class="subtitle">每栏上下两个交叠多边形 · 顶层缺口把鼠标交给下层 · 精确轮廓检查 ≤ 2 次/点</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <span id="selfcheck" class="selfcheck" data-state="pending" title="页面加载后自动运行 tests/suite.js 全套断言">
+        <span class="dot"></span><span id="selfcheck-text">自检加载中…</span>
+      </span>
+      <div class="dataset-switch" role="tablist" aria-label="样本数据集切换">
+        <button type="button" class="ds-btn active" data-dataset="sample32" role="tab" aria-pressed="true">32 栏样本</button>
+        <button type="button" class="ds-btn" data-dataset="wide45" role="tab" aria-pressed="false">45 栏 · 缺口移位</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="stage-card" aria-label="多边形热区画布">
+      <div class="canvas-wrap">
+        <canvas id="board" width="1800" height="900" role="img"
+          aria-label="32 或 45 栏多边形热区画布，移动鼠标查看悬停编号"></canvas>
+        <div id="hover-badge" class="hover-badge" data-state="empty" aria-live="polite">
+          <span id="hb-no" class="hb-no">—</span>
+          <span id="hb-meta" class="hb-meta">移入画布查看热区编号</span>
+        </div>
+        <div id="scenario-banner" class="scenario-banner" hidden></div>
+      </div>
+      <div class="canvas-toolbar">
+        <label class="chk"><input type="checkbox" id="toggle-labels" checked> 显示热区编号</label>
+        <label class="chk"><input type="checkbox" id="toggle-probes"> 叠加本轮探针点</label>
+        <span class="toolbar-hint">在缺口（上层底边梯形咬口）内移动：编号应从上层偶数号变为下层奇数号；移出画布或进入栏间沟槽则清空。</span>
+      </div>
+    </section>
+
+    <aside class="side">
+      <section class="card">
+        <h2>当前悬停</h2>
+        <dl class="detail-grid">
+          <dt>悬停编号</dt><dd id="hd-no" class="big-no">—</dd>
+          <dt>所属栏</dt><dd id="hd-column">—</dd>
+          <dt>热区层级</dt><dd id="hd-layer">空白（无命中）</dd>
+          <dt>设计坐标</dt><dd id="hd-coords" class="mono">—</dd>
+          <dt>本点精确检查</dt><dd id="hd-checks" class="mono">0</dd>
+        </dl>
+      </section>
+
+      <section class="card">
+        <h2>整轮精确轮廓检查</h2>
+        <div id="pf-status" class="pf-status pending">整轮自检运行中…</div>
+        <div class="meter" aria-hidden="true"><div id="pf-meter" class="meter-fill" style="width:0%"></div></div>
+        <table class="pf-table">
+          <tbody>
+            <tr><th>平均次数</th><td id="pf-avg" class="mono">—</td></tr>
+            <tr><th>精确检查总数</th><td id="pf-exact" class="mono">—</td></tr>
+            <tr><th>探针点数</th><td id="pf-points" class="mono">—</td></tr>
+            <tr><th>单点峰值</th><td id="pf-max" class="mono">—</td></tr>
+            <tr><th>预算（2 × N）</th><td id="pf-budget" class="mono">—</td></tr>
+            <tr><th>朴素全量对照</th><td id="pf-naive" class="mono">—</td></tr>
+            <tr><th>耗时 / 吞吐</th><td id="pf-ms" class="mono">—</td></tr>
+          </tbody>
+        </table>
+        <p id="pf-detail" class="pf-detail">正在运行 32 栏 / 45 栏完整边界与性能核验…</p>
+        <button type="button" id="rerun-btn" class="btn-secondary">重新运行自检</button>
+      </section>
+
+      <section class="card">
+        <h2>图例与命中约定</h2>
+        <ul class="legend">
+          <li><span class="swatch swatch-lower"></span>下层多边形（编号为奇数 2c−1）</li>
+          <li><span class="swatch swatch-upper"></span>上层多边形（编号为偶数 2c，底边带透明缺口）</li>
+          <li><span class="swatch swatch-gap"></span>缺口区域：上层轮廓之外，命中穿透至下层</li>
+        </ul>
+        <p class="rule-note">
+          边界约定：点落在轮廓边上时归属该轮廓（浮点容差 1e-6 px）。
+          命中流水线：栏槽位 O(1) 路由 → 包围盒粗筛 → 至多两次精确轮廓判定，
+          按上层→下层顺序提前返回。
+        </p>
+        <div class="doc-links">
+          <a class="btn-primary" href="tests/browser.html" target="_blank" rel="noopener">打开完整浏览器测试报告 →</a>
+          <code class="cmd">node tests/run-node.js</code>
+          <code class="cmd">python3 -m http.server 8000</code>
+        </div>
+      </section>
+    </aside>
+  </main>
+
+  <footer class="footer">
+    <span>合成输入 · localhost 静态服务 · 零外部依赖 · 仅前端功能与性能验证</span>
+    <span>题面指标：32 栏边界内外点 / 编号与可见形状及叠放顺序一致 / 空白清空 / 整轮平均 ≤ 2 次精确轮廓检查每点 / 45 栏并改变缺口位置</span>
+  </footer>
+
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>

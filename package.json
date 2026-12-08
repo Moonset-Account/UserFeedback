@@ -1,0 +1,17 @@
+{
+  "name": "feishu-canvas-polygon-gap-hit",
+  "version": "1.0.0",
+  "private": true,
+  "description": "交叠多边形热区 + 顶层透明缺口穿透：有界精确轮廓命中（每点平均 <=2 次）与真实边界测试",
+  "type": "module",
+  "scripts": {
+    "test": "node tests/run-node.js",
+    "serve": "python3 -m http.server 8000 --bind 127.0.0.1",
+    "verify": "bash scripts/verify.sh",
+    "browser-test": "python3 -m http.server 8123 --bind 127.0.0.1"
+  },
+  "engines": {
+    "node": ">=16"
+  },
+  "license": "MIT"
+}
