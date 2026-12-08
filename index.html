@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>脚注可达性裁剪 · 本地合成演示</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <h1>获准公开文章的脚注引用图：可达性裁剪与数据最小化</h1>
+    <p id="meta">加载中…（全部数据为本地合成，仅监听 localhost，不发起任何网络请求）</p>
+    <nav class="tests"><a href="tests.html">→ 打开浏览器内测试页（正常 / 边界 / 性能 / 防御）</a></nav>
+  </header>
+
+  <main id="app">
+    <section class="card" id="public-view"></section>
+    <section class="card" id="leak-check-wrap">
+      <h2>导出泄漏自检</h2>
+      <p id="leak-check">运行中…</p>
+    </section>
+    <section class="card" id="audit-panel"></section>
+    <section class="card" id="summary-panel"></section>
+  </main>
+
+  <!-- 合成数据：浏览器全局 window.SAMPLE_DOC -->
+  <script src="data/sample.js"></script>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

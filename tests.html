@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>测试页 · 脚注可达性裁剪</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <h1>浏览器内测试：正常 / 边界 / 性能 / 防御性数据最小化</h1>
+    <p id="test-meta">加载中…（合成数据 + localhost 静态服务，无网络请求）</p>
+    <nav class="tests"><a href="index.html">← 返回演示页</a></nav>
+  </header>
+  <main>
+    <section class="card">
+      <h2>用例结果（与 Node headless 共用 tests/cases.js）</h2>
+      <div id="results">等待运行…</div>
+    </section>
+  </main>
+  <script type="module" src="tests/browser-run.js"></script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+:root {
+  --ink: #1f2933;
+  --muted: #6b7280;
+  --line: #d6dbe1;
+  --bg: #f7f8fa;
+  --accent: #1d4ed8;
+  --ok: #15803d;
+  --bad: #b91c1c;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: -apple-system, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  line-height: 1.7;
+}
+
+header {
+  padding: 20px 28px;
+  background: #111827;
+  color: #f9fafb;
+}
+header h1 { margin: 0 0 6px; font-size: 20px; }
+header p { margin: 0; color: #c7cdd6; font-size: 13px; }
+
+main { max-width: 980px; margin: 0 auto; padding: 24px 20px 60px; }
+
+section.card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 18px 22px;
+  margin-bottom: 22px;
+}
+
+h2 { font-size: 17px; margin: 0 0 12px; }
+h3 { font-size: 14px; margin: 16px 0 8px; color: var(--muted); }
+
+a.cite, .fn-refs a {
+  color: var(--accent);
+  text-decoration: none;
+  font-size: 0.86em;
+  vertical-align: super;
+  margin: 0 2px;
+}
+a.cite:hover, .backlink:hover, .fn-refs a:hover { text-decoration: underline; }
+
+ol { padding-left: 22px; }
+ol li { margin-bottom: 10px; scroll-margin-top: 12px; }
+p { scroll-margin-top: 12px; }
+
+.fn-id { font-weight: 600; color: var(--accent); }
+.backlink { color: var(--muted); font-size: 12px; margin-left: 8px; text-decoration: none; }
+.fn-refs { font-size: 13px; color: var(--muted); margin-top: 2px; }
+
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+th, td {
+  border: 1px solid var(--line);
+  padding: 7px 10px;
+  text-align: left;
+  vertical-align: top;
+}
+th { width: 220px; background: #f3f4f6; font-weight: 600; }
+
+pre {
+  background: #0f172a;
+  color: #d8e0ee;
+  padding: 14px 16px;
+  border-radius: 8px;
+  font-size: 12.5px;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.ok { color: var(--ok); font-weight: 600; }
+.bad { color: var(--bad); font-weight: 600; }
+
+ul.warnings { font-size: 13px; color: #92400e; }
+nav.tests a { color: var(--accent); }

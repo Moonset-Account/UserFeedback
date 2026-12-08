@@ -1,0 +1,12 @@
+{
+  "name": "footnote-reachability-export",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "本地合成：脚注引用图可达性裁剪、数据最小化导出与 2KiB 摘要核验（纯前端，无依赖）",
+  "scripts": {
+    "generate": "node scripts/generate-data.mjs",
+    "test": "node tests/run-node.mjs",
+    "serve": "python3 -m http.server 8123 --bind 127.0.0.1"
+  }
+}
