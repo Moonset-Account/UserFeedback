@@ -1,0 +1,18 @@
+{
+  "name": "texture-preview-activity-audit",
+  "version": "1.0.0",
+  "private": true,
+  "description": "飞书题面实现：八张 128x128 RGBA 纹理的双窗口预览与逐步实际颜色活动解码核验（32/45 步、回退、环绕）",
+  "type": "module",
+  "scripts": {
+    "serve": "bash scripts/serve.sh",
+    "test": "node tests/node/run-tests.mjs && node tests/e2e/run-browser-tests.mjs",
+    "test:node": "node tests/node/run-tests.mjs",
+    "test:browser": "node tests/e2e/run-browser-tests.mjs",
+    "verify": "bash scripts/verify.sh"
+  },
+  "engines": {
+    "node": ">=16"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>浏览器真实颜色核验 · 八纹理预览</title>
+  <link rel="stylesheet" href="../styles.css" />
+  <style>
+    #canvas-host canvas { border: 1px solid #2c3a66; border-radius: 8px; background: #0e111a; }
+    .test-mount-divider { margin: 28px 0 12px; }
+    #app-mount { border-top: 1px solid #26304d; padding-top: 8px; }
+  </style>
+  <script>
+    // 捕获模块加载/运行期错误，便于 headless 运行器定位。
+    window.__bootErrors = [];
+    window.addEventListener('error', function (e) {
+      window.__bootErrors.push(String(e.message || e.error || e));
+    });
+    window.addEventListener('unhandledrejection', function (e) {
+      window.__bootErrors.push('unhandledrejection: ' + String(e.reason && e.reason.stack || e.reason));
+    });
+  </script>
+  <script type="application/json" id="browser-test-report-json"></script>
+</head>
+<body>
+  <div class="test-shell">
+    <h1>浏览器端测试：真实 Canvas 实际颜色核验（题面不变量）</h1>
+    <p class="subtitle">
+      本页在真实 Chrome/Chromium 中加载与产品页相同的 ES 模块，用 Canvas 2D 绘制八张
+      128×128 RGBA 合成纹理，并对预览画布执行 <code>getImageData</code> 按实际颜色解码。
+      覆盖：正常静止双窗、32 步前进/混合、回退、7↔0 环绕、45 步回放、边界单步/空回放、
+      RGBA alpha 合成、颜色分类精度、性能预算、App DOM 接线，以及“累计式旧缺陷”复现对照。
+    </p>
+    <div id="test-summary" class="test-summary">测试运行中…</div>
+    <ul id="test-list" class="test-list"></ul>
+
+    <h2 class="test-mount-divider">真实颜色核验画布（256×128 后备）</h2>
+    <div id="canvas-host"></div>
+
+    <h2 class="test-mount-divider">产品 App 挂载与按钮接线测试</h2>
+    <div id="app-mount"></div>
+  </div>
+
+  <script type="module">
+    import {
+      TEXTURE_SIZE,
+      TEXTURE_COUNT,
+      TEXTURE_AREA,
+      PEAK_LIMIT_AREA,
+      PERF_BUDGET_MS_45,
+      createTextureCanvases,
+      PreviewRenderer,
+      decodeImageData,
+      buildColorLut,
+      SIGNATURES,
+      windowSlots,
+      runReplay,
+      runAllScenarios,
+      createApp,
+      SCRIPT_FORWARD_32,
+      SCRIPT_MIXED_32,
+      SCRIPT_BACKWARD_32,
+      SCRIPT_WRAP_SEAM,
+      SCRIPT_MIXED_45,
+      FOREIGN_PIXEL_BUDGET_PER_STEP,
+    } from '../src/index.js';
+
+    const results = [];
+    const listEl = document.getElementById('test-list');
+    const summaryEl = document.getElementById('test-summary');
+
+    function assert(cond, msg) {
+      if (!cond) throw new Error(msg || '断言失败');
+    }
+    function approx(a, b, tol) { return Math.abs(a - b) <= tol; }
+
+    function record(name, fn) {
+      const li = document.createElement('li');
+      try {
+        fn();
+        results.push({ name, ok: true });
+        li.className = 'pass';
+        li.textContent = `PASS  ${name}`;
+      } catch (err) {
+        const message = String(err && err.message ? err.message : err);
+        results.push({ name, ok: false, error: message });
+        li.className = 'fail';
+        li.appendChild(document.createTextNode(`FAIL  ${name}`));
+        const msg = document.createElement('span');
+        msg.className = 'test-msg';
+        msg.textContent = message;
+        li.appendChild(msg);
+      }
+      listEl.appendChild(li);
+    }
+
+    function finalize(extra = {}) {
+      const passed = results.filter((r) => r.ok).length;
+      const failed = results.length - passed;
+      const report = {
+        suite: 'browser-real-canvas-color-audit',
+        generatedAt: new Date().toISOString(),
+        userAgent: navigator.userAgent,
+        url: location.href,
+        passed,
+        failed,
+        total: results.length,
+        bootErrors: window.__bootErrors || [],
+        results,
+        ...extra,
+      };
+      const json = JSON.stringify(report).replace(/</g, '\\u003c');
+      const tag = document.getElementById('browser-test-report-json');
+      tag.textContent = json;
+      window.__BROWSER_TEST_REPORT__ = report;
+      summaryEl.className = `test-summary ${failed === 0 && (window.__bootErrors || []).length === 0 ? 'test-ok' : 'test-bad'}`;
+      summaryEl.textContent = `浏览器测试：${passed} 通过 / ${failed} 失败（共 ${results.length}）${window.__bootErrors.length ? '；启动错误 ' + window.__bootErrors.length : ''}`;
+      document.title = `BROWSER_TESTS_${passed}_PASS_${failed}_FAIL`;
+      return report;
+    }
+
+    function main() {
+      const lut = buildColorLut(SIGNATURES);
+
+      // ---------- 真实浏览器 Canvas 管线 ----------
+      const textures = createTextureCanvases();
+      const canvas = document.createElement('canvas');
+      canvas.width = 256;
+      canvas.height = 128;
+      document.getElementById('canvas-host').appendChild(canvas);
+      const renderer = new PreviewRenderer(canvas, textures);
+      const frameRenderer = (from, dir, p) => renderer.renderStepFrame(from, dir, p);
+
+      record('浏览器环境与 Canvas 可用', () => {
+        assert(typeof document.createElement('canvas').getContext === 'function');
+        assert(canvas.getContext('2d') !== null);
+        assert(typeof canvas.getContext('2d').getImageData === 'function');
+        assert(navigator.userAgent.includes('Chrome') || navigator.userAgent.includes('Chromium') || navigator.userAgent.includes('HeadlessChrome'), navigator.userAgent);
+      });
+
+      record('八张纹理 canvas 均为 128×128，且四角像素 alpha=255（真实 RGBA 上传）', () => {
+        assert.strictEqual(textures.length, 8);
+        textures.forEach((tex, id) => {
+          assert.strictEqual(tex.width, 128, `texture ${id} width`);
+          assert.strictEqual(tex.height, 128, `texture ${id} height`);
+          const ctx = tex.getContext('2d');
+          const corner = ctx.getImageData(0, 0, 1, 1).data;
+          assert.strictEqual(corner[3], 255, `texture ${id} corner alpha=${corner[3]}`);
+          const center = ctx.getImageData(64, 64, 1, 1).data;
+          assert.notDeepStrictEqual([center[0], center[1], center[2]], [0, 0, 0], `texture ${id} center empty`);
+        });
+      });
+
+      record('RGBA alpha 合成探针：半透明红绘于不透明底色后，getImageData 读到真实混合色', () => {
+        const probe = document.createElement('canvas');
+        probe.width = 32; probe.height = 32;
+        const pctx = probe.getContext('2d', { willReadFrequently: true });
+        pctx.fillStyle = 'rgb(14,17,26)';
+        pctx.fillRect(0, 0, 32, 32);
+        pctx.fillStyle = 'rgba(255,0,0,0.5)';
+        pctx.fillRect(0, 0, 32, 32);
+        const px = pctx.getImageData(0, 0, 1, 1).data;
+        // 期望约为 source-over 混合：R≈135、G≈9、B≈13（允许浏览器色彩管理/取整误差）
+        assert.ok(px[0] > 115 && px[0] < 155, `R=${px[0]}`);
+        assert.ok(px[1] < 28, `G=${px[1]}`);
+        assert.ok(px[2] < 30, `B=${px[2]}`);
+        assert.strictEqual(px[3], 255);
+      });
+
+      record('每个静止双窗帧按实际颜色解码：恰好两张纹理、各约 16384 px、无第三张证据', () => {
+        for (let pos = 0; pos < 8; pos += 1) {
+          renderer.renderRest(pos);
+          const img = renderer.readPixels();
+          assert.strictEqual(img.width, 256);
+          assert.strictEqual(img.height, 128);
+          const dec = decodeImageData(img, lut);
+          const [a, b] = windowSlots(pos);
+          assert.ok(dec.counts[a] >= 15800, `pos=${pos} #${a}=${dec.counts[a]}`);
+          assert.ok(dec.counts[b] >= 15800, `pos=${pos} #${b}=${dec.counts[b]}`);
+          const third = dec.counts.reduce((s, c, i) => s + (i === a || i === b ? 0 : c), 0);
+          assert.ok(third <= 256, `pos=${pos} third=${third} counts=${JSON.stringify(dec.counts)}`);
+        }
+      });
+
+      // 全量场景（真实画布）
+      let audit;
+      record('runAllScenarios 在真实 Canvas 上运行五个题面场景且 summary.allPass', () => {
+        audit = runAllScenarios(frameRenderer);
+        assert.strictEqual(audit.scenarios.length, 5);
+        assert.ok(audit.summary.allPass, JSON.stringify(audit.scenarios.map((s) => ({ id: s.id, pass: s.pass, peak: s.peakStepTextures, leak: s.leakTotal }))));
+      });
+
+      record('题面硬条件：所有场景最大步峰值 ≤ 3 张（49152 px），单帧峰值 ≤ 2 张', () => {
+        assert.ok(audit.summary.maxPeakStepTextures <= 3.02, `maxStep=${audit.summary.maxPeakStepTextures}`);
+        assert.ok(audit.summary.maxPeakFrameTextures <= 2.02, `maxFrame=${audit.summary.maxPeakFrameTextures}`);
+        for (const s of audit.scenarios) {
+          assert.ok(s.peakStepArea <= PEAK_LIMIT_AREA + 256, `${s.id} area=${s.peakStepArea}`);
+          assert.ok(s.pass, `${s.id} pass`);
+        }
+      });
+
+      record('32 步前进回放：逐步口径峰值 ≈3 张；旧累计口径覆盖 8/8 且累计 ≥7.5 张（题面缺陷）', () => {
+        const r = runReplay(SCRIPT_FORWARD_32, frameRenderer, { samples: 9 });
+        assert.strictEqual(r.actionCount, 32);
+        assert.ok(r.pass, `pass=${r.pass} leak=${r.leakTotal}/${r.leakBudget}`);
+        assert.ok(r.peakStepTextures >= 2.8 && r.peakStepTextures <= 3.02, `peak=${r.peakStepTextures}`);
+        assert.ok(r.leakTotal <= r.leakBudget, `leak=${r.leakTotal}`);
+        assert.ok(r.legacyCumulativeTextures >= 7.5, `legacy=${r.legacyCumulativeTextures}`);
+        assert.strictEqual(r.coveredTextures, 8);
+        assert.ok(r.defectReachedEight);
+      });
+
+      record('回退 32 步、32 混合、环绕接缝、45 步混合全部满足 ≤3 且泄漏在预算内', () => {
+        const cases = [
+          ['rollback-32', SCRIPT_BACKWARD_32],
+          ['mixed-32', SCRIPT_MIXED_32],
+          ['wrap-seam', SCRIPT_WRAP_SEAM],
+          ['mixed-45', SCRIPT_MIXED_45],
+        ];
+        for (const [id, script] of cases) {
+          const r = runReplay(script, frameRenderer, { samples: 9 });
+          assert.ok(r.pass, `${id}: pass=${r.pass} peak=${r.peakStepTextures} leak=${r.leakTotal}/${r.leakBudget}`);
+          assert.ok(r.peakStepArea <= PEAK_LIMIT_AREA + 256, `${id} area=${r.peakStepArea}`);
+          assert.ok(r.leakTotal <= r.leakBudget, `${id} leak=${r.leakTotal}`);
+          if (id === 'mixed-45') {
+            assert.ok(r.coveredTextures === 8, `45 covered=${r.coveredTextures}`);
+            assert.ok(r.durationMs <= PERF_BUDGET_MS_45, `45 duration=${r.durationMs}ms`);
+          }
+        }
+      });
+
+      record('边界：空回放与单步（含 0↔7 接缝）行为正确', () => {
+        const empty = runReplay([], frameRenderer);
+        assert.strictEqual(empty.peakStepArea, 0);
+        assert.ok(empty.pass);
+        assert.strictEqual(runReplay([1], frameRenderer, { startPos: 7 }).endPos, 0);
+        assert.strictEqual(runReplay([-1], frameRenderer, { startPos: 0 }).endPos, 7);
+        const seamForward = runReplay([1], frameRenderer, { startPos: 7 });
+        assert.deepStrictEqual(seamForward.steps[0].involvedIds.sort(), [0, 1, 7]);
+        const seamBack = runReplay([-1], frameRenderer, { startPos: 0 });
+        assert.deepStrictEqual(seamBack.steps[0].involvedIds.sort(), [0, 1, 7]);
+      });
+
+      record('回归有牙对照：手写“跨帧全局峰值保持、从不按步重置”的旧解码器，32 步真实颜色达到 8 张', () => {
+        // 这正是题面报告的缺陷机制；若有人把正确的逐步作用域改回全局累计，
+        // 上面的 ≤3 断言会失败，而本对照会继续给出 8 张的复现证据。
+        const globalHold = new Array(TEXTURE_COUNT).fill(0);
+        let pos = 0;
+        for (let i = 0; i < 32; i += 1) {
+          for (let k = 0; k < 9; k += 1) {
+            const p = k / 8;
+            const dec = decodeImageData(renderer.renderStepFrame(pos, 1, p), lut);
+            for (let id = 0; id < TEXTURE_COUNT; id += 1) {
+              if (dec.counts[id] > globalHold[id]) globalHold[id] = dec.counts[id];
+            }
+          }
+          pos = (pos + 1) % TEXTURE_COUNT;
+        }
+        const buggyArea = globalHold.reduce((s, c) => s + c, 0);
+        assert.ok(buggyArea >= 8 * TEXTURE_AREA * 0.95, `buggyArea=${buggyArea} hold=${JSON.stringify(globalHold)}`);
+      });
+
+      record('性能：45 步 × 9 帧真实 Canvas 绘制+getImageData+解码在预算内', () => {
+        const t0 = performance.now();
+        const r45 = runReplay(SCRIPT_MIXED_45, frameRenderer, { samples: 9 });
+        const ms = performance.now() - t0;
+        assert.ok(r45.durationMs <= PERF_BUDGET_MS_45, `engine=${r45.durationMs}ms wall=${ms.toFixed(1)}`);
+        window.__PERF_45_MS__ = Number(ms.toFixed(2));
+      });
+
+      // ---------- App DOM 与按钮接线 ----------
+      const mount = document.getElementById('app-mount');
+      const app = createApp(mount, { autoAudit: false });
+
+      record('createApp 挂载真实预览 canvas、八张缩略图与五个场景按钮', () => {
+        assert.ok(mount.querySelector('#preview-canvas'));
+        assert.strictEqual(mount.querySelectorAll('.thumb-item').length, 8);
+        assert.strictEqual(mount.querySelectorAll('.btn-scenario').length, 5);
+        assert.ok(mount.querySelector('#btn-next'));
+        assert.ok(mount.querySelector('#btn-prev'));
+        assert.ok(mount.querySelector('#verdict-badge'));
+      });
+
+      record('点击“下一步/回退”按钮：状态、窗口芯片与会话指标同步更新', () => {
+        assert.ok(mount.querySelector('#window-chips').textContent.includes('pos=0'));
+        mount.querySelector('#btn-next').click();
+        assert.strictEqual(app.state.pos, 1);
+        assert.ok(mount.querySelector('#window-chips').textContent.includes('pos=1'));
+        assert.ok(mount.querySelector('#session-peak-step').textContent.includes('张'));
+        assert.ok(mount.querySelector('#step-detail').textContent.includes('manual-step-color-decode'));
+        mount.querySelector('#btn-prev').click();
+        assert.strictEqual(app.state.pos, 0);
+      });
+
+      // runAllAudits 现在同步完成审计并返回 resolved Promise；调用后 app.report 就绪。
+      const appAuditPromise = app.runAllAudits();
+      const appReport = app.report;
+      record('App 全量审计写入 window.__AUDIT_REPORT__ 与 JSON 脚本，且 allPass', () => {
+        assert(appReport && appReport.summary.allPass, JSON.stringify(appReport && appReport.summary));
+        assert.strictEqual(window.__AUDIT_REPORT__, appReport);
+        const tag = document.getElementById('audit-report-json');
+        assert.ok(tag && tag.textContent.includes('"allPass":true'));
+        assert.ok(mount.querySelector('#verdict-badge').className.includes('badge-pass'));
+        assert.ok(mount.querySelector('#metric-peak-step').textContent.includes('张'));
+        assert.ok(appAuditPromise && typeof appAuditPromise.then === 'function');
+      });
+
+      record('点击场景列表行切换逐步明细表（环绕场景行数与脚本步数一致）', () => {
+        const row = mount.querySelector('.scenario-row[data-scenario-id="wrap-seam"]');
+        assert.ok(row, 'wrap-seam 行存在');
+        row.click();
+        const rows = mount.querySelectorAll('.step-table tbody tr');
+        assert.strictEqual(rows.length, SCRIPT_WRAP_SEAM.length);
+        assert.ok(mount.querySelector('.step-table').textContent.includes('7 → 0') || mount.querySelector('.step-table').textContent.includes('0 → 7'));
+      });
+
+      record('切换“缺陷对照”口径徽章变为警告并展示 8 张复现数字', () => {
+        app.setMode('legacy');
+        assert.ok(mount.querySelector('#verdict-badge').className.includes('badge-warn'));
+        assert.ok(mount.querySelector('#verdict-badge').textContent.includes('八张'));
+        app.setMode('correct');
+        assert.ok(mount.querySelector('#verdict-badge').className.includes('badge-pass'));
+      });
+
+      finalize({
+        auditSummary: audit.summary,
+        auditControl: audit.control,
+        perf45Ms: window.__PERF_45_MS__ || null,
+      });
+    }
+
+    try {
+      main();
+    } catch (err) {
+      results.push({ name: 'main 主流程', ok: false, error: String(err && err.stack || err) });
+      finalize({ fatal: String(err && err.stack || err) });
+    }
+  </script>
+</body>
+</html>

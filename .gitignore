@@ -1,0 +1,5 @@
+# 核验运行产物（报告/截图/浏览器配置）保留在本地，不作为源码交付
+tests/results/
+node_modules/
+.DS_Store
+*.log
