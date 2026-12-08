@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Alpha 子站 · 反馈组件演示（合成发布样例）</title>
+  <!-- 资源入口均带相对目录；查询串用于缓存版本，#标记用于页内定位 -->
+  <link rel="stylesheet" href="./assets/css/site.css?v=20261209">
+  <link rel="stylesheet" href="./assets/shared/widget.css?v=1.4.0-alpha">
+  <link rel="icon" href="./img/logo.svg#brand">
+</head>
+<body id="top" class="site-alpha">
+  <header class="site-header">
+    <a class="brand" href="./index.html#top">
+      <img src="./img/logo.svg#brand" alt="Alpha 合成站标识" width="40" height="40">
+      <span>Alpha 子站（合成）</span>
+    </a>
+    <nav class="site-nav">
+      <a href="./index.html#top">首页</a>
+      <a href="./pages/guide.html#faq">使用指引</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Alpha 门户 · 相同业务组件的子站构建</h1>
+      <p>本页所有资源均以相对目录引用。发布预检会逐个解析可见入口，核验资源可下载且内容标识对应 Alpha 站点。</p>
+      <div id="feedback-widget" data-site="alpha" data-component="feedback-widget"></div>
+    </section>
+
+    <section class="content-grid">
+      <article>
+        <h2>组件嵌入口径</h2>
+        <p>两个子站嵌入同一反馈业务组件 <code>assets/shared/widget.js</code>，但各自发布的构建内容带有站点标识。</p>
+        <p><a href="./pages/guide.html#faq">查看常见问题与页内标记示例 →</a></p>
+      </article>
+      <article>
+        <h2>发布约束</h2>
+        <ul>
+          <li>公开发布目录只保留页面可达的静态资源；</li>
+          <li>同名内部定位包（<code>widget.js.map</code>）不得随公开目录下载；</li>
+          <li>未启用试验件（<code>assets/lab/</code>）不得随公开目录下载。</li>
+        </ul>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>合成样例 · 仅用于本地发布预检 · 无真实用户数据</p>
+  </footer>
+
+  <!-- 注：试验件 assets/lab/widget-experiment.js 实验开关为 off，任何可见入口都不应引用它 -->
+  <script src="./assets/js/app.js?rel=entry&v=1.0.0" defer></script>
+  <script src="./assets/shared/widget.js?v=1.4.0-alpha" defer></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+# 测试运行时生成的性能夹具缓存
+tests/.cache/
+
+# 依赖与系统文件
+node_modules/
+.DS_Store
+*.log

@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>外部引用防御夹具</title>
+</head>
+<body class="external">
+  <h1>外部引用防御夹具</h1>
+  <p>页面包含一个指向保留测试域名的外部脚本引用。预检的来源白名单必须在发起请求前拦截它（EXTERNAL_REFERENCE_BLOCKED），并继续核验本地资源。</p>
+  <script src="https://external.test/synthetic-external.js"></script>
+  <script src="./assets/ok.js"></script>
+</body>
+</html>

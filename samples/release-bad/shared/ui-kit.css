@@ -1,0 +1,8 @@
+/*
+ * ui-kit.css —— 两个子站发布根共享的静态样式（合成样例）
+ * 被 alpha/pages/guide.html 与 beta/pages/guide.html 以 ../../shared/ui-kit.css 相对目录引用。
+ * 这是中立共享资源，不带 @site 站点标识；站点相关主题在各子站 assets/css/site.css 中。
+ */
+.ui-kit-note { border-left: 4px solid #94a3b8; background: #f8fafc; padding: 10px 14px; color: #475569; border-radius: 0 8px 8px 0; }
+.ui-kit-btn { display: inline-block; border: 1px solid #cbd5e1; background: #fff; color: #334155; border-radius: 8px; padding: 7px 16px; text-decoration: none; font-size: 14px; }
+.ui-kit-btn:hover { border-color: #94a3b8; background: #f1f5f9; }

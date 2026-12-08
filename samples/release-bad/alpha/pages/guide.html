@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Alpha 使用指引 · 合成发布样例</title>
+  <!-- 本页位于 alpha/pages/，因此使用 ../ 与 ../../ 相对目录 -->
+  <link rel="stylesheet" href="../assets/css/site.css?page=guide">
+  <link rel="stylesheet" href="../assets/shared/widget.css">
+  <link rel="stylesheet" href="../../shared/ui-kit.css?kit=1">
+</head>
+<body id="guide-top" class="site-alpha">
+  <header class="site-header">
+    <a class="brand" href="../index.html#top">
+      <img src="../img/logo.svg" alt="Alpha 合成站标识" width="36" height="36">
+      <span>Alpha 子站 · 使用指引</span>
+    </a>
+    <nav class="site-nav">
+      <a href="../index.html#top">返回首页</a>
+      <a href="#faq">常见问题</a>
+    </nav>
+  </header>
+
+  <main class="guide">
+    <h1>Alpha 子站使用指引</h1>
+    <p>本页演示深层目录下的相对资源入口：<code>../assets/...</code> 指向 Alpha 自身资源，<code>../../shared/ui-kit.css</code> 指向两个子站共用的发布根共享样式。</p>
+
+    <section id="faq">
+      <h2 id="faq-heading">常见问题（页内标记 #faq）</h2>
+      <h3>Q1：链接里的 ?v= 与 #section 会影响预检吗？</h3>
+      <p>不会。查询串作为缓存版本随请求保留，页内标记在发起 HTTP 请求前由浏览器/预检解析器剥离；资源身份按去掉二者后的路径核对。</p>
+      <h3>Q2：如何确认组件内容属于 Alpha？</h3>
+      <p>检查 <code>widget.js</code> 内的 <code>@site: alpha</code> 标识；若拿到 Beta 构建，预检会报 CONTENT_MISMATCH。</p>
+    </section>
+
+    <section id="release-check">
+      <h2>发布预检范围</h2>
+      <p>预检逐站解析可见入口，核对引用资源可达、内容站点一致，并清点公开目录中是否混入内部定位包或未启用试验件。</p>
+      <p><a href="#guide-top">回到本页顶部</a> · <a href="../index.html#top">回到 Alpha 首页</a></p>
+    </section>
+
+    <div id="feedback-widget" data-site="alpha"></div>
+  </main>
+
+  <footer class="site-footer"><p>合成样例 · Alpha · 仅本地核验</p></footer>
+
+  <script src="../assets/shared/widget.js"></script>
+</body>
+</html>

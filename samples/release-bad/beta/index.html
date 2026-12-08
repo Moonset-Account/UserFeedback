@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Beta 子站 · 反馈组件演示（合成发布样例）</title>
+  <!-- 与 Alpha 相同的业务组件、相同的相对目录口径，但本页属于 Beta 子站 -->
+  <link rel="stylesheet" href="./assets/css/site.css?v=20261209">
+  <link rel="stylesheet" href="./assets/shared/widget.css?v=1.4.0-beta">
+  <link rel="icon" href="./img/logo.svg#brand">
+</head>
+<body id="top" class="site-beta">
+  <header class="site-header">
+    <a class="brand" href="./index.html#top">
+      <img src="./img/logo.svg#brand" alt="Beta 合成站标识" width="40" height="40">
+      <span>Beta 子站（合成）</span>
+    </a>
+    <nav class="site-nav">
+      <a href="./index.html#top">首页</a>
+      <a href="./pages/guide.html#faq">使用指引</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Beta 子站 · 同一业务组件的另一份站点构建</h1>
+      <p>Beta 的资源入口同样带相对目录与查询串。预检必须确认 <code>widget.js</code> 的内容标识是 <code>beta</code>，而不是误发 Alpha 构建。</p>
+      <div id="feedback-widget" data-site="beta" data-component="feedback-widget"></div>
+    </section>
+
+    <section class="content-grid">
+      <article>
+        <h2>双站核对</h2>
+        <p>两个子站合计有四个本应缺席的资源仍可下载：每站各一个同名内部定位包与一个未启用试验件。</p>
+        <p><a href="./pages/guide.html#faq">查看 Beta 使用指引 →</a></p>
+      </article>
+      <article>
+        <h2>公开目录边界</h2>
+        <ul>
+          <li>页面实际引用的资源必须全部可下载；</li>
+          <li>内容必须对应当前站点；</li>
+          <li>内部定位包与试验件对公开访问返回 404（或不存在于发布目录）。</li>
+        </ul>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>合成样例 · 仅用于本地发布预检 · 无真实用户数据</p>
+  </footer>
+
+  <!-- 试验件 assets/lab/widget-experiment.js 在 Beta 同样未启用，禁止进入公开目录 -->
+  <script src="./assets/js/app.js?rel=entry&v=1.0.0" defer></script>
+  <script src="./assets/shared/widget.js?v=1.4.0-beta" defer></script>
+</body>
+</html>

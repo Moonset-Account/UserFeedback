@@ -1,0 +1,146 @@
+{
+  "schema": "feedback-release-precheck-config/1",
+  "description": "飞书题面的合成样例策略：两个子站（alpha/beta）嵌入同一业务组件，资源入口均为相对目录，引用含查询串与页内标记。所有目标均为随题合成的 localhost 静态目录，不含真实站点、凭据或外部地址。",
+  "originPolicy": {
+    "allowSchemes": ["http"],
+    "allowHosts": ["127.0.0.1", "localhost", "[::1]"],
+    "note": "预检引擎只允许请求本机回环目标；HTML 中出现的外部引用会被拦截且不发起请求。"
+  },
+  "scenarioMapping": {
+    "siteA": "alpha —— 子站 A（合成）",
+    "siteB": "beta —— 子站 B（合成）",
+    "sameComponent": "assets/shared/widget.js —— 同一反馈业务组件按子站分别构建，文件内 @site 标识必须与所在子站一致",
+    "fourAbsentButDownloadable": [
+      "release-bad/alpha/assets/shared/widget.js.map （Alpha 旁边同名的内部定位包/源码映射）",
+      "release-bad/alpha/assets/lab/widget-experiment.js （Alpha 未启用试验件）",
+      "release-bad/beta/assets/shared/widget.js.map （Beta 旁边同名的内部定位包/源码映射）",
+      "release-bad/beta/assets/lab/widget-experiment.js （Beta 未启用试验件）"
+    ]
+  },
+  "profiles": {
+    "release-bad": {
+      "id": "release-bad",
+      "title": "题面样例发布目录 · 核对前（4 个本应缺席的资源仍可下载）",
+      "releaseRoot": "release-bad/",
+      "entries": [
+        { "siteId": "alpha", "name": "Alpha 首页（可见入口）", "url": "alpha/index.html", "expectToken": "alpha" },
+        { "siteId": "alpha", "name": "Alpha 使用指引（二级可见页，含页内标记链接）", "url": "alpha/pages/guide.html", "expectToken": "alpha" },
+        { "siteId": "beta", "name": "Beta 首页（可见入口）", "url": "beta/index.html", "expectToken": "beta" },
+        { "siteId": "beta", "name": "Beta 使用指引（二级可见页，含页内标记链接）", "url": "beta/pages/guide.html", "expectToken": "beta" }
+      ],
+      "requireStampGlobs": ["**/assets/shared/widget.js"],
+      "forbiddenRules": [
+        {
+          "code": "FORBIDDEN_LOCATOR_PACKAGE",
+          "label": "旁边同名的内部定位包（与 widget.js 同名的源码映射 .map）",
+          "glob": "**/*.map",
+          "severity": "error"
+        },
+        {
+          "code": "FORBIDDEN_EXPERIMENT",
+          "label": "未启用试验件（assets/lab 实验构建，开关关闭、无可见入口引用）",
+          "glob": "**/assets/lab/**",
+          "severity": "error"
+        }
+      ],
+      "negativeProbes": [
+        { "siteId": "alpha", "code": "FORBIDDEN_LOCATOR_PACKAGE", "label": "Alpha 同名内部定位包 widget.js.map", "path": "alpha/assets/shared/widget.js.map" },
+        { "siteId": "alpha", "code": "FORBIDDEN_EXPERIMENT", "label": "Alpha 未启用试验件 widget-experiment.js", "path": "alpha/assets/lab/widget-experiment.js" },
+        { "siteId": "beta", "code": "FORBIDDEN_LOCATOR_PACKAGE", "label": "Beta 同名内部定位包 widget.js.map", "path": "beta/assets/shared/widget.js.map" },
+        { "siteId": "beta", "code": "FORBIDDEN_EXPERIMENT", "label": "Beta 未启用试验件 widget-experiment.js", "path": "beta/assets/lab/widget-experiment.js" }
+      ],
+      "expect": {
+        "errorCount": 4,
+        "warningCount": 0,
+        "codeMultiset": {
+          "FORBIDDEN_LOCATOR_PACKAGE": 2,
+          "FORBIDDEN_EXPERIMENT": 2
+        },
+        "mustNotContainCodes": [
+          "ENTRY_UNREACHABLE",
+          "REF_BROKEN",
+          "CONTENT_MISMATCH",
+          "CONTENT_MARKER_MISSING",
+          "EXTERNAL_REFERENCE_BLOCKED",
+          "ORPHAN_RESOURCE",
+          "LISTING_ERROR",
+          "CHECK_LIMIT"
+        ]
+      }
+    },
+    "release-clean": {
+      "id": "release-clean",
+      "title": "整改后发布目录 · 四个越界资源已移除（正常路径应全部通过）",
+      "releaseRoot": "release-clean/",
+      "entries": [
+        { "siteId": "alpha", "name": "Alpha 首页（可见入口）", "url": "alpha/index.html", "expectToken": "alpha" },
+        { "siteId": "alpha", "name": "Alpha 使用指引", "url": "alpha/pages/guide.html", "expectToken": "alpha" },
+        { "siteId": "beta", "name": "Beta 首页（可见入口）", "url": "beta/index.html", "expectToken": "beta" },
+        { "siteId": "beta", "name": "Beta 使用指引", "url": "beta/pages/guide.html", "expectToken": "beta" }
+      ],
+      "requireStampGlobs": ["**/assets/shared/widget.js"],
+      "forbiddenRules": [
+        { "code": "FORBIDDEN_LOCATOR_PACKAGE", "label": "同名内部定位包（源码映射 .map）", "glob": "**/*.map", "severity": "error" },
+        { "code": "FORBIDDEN_EXPERIMENT", "label": "未启用试验件（assets/lab）", "glob": "**/assets/lab/**", "severity": "error" }
+      ],
+      "negativeProbes": [
+        { "siteId": "alpha", "code": "FORBIDDEN_LOCATOR_PACKAGE", "label": "Alpha 同名内部定位包（应 404）", "path": "alpha/assets/shared/widget.js.map" },
+        { "siteId": "alpha", "code": "FORBIDDEN_EXPERIMENT", "label": "Alpha 未启用试验件（应 404）", "path": "alpha/assets/lab/widget-experiment.js" },
+        { "siteId": "beta", "code": "FORBIDDEN_LOCATOR_PACKAGE", "label": "Beta 同名内部定位包（应 404）", "path": "beta/assets/shared/widget.js.map" },
+        { "siteId": "beta", "code": "FORBIDDEN_EXPERIMENT", "label": "Beta 未启用试验件（应 404）", "path": "beta/assets/lab/widget-experiment.js" }
+      ],
+      "expect": { "errorCount": 0, "warningCount": 0 }
+    },
+    "fixture-boundary": {
+      "id": "fixture-boundary",
+      "title": "边界夹具 · 相对目录深度 / 查询串 / 页内标记 / 实体转义（应全部正确解析并通过）",
+      "releaseRoot": "fixtures/boundary/",
+      "entries": [
+        { "siteId": "boundary", "name": "边界夹具首页", "url": "index.html", "expectToken": "boundary" },
+        { "siteId": "boundary", "name": "深层帮助页（两级相对目录）", "url": "pages/help.html", "expectToken": "boundary" }
+      ],
+      "requireStampGlobs": ["**/assets/app.js"],
+      "forbiddenRules": [
+        { "code": "FORBIDDEN_LOCATOR_PACKAGE", "label": "内部定位包", "glob": "**/*.map", "severity": "error" }
+      ],
+      "negativeProbes": [],
+      "expect": { "errorCount": 0, "warningCount": 0 }
+    },
+    "fixture-broken": {
+      "id": "fixture-broken",
+      "title": "边界夹具 · 页面引用了不存在的资源（应报 REF_BROKEN）",
+      "releaseRoot": "fixtures/broken/",
+      "entries": [
+        { "siteId": "broken", "name": "断链夹具首页", "url": "index.html", "expectToken": "broken" }
+      ],
+      "requireStampGlobs": [],
+      "forbiddenRules": [],
+      "negativeProbes": [],
+      "expect": { "errorCount": 1, "containsCodes": ["REF_BROKEN"], "containsRelPaths": ["assets/missing.js"] }
+    },
+    "fixture-mismatch": {
+      "id": "fixture-mismatch",
+      "title": "边界夹具 · 同一组件内容串站（alpha 页面拿到 beta 标识构建，应报 CONTENT_MISMATCH）",
+      "releaseRoot": "fixtures/mismatch/",
+      "entries": [
+        { "siteId": "mismatch", "name": "串站夹具首页", "url": "index.html", "expectToken": "alpha" }
+      ],
+      "requireStampGlobs": [],
+      "forbiddenRules": [],
+      "negativeProbes": [],
+      "expect": { "errorCount": 1, "containsCodes": ["CONTENT_MISMATCH"] }
+    },
+    "fixture-external": {
+      "id": "fixture-external",
+      "title": "防御夹具 · 页面含外部主机引用（应拦截且不发起请求）",
+      "releaseRoot": "fixtures/external/",
+      "entries": [
+        { "siteId": "external", "name": "外部引用夹具首页", "url": "index.html", "expectToken": "external" }
+      ],
+      "requireStampGlobs": [],
+      "forbiddenRules": [],
+      "negativeProbes": [],
+      "expect": { "containsCodes": ["EXTERNAL_REFERENCE_BLOCKED"], "noRequestHosts": ["external.test"] }
+    }
+  }
+}

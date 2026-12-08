@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>发布预检台 · 双子站合成样例（本地）</title>
+  <link rel="stylesheet" href="./src/web/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>发布预检台 · 双子站可见入口核对</h1>
+      <div class="sub">相同业务组件嵌入 Alpha / Beta 两个子站 · 相对目录 · 查询串 · 页内标记 · 越界资源负向核验</div>
+    </div>
+    <span class="local-badge">🔒 仅 localhost 合成输入 · 无外部请求 · 无凭据 · 无上报</span>
+  </header>
+
+  <main>
+    <section class="panel controls" aria-label="预检控制">
+      <label>核对目标（样例 profile）
+        <select id="profile-select" aria-label="选择核对目录"></select>
+      </label>
+      <button id="run-btn" type="button">运行预检</button>
+      <button id="export-btn" class="ghost" type="button" disabled>导出报告 JSON</button>
+      <span id="run-status" class="run-status" role="status"></span>
+    </section>
+
+    <div id="boot-error" class="verdict fail hidden">
+      <h2>无法加载预检配置</h2>
+      <div id="boot-error-msg" class="vsub"></div>
+      <p class="small" style="margin-bottom:0">请通过本地静态服务打开本页（不要直接双击 file://）：<br>
+        在工作区根目录执行 <span class="path">python3 -m http.server 8123 --bind 127.0.0.1</span> 或 <span class="path">node scripts/serve.mjs</span>，然后访问 <span class="path">http://127.0.0.1:8123/index.html</span></p>
+    </div>
+
+    <section id="verdict" class="verdict hidden" aria-live="polite"></section>
+
+    <section class="panel" id="scenario-panel">
+      <h2>题面场景映射（随题合成样例）</h2>
+      <div id="scenario-mapping" class="small">加载配置中…</div>
+    </section>
+
+    <section class="panel" id="findings-panel">
+      <h2>核对发现 <span id="findings-count" class="badge neutral">0</span></h2>
+      <div id="findings-list" class="findings"><div class="small">尚未运行。</div></div>
+    </section>
+
+    <section class="panel" id="sites-panel">
+      <h2>逐站可见入口与引用解析</h2>
+      <div id="sites-list"><div class="small">尚未运行。</div></div>
+    </section>
+
+    <section class="panel" id="resources-panel">
+      <h2>资源 HTTP 核验明细（页面实际引用）</h2>
+      <div class="toolbar">
+        <button class="filter-btn active" type="button" data-filter="all">全部</button>
+        <button class="filter-btn" type="button" data-filter="error">仅异常</button>
+        <button class="filter-btn" type="button" data-filter="page">页面</button>
+        <button class="filter-btn" type="button" data-filter="asset">资源</button>
+        <span class="small" id="resource-filter-info"></span>
+      </div>
+      <div style="overflow-x:auto">
+        <table class="grid" id="resources-table">
+          <thead><tr>
+            <th>站点</th><th>类型</th><th>路径</th><th>状态</th><th>字节</th><th>耗时</th><th>站点标识</th><th>Content-Type</th>
+          </tr></thead>
+          <tbody id="resources-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel" id="inventory-panel">
+      <h2>公开发布目录清点（递归目录索引）</h2>
+      <div style="overflow-x:auto">
+        <table class="grid" id="inventory-table">
+          <thead><tr><th>相对路径</th><th>归属子站</th><th>可见入口闭包可达</th><th>HTTP 核验结果</th></tr></thead>
+          <tbody id="inventory-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel" id="log-panel">
+      <h2>预检过程日志</h2>
+      <div id="log-box" class="log-box">等待运行…</div>
+    </section>
+
+    <section class="panel">
+      <h2>链接解析边界沙盒（查询串 / 页内标记 / 相对目录）</h2>
+      <div class="sandbox-grid">
+        <div class="sandbox-row">
+          <label for="sb-page">页面 URL</label>
+          <input id="sb-page" type="url" spellcheck="false">
+        </div>
+        <div class="sandbox-row">
+          <label for="sb-ref">原始引用</label>
+          <input id="sb-ref" type="text" spellcheck="false" value="../assets/shared/widget.js?v=1.4.0-alpha#build">
+        </div>
+        <div class="sandbox-actions">
+          <button id="sb-resolve" type="button" class="ghost">仅解析（不请求）</button>
+          <button id="sb-fetch" type="button">解析并发起本地 GET</button>
+        </div>
+        <div id="sb-result" class="result-box">结果将显示在这里。</div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>运行与核验说明</h2>
+      <details class="doc" open>
+        <summary>1. 启动本地静态服务并打开浏览器入口</summary>
+        <pre># 方式 A：本仓库自带零依赖 Node 服务（默认 8123，仅监听 127.0.0.1）
+node scripts/serve.mjs
+# 浏览器打开：http://127.0.0.1:8123/index.html
+
+# 方式 B：Python 3 标准库静态服务（同样提供目录清单）
+python3 -m http.server 8123 --bind 127.0.0.1
+# 浏览器打开：http://127.0.0.1:8123/index.html</pre>
+      </details>
+      <details class="doc">
+        <summary>2. 运行真实测试与端到端核验</summary>
+        <pre># 零依赖测试套件（单元 + 真实 HTTP 集成 + 性能 + 防御性扫描）
+node tests/run.mjs
+# 或：npm test
+
+# 验收脚本：启动临时本地服务，核对题面“恰好四个越界资源”等断言
+node scripts/verify.mjs
+# 或：npm run verify</pre>
+      </details>
+      <details class="doc">
+        <summary>3. 预期核验结论</summary>
+        <p class="small" style="margin:6px 0">
+          选择「题面样例发布目录 · 核对前」运行，应得到 <b style="color:var(--err)">4 项错误发现</b>：
+          Alpha/Beta 各 1 个 <code>FORBIDDEN_LOCATOR_PACKAGE</code>（同名 .map 内部定位包）与
+          各 1 个 <code>FORBIDDEN_EXPERIMENT</code>（assets/lab 未启用试验件）；
+          其余被引用资源全部 2xx 且 @site 标识与所在子站一致。<br>
+          选择「整改后发布目录」应 <b style="color:var(--ok)">0 发现通过</b>，四个负向探针均为 404。
+          边界夹具分别验证查询串/标记/多级相对目录、断链、串站内容、外部引用拦截。
+        </p>
+      </details>
+    </section>
+  </main>
+
+  <footer class="page-footer">
+    本页面与全部样例均为合成输入 · 仅在 localhost 上运行 · 不联网安装、不访问外部目标、不读取凭据、不上传数据
+  </footer>
+
+  <script>
+    // 仅用于启动失败兜底：若 ES Module 因 file:// 限制或 MIME 问题未能启动，给出 HTTP 启动提示。
+    window.__precheckBootWatch = setTimeout(function () {
+      if (!window.__precheckAppReady) {
+        var el = document.getElementById('boot-error');
+        var msg = document.getElementById('boot-error-msg');
+        if (el) el.classList.remove('hidden');
+        if (msg && !msg.textContent) {
+          msg.textContent = '控制台模块未能启动。请在工作区根目录运行 node scripts/serve.mjs（或 python3 scripts/serve.py），再通过 http://127.0.0.1:8123/index.html 访问；直接双击 file:// 打开会被浏览器模块安全策略阻止。';
+        }
+      }
+    }, 1800);
+  </script>
+  <script type="module" src="./src/web/app.mjs"></script>
+</body>
+</html>

@@ -1,0 +1,3 @@
+/* @site: boundary | 边界夹具样式（合成） */
+body.boundary { font-family: sans-serif; margin: 24px; color: #1f2937; }
+.boundary code { background: #eef2ff; padding: 1px 5px; border-radius: 4px; }

@@ -1,0 +1,18 @@
+{
+  "version": 3,
+  "file": "widget.js",
+  "sourceRoot": "",
+  "x-synthetic": true,
+  "x-package-kind": "internal-locator-package",
+  "x-warning": "合成的同名内部定位包（源码映射）：仅供发布预检负向样例，不应出现在公开发布目录，更不应被下载。",
+  "sources": [
+    "../../../../src/components/feedback-widget.js",
+    "../../../../src/sites/beta/build-meta.js"
+  ],
+  "sourcesContent": [
+    "/*!\n * 合成业务组件源码（随题样例）\n * @component feedback-widget\n * 站点构建标识由各子站发布流程注入：@site beta\n */\nexport function createFeedbackWidget(siteId) {\n  return { site: siteId, component: 'feedback-widget', version: '1.4.0' };\n}\n",
+    "export const BUILD_META = { site: 'beta', channel: 'subsite-beta', experimental: false };\n"
+  ],
+  "names": ["createFeedbackWidget", "siteId", "BUILD_META"],
+  "mappings": "AAAA,oBAAO,SAAS,CAAC,MAAM,EAAE;AACvB,SAAS,MAAM,GAAG;AAClB,OAAO,EAAE,IAAI,EAAE,QAAQ,EAAE,SAAS,EAAE,OAAO,EAAE,OAAO,EAAE;AACvD,CAAC"
+}

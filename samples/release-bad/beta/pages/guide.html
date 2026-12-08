@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Beta 使用指引 · 合成发布样例</title>
+  <!-- 深层相对目录：../ 与 ../../ -->
+  <link rel="stylesheet" href="../assets/css/site.css?page=guide">
+  <link rel="stylesheet" href="../assets/shared/widget.css">
+  <link rel="stylesheet" href="../../shared/ui-kit.css?kit=1">
+</head>
+<body id="guide-top" class="site-beta">
+  <header class="site-header">
+    <a class="brand" href="../index.html#top">
+      <img src="../img/logo.svg" alt="Beta 合成站标识" width="36" height="36">
+      <span>Beta 子站 · 使用指引</span>
+    </a>
+    <nav class="site-nav">
+      <a href="../index.html#top">返回首页</a>
+      <a href="#faq">常见问题</a>
+    </nav>
+  </header>
+
+  <main class="guide">
+    <h1>Beta 子站使用指引</h1>
+    <p>本页与 Alpha 指引结构一致，引用同一发布根下的 <code>../../shared/ui-kit.css</code>，但组件构建带有 Beta 站点标识。</p>
+
+    <section id="faq">
+      <h2 id="faq-heading">常见问题（页内标记 #faq）</h2>
+      <h3>Q1：查询串和页内标记如何处理？</h3>
+      <p>解析器以页面 URL 为基址解析相对引用；请求 URL 保留查询串、剥离 fragment，再与目录清单按路径核对。</p>
+      <h3>Q2：如何发现内容串站？</h3>
+      <p>若 Beta 页面加载到 <code>@site: alpha</code> 的组件，引擎会给出 CONTENT_MISMATCH。</p>
+    </section>
+
+    <section id="release-check">
+      <h2>预检结论口径</h2>
+      <p>题面样例中 Beta 侧应发现两项越界：<code>beta/assets/shared/widget.js.map</code> 与 <code>beta/assets/lab/widget-experiment.js</code>。</p>
+      <p><a href="#guide-top">回到本页顶部</a> · <a href="../index.html#top">回到 Beta 首页</a></p>
+    </section>
+
+    <div id="feedback-widget" data-site="beta"></div>
+  </main>
+
+  <footer class="site-footer"><p>合成样例 · Beta · 仅本地核验</p></footer>
+
+  <script src="../assets/shared/widget.js"></script>
+</body>
+</html>

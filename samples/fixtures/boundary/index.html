@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>边界夹具 · 查询串与页内标记</title>
+  <link rel="stylesheet" href="./assets/style.css?v=1#theme">
+  <link rel="icon" href="./img/logo.svg#logo">
+</head>
+<body id="top" class="boundary">
+  <a href="#top">页内标记 #top（仅定位，不产生新资源路径）</a>
+  <h1>边界夹具首页</h1>
+  <p>引用带查询串：<code>./assets/app.js?cb=20261209</code>；同时带查询串与标记：<code>./assets/style.css?v=1#theme</code>。</p>
+  <p><a href="pages/help.html#faq">深层帮助页（带 #faq 标记）</a></p>
+  <img src="./img/logo.svg#logo" alt="boundary logo" width="32" height="32">
+  <div id="app"></div>
+  <script src="./assets/app.js?cb=20261209" defer></script>
+</body>
+</html>

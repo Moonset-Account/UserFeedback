@@ -1,0 +1,18 @@
+{
+  "name": "release-precheck-console",
+  "version": "1.0.0",
+  "private": true,
+  "description": "双子站发布预检台：解析可见入口、核对资源可达性与站点内容标识、拦截同名内部定位包与未启用试验件（纯合成 localhost 样例）",
+  "type": "module",
+  "engines": {
+    "node": ">=16"
+  },
+  "scripts": {
+    "serve": "node scripts/serve.mjs",
+    "serve:py": "python3 scripts/serve.py",
+    "serve:py-plain": "python3 -m http.server 8123 --bind 127.0.0.1",
+    "test": "node tests/run.mjs",
+    "verify": "node scripts/verify.mjs"
+  },
+  "license": "MIT"
+}
