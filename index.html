@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>分面计数并发调度演示（32 分面 / 上限 4）</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: -apple-system, "PingFang SC", sans-serif; margin: 0; padding: 24px; background: #f5f6f8; color: #1f2329; }
+    h1 { font-size: 18px; margin: 0 0 12px; }
+    #filter-bar { display: flex; gap: 8px; margin-bottom: 16px; }
+    #filter-bar button { padding: 6px 16px; border: 1px solid #bbbfc4; border-radius: 6px; background: #fff; cursor: pointer; font-size: 14px; }
+    #filter-bar button.active { background: #3370ff; color: #fff; border-color: #3370ff; }
+    #monitor { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 16px; }
+    .stat { background: #fff; border: 1px solid #dee0e3; border-radius: 8px; padding: 8px 14px; font-size: 13px; }
+    .stat b { display: block; font-size: 20px; margin-top: 2px; }
+    .stat.warn b { color: #d83931; }
+    #facet-grid { display: grid; grid-template-columns: repeat(8, 1fr); gap: 8px; margin-bottom: 16px; }
+    .facet-card { background: #fff; border: 1px solid #dee0e3; border-radius: 8px; padding: 8px 10px; display: flex; flex-direction: column; gap: 4px; font-size: 12px; }
+    .facet-count { font-size: 16px; font-weight: 600; }
+    .facet-card[data-state="loading"] { border-color: #3370ff; }
+    .facet-card[data-state="loading"] .facet-count { color: #3370ff; }
+    .facet-card[data-state="done"] { border-color: #34a853; }
+    .facet-card[data-state="error"] { border-color: #d83931; }
+    .facet-card[data-state="error"] .facet-count { color: #d83931; }
+    h2 { font-size: 14px; margin: 0 0 8px; }
+    #event-log { background: #1f2329; color: #a9dc76; font-family: ui-monospace, Menlo, monospace; font-size: 12px; border-radius: 8px; padding: 10px 14px; height: 220px; overflow-y: auto; list-style: none; margin: 0; }
+    #event-log li { padding: 1px 0; }
+  </style>
+</head>
+<body>
+  <h1>筛选器切换 → 32 个分面计数（后端并发上限 4，超出将占用紧急读通道）</h1>
+
+  <div id="filter-bar" aria-label="筛选器"></div>
+
+  <div id="monitor">
+    <div class="stat">批次号<b id="stat-generation">0</b></div>
+    <div class="stat">当前在途<b id="stat-inflight">0</b></div>
+    <div class="stat">峰值在途（应 ≤ 4）<b id="stat-peak">0</b></div>
+    <div class="stat warn">紧急读通道占用（应为 0）<b id="stat-emergency">0</b></div>
+    <div class="stat">已完成<b id="stat-done">0/32</b></div>
+  </div>
+
+  <div id="facet-grid"></div>
+
+  <h2>事件时间线（可观察：慢分面未结束时，后续短分面已开始）</h2>
+  <ul id="event-log"></ul>
+
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>
