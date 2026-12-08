@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>跨节点批注定位 · 演示与测试</title>
+<style>
+  body { font: 14px/1.6 -apple-system, "PingFang SC", "Helvetica Neue", sans-serif;
+         margin: 0; padding: 24px; color: #1f2329; background: #f5f6f7; }
+  h1 { font-size: 20px; } h2 { font-size: 16px; margin-top: 28px; }
+  section { background: #fff; border: 1px solid #dee0e3; border-radius: 8px;
+            padding: 16px; margin-bottom: 16px; }
+  button { padding: 6px 14px; border: 1px solid #3370ff; background: #3370ff; color: #fff;
+           border-radius: 6px; cursor: pointer; margin-right: 8px; }
+  button.ghost { background: #fff; color: #3370ff; }
+  label { margin-right: 16px; cursor: pointer; }
+  #doc-view p { font-size: 16px; background: #fafbfc; padding: 12px; border-radius: 6px; }
+  #doc-view span { padding: 1px 0; border-radius: 2px; }
+  #doc-view span:nth-child(odd) { background: #e8f3ff; }
+  #doc-view span:nth-child(even) { background: #f3e8ff; }
+  #doc-view span.empty { outline: 1px dashed #f53f3f; }
+  #doc-view span.empty::after { content: "∅"; color: #f53f3f; font-size: 11px; }
+  table { border-collapse: collapse; width: 100%; font-size: 13px; }
+  th, td { border: 1px solid #e5e6eb; padding: 4px 8px; text-align: left; }
+  th { background: #f2f3f5; }
+  tr:hover td { background: #f7f8fa; }
+  .ok { color: #00b42a; } .bad { color: #f53f3f; }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .stat { display: inline-block; margin-right: 24px; padding: 8px 12px;
+          background: #f2f3f5; border-radius: 6px; }
+  .stat b { font-size: 18px; }
+  #hint { color: #646a73; }
+</style>
+</head>
+<body>
+<h1>跨行内节点的批注选区批量定位</h1>
+<p id="hint">
+  正文被拆成多个行内文本节点（下图中交替底色即节点边界，红色 ∅ 为空节点），检索词可能跨过两个甚至三个节点。
+  高效实现只遍历节点一次建立索引，之后全部在字符串上检索并二分映射回节点，
+  一次批量定位的节点访问数 ≤ 3 × 正文文本节点总数。
+  点击任意结果行，可在上方正文中看到真实选区（Selection/Range），并核对复制出的原文。
+</p>
+
+<section>
+  <h2>数据与操作</h2>
+  <p>
+    <label><input type="radio" name="count" value="32" checked> 32 条批注</label>
+    <label><input type="radio" name="count" value="45"> 45 条批注</label>
+    <label><input type="checkbox" id="empty-nodes"> 插入空节点（开头 / 词边界内 / 结尾两个相邻）</label>
+  </p>
+  <p>
+    <button id="run-locate">批量定位</button>
+    <button id="run-tests" class="ghost">运行全部测试</button>
+  </p>
+  <p id="stats"></p>
+</section>
+
+<section id="doc-view">
+  <h2>正文（每个色块一个文本节点）</h2>
+  <p id="doc-paragraph"></p>
+</section>
+
+<section id="result-view" hidden>
+  <h2>定位结果（点击行设置选区）</h2>
+  <div id="result-table"></div>
+</section>
+
+<section id="test-view" hidden>
+  <h2>测试结果</h2>
+  <div id="test-table"></div>
+</section>
+
+<script type="module" src="./src/demo.js"></script>
+</body>
+</html>
