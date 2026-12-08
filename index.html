@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>96px 波形视图 · 按列批量聚合渲染（≤192 次绘制）</title>
+  <style>
+    :root {
+      --bg: #0b1220;
+      --panel: #111c30;
+      --panel-2: #0e1830;
+      --ink: #e2e8f0;
+      --muted: #94a3b8;
+      --ok: #34d399;
+      --bad: #fb7185;
+      --warn: #fbbf24;
+      --line: #24334d;
+      --accent: #38bdf8;
+      --reverse: #f43f5e;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      background: radial-gradient(1200px 600px at 70% -10%, #16264a 0%, var(--bg) 55%);
+      color: var(--ink);
+      font: 14px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+        "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      min-height: 100vh;
+    }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 28px 20px 72px; }
+    header h1 { font-size: 22px; margin: 0 0 6px; letter-spacing: .2px; }
+    header p { margin: 0; color: var(--muted); max-width: 820px; }
+    .spec {
+      margin-top: 12px; padding: 10px 14px; border-left: 3px solid var(--accent);
+      background: rgba(56, 189, 248, .08); border-radius: 0 8px 8px 0;
+      color: #cbd5e1; font-size: 13px;
+    }
+    .grid { display: grid; grid-template-columns: 320px 1fr; gap: 18px; margin-top: 22px; align-items: start; }
+    @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+      padding: 16px; margin-bottom: 18px;
+    }
+    .card h2 { font-size: 14px; margin: 0 0 12px; color: #f1f5f9; display:flex; align-items:center; gap:8px; }
+    .row { margin-bottom: 14px; }
+    .row:last-child { margin-bottom: 0; }
+    label.lbl { display: block; color: var(--muted); font-size: 12px; margin-bottom: 6px; }
+    .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+    .seg button {
+      appearance: none; border: 0; background: var(--panel-2); color: var(--ink);
+      padding: 7px 14px; font-size: 13px; cursor: pointer; border-right: 1px solid var(--line);
+    }
+    .seg button:last-child { border-right: 0; }
+    .seg button[aria-pressed="true"] { background: var(--accent); color: #06223a; font-weight: 700; }
+    select, input[type="range"] { width: 100%; accent-color: var(--accent); }
+    select {
+      background: var(--panel-2); color: var(--ink); border: 1px solid var(--line);
+      border-radius: 8px; padding: 8px 10px; font-size: 13px;
+    }
+    .btn {
+      appearance: none; border: 1px solid var(--line); background: var(--panel-2); color: var(--ink);
+      border-radius: 8px; padding: 8px 12px; font-size: 13px; cursor: pointer;
+      text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+      transition: border-color .15s, transform .05s;
+    }
+    .btn:hover { border-color: var(--accent); }
+    .btn:active { transform: translateY(1px); }
+    .btn.primary { background: var(--accent); border-color: var(--accent); color: #06223a; font-weight: 700; }
+    .btn.danger { border-color: rgba(244,63,94,.5); color: #fda4af; }
+    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .check { display: flex; align-items: center; gap: 8px; color: #cbd5e1; font-size: 13px; cursor: pointer; }
+    .readout { font-variant-numeric: tabular-nums; color: #cbd5e1; font-size: 12.5px; }
+    .stage { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+    .view-card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+    .view-card h3 { margin: 0 0 4px; font-size: 14px; }
+    .view-card .desc { color: var(--muted); font-size: 12px; margin: 0 0 12px; }
+    .canvas-shell {
+      background: #070d1a; border: 1px solid var(--line); border-radius: 8px;
+      padding: 10px; display: inline-block; line-height: 0; max-width: 100%; overflow: auto;
+    }
+    canvas.wave {
+      width: 96px; height: 72px; display: block;
+      background-color: #0a1020;
+      background-image:
+        linear-gradient(to right, rgba(148,163,184,.20) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148,163,184,.12) 1px, transparent 1px);
+      background-size: 8px 100%, 12px 12px;
+      image-rendering: pixelated;
+    }
+    .canvas-shell.zoom canvas.wave { width: 288px; height: 216px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .chip {
+      font-size: 12px; padding: 4px 10px; border-radius: 999px;
+      border: 1px solid var(--line); background: var(--panel-2);
+      font-variant-numeric: tabular-nums;
+    }
+    .chip b { font-size: 13px; }
+    .chip.ok { border-color: rgba(52,211,153,.5); color: var(--ok); }
+    .chip.bad { border-color: rgba(251,113,133,.55); color: var(--bad); }
+    .chip.warn { border-color: rgba(251,191,36,.5); color: var(--warn); }
+    .chip.info { border-color: rgba(56,189,248,.5); color: var(--accent); }
+    .audit-strip { display: flex; gap: 1px; margin-top: 12px; height: 12px; }
+    .audit-strip i { flex: 1 1 0; min-width: 0; height: 12px; border-radius: 1px; background: rgba(52,211,153,.85); }
+    .audit-strip i.bad { background: var(--bad); }
+    .audit-legend { display:flex; gap:14px; margin-top:8px; color: var(--muted); font-size: 12px; }
+    .dot { display:inline-block; width:8px; height:8px; border-radius:2px; margin-right:5px; vertical-align: 0; }
+    .formula {
+      margin-top: 18px; background: var(--panel); border: 1px solid var(--line);
+      border-radius: 12px; padding: 16px; font-size: 13px; color: #cbd5e1;
+    }
+    .formula code { color: #7dd3fc; background: var(--panel-2); padding: 1px 6px; border-radius: 5px; }
+    .formula ul { margin: 8px 0 0; padding-left: 20px; }
+    .accept { margin-top: 18px; }
+    #accept-report { margin-top: 12px; }
+    .acc-item { display:flex; gap:10px; align-items: baseline; padding: 6px 10px; border-bottom: 1px solid var(--line); font-size: 13px; }
+    .acc-item:last-child { border-bottom: 0; }
+    .acc-id { color: var(--accent); width: 42px; flex:none; font-variant-numeric: tabular-nums; }
+    .acc-status { width: 52px; flex:none; font-weight: 700; }
+    .acc-detail { color: var(--muted); font-family: ui-monospace, Menlo, monospace; font-size: 11.5px; white-space: pre-wrap; }
+    .acc-item.fail .acc-status { color: var(--bad); }
+    .acc-item.pass .acc-status { color: var(--ok); }
+    .links { margin-top: 22px; display:flex; gap:16px; flex-wrap: wrap; font-size: 13px; }
+    .links a { color: var(--accent); }
+    footer { margin-top: 28px; color: var(--muted); font-size: 12px; }
+    .spinner { display:inline-block; width:12px; height:12px; border:2px solid rgba(255,255,255,.25);
+      border-top-color: var(--accent); border-radius: 50%; animation: spin .8s linear infinite; vertical-align: -2px; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>波形视图 · 96 像素列批量聚合渲染</h1>
+      <p>每个像素列内包含多个采样点；按列聚合 min/max 后每列只发 1~2 次画布绘制，极窄反向脉冲在滚动后仍完整可见，列首/列末着色像素与原数据严格一致。</p>
+      <div class="spec">
+        题面核验序列：宽 96 像素 · 32 点/列时峰谷位置正确但旧实现用了 <b>3072</b> 次绘制
+        （96×32，逐采样一次）；修复后单视图上限 <b>192</b> 次（96 列 × 正/反两段）；
+        每列增至 <b>45</b> 点并移动脉冲、滚动后继续核对。
+      </div>
+    </header>
+
+    <div class="grid">
+      <aside>
+        <div class="card">
+          <h2>合成输入控制（仅本地确定性数据）</h2>
+
+          <div class="row">
+            <label class="lbl">每列采样点 N（题面核对 32 → 45）</label>
+            <div class="seg" id="seg-ppc" role="group" aria-label="每列采样点数">
+              <button type="button" data-ppc="32" aria-pressed="true">32</button>
+              <button type="button" data-ppc="45" aria-pressed="false">45</button>
+              <button type="button" data-ppc="64" aria-pressed="false">64</button>
+            </div>
+          </div>
+
+          <div class="row">
+            <label class="lbl">极窄反向脉冲（全局最低，合成单点尖峰）</label>
+            <div class="btn-row">
+              <button type="button" class="btn primary" id="btn-move-pulse">移动脉冲 →</button>
+              <select id="sel-pulse-width" aria-label="反向脉冲宽度（采样数）">
+                <option value="1" selected>宽度 1 采样（极窄）</option>
+                <option value="2">宽度 2 采样</option>
+                <option value="3">宽度 3 采样</option>
+              </select>
+            </div>
+            <div class="readout" id="pulse-readout" style="margin-top:8px;"></div>
+          </div>
+
+          <div class="row">
+            <label class="lbl">滚动窗口（按列滚动，windowStart = 滚动列 × N）</label>
+            <input type="range" id="range-scroll" min="0" max="32" step="1" value="0" />
+            <div class="btn-row" style="margin-top:8px;">
+              <button type="button" class="btn" id="btn-scroll-left">◀ 滚动 1 列</button>
+              <button type="button" class="btn" id="btn-scroll-right">滚动 1 列 ▶</button>
+              <label class="check"><input type="checkbox" id="chk-auto" /> 自动滚动</label>
+            </div>
+            <div class="readout" id="scroll-readout" style="margin-top:8px;"></div>
+          </div>
+
+          <div class="row">
+            <label class="check"><input type="checkbox" id="chk-zoom" /> 3× 放大显示（仅 CSS 缩放，画布坐标仍为 96×72）</label>
+          </div>
+
+          <div class="row">
+            <button type="button" class="btn primary" id="btn-run-accept">▶ 运行全部验收检查（真实 Canvas + 像素核验）</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>绘制调用计数口径</h2>
+          <p class="readout" style="margin:0;">
+            包装上下文的 <code>fillRect / strokeRect / fill / stroke / drawImage</code> 计数；
+            路径构建（beginPath/lineTo 等）不计入绘制。两个画布各自独立计数、每次渲染前清零。
+          </p>
+        </div>
+      </aside>
+
+      <main>
+        <section class="stage">
+          <div class="view-card">
+            <h3>修复后 · 按列聚合批量渲染</h3>
+            <p class="desc">每列计算 min/max，整数矩形一次覆盖极值跨度；跨零列正/反各一段，每列 ≤2 次绘制。</p>
+            <div class="canvas-shell" id="shell-main">
+              <canvas class="wave" id="canvas-main" width="96" height="72" aria-label="修复后的96像素波形视图"></canvas>
+            </div>
+            <div class="chips">
+              <span class="chip ok" id="chip-main-calls">绘制 <b id="num-main-calls">–</b> / 192</span>
+              <span class="chip" id="chip-audit">像素核验 <b id="num-audit">–</b></span>
+              <span class="chip" id="chip-pulse">脉冲可见 <b id="num-pulse">–</b></span>
+            </div>
+            <div class="audit-strip" id="audit-strip" title="每列像素核验结果（绿=一致，红=不一致）"></div>
+            <div class="audit-legend">
+              <span><i class="dot" style="background:#34d399;"></i>列极值像素一致</span>
+              <span><i class="dot" style="background:#fb7185;"></i>不一致</span>
+              <span><i class="dot" style="background:#38bdf8;"></i>正向</span>
+              <span><i class="dot" style="background:#f43f5e;"></i>反向脉冲</span>
+            </div>
+          </div>
+
+          <div class="view-card">
+            <h3>旧实现对照 · 逐采样绘制</h3>
+            <p class="desc">每个采样点一次 1×1 fillRect：峰谷位置同样正确，但调用数随采样点数线性膨胀（题面 3072 的来源）。</p>
+            <div class="canvas-shell" id="shell-baseline">
+              <canvas class="wave" id="canvas-baseline" width="96" height="72" aria-label="旧的逐采样波形渲染对照"></canvas>
+            </div>
+            <div class="chips">
+              <span class="chip bad" id="chip-base-calls">绘制 <b id="num-base-calls">–</b> 次</span>
+              <span class="chip info">= 96 列 × <b id="num-base-ppc">32</b> 点</span>
+              <span class="chip" id="chip-base-audit">像素核验 <b id="num-base-audit">–</b></span>
+            </div>
+          </div>
+        </section>
+
+        <section class="formula">
+          <h2 style="margin:0 0 8px;font-size:14px;">为什么调用数与每列采样点数无关</h2>
+          <ul>
+            <li>聚合阶段只对每列做一次 O(N) 遍历得到 <code>min/max</code>（含极值采样下标），不产生任何画布调用。</li>
+            <li>渲染阶段每列固定发出 <code>1</code> 个 fillRect（同极性）或 <code>2</code> 个（跨零正/反分段），所以总调用数 ≤ <code>96 × 2 = 192</code>，N 从 32 增到 45 不增加调用。</li>
+            <li>矩形覆盖行区间 <code>[round(map(max)), round(map(min))]</code>，高度 +1 保证最上/最下着色像素行与数据极值映射逐行一致；单点窄脉冲的极值被 min/max 保留，滚动换窗后仍在对应列画出。</li>
+            <li>对照实现按采样绘制：调用数 = <code>96 × N</code>，N=32 → 3072，N=45 → 4320。</li>
+          </ul>
+        </section>
+
+        <section class="card accept">
+          <h2>页面内验收结果（与 <a href="tests/browser-tests.html">tests/browser-tests.html</a> 同一套检查）</h2>
+          <div class="btn-row">
+            <button type="button" class="btn" id="btn-open-tests">打开完整测试页 ↗</button>
+            <a class="btn" href="tests/browser-tests.html">tests/browser-tests.html</a>
+            <a class="btn" href="README.md" target="_blank" rel="noreferrer">运行与核验说明 README</a>
+          </div>
+          <div id="accept-report"><p class="readout" style="margin:0;">点击“运行全部验收检查”执行 21 项正常/边界/性能断言（真实 Canvas + getImageData + 调用间谍）。</p></div>
+        </section>
+
+        <div class="links">
+          <a href="tests/browser-tests.html">浏览器测试入口</a>
+          <a href="tests/core.test.mjs">Node 核心测试 tests/core.test.mjs</a>
+          <a href="src/waveform.js">src/waveform.js</a>
+          <a href="src/acceptance.js">src/acceptance.js</a>
+        </div>
+
+        <footer>
+          本页面全部数据由 <code>src/scenarios.js</code> 的固定种子合成生成，仅访问 localhost 静态服务；
+          不联网、不安装依赖、不读取凭据。
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+# 核验生成物
+.verify/
+*.log
+# 浏览器临时 profile（如手动指定到工作区时）
+.tmp-chrome-profile/
+.DS_Store

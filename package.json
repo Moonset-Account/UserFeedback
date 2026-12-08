@@ -1,0 +1,17 @@
+{
+  "name": "waveform-96-column-batch",
+  "version": "1.0.0",
+  "private": true,
+  "description": "96px 波形视图：按列聚合 min/max 的批量 Canvas 渲染（每视图 <=192 次绘制）与真实像素/性能验收",
+  "type": "module",
+  "scripts": {
+    "serve": "bash scripts/serve.sh",
+    "test:core": "node tests/core.test.mjs",
+    "test:browser": "node scripts/run-browser-tests.mjs",
+    "verify": "bash scripts/verify.sh"
+  },
+  "engines": {
+    "node": ">=16"
+  },
+  "license": "MIT"
+}
