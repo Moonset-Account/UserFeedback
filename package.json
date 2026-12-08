@@ -1,0 +1,15 @@
+{
+  "name": "hierarchical-virtual-tree",
+  "version": "1.0.0",
+  "private": true,
+  "description": "层级浏览器：虚拟滚动（视口 9 行、挂载上限 13）与键盘选中业务身份验证，纯前端零依赖",
+  "scripts": {
+    "smoke": "node tests/node-smoke.js",
+    "serve": "python3 -I scripts/serve.py 8123",
+    "test": "bash scripts/run-tests.sh"
+  },
+  "engines": {
+    "node": ">=14"
+  },
+  "license": "UNLICENSED"
+}

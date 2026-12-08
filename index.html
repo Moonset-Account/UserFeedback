@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>层级浏览器 · 虚拟滚动（32×32 / 45×45）</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <h1>层级浏览器 — 虚拟滚动与键盘选中身份验证</h1>
+  <p class="subtitle">
+    视口 9 行（360px），行高 40px，上下各 2 行缓冲，同时挂载数据行上限 13。
+    选中态仅保存全局唯一业务 id（data-biz-id），跨组同名条目互不串选。
+  </p>
+
+  <section class="panel">
+    <div class="toolbar">
+      <button id="mode-32" class="active">32 组 × 32 条</button>
+      <button id="mode-45">45 组 × 45 条（同上限验收）</button>
+      <button id="btn-expand-three">仅展开前三组（96 条子项）</button>
+      <button id="btn-expand-all">全部展开</button>
+      <button id="btn-collapse-all">全部折叠</button>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="stats">
+      <span>逻辑行总数：<b id="stat-logical">-</b></span>
+      <span>当前挂载行：<b id="stat-mounted">-</b></span>
+      <span>挂载峰值：<b id="stat-peak">-</b></span>
+      <span>挂载上限：<b id="stat-limit">13</b></span>
+      <span>当前选中：<b id="stat-selected">-</b></span>
+    </div>
+
+    <div class="layout">
+      <div id="tree-host" aria-label="层级浏览器"></div>
+
+      <div class="side">
+        <h2>键盘操作（先点击树区域获取焦点）</h2>
+        <ul class="keys">
+          <li><b>↑ / ↓</b>：在逻辑行间移动选中（按业务 id 定位，与名称无关）</li>
+          <li><b>Home / End</b>：跳首行 / 末行</li>
+          <li><b>→</b>：展开分组；分组已展开或在条目上时身份不变</li>
+          <li><b>←</b>：折叠分组；在条目上时回落到所属分组头</li>
+          <li>鼠标点击行可选中，点击分组前三角可展开/折叠</li>
+        </ul>
+        <h2>操作日志</h2>
+        <ul id="demo-log"></ul>
+      </div>
+    </div>
+  </section>
+
+  <script src="js/model.js"></script>
+  <script src="js/virtual-tree.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

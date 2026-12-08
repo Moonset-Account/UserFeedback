@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>层级浏览器测试页</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <style>
+    body { max-width: 980px; }
+    .case {
+      display: flex;
+      gap: 10px;
+      align-items: baseline;
+      padding: 7px 10px;
+      border-bottom: 1px solid #eef1f5;
+      font-size: 13px;
+    }
+    .case .tag { font-weight: 700; width: 48px; flex: 0 0 auto; }
+    .case.pass .tag { color: #1b6e3c; }
+    .case.fail .tag { color: #9b2226; }
+    .case .name { flex: 1 1 auto; }
+    .case .ms { color: #9aa5b1; font-variant-numeric: tabular-nums; }
+    .case .err {
+      flex-basis: 100%;
+      color: #9b2226;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      white-space: pre-wrap;
+      padding-left: 58px;
+    }
+    #results {
+      border: 1px solid #d9e2ec;
+      border-radius: 8px;
+      background: #fff;
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body>
+  <h1>层级浏览器 · 浏览器内真实 DOM 测试</h1>
+  <p class="subtitle">
+    合成数据、零网络请求。含逐屏回放核对、MutationObserver 挂载峰值监控、
+    同名条目不串选、反向滚动、边界钳制与 45×45 同上限验收。
+  </p>
+
+  <div id="test-summary" hidden>等待运行……</div>
+  <div id="results" style="margin-top:12px"></div>
+
+  <script src="../js/model.js"></script>
+  <script src="../js/virtual-tree.js"></script>
+  <script src="harness.js"></script>
+  <script src="tree-tests.js"></script>
+  <script src="runner.js"></script>
+</body>
+</html>
