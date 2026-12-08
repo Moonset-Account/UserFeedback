@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>阅读位置锚定 · 高度修正与布局计数验证</title>
+<link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+<header class="page-header">
+  <h1>阅读位置锚定实验</h1>
+  <p class="subtitle">
+    阅读位置固定在带身份编号的段落上；其上方段落批量改变高度后，锚点距视口顶端的偏移须保持在 1 像素以内，
+    且每轮浏览器布局次数不随变更段数线性增加。全部数据为本地合成，仅访问 127.0.0.1。
+  </p>
+</header>
+
+<main class="layout">
+  <!-- 左侧：阅读器演示 -->
+  <section class="panel reader-panel">
+    <div class="panel-head">
+      <h2>阅读器（滚动容器）</h2>
+      <div id="anchorBadge" class="anchor-badge" hidden>阅读位置 · 段落 #<span id="anchorIdText"></span></div>
+    </div>
+
+    <div class="controls">
+      <label>模式
+        <select id="modeSelect">
+          <option value="batched" selected>批处理（先读后写 / 单次回流）</option>
+          <option value="naive">朴素逐段处理（基线对照）</option>
+        </select>
+      </label>
+      <label>本轮变更段数
+        <input id="changeCount" type="number" min="1" max="49" value="32" />
+      </label>
+      <button id="runOnceBtn" type="button">执行一轮高度修正</button>
+      <button id="runFiveBtn" type="button">连续 5 轮</button>
+    </div>
+
+    <ul class="stats" id="roundStats">
+      <li>本轮强制布局次数：<b data-k="layouts">—</b></li>
+      <li>锚点偏移（修正前 → 修正后）：<b data-k="drift">—</b></li>
+      <li>高度生效：<b data-k="applied">—</b></li>
+      <li>滚动修正量 / 是否触界：<b data-k="correction">—</b></li>
+      <li>轮次耗时：<b data-k="duration">—</b></li>
+    </ul>
+
+    <div id="readerMount" class="reader-mount"></div>
+  </section>
+
+  <!-- 右侧：基准曲线 + 测试套件 -->
+  <section class="panel side-panel">
+    <h2>布局次数随变更段数变化</h2>
+    <p class="hint">朴素模式为 2n+1 次线性增长（n=32 时恰为 65）；批处理模式为常数，不随段数增长。</p>
+    <canvas id="chart" width="520" height="260"></canvas>
+    <div class="legend">
+      <span class="dot naive"></span>朴素逐段（2n+1）
+      <span class="dot batched"></span>批处理（常数 ≤ 6）
+    </div>
+
+    <h2 style="margin-top:24px">真实测试套件（正常 + 边界条件）</h2>
+    <div class="controls">
+      <button id="runTestsBtn" type="button">在浏览器内运行全部测试</button>
+      <span id="testSummary" class="test-summary"></span>
+    </div>
+    <div id="testResults" class="test-results" aria-live="polite"></div>
+  </section>
+</main>
+
+<footer class="page-footer">
+  纯静态页面 · 无外部网络资源 · 合成数据 · 测试入口见 README.md
+</footer>
+
+<script type="module" src="./src/demo.js"></script>
+</body>
+</html>

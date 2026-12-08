@@ -1,0 +1,15 @@
+{
+  "name": "scroll-anchor-layout-budget",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "阅读位置锚定：批量高度修正下的锚点稳定性与浏览器布局次数验证（纯静态、合成数据、localhost）",
+  "scripts": {
+    "serve": "python3 -m http.server 8123 --bind 127.0.0.1",
+    "test:smoke": "node node-smoke-test.mjs",
+    "test:headless": "node headless-runner.js"
+  },
+  "engines": {
+    "node": ">=16"
+  }
+}
