@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light" />
+  <title>表格撤销档案 · 紧凑持久化核验（16 KiB）</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="page-header">
+      <div class="title-row">
+        <h1>表格编辑器 · 单格轮次撤销与紧凑档案</h1>
+        <span class="tag tag-blue">FTU1 / FTUZ1</span>
+        <span class="tag tag-green">零依赖 · 纯静态 · localhost</span>
+      </div>
+      <p class="subtitle">
+        每轮只改一个单元格；撤销到任意一轮都还原当时完整表格；撤销档案按 UTF-8 序列化 ≤ 16 KiB，
+        32×4/32 与 45×4/45 两组规模均达标；关闭页面后仅凭档案与当前表格复原。
+      </p>
+    </header>
+
+    <section class="card problem-card" aria-label="飞书原始题面">
+      <details open>
+        <summary>飞书原始题面（原样收录，未改写）</summary>
+        <blockquote class="problem-text">
+          编辑器每轮只改表格中的一个单元格，同一格可连续改写，撤销到任一轮都应得到当时完整表格。32次编辑后，撤销档案已经占到85206字节。32行四列的表格做32次编辑，按UTF-8序列化后，供撤销使用的全部持久数据不能超过16KiB。行数和编辑次数增加到45时也要满足；页面关闭后仅凭这些数据和当前表格复原。
+        </blockquote>
+        <p class="problem-note">
+          对照实现：朴素做法把每轮整张表快照入档（同规模实测约 8.5 万字节，与题面 85206 字节同量级）；
+          本实现只记录「单元格坐标 + 该轮改写前的旧值」逆差分，以紧凑 UTF-8 文本（FTU1，必要时自动叠加 LZ77+Base64 的 FTUZ1）持久化，
+          并以当前最新表格为锚点反向重建任意轮次。
+        </p>
+      </details>
+    </section>
+
+    <main>
+      <div id="editor-mount"></div>
+      <section id="selftest-mount" aria-label="测试结果"></section>
+    </main>
+
+    <footer class="page-footer">
+      <p>
+        本地运行：<code>python3 -m http.server 8123 --bind 127.0.0.1</code> 后打开
+        <a href="http://127.0.0.1:8123/index.html">http://127.0.0.1:8123/index.html</a>；
+        Node 测试：<code>node tests/run-tests.mjs</code>（或 <code>npm test</code>）。
+        详见 <a href="README.md">README.md</a>。所有输入均为本地确定性合成数据，不联网、不访问外部目标。
+      </p>
+    </footer>
+  </div>
+
+  <script type="module" src="src/app.js"></script>
+  <script type="module" src="src/selfcheck.js"></script>
+</body>
+</html>

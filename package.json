@@ -1,0 +1,16 @@
+{
+  "name": "feishu-table-undo-compact",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Compact UTF-8 undo archive for a one-cell-per-round table editor (16 KiB budget, 32x4/32 and 45x4/45)",
+  "type": "module",
+  "scripts": {
+    "test": "node tests/run-tests.mjs",
+    "serve": "python3 -m http.server 8123 --bind 127.0.0.1",
+    "start": "python3 -m http.server 8123 --bind 127.0.0.1"
+  },
+  "engines": {
+    "node": ">=16"
+  },
+  "license": "MIT"
+}
