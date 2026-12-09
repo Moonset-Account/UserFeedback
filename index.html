@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>合并单元格试验记录 · 逻辑列最小化外发演示</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<main id="app">
+  <header>
+    <h1>合并单元格试验记录 · 仅公开逻辑第 1、3 列</h1>
+    <p class="subtitle">
+      本地静态演示，全部数据为合成样例，仅监听 127.0.0.1，无任何外部请求、凭据读取或上传行为。
+    </p>
+  </header>
+
+  <section class="panel" aria-labelledby="internal-title">
+    <h2 id="internal-title">① 内部试验记录（含私有第 2 列，红色底纹）</h2>
+    <p class="hint">
+      组名带 rowspan=2：每组第二行物理上只有两个单元格节点，
+      内部标记在 DOM 中前移到了第 0 个位置——按物理位置删格必然误留。
+    </p>
+    <div class="table-wrap" data-slot="internal-table"></div>
+  </section>
+
+  <section class="panel" aria-labelledby="publish-title">
+    <h2 id="publish-title">② 净化发布（逻辑列裁剪后的公开视图与外发文本）</h2>
+    <div class="actions">
+      <button type="button" data-action="publish">重新生成外发内容</button>
+      <button type="button" data-action="copy" disabled>复制外发文本（TSV）</button>
+      <span class="copy-status" data-slot="copy-status" role="status"></span>
+    </div>
+    <ul class="stats" data-slot="stats"></ul>
+    <h3>公开表格（独立重建的 DOM，不含任何私有节点）</h3>
+    <div class="table-wrap published-wrap" data-slot="published-table"></div>
+    <h3>外发文本（TSV，可直接粘贴到电子表格）</h3>
+    <textarea data-slot="tsv" readonly rows="14" aria-label="净化后的外发文本"></textarea>
+  </section>
+
+  <section class="panel danger" aria-labelledby="naive-title">
+    <h2 id="naive-title">③ 对照：按 DOM 物理位置删格的错误做法（禁止用于外发）</h3>
+    <p class="hint">
+      该实现不理解 rowspan，续行 tr.cells[0] 实际是内部第 2 列。
+      以下文本仅隔离展示，页面不提供复制入口，用于验证问题真实存在。
+    </p>
+    <p class="naive-stats" data-slot="naive-stats"></p>
+    <textarea data-slot="naive-output" readonly rows="8" aria-label="错误示范输出，隔离展示"></textarea>
+  </section>
+
+  <section class="panel" aria-labelledby="test-title">
+    <h2 id="test-title">④ 浏览器内真实测试</h2>
+    <p class="hint">与 Node 端共用同一份测试用例，覆盖正常与边界条件。</p>
+    <div id="test-runner">
+      <button type="button" id="run-browser-tests">运行浏览器测试</button>
+      <pre id="browser-test-output" aria-live="polite">尚未运行。</pre>
+    </div>
+  </section>
+</main>
+
+<script type="module" src="js/app.js"></script>
+<script type="module" src="tests/browser-runner.js"></script>
+</body>
+</html>

@@ -1,0 +1,116 @@
+:root {
+  --ink: #1f2933;
+  --muted: #52606d;
+  --line: #cbd2d9;
+  --bg: #f5f7fa;
+  --panel: #ffffff;
+  --private: #fde2e2;
+  --private-ink: #9b1c1c;
+  --ok: #065f46;
+  --danger: #b91c1c;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 24px;
+  font: 14px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+}
+
+main#app { max-width: 1080px; margin: 0 auto; }
+
+h1 { font-size: 22px; margin: 0 0 6px; }
+h2 { font-size: 17px; margin: 0 0 10px; }
+h3 { font-size: 14px; margin: 16px 0 8px; }
+
+.subtitle { color: var(--muted); margin: 0 0 20px; }
+.hint { color: var(--muted); font-size: 13px; margin: 0 0 10px; }
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 18px 20px;
+  margin-bottom: 18px;
+}
+
+.panel.danger { border-color: #f3b6b6; background: #fffafa; }
+
+.table-wrap { overflow-x: auto; }
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 13px;
+}
+
+th, td {
+  border: 1px solid var(--line);
+  padding: 6px 10px;
+  text-align: left;
+  vertical-align: top;
+}
+
+thead th, tbody th { background: #eef1f5; }
+
+.private-cell {
+  background: var(--private);
+  color: var(--private-ink);
+  font-weight: 600;
+}
+
+.published-wrap table { width: auto; min-width: 480px; }
+
+textarea {
+  width: 100%;
+  font: 12px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  resize: vertical;
+  background: #fbfcfd;
+}
+
+.panel.danger textarea { border-color: #f3b6b6; background: #fff7f7; }
+
+.actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+
+button {
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: 1px solid #2b6cb0;
+  background: #2b6cb0;
+  color: #fff;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+button:hover:not(:disabled) { background: #255a93; }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.copy-status { color: var(--ok); font-size: 13px; }
+
+.stats {
+  margin: 12px 0;
+  padding-left: 20px;
+  font-size: 13px;
+}
+
+.stats li { margin-bottom: 2px; }
+
+.naive-stats { color: var(--danger); font-weight: 600; font-size: 13px; }
+
+#browser-test-output {
+  margin-top: 10px;
+  background: #10242e;
+  color: #d8f3dc;
+  padding: 12px;
+  border-radius: 8px;
+  min-height: 60px;
+  overflow: auto;
+  font-size: 12px;
+}

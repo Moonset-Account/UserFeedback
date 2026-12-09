@@ -1,0 +1,11 @@
+{
+  "name": "merged-cell-column-minimization",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "本地演示：带合并单元格的试验记录仅公开逻辑第1、3列，内部第2列零泄漏",
+  "scripts": {
+    "test": "node tests/node-runner.mjs",
+    "serve": "python3 -m http.server 8000 --bind 127.0.0.1"
+  }
+}
