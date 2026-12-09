@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>法语展馆 · 双厅交错展签 i18n 加载核验台</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="title-block">
+      <h1>展馆法语网页 · 双厅交错展签加载核验</h1>
+      <p class="subtitle">
+        合成输入 · 仅 localhost · 按需加载 / 包级去重 / 按展厅分层解析 ·
+        冷页面走过两厅，语言脚本正文合计上限 <strong>2176 B</strong>
+      </p>
+    </div>
+    <div class="toolbar" role="group" aria-label="走读控制">
+      <label class="count-picker">展签数量
+        <select id="count-select" aria-label="选择交错展签数量">
+          <option value="20">20 张</option>
+          <option value="24" selected>24 张</option>
+          <option value="30">30 张</option>
+        </select>
+      </label>
+      <button id="btn-replay" class="btn primary" type="button">▶ 冷启动走读两厅</button>
+      <button id="btn-shuffle" class="btn" type="button">🎲 打乱交错顺序</button>
+      <button id="btn-reload" class="btn ghost" type="button">↻ 刷新冷页面</button>
+    </div>
+  </header>
+
+  <section class="budget-panel" aria-label="字节预算与进度">
+    <div class="meter-block">
+      <div class="meter-row">
+        <span class="meter-label">实际传输的语言脚本正文（按响应正文 UTF-8 字节计）</span>
+        <span class="meter-value"><b id="byte-total">0</b> / <span id="byte-budget">2176</span> B</span>
+      </div>
+      <div class="meter-track" aria-hidden="true"><div id="meter-fill" class="meter-fill"></div></div>
+      <div class="meter-row">
+        <span id="budget-status" class="badge pending">等待冷启动…</span>
+        <span id="meter-detail" class="muted">四个法语包：通用 384 + 补充 768 + 厅主包 512 ×2</span>
+      </div>
+    </div>
+    <div class="stat-grid">
+      <div class="stat"><b id="stat-packages">0/4</b><span>法语包已装载</span></div>
+      <div class="stat"><b id="stat-labels">0/24</b><span>展签已读出本厅译文</span></div>
+      <div class="stat"><b id="stat-requests">0</b><span>语言包请求次数</span></div>
+      <div class="stat de-stat"><b id="stat-de">未请求</b><span>德语展脚本（从未开放）</span></div>
+    </div>
+  </section>
+
+  <nav class="hall-tabs" id="hall-tabs" aria-label="展厅过滤">
+    <button class="tab active" data-hall="all" type="button">全部交错流</button>
+    <button class="tab" data-hall="h1" type="button">第一展厅 · Salle 1</button>
+    <button class="tab" data-hall="h2" type="button">第二展厅 · Salle 2（新版主包）</button>
+    <button class="tab disabled" data-hall="de" disabled title="德语展从未打开：不规划、不请求任何德语脚本" type="button">德语展 · 未开放 🔒</button>
+  </nav>
+
+  <main class="layout">
+    <section class="stream-column" aria-label="交错展签流">
+      <div class="stream-head">
+        <h2>交错展签流</h2>
+        <p class="muted" id="stream-summary">每张展签按自身归属展厅解析，切换过滤不会改变译文来源。</p>
+      </div>
+      <div id="label-stream" class="label-stream"></div>
+    </section>
+
+    <aside class="side-column">
+      <section class="panel">
+        <div class="panel-head">
+          <h2>资源瀑布台账</h2>
+          <span class="muted small" id="log-count">0 条</span>
+        </div>
+        <div class="table-wrap">
+          <table class="log-table">
+            <thead>
+              <tr><th>语言包</th><th>正文</th><th>耗时</th><th>状态</th></tr>
+            </thead>
+            <tbody id="log-body">
+              <tr class="empty-row"><td colspan="4">尚未发起语言包请求</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>包清单（合成夹具）</h2>
+        <ul id="pkg-manifest" class="pkg-list"></ul>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>旧瀑布策略对比</h2>
+          <button id="btn-naive" class="btn small" type="button">计算建模对比</button>
+        </div>
+        <div id="naive-result" class="naive-result">
+          <p class="muted small">不发请求，仅按包字节建模旧行为：切厅整套重拉、共享包重复传输、附带从未打开的德语包。</p>
+        </div>
+      </section>
+
+      <section class="panel verify-panel">
+        <h2>页面自检</h2>
+        <ul id="selfcheck-list" class="check-list"></ul>
+        <div id="selfcheck-summary" class="check-summary pending">自检尚未运行</div>
+      </section>
+    </aside>
+  </main>
+
+  <footer class="page-footer">
+    <p>
+      本页所有语言包均为工作区内的合成 JS 夹具，仅由本地静态服务（127.0.0.1）提供；
+      自动化测试见 <code>test/</code>（<code>npm test</code>），运行与核验说明见 <code>README.md</code>。
+    </p>
+  </footer>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

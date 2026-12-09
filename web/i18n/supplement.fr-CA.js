@@ -1,0 +1,3 @@
+/* i18n-package fr-CA.supplement fr-CA/supplement hall=- v1.2.0 target=768 bytes; synthetic fixture */
+registerI18nPackage({"id":"fr-CA.supplement","lang":"fr-CA","layer":"supplement","hall":null,"version":"1.2.0","messages":{"a":"La salle des origines — Le canot d’écorce et les premiers échanges","extra_note":"Notices supplémentaires communes aux deux salles.","timeline":"Des premiers échanges aux réseaux d’aujourd’hui.","audio_hint":"Écoutez le récit des gardiens du savoir."}});
+/*                                                                                                                                                                                                                                                                      */

@@ -1,0 +1,18 @@
+{
+  "name": "museum-fr-i18n-budget",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "飞书题面实现：法语展馆双厅交错展签的按需 i18n 加载与 2176 字节脚本正文预算核验（合成输入 / 仅 localhost / 零依赖）",
+  "scripts": {
+    "build:packages": "node tools/build-packages.mjs",
+    "check:packages": "node tools/build-packages.mjs --check",
+    "test": "node --test test/fixtures.test.mjs test/runtime.test.mjs test/serve-script.test.mjs test/browser-smoke.test.mjs",
+    "serve": "node tools/serve.mjs",
+    "serve:py": "python3 -m http.server 8123 --directory web",
+    "verify": "bash scripts/verify.sh"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
