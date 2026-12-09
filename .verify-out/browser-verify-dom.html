@@ -1,0 +1,842 @@
+<html lang="zh-CN" data-verify="pass"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>题面场景自动核验 · 分享组件公开副本</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="verify-body">
+  <div class="verify-wrap">
+    <header class="verify-head">
+      <div>
+        <h1>题面场景自动核验（32 次标题切换 → 45 个组件 + 换序 → 再 32 次）</h1>
+        <p>本页在同源 iframe 中打开真实的 <code>index.html</code> 入口，用真实点击驱动界面，并用独立 MutationObserver 与节点身份比对计数。全程仅访问 localhost。</p>
+      </div>
+      <div class="verify-controls">
+        <button type="button" id="runBtn" class="btn btn-primary">重新运行核验</button>
+        <span id="runState" class="run-state" role="status">全部断言通过</span>
+      </div>
+    </header>
+
+    <div id="verdict" class="verdict show pass" data-verdict="pass" aria-live="polite">核验结论：PASS ✅  阶段A 32/32 导出即时正确，其余 31 张扰动 0；阶段B 45 组件换序后 32/32 正确，其余 44 张扰动 0；草稿泄漏 0。</div>
+
+    <div class="verify-grid">
+      <section class="frame-shell" aria-label="被核验的浏览器入口（预览保持打开）">
+        <div class="frame-bar">
+          <span class="frame-dot"></span><span class="frame-dot"></span><span class="frame-dot"></span>
+          <span style="margin-left:6px;">http://localhost:&lt;PORT&gt;/index.html — 真实入口（iframe 内预览全程不关闭、不跳转）</span>
+        </div>
+        <iframe id="appFrame" src="index.html" title="分享组件工作台预览"></iframe>
+      </section>
+
+      <section class="report-panel" aria-label="核验报告">
+        <h2>逐步骤报告（JSON + 日志）</h2>
+        <pre id="report">[2026-12-09T06:44:32.143Z] 等待真实入口 index.html 在 iframe 中就绪…
+
+===== 阶段 A：数量=32，目标=share-card-01，初始顺序=named→default =====
+PASS  阶段A 场景建立：组件数=32（store=32, DOM=32）
+PASS  阶段A 插槽顺序已设置为 named → default  —— 实际 named → default
+PASS  阶段A 非目标卡片数量=31  —— 实际 31
+PASS  阶段A 32 次操作后导出均立即反映当前内容（标题/顺序/面板一致性）  —— 32/32 步通过
+PASS  阶段A 每次导出（文本+JSON+页面文本）草稿零命中  —— 导出命中 0，页面文本命中 0
+PASS  阶段A 其余 31 张卡片“移出再插入/替换/移位”次数为 0  —— {"rootRemovedOther":0,"rootAddedOther":0,"referenceChanged":0,"disconnectedOrDetached":0,"indexChanged":0,"targetRootReplaced":0}
+PASS  阶段A 独立 MutationObserver 未记录其余卡片根节点移除/新增  —— removed=0, added=0
+PASS  阶段A 插槽 DOM 顺序与画面几何顺序均等于设定顺序  —— domMismatch=0, visualMismatch=0
+PASS  阶段A JSON 标签页输出为合法且最新的 JSON（抽查 3 步）  —— 实际抽查 3 步
+阶段 A 完成：导出不符 0/32；扰动总数 0；耗时 6601.9ms
+
+===== 阶段 B：数量=45，目标=share-card-01，初始顺序=default→named =====
+PASS  阶段B 场景建立：组件数=45（store=45, DOM=45）
+PASS  阶段B 插槽顺序已设置为 default → named  —— 实际 default → named
+PASS  阶段B 非目标卡片数量=44  —— 实际 44
+PASS  阶段B 32 次操作后导出均立即反映当前内容（标题/顺序/面板一致性）  —— 32/32 步通过
+PASS  阶段B 每次导出（文本+JSON+页面文本）草稿零命中  —— 导出命中 0，页面文本命中 0
+PASS  阶段B 其余 44 张卡片“移出再插入/替换/移位”次数为 0  —— {"rootRemovedOther":0,"rootAddedOther":0,"referenceChanged":0,"disconnectedOrDetached":0,"indexChanged":0,"targetRootReplaced":0}
+PASS  阶段B 独立 MutationObserver 未记录其余卡片根节点移除/新增  —— removed=0, added=0
+PASS  阶段B 插槽 DOM 顺序与画面几何顺序均等于设定顺序  —— domMismatch=0, visualMismatch=0
+PASS  阶段B JSON 标签页输出为合法且最新的 JSON（抽查 3 步）  —— 实际抽查 3 步
+阶段 B 完成：导出不符 0/32；扰动总数 0；耗时 2547.1ms
+PASS  预览 iframe 全程保持打开、未导航/关闭，最终仍有 45 张卡片
+
+===== 结构化核验结果 =====
+{
+  "task": "分享组件公开副本：32 次标题切换稳定性 + 45 组件换序复测",
+  "generatedAt": "2026-12-09T06:44:41.836Z",
+  "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+  "url": "http://127.0.0.1:57962/verify.html",
+  "targetId": "share-card-01",
+  "overallPass": true,
+  "summary": {
+    "phaseA": {
+      "count": 32,
+      "toggles": 32,
+      "exportStepsPassed": 32,
+      "otherCards": 31,
+      "otherCardDisturbances": 0,
+      "leakHits": 0,
+      "phaseMs": 6601.9
+    },
+    "phaseB": {
+      "count": 45,
+      "slotOrder": [
+        "default",
+        "named"
+      ],
+      "toggles": 32,
+      "exportStepsPassed": 32,
+      "otherCards": 44,
+      "otherCardDisturbances": 0,
+      "leakHits": 0,
+      "phaseMs": 2547.1
+    },
+    "maxStepMs": 2008.0999999940395,
+    "checksTotal": 19,
+    "checksPassed": 19
+  },
+  "checks": [
+    {
+      "name": "阶段A 场景建立：组件数=32（store=32, DOM=32）",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "阶段A 插槽顺序已设置为 named → default",
+      "pass": true,
+      "detail": "实际 named → default"
+    },
+    {
+      "name": "阶段A 非目标卡片数量=31",
+      "pass": true,
+      "detail": "实际 31"
+    },
+    {
+      "name": "阶段A 32 次操作后导出均立即反映当前内容（标题/顺序/面板一致性）",
+      "pass": true,
+      "detail": "32/32 步通过"
+    },
+    {
+      "name": "阶段A 每次导出（文本+JSON+页面文本）草稿零命中",
+      "pass": true,
+      "detail": "导出命中 0，页面文本命中 0"
+    },
+    {
+      "name": "阶段A 其余 31 张卡片“移出再插入/替换/移位”次数为 0",
+      "pass": true,
+      "detail": "{\"rootRemovedOther\":0,\"rootAddedOther\":0,\"referenceChanged\":0,\"disconnectedOrDetached\":0,\"indexChanged\":0,\"targetRootReplaced\":0}"
+    },
+    {
+      "name": "阶段A 独立 MutationObserver 未记录其余卡片根节点移除/新增",
+      "pass": true,
+      "detail": "removed=0, added=0"
+    },
+    {
+      "name": "阶段A 插槽 DOM 顺序与画面几何顺序均等于设定顺序",
+      "pass": true,
+      "detail": "domMismatch=0, visualMismatch=0"
+    },
+    {
+      "name": "阶段A JSON 标签页输出为合法且最新的 JSON（抽查 3 步）",
+      "pass": true,
+      "detail": "实际抽查 3 步"
+    },
+    {
+      "name": "阶段B 场景建立：组件数=45（store=45, DOM=45）",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "阶段B 插槽顺序已设置为 default → named",
+      "pass": true,
+      "detail": "实际 default → named"
+    },
+    {
+      "name": "阶段B 非目标卡片数量=44",
+      "pass": true,
+      "detail": "实际 44"
+    },
+    {
+      "name": "阶段B 32 次操作后导出均立即反映当前内容（标题/顺序/面板一致性）",
+      "pass": true,
+      "detail": "32/32 步通过"
+    },
+    {
+      "name": "阶段B 每次导出（文本+JSON+页面文本）草稿零命中",
+      "pass": true,
+      "detail": "导出命中 0，页面文本命中 0"
+    },
+    {
+      "name": "阶段B 其余 44 张卡片“移出再插入/替换/移位”次数为 0",
+      "pass": true,
+      "detail": "{\"rootRemovedOther\":0,\"rootAddedOther\":0,\"referenceChanged\":0,\"disconnectedOrDetached\":0,\"indexChanged\":0,\"targetRootReplaced\":0}"
+    },
+    {
+      "name": "阶段B 独立 MutationObserver 未记录其余卡片根节点移除/新增",
+      "pass": true,
+      "detail": "removed=0, added=0"
+    },
+    {
+      "name": "阶段B 插槽 DOM 顺序与画面几何顺序均等于设定顺序",
+      "pass": true,
+      "detail": "domMismatch=0, visualMismatch=0"
+    },
+    {
+      "name": "阶段B JSON 标签页输出为合法且最新的 JSON（抽查 3 步）",
+      "pass": true,
+      "detail": "实际抽查 3 步"
+    },
+    {
+      "name": "预览 iframe 全程保持打开、未导航/关闭，最终仍有 45 张卡片",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "phases": {
+    "A": {
+      "count": 32,
+      "slotOrder": [
+        "named",
+        "default"
+      ],
+      "toggles": 32,
+      "steps": [
+        {
+          "step": 1,
+          "action": "add-title",
+          "titleSource": "distributed",
+          "expectedTitle": "分发标题 · share-card-01 · 第 1 次分发",
+          "pass": true,
+          "problems": [],
+          "stepMs": 2008.1
+        },
+        {
+          "step": 2,
+          "action": "remove-title",
+          "titleSource": "fallback",
+          "expectedTitle": "未命名分享 · 后备标题文案",
+          "pass": true,
+          "problems": [],
+          "stepMs": 1102.3
+        },
+        {
+          "step": 3,
+          "action": "add-title",
+          "titleSource": "distributed",
+          "expectedTitle": "分发标题 · share-card-01 · 第 2 次分发",
+          "pass": true,
+          "problems": [],
+          "stepMs": 405.7
+        },
+        {
+          "step": 4,
+          "action": "remove-title",
+          "titleSource": "fallback",
+          "expectedTitle": "未命名分享 · 后备标题文案",
+          "pass": true,
+          "problems": [],
+          "stepMs": 109.5
+        },
+        {
+          "step": 5,
+          "action": "add-title",
+          "titleSource": "distributed",
+          "expectedTitle": "分发标题 · share-card-01 · 第 3 次分发",
+          "pass": true,
+          "problems": [],
+          "stepMs": 197
+        },
+        {
+          "step": 6,
+          "action": "remove-title",
+          "titleSource": "fallback",
+          "expectedTitle": "未命名分享 · 后备标题文案",
+          "pass": true,
+          "problems": [],
+          "stepMs": 267.2
+        },
+        {
+          "step": 7,
+          "action": "add-title",
+          "titleSource": "distributed",
+          "expectedTitle": "分发标题 · share-card-01 · 第 4 次分发",
+          "pass": true,
+          "problems": [],
+          "stepMs": 96.7
+        },
+        {
+          "step": 8,
+          "action": "remove-title",
+          "titleSource": "fallback",
+          "expectedTitle": "未命名分享 · 后备标题文案",
+          "pass": true,
+          "problems": [],
+          "stepMs": 140.9
+        },
+        {
+          "step": 9,
+          "action": "add-title",
+          "titleSource": "distributed",
+          "expectedTitle": "分发标题 · share-card-01 · 第 5 次分发",
+          "pass": true,
+          "problems": [],
+          "stepMs": 80.5
+        },
+        {
+          "step": 10,
+          "action": "remove-title",
+          "titleSource": "fallback",
+          "expectedTitle": "未命名分享 · 后备标题文案",
+          "pass": true,
+          "problems": [],
+          "stepMs": 253.4
+        },
+        {
+          "step": 11,
+          "action": "add-title",
+          "titleSource": "distributed",
+          "expectedTitle": "分发标题 · share-card-01 · 第 6 次分发",
+          "pass": true,
+          "problems": [],
+          "stepMs": 318
+        },
+        {
+          "step": 12,
+          "action": "remove-title",
+          "titleSource": "fallback",
+          "expectedTitle": "未命名分享 · 后备标题文案",
+          "pass": true,
+          "problems": [],
+          "stepMs": 278.9
+        },
+        {
+          "step": 13,
+          "action": "add-title",
+          "titleSource": "distributed",
+          "expectedTitle": "分发标题 · share-card-01 · 第 7 次分发",
+          "pass": true,
+          "problems": [],
+          "stepMs": 68.9
+        },
+        {
+          "step": 14,
+          "action": "remove-title",
+          "titleSource": "fallback",
+          "expectedTitle": "未命名分享 · 后备标题文案",
+          "pass": true,
+          "problems": [],
+          "stepMs": 19.6
+        },
+        {
+          "step": 15,
+          "action": "add-title",
+          "titleSource": "distributed",
+          "expectedTitle": "分发标题 · share-card-01 · 第 8 次分发",
+          "pass": true,
+          "problems": [],
+          "stepMs": 24
+        },
+        {
+          "step": 16,
+          "action": "remove-title",
+          "titleSource": "fallback",
+          "expectedTitle": "未命名分享 · 后备标题文案",
+          "pass": true,
+          "problems": [],
+          "stepMs": 197.4
+        },
+        {
+          "step": 17,
+          "action": "add-title",
+          "titleSource": "distributed",
+          "expectedTitle": "分发标题 · share-card-01 · 第 9 次分发",
+          "pass": true,
+          "problems": [],
+          "stepMs": 136.2
+        },
+        {
+          "step": 18,
+          "action": "remove-title",
+          "titleSource": "fallback",
+          "expectedTitle": "未命名分享 · 后备标题文案",
+          "pass": true,
+          "problems": [],
+          "stepMs": 21.8
+        },
+        {
+          "step": 19,
+          "action": "add-title",
+          "titleSource": "distributed",
+          "expectedTitle": "分发标题 · share-card-01 · 第 10 次分发",
+          "pass": true,
+          "problems": [],
+          "stepMs": 30.1
+        },
+        {
+          "step": 20,
+          "action": "remove-title",
+          "titleSource": "fallback",
+          "expectedTitle": "未命名分享 · 后备标题文案",
+          "pass": true,
+          "problems": [],
+          "stepMs": 34.6
+        },
+        {
+          "step": 21,
+          "action": "add-title",
+          "titleSource": "distributed",
+          "expectedTitle": "分发标题 · share-card-01 · 第 11 次分发",
+          "pass": true,
+          "problems": [],
+          "stepMs": 66.9
+        },
+        {
+          "step": 22,
+          "action": "remove-title",
+          "titleSource": "fallback",
+          "expectedTitle": "未命名分享 · 后备标题文案",
+          "pass": true,
+          "problems": [],
+          "stepMs": 17.9
+        },
+        {
+          "step": 23,
+          "action": "add-title",
+          "titleSource": "distributed",
+          "expectedTitle": "分发标题 · share-card-01 · 第 12 次分发",
+          "pass": true,
+          "problems": [],
+          "stepMs": 42
+        },
+        {
+          "step": 24,
+          "action": "remove-title",
+          "titleSource": "fallback",
+          "expectedTitle": "未命名分享 · 后备标题文案",
+          "pass": true,
+          "problems": [],
+          "stepMs": 44.4
+        },
+        {
+          "step": 25,
+          "action": "add-title",
+          "titleSource": "distributed",
+          "expectedTitle": "分发标题 · share-card-01 · 第 13 次分发",
+          "pass": true,
+          "problems": [],
+          "stepMs": 28
+        },
+        {
+          "step": 26,
+          "action": "remove-title",
+          "titleSource": "fallback",
+          "expectedTitle": "未命名分享 · 后备标题文案",
+          "pass": true,
+          "problems": [],
+          "stepMs": 42.6
+        },
+        {
+          "step": 27,
+          "action": "add-title",
+          "titleSource": "distributed",
+          "expectedTitle": "分发标题 · share-card-01 · 第 14 次分发",
+          "pass": true,
+          "problems": [],
+          "stepMs": 20.5
+        },
+        {
+          "step": 28,
+          "action": "remove-title",
+          "titleSource": "fallback",
+          "expectedTitle": "未命名分享 · 后备标题文案",
+          "pass": true,
+          "problems": [],
+          "stepMs": 13.2
+        },
+        {
+          "step": 29,
+          "action": "add-title",
+          "titleSource": "distributed",
+          "expectedTitle": "分发标题 · share-card-01 · 第 15 次分发",
+          "pass": true,
+          "problems": [],
+          "stepMs": 23.1
+        },
+        {
+          "step": 30,
+          "action": "remove-title",
+          "titleSource": "fallback",
+          "expectedTitle": "未命名分享 · 后备标题文案",
+          "pass": true,
+          "problems": [],
+          "stepMs": 13
+        },
+        {
+          "step": 31,
+          "action": "add-title",
+          "titleSource": "distributed",
+          "expectedTitle": "分发标题 · share-card-01 · 第 16 次分发",
+          "pass": true,
+          "problems": [],
+          "stepMs": 11.5
+        },
+        {
+          "step": 32,
+          "action": "remove-title",
+          "titleSource": "fallback",
+          "expectedTitle": "未命名分享 · 后备标题文案",
+          "pass": true,
+          "problems": [],
+          "stepMs": 44.7
+        }
+      ],
+      "exportMismatches": 0,
+      "leakHits": 0,
+      "bodyLeakHits": 0,
+      "formatChecks": 3,
+      "domOrderMismatches": 0,
+      "visualOrderMismatches": 0,
+      "disturbances": {
+        "rootRemovedOther": 0,
+        "rootAddedOther": 0,
+        "referenceChanged": 0,
+        "disconnectedOrDetached": 0,
+        "indexChanged": 0,
+        "targetRootReplaced": 0
+      },
+      "independentRootEventsInWindow": [],
+      "appMonitorEventsInWindow": [],
+      "totalOtherCardDisturbances": 0,
+      "phaseMs": 6601.9,
+      "otherCardCount": 31
+    },
+    "B": {
+      "count": 45,
+      "slotOrder": [
+        "default",
+        "named"
+      ],
+      "toggles": 32,
+      "steps": [
+        {
+          "step": 1,
+          "action": "add-title",
+          "titleSource": "distributed",
+          "expectedTitle": "分发标题 · share-card-01 · 第 17 次分发",
+          "pass": true,
+          "problems": [],
+          "stepMs": 99.4
+        },
+        {
+          "step": 2,
+          "action": "remove-title",
+          "titleSource": "fallback",
+          "expectedTitle": "未命名分享 · 后备标题文案",
+          "pass": true,
+          "problems": [],
+          "stepMs": 62.2
+        },
+        {
+          "step": 3,
+          "action": "add-title",
+          "titleSource": "distributed",
+          "expectedTitle": "分发标题 · share-card-01 · 第 18 次分发",
+          "pass": true,
+          "problems": [],
+          "stepMs": 287.7
+        },
+        {
+          "step": 4,
+          "action": "remove-title",
+          "titleSource": "fallback",
+          "expectedTitle": "未命名分享 · 后备标题文案",
+          "pass": true,
+          "problems": [],
+          "stepMs": 38.4
+        },
+        {
+          "step": 5,
+          "action": "add-title",
+          "titleSource": "distributed",
+          "expectedTitle": "分发标题 · share-card-01 · 第 19 次分发",
+          "pass": true,
+          "problems": [],
+          "stepMs": 35.9
+        },
+        {
+          "step": 6,
+          "action": "remove-title",
+          "titleSource": "fallback",
+          "expectedTitle": "未命名分享 · 后备标题文案",
+          "pass": true,
+          "problems": [],
+          "stepMs": 23
+        },
+        {
+          "step": 7,
+          "action": "add-title",
+          "titleSource": "distributed",
+          "expectedTitle": "分发标题 · share-card-01 · 第 20 次分发",
+          "pass": true,
+          "problems": [],
+          "stepMs": 24.2
+        },
+        {
+          "step": 8,
+          "action": "remove-title",
+          "titleSource": "fallback",
+          "expectedTitle": "未命名分享 · 后备标题文案",
+          "pass": true,
+          "problems": [],
+          "stepMs": 29.1
+        },
+        {
+          "step": 9,
+          "action": "add-title",
+          "titleSource": "distributed",
+          "expectedTitle": "分发标题 · share-card-01 · 第 21 次分发",
+          "pass": true,
+          "problems": [],
+          "stepMs": 30.2
+        },
+        {
+          "step": 10,
+          "action": "remove-title",
+          "titleSource": "fallback",
+          "expectedTitle": "未命名分享 · 后备标题文案",
+          "pass": true,
+          "problems": [],
+          "stepMs": 18.8
+        },
+        {
+          "step": 11,
+          "action": "add-title",
+          "titleSource": "distributed",
+          "expectedTitle": "分发标题 · share-card-01 · 第 22 次分发",
+          "pass": true,
+          "problems": [],
+          "stepMs": 19.5
+        },
+        {
+          "step": 12,
+          "action": "remove-title",
+          "titleSource": "fallback",
+          "expectedTitle": "未命名分享 · 后备标题文案",
+          "pass": true,
+          "problems": [],
+          "stepMs": 26.2
+        },
+        {
+          "step": 13,
+          "action": "add-title",
+          "titleSource": "distributed",
+          "expectedTitle": "分发标题 · share-card-01 · 第 23 次分发",
+          "pass": true,
+          "problems": [],
+          "stepMs": 19
+        },
+        {
+          "step": 14,
+          "action": "remove-title",
+          "titleSource": "fallback",
+          "expectedTitle": "未命名分享 · 后备标题文案",
+          "pass": true,
+          "problems": [],
+          "stepMs": 29.2
+        },
+        {
+          "step": 15,
+          "action": "add-title",
+          "titleSource": "distributed",
+          "expectedTitle": "分发标题 · share-card-01 · 第 24 次分发",
+          "pass": true,
+          "problems": [],
+          "stepMs": 17
+        },
+        {
+          "step": 16,
+          "action": "remove-title",
+          "titleSource": "fallback",
+          "expectedTitle": "未命名分享 · 后备标题文案",
+          "pass": true,
+          "problems": [],
+          "stepMs": 97.1
+        },
+        {
+          "step": 17,
+          "action": "add-title",
+          "titleSource": "distributed",
+          "expectedTitle": "分发标题 · share-card-01 · 第 25 次分发",
+          "pass": true,
+          "problems": [],
+          "stepMs": 50.1
+        },
+        {
+          "step": 18,
+          "action": "remove-title",
+          "titleSource": "fallback",
+          "expectedTitle": "未命名分享 · 后备标题文案",
+          "pass": true,
+          "problems": [],
+          "stepMs": 199.6
+        },
+        {
+          "step": 19,
+          "action": "add-title",
+          "titleSource": "distributed",
+          "expectedTitle": "分发标题 · share-card-01 · 第 26 次分发",
+          "pass": true,
+          "problems": [],
+          "stepMs": 36
+        },
+        {
+          "step": 20,
+          "action": "remove-title",
+          "titleSource": "fallback",
+          "expectedTitle": "未命名分享 · 后备标题文案",
+          "pass": true,
+          "problems": [],
+          "stepMs": 20.1
+        },
+        {
+          "step": 21,
+          "action": "add-title",
+          "titleSource": "distributed",
+          "expectedTitle": "分发标题 · share-card-01 · 第 27 次分发",
+          "pass": true,
+          "problems": [],
+          "stepMs": 26.2
+        },
+        {
+          "step": 22,
+          "action": "remove-title",
+          "titleSource": "fallback",
+          "expectedTitle": "未命名分享 · 后备标题文案",
+          "pass": true,
+          "problems": [],
+          "stepMs": 26.1
+        },
+        {
+          "step": 23,
+          "action": "add-title",
+          "titleSource": "distributed",
+          "expectedTitle": "分发标题 · share-card-01 · 第 28 次分发",
+          "pass": true,
+          "problems": [],
+          "stepMs": 46.2
+        },
+        {
+          "step": 24,
+          "action": "remove-title",
+          "titleSource": "fallback",
+          "expectedTitle": "未命名分享 · 后备标题文案",
+          "pass": true,
+          "problems": [],
+          "stepMs": 18.7
+        },
+        {
+          "step": 25,
+          "action": "add-title",
+          "titleSource": "distributed",
+          "expectedTitle": "分发标题 · share-card-01 · 第 29 次分发",
+          "pass": true,
+          "problems": [],
+          "stepMs": 17.6
+        },
+        {
+          "step": 26,
+          "action": "remove-title",
+          "titleSource": "fallback",
+          "expectedTitle": "未命名分享 · 后备标题文案",
+          "pass": true,
+          "problems": [],
+          "stepMs": 50.7
+        },
+        {
+          "step": 27,
+          "action": "add-title",
+          "titleSource": "distributed",
+          "expectedTitle": "分发标题 · share-card-01 · 第 30 次分发",
+          "pass": true,
+          "problems": [],
+          "stepMs": 46.5
+        },
+        {
+          "step": 28,
+          "action": "remove-title",
+          "titleSource": "fallback",
+          "expectedTitle": "未命名分享 · 后备标题文案",
+          "pass": true,
+          "problems": [],
+          "stepMs": 42.5
+        },
+        {
+          "step": 29,
+          "action": "add-title",
+          "titleSource": "distributed",
+          "expectedTitle": "分发标题 · share-card-01 · 第 31 次分发",
+          "pass": true,
+          "problems": [],
+          "stepMs": 18
+        },
+        {
+          "step": 30,
+          "action": "remove-title",
+          "titleSource": "fallback",
+          "expectedTitle": "未命名分享 · 后备标题文案",
+          "pass": true,
+          "problems": [],
+          "stepMs": 44.4
+        },
+        {
+          "step": 31,
+          "action": "add-title",
+          "titleSource": "distributed",
+          "expectedTitle": "分发标题 · share-card-01 · 第 32 次分发",
+          "pass": true,
+          "problems": [],
+          "stepMs": 29.7
+        },
+        {
+          "step": 32,
+          "action": "remove-title",
+          "titleSource": "fallback",
+          "expectedTitle": "未命名分享 · 后备标题文案",
+          "pass": true,
+          "problems": [],
+          "stepMs": 117.4
+        }
+      ],
+      "exportMismatches": 0,
+      "leakHits": 0,
+      "bodyLeakHits": 0,
+      "formatChecks": 3,
+      "domOrderMismatches": 0,
+      "visualOrderMismatches": 0,
+      "disturbances": {
+        "rootRemovedOther": 0,
+        "rootAddedOther": 0,
+        "referenceChanged": 0,
+        "disconnectedOrDetached": 0,
+        "indexChanged": 0,
+        "targetRootReplaced": 0
+      },
+      "independentRootEventsInWindow": [],
+      "appMonitorEventsInWindow": [],
+      "totalOtherCardDisturbances": 0,
+      "phaseMs": 2547.1,
+      "otherCardCount": 44
+    }
+  }
+}
+核验结束。</pre>
+      </section>
+    </div>
+
+    <section style="margin-top:18px;">
+      <h2 style="font-size:15px;margin:0 0 8px;">关键断言清单</h2>
+      <ul id="checkList" class="check-list panel" style="border-radius:12px;overflow:hidden;"><li class="pass"><span class="mark">✓</span><span>阶段A 场景建立：组件数=32（store=32, DOM=32）</span></li><li class="pass"><span class="mark">✓</span><span>阶段A 插槽顺序已设置为 named → default <span class="detail">（实际 named → default）</span></span></li><li class="pass"><span class="mark">✓</span><span>阶段A 非目标卡片数量=31 <span class="detail">（实际 31）</span></span></li><li class="pass"><span class="mark">✓</span><span>阶段A 32 次操作后导出均立即反映当前内容（标题/顺序/面板一致性） <span class="detail">（32/32 步通过）</span></span></li><li class="pass"><span class="mark">✓</span><span>阶段A 每次导出（文本+JSON+页面文本）草稿零命中 <span class="detail">（导出命中 0，页面文本命中 0）</span></span></li><li class="pass"><span class="mark">✓</span><span>阶段A 其余 31 张卡片“移出再插入/替换/移位”次数为 0 <span class="detail">（{"rootRemovedOther":0,"rootAddedOther":0,"referenceChanged":0,"disconnectedOrDetached":0,"indexChanged":0,"targetRootReplaced":0}）</span></span></li><li class="pass"><span class="mark">✓</span><span>阶段A 独立 MutationObserver 未记录其余卡片根节点移除/新增 <span class="detail">（removed=0, added=0）</span></span></li><li class="pass"><span class="mark">✓</span><span>阶段A 插槽 DOM 顺序与画面几何顺序均等于设定顺序 <span class="detail">（domMismatch=0, visualMismatch=0）</span></span></li><li class="pass"><span class="mark">✓</span><span>阶段A JSON 标签页输出为合法且最新的 JSON（抽查 3 步） <span class="detail">（实际抽查 3 步）</span></span></li><li class="pass"><span class="mark">✓</span><span>阶段B 场景建立：组件数=45（store=45, DOM=45）</span></li><li class="pass"><span class="mark">✓</span><span>阶段B 插槽顺序已设置为 default → named <span class="detail">（实际 default → named）</span></span></li><li class="pass"><span class="mark">✓</span><span>阶段B 非目标卡片数量=44 <span class="detail">（实际 44）</span></span></li><li class="pass"><span class="mark">✓</span><span>阶段B 32 次操作后导出均立即反映当前内容（标题/顺序/面板一致性） <span class="detail">（32/32 步通过）</span></span></li><li class="pass"><span class="mark">✓</span><span>阶段B 每次导出（文本+JSON+页面文本）草稿零命中 <span class="detail">（导出命中 0，页面文本命中 0）</span></span></li><li class="pass"><span class="mark">✓</span><span>阶段B 其余 44 张卡片“移出再插入/替换/移位”次数为 0 <span class="detail">（{"rootRemovedOther":0,"rootAddedOther":0,"referenceChanged":0,"disconnectedOrDetached":0,"indexChanged":0,"targetRootReplaced":0}）</span></span></li><li class="pass"><span class="mark">✓</span><span>阶段B 独立 MutationObserver 未记录其余卡片根节点移除/新增 <span class="detail">（removed=0, added=0）</span></span></li><li class="pass"><span class="mark">✓</span><span>阶段B 插槽 DOM 顺序与画面几何顺序均等于设定顺序 <span class="detail">（domMismatch=0, visualMismatch=0）</span></span></li><li class="pass"><span class="mark">✓</span><span>阶段B JSON 标签页输出为合法且最新的 JSON（抽查 3 步） <span class="detail">（实际抽查 3 步）</span></span></li><li class="pass"><span class="mark">✓</span><span>预览 iframe 全程保持打开、未导航/关闭，最终仍有 45 张卡片</span></li></ul>
+    </section>
+  </div>
+
+  <script type="module" src="src/verify.js"></script>
+
+
+</body></html>

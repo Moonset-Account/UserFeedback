@@ -1,0 +1,18 @@
+{
+  "name": "share-component-public-copy",
+  "version": "1.0.0",
+  "private": true,
+  "description": "飞书题面本地实现：分享组件公开副本的插槽顺序投影、标题后备文案与草稿数据最小化，含 32/45 次稳定性核验。",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/share-model.test.js tests/scenario.test.js tests/perf.test.js",
+    "test:browser": "node --test tests/browser-e2e.test.js",
+    "test:all": "node --test tests/share-model.test.js tests/scenario.test.js tests/perf.test.js tests/browser-e2e.test.js",
+    "serve": "python3 -m http.server 8123 --bind 127.0.0.1",
+    "verify:browser": "bash scripts/run-browser-verify.sh",
+    "check": "node --check src/share-model.js && node --check src/store.js && node --check src/share-renderer.js && node --check src/stability-monitor.js && node --check src/app.js && node --check src/verify.js && node --check scripts/browser-verify.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

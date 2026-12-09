@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>题面场景自动核验 · 分享组件公开副本</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="verify-body">
+  <div class="verify-wrap">
+    <header class="verify-head">
+      <div>
+        <h1>题面场景自动核验（32 次标题切换 → 45 个组件 + 换序 → 再 32 次）</h1>
+        <p>本页在同源 iframe 中打开真实的 <code>index.html</code> 入口，用真实点击驱动界面，并用独立 MutationObserver 与节点身份比对计数。全程仅访问 localhost。</p>
+      </div>
+      <div class="verify-controls">
+        <button type="button" id="runBtn" class="btn btn-primary">重新运行核验</button>
+        <span id="runState" class="run-state" role="status">等待启动…</span>
+      </div>
+    </header>
+
+    <div id="verdict" class="verdict" data-verdict="pending" aria-live="polite"></div>
+
+    <div class="verify-grid">
+      <section class="frame-shell" aria-label="被核验的浏览器入口（预览保持打开）">
+        <div class="frame-bar">
+          <span class="frame-dot"></span><span class="frame-dot"></span><span class="frame-dot"></span>
+          <span style="margin-left:6px;">http://localhost:&lt;PORT&gt;/index.html — 真实入口（iframe 内预览全程不关闭、不跳转）</span>
+        </div>
+        <iframe id="appFrame" src="index.html" title="分享组件工作台预览"></iframe>
+      </section>
+
+      <section class="report-panel" aria-label="核验报告">
+        <h2>逐步骤报告（JSON + 日志）</h2>
+        <pre id="report">核验脚本尚未运行。请通过本地静态服务打开本页，例如：
+  python3 -m http.server 8123
+然后访问 http://localhost:8123/verify.html</pre>
+      </section>
+    </div>
+
+    <section style="margin-top:18px;">
+      <h2 style="font-size:15px;margin:0 0 8px;">关键断言清单</h2>
+      <ul id="checkList" class="check-list panel" style="border-radius:12px;overflow:hidden;"></ul>
+    </section>
+  </div>
+
+  <script type="module" src="src/verify.js"></script>
+</body>
+</html>
