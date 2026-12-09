@@ -1,0 +1,14 @@
+# 依赖（本项目零运行时依赖，保留占位）
+node_modules/
+
+# 生成的演示产物（可用 `npm run demo` 重新生成）
+dist/
+
+# 临时文件与系统文件
+.DS_Store
+*.log
+.tmp-*
+scratch-*.mjs
+
+# Chrome CDP 临时 profile（运行器使用系统临时目录，这里兜底）
+.tmp-chrome-profile/

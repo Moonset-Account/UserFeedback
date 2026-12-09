@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MathML 公开节选</title>
+  <style>
+.pex-excerpt { font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", system-ui, sans-serif; color: #1f2328; line-height: 1.7; }
+  .pex-excerpt .pex-intro { margin: 0 0 1rem; color: #57606a; font-size: .95rem; }
+  .pex-formula { display: inline-flex; align-items: center; justify-content: center; min-width: 7.5rem; margin: .35rem .5rem; padding: .35rem .75rem; border: 1px solid #d0d7de; border-radius: .6rem; background: #fff; vertical-align: middle; }
+  math.pex-frac { font-size: 1.9rem; line-height: 1; }
+  math.pex-frac mfrac { padding: .1em .25em; }
+  .pex-alt-registry { margin: 1.25rem 0 0; padding: .75rem 1rem; border-top: 1px dashed #d0d7de; }
+  /* 替代说明对屏幕阅读器与跨元素引用解析可用，但视觉上不干扰公开版面 */
+  .pex-alt { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
+  .pex-meta { margin-top: 1rem; font-size: .8rem; color: #8c959f; }
+  </style>
+</head>
+<body>
+<main class="pex-excerpt"
+      data-reading-mode="typographic"
+      data-sample-id="single"
+      data-formula-count="1"
+      data-description-count="1">
+  <p class="pex-intro">公开节选 · 阅读方式：排版读法（1/4）。分式由浏览器按 MathML 真实排版。</p>
+    <div class="pex-formula" data-formula-id="f001">
+      <math class="pex-frac"
+             data-formula-id="f001"
+             aria-describedby="pex-desc-t-1"
+      >
+        <mfrac>
+          <mn>3</mn>
+          <mn>4</mn>
+        </mfrac>
+      </math>
+    </div>
+  <section class="pex-alt-registry" data-pex-alt-registry>
+    <p class="pex-alt" id="pex-desc-t-1"
+       data-pex-reading-mode="typographic"
+       data-pex-ref-count="1">3/4</p>
+  </section>
+  <p class="pex-meta">本页由本地合成 MathML 样例导出；源文档中的编辑批注与另一种读法均未纳入本公开稿。</p>
+</main>
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MathML 公开节选生成器 · 合成样例工作台</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div>
+        <h1>带多份注释的 MathML → 公开节选</h1>
+        <p class="subtitle">
+          分式分子为 1/2/3、分母均为 4；每式含排版读法（如 <code>1/4</code>）、纯文本读法（如
+          <code>1 of 4</code>）与内部校勘备注。选择一种读法导出后，浏览器仍真实排出分子、分母，
+          逐式关联的替代说明只含所选读法，且 24/37 式混排时整页最多 3 份共享说明。
+        </p>
+      </div>
+      <div class="badges">
+        <span class="badge local">● 仅合成输入</span>
+        <span class="badge local">● 仅 localhost</span>
+        <span class="badge">零依赖 · 原生 MathML</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <section class="panel" aria-labelledby="ctrl-title">
+      <h2 id="ctrl-title"><span class="step">1</span>选择合成样例与导出读法</h2>
+      <div class="controls-grid">
+        <div>
+          <p class="field-label">随题合成样例（含正常与边界 / 调换回归）</p>
+          <div class="sample-list" id="sampleList" role="radiogroup" aria-label="合成样例"></div>
+        </div>
+        <div>
+          <p class="field-label">选择一种公开读法（导出后只保留该读法）</p>
+          <div class="mode-segment" role="radiogroup" aria-label="读法模式">
+            <label>
+              <input type="radio" name="mode" value="typographic" checked>
+              排版读法 <span class="mode-example">1/4</span>
+            </label>
+            <label>
+              <input type="radio" name="mode" value="plain">
+              纯文本读法 <span class="mode-example">1 of 4</span>
+            </label>
+          </div>
+          <p class="mode-hint">
+            切换后立即重新生成。导出稿中的分式是真正的 <code>&lt;mfrac&gt;</code>，
+            由浏览器原生 MathML 排版；替代说明按读法去重共享，每式用
+            <code>aria-describedby</code> 指回自己的说明。
+          </p>
+          <div class="action-row">
+            <button class="btn primary" id="btnDownload" type="button">⬇ 下载导出 HTML</button>
+            <button class="btn" id="btnOpen" type="button">↗ 在新标签打开导出稿</button>
+            <button class="btn" id="btnCopy" type="button">⧉ 复制源码</button>
+            <a class="btn ghost" href="./tests/browser-tests.html" target="_blank" rel="noopener">
+              打开完整浏览器测试页 →
+            </a>
+          </div>
+          <div class="doc-links" style="margin-top:12px">
+            <a href="./README.md" target="_blank" rel="noopener">运行与核验说明 README</a>
+            <a href="./tests/exporter.test.mjs" target="_blank" rel="noopener">Node 测试源码</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="verify-title">
+      <h2 id="verify-title"><span class="step">2</span>实时核验（结构源码 + 真实 iframe DOM / 排版）</h2>
+      <div id="verdict" class="verdict" role="status" aria-live="polite">正在生成…</div>
+      <div class="check-grid">
+        <div>
+          <div class="check-summary" id="structureSummary"></div>
+          <div id="structureChecks"></div>
+        </div>
+        <div>
+          <div class="check-summary" id="liveSummary"></div>
+          <div id="liveChecks"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="preview-title">
+      <h2 id="preview-title"><span class="step">3</span>导出稿浏览器真实排版预览（独立 iframe = 下载的文件）</h2>
+      <iframe class="preview-frame" id="previewFrame" title="导出的公开节选预览"></iframe>
+    </section>
+
+    <section class="panel" aria-labelledby="table-title">
+      <h2 id="table-title"><span class="step">4</span>逐式关联对照表（每式 → 自己的替代说明）</h2>
+      <div class="table-wrap">
+        <table class="link-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>公式 id</th>
+              <th>真实排出的分式</th>
+              <th>所选读法（关联说明文本）</th>
+              <th>说明节点 id</th>
+              <th>DOM 解析</th>
+            </tr>
+          </thead>
+          <tbody id="linkTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="source-title">
+      <h2 id="source-title"><span class="step">5</span>导出文档源码（内部校勘字样应 0 命中）</h2>
+      <div class="source-head">
+        <span class="source-stats" id="sourceStats"></span>
+        <span class="badge local" id="leakBadge">内部标记扫描：待运行</span>
+      </div>
+      <pre class="source-view" id="sourceView" aria-label="导出 HTML 源码"></pre>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <p>
+      本地核验命令：<code>npm test</code>（36 项 Node 测试：转换/边界 + 静态服务）·
+      <code>npm run test:browser</code>（启动本机 Chrome 经 CDP 跑真实浏览器套件与 AX 探针）·
+      <code>npm run serve</code> 后访问 <code>http://127.0.0.1:8123/</code>。
+      本工作台与全部样例均不联网、不读取凭据、不访问外部站点。
+    </p>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,116 @@
+{
+  "generatedAt": "2026-12-09T15:00:07.334Z",
+  "artifacts": [
+    {
+      "file": "dist/excerpt-mixed-24-typographic.html",
+      "sampleId": "mixed-24",
+      "mode": "typographic",
+      "formulaCount": 24,
+      "descriptionCount": 3,
+      "bytes": 8643,
+      "checksPassed": "11/11",
+      "allPass": true,
+      "failures": []
+    },
+    {
+      "file": "dist/excerpt-mixed-24-plain.html",
+      "sampleId": "mixed-24",
+      "mode": "plain",
+      "formulaCount": 24,
+      "descriptionCount": 3,
+      "bytes": 8634,
+      "checksPassed": "11/11",
+      "allPass": true,
+      "failures": []
+    },
+    {
+      "file": "dist/excerpt-mixed-37-typographic.html",
+      "sampleId": "mixed-37",
+      "mode": "typographic",
+      "formulaCount": 37,
+      "descriptionCount": 3,
+      "bytes": 12167,
+      "checksPassed": "11/11",
+      "allPass": true,
+      "failures": []
+    },
+    {
+      "file": "dist/excerpt-mixed-37-plain.html",
+      "sampleId": "mixed-37",
+      "mode": "plain",
+      "formulaCount": 37,
+      "descriptionCount": 3,
+      "bytes": 12158,
+      "checksPassed": "11/11",
+      "allPass": true,
+      "failures": []
+    },
+    {
+      "file": "dist/excerpt-swap-first-value-typographic.html",
+      "sampleId": "swap-first-value",
+      "mode": "typographic",
+      "formulaCount": 24,
+      "descriptionCount": 4,
+      "bytes": 8772,
+      "checksPassed": "11/11",
+      "allPass": true,
+      "failures": []
+    },
+    {
+      "file": "dist/excerpt-swap-first-value-plain.html",
+      "sampleId": "swap-first-value",
+      "mode": "plain",
+      "formulaCount": 24,
+      "descriptionCount": 3,
+      "bytes": 8643,
+      "checksPassed": "11/11",
+      "allPass": true,
+      "failures": []
+    },
+    {
+      "file": "dist/excerpt-single-typographic.html",
+      "sampleId": "single",
+      "mode": "typographic",
+      "formulaCount": 1,
+      "descriptionCount": 1,
+      "bytes": 2161,
+      "checksPassed": "11/11",
+      "allPass": true,
+      "failures": []
+    },
+    {
+      "file": "dist/excerpt-single-plain.html",
+      "sampleId": "single",
+      "mode": "plain",
+      "formulaCount": 1,
+      "descriptionCount": 1,
+      "bytes": 2158,
+      "checksPassed": "11/11",
+      "allPass": true,
+      "failures": []
+    },
+    {
+      "file": "dist/excerpt-same-37-typographic.html",
+      "sampleId": "same-37",
+      "mode": "typographic",
+      "formulaCount": 37,
+      "descriptionCount": 1,
+      "bytes": 11920,
+      "checksPassed": "11/11",
+      "allPass": true,
+      "failures": []
+    },
+    {
+      "file": "dist/excerpt-same-37-plain.html",
+      "sampleId": "same-37",
+      "mode": "plain",
+      "formulaCount": 37,
+      "descriptionCount": 1,
+      "bytes": 11917,
+      "checksPassed": "11/11",
+      "allPass": true,
+      "failures": []
+    }
+  ],
+  "allPass": true
+}
