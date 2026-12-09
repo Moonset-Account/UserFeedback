@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ClipGuard · 32 组浏览器自动化复核</title>
+  <link rel="stylesheet" href="../src/styles.css" />
+</head>
+<body>
+  <header>
+    <h1>32 组浏览器自动化复核（真实 DOM / Range / Selection / ClipboardEvent）</h1>
+    <p>16 个场景 × 正向/逆向选区。页面加载后自动执行，结果同步写入 <span class="code">window.__CG_RESULTS__</span> 供无头核验。</p>
+    <nav>
+      <a href="../index.html">① 交互演示</a>
+      <a href="./browser-test.html">② 32 组浏览器自动化复核</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>运行结果</h2>
+      <div id="testSummary">正在运行…</div>
+      <div class="metrics" id="aggMetrics"></div>
+    </section>
+
+    <section class="card" style="margin-top:18px">
+      <h2>逐用例明细</h2>
+      <div class="scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>结果</th><th>用例</th><th>方向</th><th>选区长度</th>
+              <th>DOM 外发</th><th>核心参考</th><th>朴素超额</th><th>断言明细</th>
+            </tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card" style="margin-top:18px">
+      <h2>性能与防御性边界</h2>
+      <div id="perfBox" class="small">运行中…</div>
+    </section>
+  </main>
+
+  <!-- 离屏渲染容器 -->
+  <div id="sandbox" style="position:absolute;left:-99999px;top:0;width:800px;"></div>
+
+  <script src="../src/core.js"></script>
+  <script src="../src/fixture.js"></script>
+  <script src="../src/naive.js"></script>
+  <script src="../src/dom-extract.js"></script>
+  <script src="./browser-test.js"></script>
+</body>
+</html>

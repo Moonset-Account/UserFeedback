@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ClipGuard · 混合权限文档授权剪贴演示</title>
+  <link rel="stylesheet" href="./src/styles.css" />
+</head>
+<body>
+  <header>
+    <h1>ClipGuard · 混合权限文档的授权剪贴数据最小化</h1>
+    <p>全部数据为本地合成内容，仅在 localhost 运行。粉色下划线节点为私有节点（含内部编号 nid-xxxx），白色节点为公开内容。</p>
+    <nav>
+      <a href="./index.html">① 交互演示</a>
+      <a href="./tests/browser-test.html">② 32 组浏览器自动化复核</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="grid">
+      <section class="card">
+        <h2>合成文档（可直接拖选，含逆向选区）</h2>
+        <div class="toolbar">
+          <label class="small">载入场景：
+            <select id="scenarioSelect"></select>
+          </label>
+          <button id="btnSelectMid" type="button">程序化选中半段→半段</button>
+          <button id="btnSelectReverse" type="button">程序化逆向选中</button>
+        </div>
+        <div id="docView"></div>
+        <div class="legend">
+          <span><span class="sw pub"></span>公开节点（可复制）</span>
+          <span><span class="sw priv"></span>私有节点 / 内部编号（禁止外发）</span>
+        </div>
+        <p class="note">也可以直接用鼠标在文档中任意拖选，然后按 <b>⌘C / Ctrl+C</b> 触发真实 copy 事件。</p>
+      </section>
+
+      <section class="card">
+        <h2>外发剪贴板内容（copy 事件接管后）</h2>
+        <div class="toolbar">
+          <label class="small">外发策略：
+            <select id="modeSelect">
+              <option value="guard" selected>ClipGuard 最小化（仅选区 ∩ 公开字符）</option>
+              <option value="naive">朴素整段复制（对照：会泄露）</option>
+            </select>
+          </label>
+          <button class="primary" id="btnCopy" type="button">触发复制（派发 copy 事件）</button>
+        </div>
+        <pre id="clipOut" class="output code">（尚未复制）</pre>
+        <div class="metrics">
+          <div class="metric">实际获准选区长度<span id="mSelLen" class="code"><b>–</b></span></div>
+          <div class="metric">外发字符总量<span id="mOutLen" class="code"><b>–</b></span></div>
+          <div class="metric">私有字符剔除<span id="mPriv" class="code"><b>–</b></span></div>
+          <div class="metric">长度合规<span id="mLimit" class="code"><b>–</b></span></div>
+          <div class="metric">内部编号检查<span id="mNid" class="code"><b>–</b></span></div>
+          <div class="metric">选区方向<span id="mDir" class="code"><b>–</b></span></div>
+        </div>
+        <p class="note" id="guardNote"></p>
+      </section>
+    </div>
+
+    <section class="card" style="margin-top:18px">
+      <h2>最近一次复制的对照指标</h2>
+      <div id="compareLine" class="small"></div>
+    </section>
+  </main>
+
+  <script src="./src/core.js"></script>
+  <script src="./src/fixture.js"></script>
+  <script src="./src/naive.js"></script>
+  <script src="./src/dom-extract.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
