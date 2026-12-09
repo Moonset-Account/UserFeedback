@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>测试 · NV12 采样器</title>
+  <link rel="stylesheet" href="css/app.css" />
+  <style>
+    .result-ok { color: var(--good); }
+    .result-fail { color: var(--bad); }
+    .suite-block { margin-bottom: 14px; }
+    .suite-name { font-weight: 700; margin: 10px 0 6px; color: var(--accent); }
+    .test-line { font-family: ui-monospace, Menlo, monospace; font-size: 12px; padding: 2px 0 2px 12px; }
+    .error-detail { white-space: pre-wrap; font-size: 11px; color: var(--bad); padding-left: 24px; }
+    #summary { font-size: 15px; font-weight: 700; margin: 14px 0; }
+  </style>
+</head>
+<body>
+  <h1>浏览器测试页 · NV12 显微双帧采样器</h1>
+  <div class="subtitle">与 <code>node tests/run-node.js</code> 完全相同的测试套件，在浏览器真实 Canvas/ImageData 上运行。</div>
+  <p><a href="index.html">← 返回显微页面</a></p>
+  <div id="summary">运行中…</div>
+  <div id="results"></div>
+
+  <script type="module">
+    import { buildSuite } from './tests/suite.js';
+
+    const runner = buildSuite();
+    const results = await runner.run();
+    const host = document.querySelector('#results');
+    const summary = document.querySelector('#summary');
+
+    let pass = 0, fail = 0;
+    let lastSuite = '';
+    let block = null;
+    for (const r of results) {
+      if (r.suite !== lastSuite) {
+        block = document.createElement('div');
+        block.className = 'suite-block';
+        block.innerHTML = `<div class="suite-name">■ ${r.suite}</div>`;
+        host.appendChild(block);
+        lastSuite = r.suite;
+      }
+      const line = document.createElement('div');
+      line.className = 'test-line ' + (r.ok ? 'result-ok' : 'result-fail');
+      line.textContent = `${r.ok ? '✓' : '✗'} ${r.name} (${r.ms.toFixed(2)}ms)`;
+      block.appendChild(line);
+      if (!r.ok) {
+        const detail = document.createElement('div');
+        detail.className = 'error-detail';
+        detail.textContent = r.error;
+        block.appendChild(detail);
+        fail++;
+      } else {
+        pass++;
+      }
+    }
+    summary.textContent = `通过 ${pass}/${results.length}，失败 ${fail}`;
+    summary.className = fail === 0 ? 'result-ok' : 'result-fail';
+  </script>
+</body>
+</html>

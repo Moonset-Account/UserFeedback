@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NV12 显微双帧并排标注 · 精确采样</title>
+  <link rel="stylesheet" href="css/app.css" />
+</head>
+<body>
+  <h1>显微网页 · 同时间戳双帧 NV12 原帧并排标注</h1>
+  <div class="subtitle">
+    64×48 合成 NV12 原帧，仅显示 36×24（竖屏 24×36）区域；镜头支持横竖与镜像。
+    每个屏幕像素严格取本帧对应的原始 Y/U/V，含跨色度块边界。纯本地合成数据，无网络请求。
+  </div>
+
+  <div class="controls">
+    <label>场景
+      <select id="group-select"></select>
+    </label>
+    <label><input type="checkbox" id="toggle-grid" /> 显示色度块网格（2×2）</label>
+    <label><input type="checkbox" id="toggle-buggy" /> 放大区切换为旧缺陷路径（边缘串色对照）</label>
+    <button id="btn-regenerate" type="button">重新生成合成帧对</button>
+    <a href="tests.html">→ 浏览器测试页</a>
+  </div>
+
+  <div class="scenario-title" id="scenario-title"></div>
+  <div class="budget" id="budget-line"></div>
+
+  <div class="panels">
+    <section class="frame-panel" id="panel-A">
+      <h2>帧 A <span class="tag">时间戳与帧 B 相同</span></h2>
+      <canvas class="frame-canvas"></canvas>
+      <div class="frame-meta"></div>
+      <div class="hover-info"></div>
+    </section>
+    <section class="frame-panel" id="panel-B">
+      <h2>帧 B <span class="tag">时间戳与帧 A 相同</span></h2>
+      <canvas class="frame-canvas"></canvas>
+      <div class="frame-meta"></div>
+      <div class="hover-info"></div>
+    </section>
+  </div>
+
+  <div class="zoom-row">
+    <section class="zoom-panel">
+      <h2>帧 A 放大标注（点击左图选框）</h2>
+      <div id="zoom-frameA"></div>
+    </section>
+    <section class="zoom-panel">
+      <h2>帧 B 放大标注（点击右图选框）</h2>
+      <div id="zoom-frameB"></div>
+    </section>
+  </div>
+
+  <section class="stats">
+    <h2>从原生帧复制的数据量</h2>
+    <table>
+      <thead>
+        <tr><th>帧</th><th>Y 字节</th><th>UV 字节</th><th>精确采样合计</th><th>旧整片读取</th><th>缩减</th></tr>
+      </thead>
+      <tbody id="stats-body"></tbody>
+    </table>
+    <div id="stats-summary"></div>
+  </section>
+
+  <section class="note">
+    <b>核验口径</b>：字节数由 <code>src/sampler.js</code> 的行区间并集计划统计，并由
+    <code>copyPlannedBytes</code> 按相同段真实复制，测试用 Proxy 记录每次 <code>subarray</code> 偏移，
+    证明读取不超出本帧缓冲区。旧整片读取固定为 42×28（竖屏 28×42）NV12 = 1764B/帧。
+    命令行运行 <code>node tests/run-node.js</code>，或打开 <a href="tests.html">tests.html</a>。
+  </section>
+
+  <script type="module">
+    import { boot } from './src/app.js';
+    boot();
+  </script>
+</body>
+</html>

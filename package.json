@@ -1,0 +1,15 @@
+{
+  "name": "nv12-microscope-dual-frame",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "同时间戳双帧 NV12 显微并排标注：精确区域采样与字节预算验证（纯前端、合成数据、localhost）",
+  "scripts": {
+    "test": "node tests/run-node.js",
+    "serve": "python3 tools/serve.py",
+    "verify": "python3 -I tools/verify_budget.py"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
