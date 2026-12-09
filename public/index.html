@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>本地演出 · 场次入口</title>
+<style>
+  :root { color-scheme: light dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 40px 24px;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
+                 "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+    line-height: 1.7;
+  }
+  .wrap { max-width: 820px; margin: 0 auto; }
+  h1 { font-size: 26px; margin: 0 0 6px; }
+  .intro { opacity: .78; margin: 0 0 28px; }
+  ul.cards { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+  li.card { border: 1px solid rgba(127,127,127,.35); border-radius: 12px; padding: 18px 20px; }
+  li.card a { font-size: 19px; font-weight: 650; text-decoration: none; }
+  li.card a::after { content: " →"; }
+  .meta { font-size: 14px; opacity: .72; margin-top: 4px; }
+  .hint { margin-top: 30px; padding: 14px 18px; border-radius: 10px;
+          background: rgba(127,127,127,.12); font-size: 13.5px; }
+  code { padding: 1px 6px; border-radius: 5px; background: rgba(127,127,127,.2); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>本地演出 · 场次入口</h1>
+  <p class="intro">
+    每个场次页都是分块流式响应：先送达场次标题并立即绘制，浏览器完成一次真实屏幕绘制后回执，
+    服务端收到回执（或等待满 400ms）才放行终稿尾块。打开任一场次即可观察：
+    尾块到达前页面已有可读标题，终稿到达后在原位置展开，标题不跳动、不移位。
+  </p>
+  <ul class="cards" id="cards">
+    <li>场次列表加载中……</li>
+  </ul>
+  <div class="hint">
+    核验入口：<code>GET /server-log</code> 可查看每个流的 head 发出、等待时长、ack 与尾块放行时序；
+    <code>GET /healthz</code> 为健康检查。全部数据均为本机合成数据，仅监听 127.0.0.1。
+  </div>
+</div>
+<script>
+fetch('/performances')
+  .then(function (r) { return r.json(); })
+  .then(function (data) {
+    var ul = document.getElementById('cards');
+    ul.innerHTML = '';
+    data.performances.forEach(function (p) {
+      var li = document.createElement('li');
+      li.className = 'card';
+      var a = document.createElement('a');
+      a.href = '/performance/' + encodeURIComponent(p.id);
+      a.textContent = p.title;
+      var meta = document.createElement('div');
+      meta.className = 'meta';
+      meta.textContent = p.subtitle + '　|　' + p.place + '　|　' + p.time;
+      li.appendChild(a);
+      li.appendChild(meta);
+      ul.appendChild(li);
+    });
+  })
+  .catch(function (err) {
+    document.getElementById('cards').innerHTML =
+      '<li>场次列表加载失败：' + String(err) + '</li>';
+  });
+</script>
+</body>
+</html>
