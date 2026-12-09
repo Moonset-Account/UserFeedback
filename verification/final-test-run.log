@@ -1,0 +1,119 @@
+
+===== tools/replay.mjs stdout =====
+════════════════════════════════════════════════════════════
+ 32 组目录项回放 · 样例 handbook-public-excerpt-20261209
+════════════════════════════════════════════════════════════
+ No  目录文字                   文档         判定               目标 / 修复地址
+────────────────────────────────────────────────────────────────────────────────────────────────
+1   星澜科技员工手册（公开节选）         员工手册       linked/unique-key ✓ 命中预期 | dh-handbook / blk-a-title | documents/employee-handbook.html#handbook-home
+2   概述                     员工手册       linked/unique-key ✓ 命中预期 | dh-handbook / blk-a-ov | documents/employee-handbook.html#%E6%A6%82%E8%BF%B0
+3   第一章 总则                 员工手册       linked/unique-key ✓ 命中预期 | dh-handbook / blk-a-ch1 | documents/employee-handbook.html#chapter-1
+4   1.3 术语与定义              员工手册       linked/unique-key ✓ 命中预期 | dh-handbook / blk-a-04 | documents/employee-handbook.html#%E6%9C%AF%E8%AF%AD%E4%B8%8E%E5%AE%9A%E4%B9%89
+5   2.2 新员工入职指引            员工手册       linked/unique-key ✓ 命中预期 | dh-handbook / blk-a-07 | documents/employee-handbook.html#%E6%96%B0%E5%91%98%E5%B7%A5%E5%85%A5%E8%81%8C%E6%8C%87%E5%BC%95
+6   2.3 试用期与转正             员工手册       linked/unique-key ✓ 命中预期 | dh-handbook / blk-a-08 | documents/employee-handbook.html#%E8%AF%95%E7%94%A8%E6%9C%9F%E4%B8%8E%E8%BD%AC%E6%AD%A3
+7   3.3 请假审批流程             员工手册       linked/unique-key ✓ 命中预期 | dh-handbook / blk-a-12 | documents/employee-handbook.html#%E8%AF%B7%E5%81%87%E5%AE%A1%E6%89%B9%E6%B5%81%E7%A8%8B
+8   4.2 发薪与个税              员工手册       linked/unique-key ✓ 命中预期 | dh-handbook / blk-a-16 | documents/employee-handbook.html#payroll-tax
+9   5.3 保密义务               员工手册       linked/unique-key ✓ 命中预期 | dh-handbook / blk-a-21 | documents/employee-handbook.html#confidentiality
+10  7.2 生效与修订              员工手册       linked/unique-key ✓ 命中预期 | dh-handbook / blk-a-28 | documents/employee-handbook.html#effective-revision
+11  8.1 调薪记录               员工手册       cut/-            ✓ 命中预期 | 纯文本(裁撤 cut-a-salary) | （无 href，仅文字）
+12  9.1 投诉记录               员工手册       cut/-            ✓ 命中预期 | 纯文本(裁撤 cut-a-complaint) | （无 href，仅文字）
+13  人力资源制度汇编               HR制度汇编     linked/unique-key ✓ 命中预期 | dh-hr / blk-b-title | documents/hr-policy-compendium.html#hr-home
+14  概述                     HR制度汇编     linked/unique-key ✓ 命中预期 | dh-hr / blk-b-ov | documents/hr-policy-compendium.html#%E6%A6%82%E8%BF%B0
+15  第一编 招聘与配置              HR制度汇编     linked/unique-key ✓ 命中预期 | dh-hr / blk-b-p1 | documents/hr-policy-compendium.html#hr-part-1
+16  入职材料清单                 HR制度汇编     linked/unique-key ✓ 命中预期 | dh-hr / blk-b-05 | documents/hr-policy-compendium.html#%E5%85%A5%E8%81%8C%E6%9D%90%E6%96%99%E6%B8%85%E5%8D%95
+17  第三编 考勤与休假              HR制度汇编     linked/unique-key ✓ 命中预期 | dh-hr / blk-b-p3 | documents/hr-policy-compendium.html#hr-part-3
+18  考勤制度                   HR制度汇编     linked/path-disambiguated ✓ 命中预期 | dh-hr / blk-b-kq1 | documents/hr-policy-compendium.html#%E8%80%83%E5%8B%A4%E5%88%B6%E5%BA%A6
+19  假期类型与天数                HR制度汇编     linked/unique-key ✓ 命中预期 | dh-hr / blk-b-09 | documents/hr-policy-compendium.html#leave-types
+20  第七编 外包与驻场管理            HR制度汇编     linked/unique-key ✓ 命中预期 | dh-hr / blk-b-p7 | documents/hr-policy-compendium.html#hr-part-7
+21  考勤制度                   HR制度汇编     linked/path-disambiguated ✓ 命中预期 | dh-hr / blk-b-kq2 | documents/hr-policy-compendium.html#%E8%80%83%E5%8B%A4%E5%88%B6%E5%BA%A6--occ2
+22  沟通与申诉渠道                HR制度汇编     linked/unique-key ✓ 命中预期 | dh-hr / blk-b-25 | documents/hr-policy-compendium.html#grievance-channels
+23  晋升名单与评审记录              HR制度汇编     cut/-            ✓ 命中预期 | 纯文本(裁撤 cut-b-promotion) | （无 href，仅文字）
+24  外包考勤明细台账               HR制度汇编     cut/-            ✓ 命中预期 | 纯文本(裁撤 cut-b-outsource) | （无 href，仅文字）
+25  信息安全与办公规范              信息安全规范     linked/unique-key ✓ 命中预期 | dh-it / blk-c-title | documents/it-security-guide.html#it-home
+26  概述                     信息安全规范     linked/unique-key ✓ 命中预期 | dh-it / blk-c-ov | documents/it-security-guide.html#%E6%A6%82%E8%BF%B0
+27  第一章 账号与访问              信息安全规范     linked/unique-key ✓ 命中预期 | dh-it / blk-c-ch1 | documents/it-security-guide.html#it-ch1
+28  密码与多因素认证               信息安全规范     linked/unique-key ✓ 命中预期 | dh-it / blk-c-03 | documents/it-security-guide.html#%E5%AF%86%E7%A0%81%E4%B8%8E%E5%A4%9A%E5%9B%A0%E7%B4%A0%E8%AE%A4%E8%AF%81
+29  第二章 设备与网络              信息安全规范     linked/unique-key ✓ 命中预期 | dh-it / blk-c-ch2 | documents/it-security-guide.html#it-ch2
+30  远程办公接入                 信息安全规范     linked/unique-key ✓ 命中预期 | dh-it / blk-c-07 | documents/it-security-guide.html#remote-access
+31  附录C 安全事件处置台账           信息安全规范     cut/-            ✓ 命中预期 | 纯文本(裁撤 cut-c-ledger) | （无 href，仅文字）
+32  附录D 客户数据分级清单           信息安全规范     cut/-            ✓ 命中预期 | 纯文本(裁撤 cut-c-data) | （无 href，仅文字）
+────────────────────────────────────────────────────────────────────────────────────────────────
+ 目录项总数            : 32
+ 保留可点击链接        : 26
+ 裁撤后纯文字条目      : 6
+ 错指 misdirected      : 0  ✓ ZERO
+ 失效可点击链接 broken : 0  ✓ ZERO
+ 内部地址残留 residue  : 0  ✓ ZERO
+════════════════════════════════════════════════════════════
+REPLAY_OK: 32 组全部回到原业务目标，三项计数均为 0。
+=====================================
+
+===== tools/residue-check.mjs stdout =====
+[residue] 扫描 6 个文本文件（dist/public）
+  - assets/public.css
+  - documents/employee-handbook.html
+  - documents/hr-policy-compendium.html
+  - documents/it-security-guide.html
+  - index.html
+  - replay-report.json
+[residue] 禁用精确地址（裁撤条目）: 6 条
+[residue] 内部地址残留数 = 0
+[residue] RESIDUE_OK: 公开副本中无裁撤地址、无绝对内部地址 / IP 端点 / 内部令牌残留。
+
+
+===== tools/build-public.mjs stdout =====
+  write index.html (4693 bytes)
+  write documents/employee-handbook.html (1765 bytes)
+  write documents/hr-policy-compendium.html (1615 bytes)
+  write documents/it-security-guide.html (1303 bytes)
+  write assets/public.css
+  write replay-report.json
+
+build complete → /Users/xingyaolei/Desktop/feedback-studio/runs/feedback-20261209-afternoon-16/UID-49565/round-1/attempt-2/workspace/dist/public
+totals: {"entries":32,"linked":26,"cut":6,"misdirected":0,"brokenClickable":0,"internalAddressResidue":0}
+
+✔ CLI：replay 回放 32 组并输出三零与 REPLAY_OK (41.919375ms)
+✔ CLI：residue-check 扫描 dist/public 输出 RESIDUE_OK (37.416167ms)
+✔ CLI：build-public 干净重建 dist/public 且内置三零门禁 (42.960917ms)
+
+===== tools/browser-check.mjs stdout =====
+[browser-check] 使用浏览器: /Applications/Google Chrome.app/Contents/MacOS/Google Chrome
+[browser-check] 静态服务已就绪: http://127.0.0.1:8137
+[browser-check] ✓ test/browser-tests.html → ALL_BROWSER_TESTS_PASSED (passed=7, failed=0)
+[browser-check] ✓ 核验台首页 → WORKBENCH_REPLAY_OK
+[browser-check] BROWSER_CHECK_OK
+
+✔ 静态服务器：回环提供核验台、JSON 样例与路径穿越防护 (537.333ms)
+✔ 真实浏览器：browser-check 用 Chrome headless 校验测试页与核验台标记 (12763.657ms)
+[perf] repairExport x2000: 317.4 ms total, 0.159 ms/次, sink=64000
+✔ 归一化：ASCII 锚点大小写与空白 (0.596375ms)
+✔ 归一化：百分号编码中文（单码 / 小写十六进制 / 原始中文等价） (0.206ms)
+✔ 归一化：双次百分号编码可还原 (0.091792ms)
+✔ 归一化：畸形百分号序列不抛异常且保留可判定内容 (0.19275ms)
+✔ href 解析与文件名提取 (0.464083ms)
+✔ 路径评分：完整同路径显著高于仅末段相同 (0.135667ms)
+✔ 边界：裸片段按目录组作用域解析到本文档同名锚点 (0.3415ms)
+✔ 边界：同文档重复标题按 tocPath 分别命中两个业务块 (0.197291ms)
+✔ 边界：路径无法区分重复项时返回 ambiguous 而不是乱指 (0.619ms)
+✔ 边界：未知锚点与未知文档作用域显式 unresolved (0.197042ms)
+✔ 边界：无片段文档级链接落到文档标题块 (0.099833ms)
+✔ 边界：裁撤条目短路为 cut，不解析地址、不产生 href (0.097333ms)
+✔ 转义：序列化文本中的 HTML 特殊字符被转义 (0.056292ms)
+✔ 完整样例 repairExport 结构与公开 id 唯一性 (0.996083ms)
+✔ 残留扫描：精确裁撤地址与内部形态能被发现，干净文本为 0 (0.544041ms)
+✔ 性能：32 组完整修复流水线重复 2000 次耗时充足（本地前端规模） (318.376667ms)
+✔ 样例结构：恰好 32 组目录项、3 份文档、6 个裁撤章节 (0.781ms)
+✔ 核心验收：三零计数全部为 0，且 32 行逐行命中预言机 (0.092333ms)
+✔ 三条难点轴的原业务目标逐一锁定 (0.116583ms)
+✔ 26 条保留链接：全部是同导出相对锚点且在序列化 HTML 中可命中 (0.315583ms)
+✔ 6 个裁撤条目：公开模型只有文字、没有 href，原始地址不进入任何内存产物 (0.1525ms)
+✔ 残留扫描（内存产物）：内部地址残留数为 0 且无发现项 (0.055459ms)
+✔ 磁盘 dist/public 产物残留扫描为 0（需先 npm run build） (0.939917ms)
+ℹ tests 28
+ℹ suites 0
+ℹ pass 28
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 13469.214083

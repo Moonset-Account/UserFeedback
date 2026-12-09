@@ -1,0 +1,21 @@
+{
+  "name": "feishu-handbook-anchor-replay",
+  "version": "1.0.0",
+  "private": true,
+  "description": "合成企业手册导出：32 组目录锚点修复、公开副本数据最小化与三零回放核验（纯本地、零依赖）",
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "node tools/build-public.mjs",
+    "replay": "node tools/replay.mjs",
+    "residue": "node tools/residue-check.mjs",
+    "browser-check": "node tools/browser-check.mjs",
+    "screenshot": "node tools/screenshot.mjs",
+    "test": "node --test test/engine.test.js test/replay.test.js test/cli.test.js",
+    "serve": "node tools/serve.mjs",
+    "verify": "npm run build && npm test && node tools/replay.mjs && node tools/residue-check.mjs && node tools/browser-check.mjs"
+  },
+  "license": "UNLICENSED"
+}

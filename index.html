@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>企业手册导出 · 32 组锚点修复回放核验台</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <p class="eyebrow">飞书原始题面 · 本地合成实现 · 零依赖前端</p>
+        <h1>企业手册公开节选：锚点修复与 32 组目录回放</h1>
+        <p class="subtitle">重复标题消歧 · 百分号编码中文标识归一 · 跨文档同名锚点定域 · 裁撤章节地址最小化</p>
+      </div>
+      <nav class="toplinks" aria-label="入口导航">
+        <a class="btn btn-primary" href="dist/public/index.html" target="_blank" rel="noopener">打开公开副本 ↗</a>
+        <a class="btn" href="test/browser-tests.html" target="_blank" rel="noopener">浏览器内测试 ↗</a>
+        <a class="btn" href="README.md" target="_blank" rel="noopener">运行与核验说明</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="load-banner" class="banner banner-error" hidden></section>
+
+    <section class="metrics" id="metrics" aria-label="回放计数">
+      <div class="metric card"><span class="metric-value" id="m-entries">–</span><span class="metric-label">回放目录项</span></div>
+      <div class="metric card"><span class="metric-value" id="m-linked">–</span><span class="metric-label">修复后可点击链接</span></div>
+      <div class="metric card"><span class="metric-value" id="m-cut">–</span><span class="metric-label">裁撤后纯文字</span></div>
+      <div class="metric card metric-zero"><span class="metric-value" id="m-misdirected">–</span><span class="metric-label">错指（目标偏离）</span></div>
+      <div class="metric card metric-zero"><span class="metric-value" id="m-broken">–</span><span class="metric-label">失效可点击链接</span></div>
+      <div class="metric card metric-zero"><span class="metric-value" id="m-residue">–</span><span class="metric-label">内部地址残留</span></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <div>
+          <h2>回放明细表（32 组目录项）</h2>
+          <p class="panel-note">诊断视图保留原始书签地址以便核对修复过程；<strong>公开副本</strong>只输出修复后的同导出相对锚点，裁撤条目仅保留文字。</p>
+        </div>
+        <div class="actions">
+          <button class="btn" id="rerun" type="button">重新回放</button>
+          <button class="btn btn-accent" id="run-dom" type="button">在本页执行真实 DOM 核验</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="replay-table">
+          <thead>
+            <tr>
+              <th class="col-no">#</th>
+              <th class="col-text">目录文字</th>
+              <th class="col-doc">所属文档</th>
+              <th class="col-raw">原始书签地址（样例输入）</th>
+              <th class="col-status">引擎判定</th>
+              <th class="col-fix">公开副本地址 / 形态</th>
+              <th class="col-target">原业务目标（预言机）</th>
+              <th class="col-result">结果</th>
+            </tr>
+          </thead>
+          <tbody id="replay-tbody">
+            <tr><td colspan="8" class="loading">正在加载合成样例与预言机…</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div id="dom-results" class="dom-results" aria-live="polite"></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <div>
+          <h2>公开副本预览（<code>dist/public/index.html</code> 构建产物）</h2>
+          <p class="panel-note">iframe 中是 <code>npm run build</code> 生成的真实静态公开副本，可直接点击目录链接验证跨文档锚点跳转。</p>
+        </div>
+      </div>
+      <p id="frame-hint" class="frame-hint">正在检查构建产物…</p>
+      <iframe id="public-frame" title="公开副本预览" class="public-frame" hidden></iframe>
+    </section>
+
+    <section class="panel coverage">
+      <h2>题面现象覆盖矩阵（合成样例）</h2>
+      <div class="coverage-grid">
+        <article class="cov-card">
+          <h3>重复标题消歧</h3>
+          <p>HR 汇编中两个 <code>考勤制度</code>（#18 第三编 / #21 第七编）原始 href 完全相同，引擎按 <code>tocPath</code> 层级路径分别命中 <code>blk-b-kq1</code>、<code>blk-b-kq2</code>；公开 id 对后者追加 <code>--occ2</code> 保证不歧义。</p>
+        </article>
+        <article class="cov-card">
+          <h3>百分号编码中文标识</h3>
+          <p>#4 小写十六进制、#6/#26 双次编码、#7 书签编码而正文为原始中文、#16/#28 编码等，经多轮容错归一化后等价匹配；公开输出统一为编码片段 + 原始中文 id。</p>
+        </article>
+        <article class="cov-card">
+          <h3>跨文档同名锚点</h3>
+          <p>三份文档各有 <code>概述</code> 锚点（#2 员工手册 / #14 HR 汇编裸片段 / #26 信息规范）。文件别名、文档令牌与目录组三种作用域共同保证裸 <code>#概述</code> 不会错跳到第一份文档。</p>
+        </article>
+        <article class="cov-card">
+          <h3>裁撤章节数据最小化</h3>
+          <p>#11/#12/#23/#24/#31/#32 共 6 个裁撤条目只渲染为 <code>&lt;span&gt;</code> 纯文字；6 条原始内部地址及绝对 URL / IP 端点 / 内部令牌形态在 <code>dist/public</code> 全量扫描中残留为 0。</p>
+        </article>
+      </div>
+      <p class="panel-note">全部数据为虚构合成内容（<code>.test</code> 保留域、<code>127.0.0.1</code> 占位、虚构令牌），页面与脚本不发起任何外部网络请求。</p>
+    </section>
+
+    <div id="workbench-marker" data-entries="0" data-misdirected="0" data-broken="0" data-residue="0" hidden></div>
+  </main>
+
+  <footer class="footer">
+    <p>本地核验台 · 入口 <code>http://127.0.0.1:8080/</code> · 完整命令与预期输出见 <a href="README.md" target="_blank" rel="noopener">README.md</a> 与 <a href="VERIFICATION.md" target="_blank" rel="noopener">VERIFICATION.md</a></p>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

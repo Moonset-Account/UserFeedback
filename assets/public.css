@@ -1,0 +1,91 @@
+/* 公开副本样式（由 build 复制到 dist/public/assets/public.css）。仅静态样式，无外部资源。 */
+:root {
+  --ink: #1f2733;
+  --muted: #667085;
+  --line: #e4e7ec;
+  --brand: #1d4ed8;
+  --brand-soft: #eff4ff;
+  --cut-bg: #f4f4f5;
+  --cut-ink: #71717a;
+  --ok: #15803d;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
+    "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  color: var(--ink);
+  background: #f7f8fa;
+  line-height: 1.75;
+}
+.public-header, .doc-header {
+  background: linear-gradient(135deg, #16306b, #1d4ed8);
+  color: #fff;
+  padding: 40px 24px 32px;
+}
+.public-header h1 { margin: 0 0 8px; font-size: 28px; }
+.subtitle { margin: 0; color: #dbe6ff; font-size: 14px; }
+.public-toc {
+  max-width: 960px;
+  margin: -20px auto 48px;
+  padding: 0 20px;
+}
+.toc-group {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 20px 24px;
+  margin-bottom: 18px;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
+}
+.toc-group-title {
+  margin: 0 0 12px;
+  font-size: 18px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+.toc-list { margin: 0; padding-left: 0; list-style: none; counter-reset: toc; }
+.toc-item { padding: 7px 0; border-bottom: 1px dashed #eef0f3; font-size: 15px; }
+.toc-item:last-child { border-bottom: none; }
+.toc-link a {
+  color: var(--brand);
+  text-decoration: none;
+  display: inline-block;
+  padding: 2px 4px;
+  border-radius: 6px;
+}
+.toc-link a:hover, .toc-link a:focus { background: var(--brand-soft); text-decoration: underline; }
+.toc-cut .toc-text {
+  color: var(--cut-ink);
+  background: var(--cut-bg);
+  border-radius: 6px;
+  padding: 2px 10px;
+  cursor: default;
+}
+.public-footer, .doc-footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+  padding: 24px;
+}
+.doc-header { padding: 18px 24px; }
+.crumb { margin: 0; }
+.crumb a { color: #dbe6ff; }
+.doc-meta { margin: 4px 0 0; font-size: 12px; color: #b9cdfb; }
+.doc-body {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 32px 24px 48px;
+  background: #fff;
+  min-height: 60vh;
+}
+.doc-body h1.doc-title { font-size: 26px; margin-top: 0; }
+.doc-body h1 { font-size: 22px; margin: 36px 0 12px; padding-bottom: 8px; border-bottom: 2px solid var(--brand-soft); }
+.doc-body h2 { font-size: 18px; margin: 28px 0 10px; color: #102a56; }
+.doc-body p { margin: 10px 0; color: #344054; }
+.doc-body h1[id], .doc-body h2[id] { scroll-margin-top: 16px; }
+@media (max-width: 640px) {
+  .public-header h1 { font-size: 22px; }
+  .toc-group { padding: 16px; }
+}
