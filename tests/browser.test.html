@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>标距层 · 浏览器真实测试</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 3h8v11' fill='none' stroke='%232f6fed' stroke-width='1.6'/%3E%3Ccircle cx='2' cy='3' r='1.8' fill='%23e23d57'/%3E%3Ccircle cx='10' cy='3' r='1.6' fill='%23f59e0b'/%3E%3Ccircle cx='10' cy='14' r='1.8' fill='%23e23d57'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body class="test-page">
+  <h1>标距层 · 浏览器功能与性能测试</h1>
+  <p class="test-intro">
+    本页挂载与 <code>index.html</code> 相同的 <code>js/app.js</code>，在真实浏览器中执行：
+    几何正常/边界工况、渲染后 DOM 位置误差 ≤ 0.1 CSS px、
+    <strong>首次打开 24 → 展开 37 全过程 ≥50ms 长任务数为 0</strong>，
+    以及旧版同步绘制的阳性对照。结果对象：<code>window.__BROWSER_TEST_RESULT__</code>。
+  </p>
+
+  <section id="app" aria-label="被测应用挂载点"></section>
+
+  <h2 style="margin:26px 0 8px;font-size:18px;">断言结果</h2>
+  <div id="test-summary" class="test-summary running">测试运行中…</div>
+  <ul id="test-cases" class="test-cases"></ul>
+
+  <h2 style="margin:22px 0 8px;font-size:18px;">性能与测量数据</h2>
+  <pre id="test-perf" class="test-perf">采集于测试结束后…</pre>
+
+  <script type="module" src="./browser.test.js"></script>
+</body>
+</html>

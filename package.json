@@ -1,0 +1,19 @@
+{
+  "name": "gauge-layer-equidistant-marks",
+  "version": "1.0.0",
+  "private": true,
+  "description": "飞书原始题面实现：L 形图纸标距层等距标记（独立横纵倍率、分块调度消除 >=50ms 长任务）",
+  "type": "module",
+  "scripts": {
+    "serve": "python3 -m http.server 8123 --bind 127.0.0.1",
+    "test:node": "node --test tests/geometry.test.js tests/scheduler.test.js",
+    "test:browser": "node --test tests/browser-cdp.test.js",
+    "test:acceptance": "node --test tests/acceptance-cdp.test.js",
+    "test:diag": "node --test tests/browser-diag.test.js",
+    "test:all": "npm run test:node && npm run test:acceptance && npm run test:browser",
+    "calibrate": "node scripts/calibrate-sampling.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

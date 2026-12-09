@@ -1,0 +1,6 @@
+# 本地测试产物与浏览器临时 profile
+test-results/
+.chrome-profile*
+*.log
+.DS_Store
+node_modules/
