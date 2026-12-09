@@ -1,0 +1,15 @@
+{
+  "name": "dual-context-resource-timing-lab",
+  "version": "1.0.0",
+  "private": true,
+  "description": "主文档与 Web Worker 双环境资源响应累计实验台（仅 localhost 合成输入）",
+  "scripts": {
+    "serve": "python3 tools/server.py 8123",
+    "test": "node tools/run-headless-tests.js",
+    "test:logic": "node tools/offline-logic-check.js",
+    "syntax": "node --check worker.js && node --check js/config.js && node --check js/resource-store.js && node --check js/wave-runner.js && node --check js/app.js && node --check js/ui.js && node --check tests/harness.js && node --check tools/run-headless-tests.js && node --check tools/offline-logic-check.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

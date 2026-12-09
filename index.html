@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>双环境资源响应累计实验台</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --panel: #1e293b;
+      --panel-2: #273449;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --good: #34d399;
+      --warn: #fbbf24;
+      --bad: #f87171;
+      --line: #334155;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font: 14px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+        "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    header {
+      padding: 20px 28px 12px;
+      border-bottom: 1px solid var(--line);
+    }
+    header h1 { margin: 0 0 6px; font-size: 20px; }
+    header p { margin: 0; color: var(--muted); max-width: 980px; }
+    main {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 18px;
+      padding: 18px 28px 40px;
+      align-items: start;
+    }
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 18px;
+    }
+    .panel h2 {
+      margin: 0 0 12px;
+      font-size: 15px;
+      color: var(--accent);
+    }
+    label { display: block; margin: 10px 0 4px; color: var(--muted); font-size: 13px; }
+    input[type="number"] {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--panel-2);
+      color: var(--text);
+      font-size: 14px;
+    }
+    button {
+      margin-top: 12px;
+      width: 100%;
+      padding: 10px 12px;
+      border: 0;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #082f49;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    button.secondary { background: var(--panel-2); color: var(--text); border: 1px solid var(--line); }
+    button:disabled { opacity: .45; cursor: not-allowed; }
+    .checkline { display: flex; align-items: center; gap: 8px; margin-top: 10px; color: var(--muted); }
+    .checkline input { width: auto; }
+    .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .stat {
+      background: var(--panel-2);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 12px;
+    }
+    .stat .name { color: var(--muted); font-size: 13px; }
+    .stat .num { font-size: 22px; font-weight: 700; margin-top: 2px; }
+    .stat .bytes { color: var(--good); font-size: 13px; margin-top: 2px; }
+    .grand {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #0c4a6e, #164e63);
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .grand b { font-size: 18px; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    th, td {
+      text-align: left;
+      padding: 7px 8px;
+      border-bottom: 1px solid var(--line);
+      white-space: nowrap;
+    }
+    th { color: var(--muted); font-weight: 600; position: sticky; top: 0; background: var(--panel); }
+    .table-wrap { max-height: 340px; overflow: auto; border: 1px solid var(--line); border-radius: 10px; }
+    .tag { padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+    .tag.main { background: #075985; color: #e0f2fe; }
+    .tag.worker { background: #7c2d12; color: #ffedd5; }
+    .tag.half { background: #713f12; color: #fef9c3; }
+    .tag.full { background: #14532d; color: #dcfce7; }
+    .muted { color: var(--muted); }
+    .status {
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: var(--panel-2);
+      border: 1px solid var(--line);
+      margin-bottom: 18px;
+      min-height: 42px;
+    }
+    .status.running { border-color: var(--warn); }
+    .status.done { border-color: var(--good); }
+    .status.error { border-color: var(--bad); }
+    .history-item {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      background: var(--panel-2);
+    }
+    .history-item .head {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+    .history-item code { color: var(--muted); font-size: 12px; }
+    .kv { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px 14px; font-size: 12.5px; }
+    .kv b { color: var(--good); }
+    a.testlink { color: var(--accent); }
+    .urlcell { max-width: 320px; overflow: hidden; text-overflow: ellipsis; direction: rtl; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>双环境资源响应累计实验台</h1>
+    <p>
+      主文档与后台工作线程各自独立请求同样的底图、图例和标尺（项目按序在三类间轮转；同 URL、各自真实响应，不去重）。
+      两个环境的 Resource Timing 条目都计入分类总次数与解码字节；每个环境每波最多 K 个请求，
+      每波结束先快照累计值，再清空主文档计时记录。原始计时条目按 FIFO 滚动，最多保留「K × 2」条。
+      自动化核验见 <a class="testlink" href="tests/harness.html">tests/harness.html</a>。
+    </p>
+  </header>
+
+  <main>
+    <section>
+      <div class="panel">
+        <h2>实验参数</h2>
+        <label for="itemCount">项目总数 N（项目在底图/图例/标尺间按序轮转）</label>
+        <input id="itemCount" type="number" min="0" step="1" value="24" />
+        <label for="maxPerWave">每个环境每波最多请求数 K</label>
+        <input id="maxPerWave" type="number" min="1" step="1" value="4" />
+        <div class="checkline">
+          <input id="missingLegend" type="checkbox" />
+          <span for="missingLegend">边界：图例请求不存在的地址（404 真实响应）</span>
+        </div>
+        <button id="runBtn">开始全部波次</button>
+        <button id="stepBtn" class="secondary">只跑下一波</button>
+        <button id="resetBtn" class="secondary">重置实验</button>
+        <p class="muted" id="planText" style="margin-top:10px;font-size:12.5px"></p>
+      </div>
+
+      <div class="panel">
+        <h2>环境自检</h2>
+        <div id="envCheck" class="muted" style="font-size:12.5px"></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="status" id="statusBox">空闲。设置参数后点击「开始全部波次」。</div>
+
+      <div class="panel">
+        <h2>分类累计（主文档 + 工作线程，含已终止线程的贡献）</h2>
+        <div class="grid3" id="totalsGrid"></div>
+        <div class="grand" id="grandBox"></div>
+      </div>
+
+      <div class="panel">
+        <h2>每波结束时的累计快照（冻结历史，不随后续变化）</h2>
+        <div id="historyBox"><p class="muted">尚无波次。</p></div>
+      </div>
+
+      <div class="panel">
+        <h2>原始计时条目（滚动保留，上限 <span id="capText"></span> 条）</h2>
+        <p class="muted" id="rawMeta" style="margin:0 0 10px;font-size:12.5px"></p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th><th>波</th><th>环境</th><th>类别</th><th>HTTP</th>
+                <th>解码字节</th><th>耗时(ms)</th><th>地址</th>
+              </tr>
+            </thead>
+            <tbody id="rawBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="js/ui.js"></script>
+</body>
+</html>
