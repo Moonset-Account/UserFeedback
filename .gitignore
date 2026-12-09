@@ -1,0 +1,4 @@
+# 验证器生成的结果与临时浏览器配置
+tests/test-results.json
+.chrome-profile/
+.DS_Store

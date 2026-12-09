@@ -1,0 +1,17 @@
+{
+  "name": "popover-edge-layout-lab",
+  "version": "1.0.0",
+  "private": true,
+  "description": "飞书原始题面实现：滚动容器上下边缘 32 个不同高度浮层的定位规则（下方紧贴/向上翻转/可见区钳制）与两次调整 ≤8 次真实布局的批量调度；零依赖静态站点 + 真实 Chrome/CDP 核验。",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "serve": "bash scripts/serve.sh",
+    "logic": "node scripts/run-logic-tests.mjs",
+    "test": "node scripts/run-browser-tests.mjs",
+    "verify": "bash scripts/verify.sh"
+  },
+  "license": "MIT"
+}

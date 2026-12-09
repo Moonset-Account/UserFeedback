@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>浮层定位实验台 · 32 触发点 / 两次容器高度调整</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='1' y='1' width='14' height='14' rx='3' fill='%233370ff'/%3E%3Crect x='4' y='4' width='8' height='3' rx='1' fill='white'/%3E%3Crect x='4' y='9' width='8' height='3' rx='1' fill='white' opacity='.7'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="app-header">
+      <h1>滚动容器边缘浮层定位实验台</h1>
+      <p>
+        32 个触发点分布在滚动容器的上、下边缘吸附条上（各 16 个），32 个浮层高度互不相同。
+        定位规则：<strong>下方放得下 → 紧贴触发点下沿；否则优先向上翻转；仍放不下 → 钳制在容器可见区</strong>。
+        两次改变容器高度后逐项核验浮层顶边（误差 ≤ 1px），批量读写把两次定位的真实布局数压到预算内。
+      </p>
+      <div class="spec-chips">
+        <span class="spec-chip">触发点 32（上缘 16 + 下缘 16）</span>
+        <span class="spec-chip">浮层高度 40–195px 各不相同</span>
+        <span class="spec-chip">容差 ≤ 1px</span>
+        <span class="spec-chip is-budget">两次定位真实布局预算 ≤ 8</span>
+        <span class="spec-chip">对照反模式：读一个写一个 → 43 次布局量级</span>
+      </div>
+    </header>
+
+    <section class="toolbar" aria-label="实验控制条">
+      <button id="btn-h1" class="btn btn--primary" type="button">调整高度 ① → 520px</button>
+      <button id="btn-h2" class="btn btn--primary" type="button">调整高度 ② → 200px</button>
+      <button id="btn-reset" class="btn" type="button">重置 → 640px</button>
+      <button id="btn-naive" class="btn btn--warn" type="button">朴素逐点对照（两次）</button>
+      <span class="height-readout" id="height-readout">640px</span>
+      <label class="slider-wrap">
+        任意高度
+        <input id="height-slider" type="range" min="160" max="760" step="2" value="640"
+               aria-label="任意调整容器高度" />
+      </label>
+      <span class="toolbar-spacer"></span>
+      <span class="toolbar-hint">也可直接拖动滚动容器中的滚动条；点击触发点可高亮对应浮层</span>
+    </section>
+
+    <main class="workspace">
+      <section class="stage-card">
+        <div class="stage-card__caption">
+          <strong>滚动容器 <code>#scroll-stage</code>（overflow-y:auto，内容高约 1180px）</strong>
+          <span id="stage-meta">就绪</span>
+        </div>
+        <div id="lab-host"></div>
+      </section>
+
+      <aside class="report-card" aria-label="逐项核验面板">
+        <h2>逐项顶边核验</h2>
+        <div class="report-summary">
+          <div class="metric">
+            <div class="metric__label">最近一次调整</div>
+            <div class="metric__value" id="metric-height">—</div>
+          </div>
+          <div class="metric">
+            <div class="metric__label">32 项通过 / 最大误差</div>
+            <div class="metric__value" id="metric-pass">—</div>
+          </div>
+          <div class="metric">
+            <div class="metric__label">本次定位轮次</div>
+            <div class="metric__value" id="metric-passno">—</div>
+          </div>
+          <div class="metric">
+            <div class="metric__label">分支计数（下/上/钳）</div>
+            <div class="metric__value" id="metric-counts" style="font-size:14px">—</div>
+          </div>
+        </div>
+        <div class="placement-legend">
+          <span class="legend-dot legend-dot--below">下方紧贴 <b id="leg-below">0</b></span>
+          <span class="legend-dot legend-dot--above">向上翻转 <b id="leg-above">0</b></span>
+          <span class="legend-dot legend-dot--clamped">可见区钳制 <b id="leg-clamped">0</b></span>
+        </div>
+        <div class="report-table-wrap">
+          <table class="report-table">
+            <thead>
+              <tr>
+                <th>#</th><th>触发</th><th>分支</th>
+                <th style="text-align:right">期望顶</th>
+                <th style="text-align:right">实际顶</th>
+                <th style="text-align:right">Δpx</th><th>结果</th>
+              </tr>
+            </thead>
+            <tbody id="report-tbody">
+              <tr><td colspan="7" style="padding:14px;text-align:center;color:var(--ink-3)">
+                页面初始化定位完成后显示 32 项核验结果
+              </td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="report-foot">
+          期望顶边由触发点真实矩形与浮层实测高度按题面规则独立重算；实际顶边取
+          <code>getBoundingClientRect().top</code>，容差 1px。<br />
+          真实浏览器布局次数预算由 <code>node scripts/run-browser-tests.mjs</code>
+          通过 Chrome DevTools Protocol 的 <code>Performance.getMetrics · LayoutCount</code> 核验；
+          浏览器内逻辑测试见 <a href="tests/tests.html" style="color:var(--brand-dark)">tests/tests.html</a>。
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script src="assets/engine.js"></script>
+  <script src="assets/lab.js"></script>
+  <script src="assets/demo.js"></script>
+</body>
+</html>

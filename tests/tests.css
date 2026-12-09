@@ -1,0 +1,21 @@
+/* 测试页专用样式 */
+.toolbar-spacer { flex: 1; }
+
+#fixture-host .lab-stage { max-height: none; }
+
+.integration-summary {
+  display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 12px;
+}
+.integration-chip {
+  font-family: var(--mono); font-size: 12px; border-radius: 8px;
+  padding: 6px 10px; border: 1px solid var(--line); background: #fafbfe; color: var(--ink-2);
+}
+.integration-chip.is-pass { border-color: #b7e4c7; background: #eafaf0; color: #15803d; }
+.integration-chip.is-fail { border-color: #f5c2c2; background: #fdecec; color: #b91c1c; }
+
+.edge-case-table { width: 100%; border-collapse: collapse; font: 12px/1.5 var(--mono); margin-top: 8px; }
+.edge-case-table th, .edge-case-table td {
+  border: 1px solid var(--line); padding: 5px 8px; text-align: left;
+}
+.edge-case-table th { background: #f0f2f7; color: var(--ink-2); }
+.edge-case-table td.num { text-align: right; }

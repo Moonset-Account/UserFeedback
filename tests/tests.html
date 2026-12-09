@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="test-page">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>浮层定位 · 正常与边界条件测试</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='1' y='1' width='14' height='14' rx='3' fill='%2316a34a'/%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' stroke='white' stroke-width='2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="../assets/styles.css" />
+  <link rel="stylesheet" href="tests.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="test-head">
+      <h1>浮层定位引擎 · 正常 / 边界条件测试套件</h1>
+      <p>
+        本页在真实浏览器中运行：纯规则单元测试（含恰好放得下、恰好翻转、浮层高于可见区等边界），
+        以及复用 <code>createLab()</code> 真实 DOM 的 32 项 × 多次容器高度调整集成核验。
+        每项期望顶边由测试内独立公式手算，与 <code>getBoundingClientRect().top</code> 比较，容差 1px。
+        真实布局次数预算（≤ 8）由 <code>scripts/run-browser-tests.mjs</code> 经 CDP
+        <code>LayoutCount</code> 在 <code>index.html</code> 上实测，不在本页伪造计数。
+      </p>
+      <div class="test-overview">
+        <span id="test-banner" class="test-banner test-banner--running">运行中…</span>
+        <span id="test-stat" class="test-stat"></span>
+        <span class="toolbar-spacer" style="flex:1"></span>
+        <a class="btn" href="../index.html">← 返回演示入口 index.html</a>
+      </div>
+    </header>
+
+    <section class="test-section">
+      <h2 id="unit-title">一、纯定位规则单元测试（正常 + 边界）</h2>
+      <div id="unit-results"></div>
+    </section>
+
+    <section class="test-section">
+      <h2>二、真实 DOM 集成测试：32 触发点 × 两次容器高度调整</h2>
+      <p class="test-note">
+        下方就是与 <code>index.html</code> 同一套 <code>assets/lab.js</code> 构建的真实滚动容器实验台
+        （32 个触发点、32 个不同高度浮层）。测试会依次把容器高度设为
+        <b id="scenario-heights"></b>，每次逐项核验全部 32 个浮层顶边。
+      </p>
+      <div id="fixture-host" class="test-fixture-host"></div>
+      <div id="integration-results" style="margin-top:12px"></div>
+    </section>
+
+    <section class="test-section">
+      <h2>三、批量调度与交互测试</h2>
+      <div id="scheduler-results"></div>
+    </section>
+
+    <footer class="test-note" style="padding:4px 2px 24px">
+      命令行一键执行（启动本地静态服务 + 系统 Chrome 无头 + CDP 实测）：
+      <code>node scripts/run-browser-tests.mjs</code>，结果写入 <code>tests/test-results.json</code>。
+    </footer>
+  </div>
+
+  <script src="../assets/engine.js"></script>
+  <script src="../assets/lab.js"></script>
+  <script src="tests.js"></script>
+</body>
+</html>
