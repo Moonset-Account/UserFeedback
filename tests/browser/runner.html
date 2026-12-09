@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <title>浏览器自动化核验</title>
+  <style>
+    body { font: 14px/1.5 -apple-system, sans-serif; margin: 20px; max-width: 980px; }
+    h1 { font-size: 18px; }
+    .suite { margin-bottom: 4px; padding: 6px 10px; border-radius: 6px; }
+    .pass { background: #2ea04322; }
+    .fail { background: #f8514933; }
+    .err { color: #c00; font-family: ui-monospace, monospace; white-space: pre-wrap; }
+    #summary { font-size: 16px; font-weight: 700; margin: 12px 0; }
+    iframe { width: 1px; height: 1px; position: fixed; left: -9999px; }
+    button { padding: 6px 14px; font: inherit; border-radius: 6px; }
+    .meta { color: #666; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <h1>浏览器自动化核验（真实 DOM / 真实网络计数）</h1>
+  <p class="meta">
+    每个用例使用独立 iframe，performance.getEntriesByType('resource') 仅统计本帧真实请求；
+    “减少动态效果”通过帧内覆盖 matchMedia 模拟，无需改动系统设置。
+  </p>
+  <button id="run">重新运行</button>
+  <div id="summary"></div>
+  <div id="results"></div>
+
+  <script type="module">
+    const resultsEl = document.getElementById('results');
+    const summaryEl = document.getElementById('summary');
+
+    function assert(cond, msg) {
+      if (!cond) throw new Error(msg || '断言失败');
+    }
+    assert.eq = (a, b, msg) => assert(a === b, `${msg ?? ''}（期望 ${b}，实际 ${a}）`);
+    assert.lte = (a, b, msg) => assert(a <= b, `${msg ?? ''}（${a} > ${b}）`);
+
+    // ---- iframe 进程通信 ----
+    let msgSeq = 0;
+    function openFrame(reduced = false) {
+      return new Promise((resolve, reject) => {
+        const frame = document.createElement('iframe');
+        frame.src = `./frame.html?reduced=${reduced ? 1 : 0}`;
+        const timer = setTimeout(() => reject(new Error('iframe 启动超时')), 5000);
+        window.addEventListener('message', function onReady(ev) {
+          if (ev.source !== frame.contentWindow || ev.data?.kind !== 'ready') return;
+          window.removeEventListener('message', onReady);
+          clearTimeout(timer);
+          const pending = new Map();
+          window.addEventListener('message', (e) => {
+            if (e.source !== frame.contentWindow || e.data?.kind !== 'reply') return;
+            pending.get(e.data.id)?.(e.data.payload);
+            pending.delete(e.data.id);
+          });
+          const send = (cmd, extra = {}) =>
+            new Promise((res, rej) => {
+              const id = ++msgSeq;
+              pending.set(id, (p) => (p.ok ? res(p) : rej(new Error(p.error))));
+              frame.contentWindow.postMessage({ kind: 'cmd', id, cmd, ...extra }, '*');
+            });
+          resolve({ frame, send, close: () => frame.remove() });
+        });
+        document.body.appendChild(frame);
+      });
+    }
+
+    const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+
+    // ---- 用例 ----
+    const tests = [];
+    const test = (name, fn) => tests.push({ name, fn });
+
+    test('竞态：连选 A→B→C 且回执逆序，阅读区最终只显示 C', async () => {
+      const f = await openFrame(false);
+      try {
+        const a = await f.send('select', { id_: 'A', hold: true });
+        const b = await f.send('select', { id_: 'B', hold: true });
+        const c = await f.send('select', { id_: 'C', hold: true });
+        const rc = await f.send('release', { token: c.token });
+        assert.eq(rc.committed, 'C', 'C 回执应被确认');
+        const rb = await f.send('release', { token: b.token });
+        assert.eq(rb.accepted, false, 'B 过期回执必须被拒绝');
+        const ra = await f.send('release', { token: a.token });
+        assert.eq(ra.accepted, false, 'A 过期回执必须被拒绝');
+        const s = await f.send('stats');
+        assert.eq(s.latest, 'C');
+        assert.eq(s.committed, 'C');
+        assert(s.readerText.includes('C'), '阅读区文字必须是 C');
+        assert(s.subtitleText.includes('C'), '主字幕必须是 C');
+      } finally { f.close(); }
+    });
+
+    test('竞态：自动回执模式下 20 轮快速连选，已确认句永不倒退', async () => {
+      const f = await openFrame(false);
+      try {
+        let prev = null;
+        for (let i = 0; i < 20; i++) {
+          const id = `S${i % 4}`;
+          const r = await f.send('select', { id_: id });
+          assert.eq(r.latest, id, '最新选择立即可见');
+          if (prev && r.committed && r.committed !== id) {
+            throw new Error(`阅读区倒退：${id} 之后读到 ${r.committed}`);
+          }
+          if (r.committed) prev = r.committed;
+          await wait(5);
+        }
+        await wait(250);
+        const s = await f.send('stats');
+        assert(s.readerText.includes(s.latest), '最终阅读区与最后选中句一致');
+      } finally { f.close(); }
+    });
+
+    test('懒加载：首屏零动效包请求；普通模式首次播放最多加载一次', async () => {
+      const f = await openFrame(false);
+      try {
+        const idle = await f.send('stats');
+        assert.eq(idle.animPackRequests, 0, '未播放时不得请求动效包');
+        assert.eq(idle.engineLoaded, false);
+        await f.send('select', { id_: 'A' });
+        await wait(250);
+        const once = await f.send('stats');
+        assert.eq(once.animPackRequests, 1, '首次播放恰好一次请求');
+        assert.eq(once.engineLoaded, true);
+        await f.send('select', { id_: 'B' });
+        await f.send('hide');
+        await f.send('show');
+        await wait(250);
+        const again = await f.send('stats');
+        assert.eq(again.animPackRequests, 1, '后续播放不得重复加载');
+      } finally { f.close(); }
+    });
+
+    test('减少动态效果：即时显示目标状态，全程零动效包请求', async () => {
+      const f = await openFrame(true);
+      try {
+        const pre = await f.send('stats');
+        assert.eq(pre.reduced, true, '帧内应识别为减少动态效果');
+        assert.eq(pre.animPackRequests, 0);
+        const r = await f.send('select', { id_: 'A' });
+        assert.eq(r.opacity, 1, '目标透明度必须即时到位');
+        assert.eq(r.committed, 'A', '回执即时确认');
+        const h = await f.send('hide');
+        assert.eq(h.opacity, 0, '即时隐藏');
+        const s = await f.send('show');
+        assert.eq(s.opacity, 1, '即时显示');
+        await wait(150);
+        const end = await f.send('stats');
+        assert.eq(end.animPackRequests, 0, '整个会话零动效包请求');
+        assert.eq(end.engineLoaded, false);
+        assert(end.resources.every((u) => !u.includes('anim-pack')), '资源清单无动效包');
+      } finally { f.close(); }
+    });
+
+    test('渐变反向：中断瞬间透明度跳变量 ≤ 0.002，且最终收敛目标', async () => {
+      const f = await openFrame(false);
+      try {
+        await f.send('select', { id_: 'A' });
+        await wait(250); // 确保引擎已加载、淡入完成
+        const hide = f.send('hide');
+        await wait(60); // 淡出进行中
+        const mid = (await f.send('stats')).opacity;
+        assert(mid > 0.05 && mid < 0.95, `中断点应在渐变中途，实际 ${mid}`);
+        const show = f.send('show'); // 中途反向
+        const jump = Math.abs((await f.send('stats')).opacity - mid);
+        assert.lte(jump, 0.002, '反向瞬间跳变量超标');
+        await Promise.all([hide, show]);
+        const end = await f.send('stats');
+        assert.lte(Math.abs(end.opacity - 1), 1e-9, '应收敛到 1');
+      } finally { f.close(); }
+    });
+
+    test('边界：零进度立即反向与完成后反向均无跳变', async () => {
+      const f = await openFrame(false);
+      try {
+        await f.send('select', { id_: 'A' });
+        await wait(250);
+        const h1 = f.send('hide');
+        const start = (await f.send('stats')).opacity;
+        const s1 = f.send('show');
+        assert.lte(Math.abs((await f.send('stats')).opacity - start), 0.002, '立即反向无跳变');
+        await Promise.all([h1, s1]);
+        await wait(200);
+        const full = (await f.send('stats')).opacity;
+        assert.lte(Math.abs(full - 1), 1e-9);
+        const h2 = f.send('hide');
+        await wait(300);
+        const afterHide = await f.send('stats');
+        assert.lte(Math.abs(afterHide.opacity - 0), 1e-9, '完成后到达 0');
+        await h2;
+      } finally { f.close(); }
+    });
+
+    // ---- 运行 ----
+    async function run() {
+      resultsEl.innerHTML = '';
+      let pass = 0;
+      for (const t of tests) {
+        const row = document.createElement('div');
+        row.className = 'suite';
+        try {
+          await t.fn();
+          pass++;
+          row.classList.add('pass');
+          row.textContent = `✔ ${t.name}`;
+        } catch (err) {
+          row.classList.add('fail');
+          row.textContent = `✘ ${t.name}`;
+          const detail = document.createElement('div');
+          detail.className = 'err';
+          detail.textContent = err.stack || err.message;
+          row.appendChild(detail);
+        }
+        resultsEl.appendChild(row);
+      }
+      summaryEl.textContent = `结果：${pass}/${tests.length} 通过`;
+      summaryEl.style.color = pass === tests.length ? '#1a8f4c' : '#c00';
+      window.__TEST_RESULT__ = { pass, total: tests.length };
+    }
+
+    document.getElementById('run').addEventListener('click', run);
+    run();
+  </script>
+</body>
+</html>

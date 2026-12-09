@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>字幕竞态与渐变核验台</title>
+  <style>
+    :root { color-scheme: light dark; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 24px; font: 15px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      max-width: 980px; margin-inline: auto;
+    }
+    h1 { font-size: 20px; }
+    h2 { font-size: 15px; margin: 20px 0 8px; }
+    .panel { border: 1px solid #8884; border-radius: 10px; padding: 14px; margin-bottom: 14px; }
+    .stage {
+      min-height: 88px; display: flex; align-items: center; justify-content: center;
+      font-size: 22px; font-weight: 600; text-align: center; padding: 12px;
+      border-radius: 8px; background: #4f8cff18;
+    }
+    #subtitle { opacity: 1; transition: none; }
+    .reader { min-height: 48px; padding: 10px; border-radius: 8px; background: #f0a83218; }
+    .row { display: flex; flex-wrap: wrap; gap: 8px; }
+    button {
+      padding: 7px 12px; border-radius: 8px; border: 1px solid #8886;
+      background: #fff2; color: inherit; cursor: pointer; font: inherit;
+    }
+    button:hover { border-color: #4f8cff; }
+    button.active { background: #4f8cff; color: #fff; border-color: #4f8cff; }
+    label { display: inline-flex; align-items: center; gap: 6px; margin-right: 12px; }
+    .status { font-family: ui-monospace, monospace; font-size: 13px; white-space: pre-wrap; }
+    .ok { color: #1a8f4c; } .warn { color: #b86b00; }
+    #log { max-height: 220px; overflow: auto; font-family: ui-monospace, monospace; font-size: 12px; }
+    .log-line { padding: 1px 0; }
+    .hint { color: #666; font-size: 13px; }
+    a { color: #4f8cff; }
+  </style>
+</head>
+<body>
+  <h1>字幕工具核验台</h1>
+  <p class="hint">
+    三条保证：① 回执乱序时阅读区只认最后选中句；② 渐变可随时反向且透明度零跳变；
+    ③ 3KiB 动效包按需加载，减少动态效果时零请求。自动化浏览器测试见
+    <a href="./tests/browser/runner.html">tests/browser/runner.html</a>。
+  </p>
+
+  <div class="panel">
+    <h2>字幕舞台（主显示区，选择后立即换句）</h2>
+    <div class="stage"><span id="subtitle">尚未选择句子</span></div>
+  </div>
+
+  <div class="panel">
+    <h2>辅助阅读区（仅接受未过期的完成回执）</h2>
+    <div class="reader" id="reader">等待回执…</div>
+  </div>
+
+  <div class="panel">
+    <h2>句子选择</h2>
+    <div class="row" id="sentence-buttons"></div>
+    <p class="hint">连续点击三句即模拟快速切换；下方可制造“回执延迟且逆序到达”。</p>
+    <div class="row" style="margin-top:8px">
+      <button id="btn-race">连选 A→B→C，并让 A 的回执最后到</button>
+      <button id="btn-show">淡入</button>
+      <button id="btn-hide">淡出（中途可再点淡入验证反向）</button>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>环境与加载状态</h2>
+    <div class="row">
+      <label><input type="checkbox" id="sim-reduced" /> 模拟“减少动态效果”（即时显示 / 零动效包）</label>
+      <label>回执延迟 <input type="number" id="delay" value="120" min="0" step="20" style="width:80px" /> ms</label>
+    </div>
+    <p class="status" id="status"></p>
+  </div>
+
+  <div class="panel">
+    <h2>事件日志</h2>
+    <div id="log"></div>
+  </div>
+
+  <script type="module">
+    import { SubtitlePlayer } from './src/subtitle-player.mjs';
+    import { SENTENCES } from './src/data.mjs';
+
+    const $ = (id) => document.getElementById(id);
+    const logEl = $('log');
+    const log = (msg) => {
+      const line = document.createElement('div');
+      line.className = 'log-line';
+      line.textContent = `${new Date().toLocaleTimeString()}  ${msg}`;
+      logEl.prepend(line);
+    };
+
+    // matchMedia 可被页面开关覆盖，用于在不改动系统设置时验证减少动态效果路径
+    const realMatchMedia = (q) => window.matchMedia(q);
+    let simulatedReduced = false;
+    const matchMedia = (q) => {
+      const real = realMatchMedia(q);
+      return { ...real, matches: simulatedReduced || real.matches };
+    };
+
+    const player = new SubtitlePlayer({
+      element: $('subtitle'),
+      readerElement: $('reader'),
+      matchMedia,
+      duration: 320,
+      onLog: log,
+    });
+
+    // 渲染句子按钮
+    const buttons = new Map();
+    for (const s of SENTENCES) {
+      const btn = document.createElement('button');
+      btn.textContent = s.id.toUpperCase();
+      btn.title = s.text;
+      btn.addEventListener('click', () => selectWithDelayedReceipt(s, btn));
+      $('sentence-buttons').appendChild(btn);
+      buttons.set(s.id, btn);
+    }
+
+    function selectWithDelayedReceipt(sentence, btn) {
+      buttons.forEach((b) => b.classList.remove('active'));
+      btn?.classList.add('active');
+      const delay = Number($('delay').value) || 0;
+      const handle = player.select(sentence);
+      // 模拟异步完成回执：延迟后尝试确认（若已过期会被协调器拒绝）
+      setTimeout(() => handle.confirm(), delay);
+      refreshStatus();
+    }
+
+    $('btn-race').addEventListener('click', () => {
+      const [a, b, c] = SENTENCES;
+      const ha = player.select(a);
+      const hb = player.select(b);
+      const hc = player.select(c);
+      buttons.forEach((x, id) => x.classList.toggle('active', id === c.id));
+      // 回执逆序：C 先到，B 次之，A 最后到（题面场景）
+      setTimeout(() => hc.confirm(), 30);
+      setTimeout(() => hb.confirm(), 120);
+      setTimeout(() => { ha.confirm(); refreshStatus(); }, 260);
+      refreshStatus();
+    });
+
+    $('btn-show').addEventListener('click', () => { player.show(); refreshStatus(); });
+    $('btn-hide').addEventListener('click', () => { player.hide(); refreshStatus(); });
+    $('sim-reduced').addEventListener('change', (e) => {
+      simulatedReduced = e.target.checked;
+      log(simulatedReduced ? '已模拟开启减少动态效果' : '已关闭模拟，恢复系统设置');
+      refreshStatus();
+    });
+
+    function refreshStatus() {
+      const sys = realMatchMedia('(prefers-reduced-motion: reduce)').matches;
+      $('status').textContent =
+        `系统减少动态效果: ${sys}\n` +
+        `当前生效减少动态效果: ${player.reducedMotion}\n` +
+        `动效包已加载: ${player.engineLoaded}（加载中: ${player.engineLoading}）\n` +
+        `最后选中: ${player.latest?.value?.id ?? '-'}\n` +
+        `阅读区已确认: ${player.committed?.value?.id ?? '-'}\n` +
+        `当前透明度: ${Number(player.currentOpacity).toFixed(4)}`;
+    }
+    refreshStatus();
+    setInterval(refreshStatus, 300);
+  </script>
+</body>
+</html>
