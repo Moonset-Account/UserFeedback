@@ -1,0 +1,185 @@
+{
+  "name": "boundary",
+  "description": "边界条件集：多停点/透明度、style 引用、fill+stroke、无引用、悬空引用、径向渐变、无 defs。",
+  "fragments": [
+    {
+      "id": "boundary-01-standard",
+      "title": "边界01 标准双停点",
+      "width": 260,
+      "height": 170,
+      "expectedInkColor": "#E63946",
+      "expectedInkStops": [
+        {
+          "offset": "0",
+          "color": "#E63946"
+        },
+        {
+          "offset": "1",
+          "color": "#9D0208"
+        }
+      ],
+      "privatePaint": null,
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"260\" height=\"170\" viewBox=\"0 0 260 170\">\n  <defs>\n    <linearGradient id=\"ink\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n      <stop offset=\"0\" stop-color=\"#E63946\"/>\n      <stop offset=\"1\" stop-color=\"#9D0208\"/>\n    </linearGradient>\n  </defs>\n  <rect x=\"20\" y=\"20\" width=\"120\" height=\"120\" rx=\"12\" fill=\"url(#ink)\"/>\n  <text x=\"20\" y=\"160\" font-family=\"sans-serif\" font-size=\"14\" fill=\"#111827\">B01 标准引用</text>\n</svg>\n"
+    },
+    {
+      "id": "boundary-02-multi-stop",
+      "title": "边界02 多停点透明度",
+      "width": 260,
+      "height": 170,
+      "expectedInkColor": "#06D6A0",
+      "expectedInkStops": [
+        {
+          "offset": "0",
+          "color": "#06D6A0"
+        },
+        {
+          "offset": "0.55",
+          "color": "#118AB2"
+        },
+        {
+          "offset": "1",
+          "color": "#073B4C",
+          "opacity": "0.85"
+        }
+      ],
+      "privatePaint": null,
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"260\" height=\"170\" viewBox=\"0 0 260 170\">\n  <defs>\n    <linearGradient id=\"ink\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n      <stop offset=\"0\" stop-color=\"#06D6A0\"/>\n      <stop offset=\"0.55\" stop-color=\"#118AB2\"/>\n      <stop offset=\"1\" stop-color=\"#073B4C\" stop-opacity=\"0.85\"/>\n    </linearGradient>\n  </defs>\n  <rect x=\"20\" y=\"20\" width=\"220\" height=\"120\" rx=\"12\" fill=\"url(#ink)\"/>\n</svg>\n"
+    },
+    {
+      "id": "boundary-03-style-ref",
+      "title": "边界03 style 内引用",
+      "width": 260,
+      "height": 170,
+      "expectedInkColor": "#F4A261",
+      "expectedInkStops": [
+        {
+          "offset": "0",
+          "color": "#F4A261"
+        },
+        {
+          "offset": "1",
+          "color": "#E76F51"
+        }
+      ],
+      "privatePaint": null,
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"260\" height=\"170\" viewBox=\"0 0 260 170\">\n  <defs>\n    <linearGradient id=\"ink\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\">\n      <stop offset=\"0\" stop-color=\"#F4A261\"/>\n      <stop offset=\"1\" stop-color=\"#E76F51\"/>\n    </linearGradient>\n  </defs>\n  <rect x=\"20\" y=\"20\" width=\"220\" height=\"120\" rx=\"12\" style=\"fill:url(#ink);stroke:#264653;stroke-width:2\"/>\n</svg>\n"
+    },
+    {
+      "id": "boundary-04-fill-stroke",
+      "title": "边界04 填充与描边同落点",
+      "width": 260,
+      "height": 170,
+      "expectedInkColor": "#8338EC",
+      "expectedInkStops": [
+        {
+          "offset": "0",
+          "color": "#8338EC"
+        },
+        {
+          "offset": "1",
+          "color": "#3A0CA3"
+        }
+      ],
+      "privatePaint": null,
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"260\" height=\"170\" viewBox=\"0 0 260 170\">\n  <defs>\n    <linearGradient id=\"ink\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n      <stop offset=\"0\" stop-color=\"#8338EC\"/>\n      <stop offset=\"1\" stop-color=\"#3A0CA3\"/>\n    </linearGradient>\n  </defs>\n  <rect x=\"24\" y=\"24\" width=\"212\" height=\"112\" rx=\"16\" fill=\"url(#ink)\" stroke=\"url(#ink)\" stroke-width=\"10\"/>\n</svg>\n"
+    },
+    {
+      "id": "boundary-05-no-reference",
+      "title": "边界05 无任何颜料引用",
+      "width": 260,
+      "height": 170,
+      "expectedInkColor": "#8D99AE",
+      "expectedInkStops": [
+        {
+          "offset": "0",
+          "color": "#8D99AE"
+        },
+        {
+          "offset": "1",
+          "color": "#5C677D"
+        }
+      ],
+      "privatePaint": {
+        "id": "ink-private",
+        "stops": [
+          {
+            "offset": "0",
+            "color": "#2B2D42"
+          }
+        ]
+      },
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"260\" height=\"170\" viewBox=\"0 0 260 170\">\n  <defs>\n    <linearGradient id=\"ink\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n      <stop offset=\"0\" stop-color=\"#8D99AE\"/>\n      <stop offset=\"1\" stop-color=\"#5C677D\"/>\n    </linearGradient>\n    <linearGradient id=\"ink-private\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n      <stop offset=\"0\" stop-color=\"#2B2D42\"/>\n    </linearGradient>\n  </defs>\n  <rect x=\"20\" y=\"24\" width=\"120\" height=\"112\" rx=\"12\" fill=\"#9CA3AF\"/>\n  <circle cx=\"200\" cy=\"80\" r=\"44\" fill=\"#D1D5DB\" stroke=\"#6B7280\" stroke-width=\"3\"/>\n  <text x=\"20\" y=\"160\" font-family=\"sans-serif\" font-size=\"14\" fill=\"#111827\">B05 纯色块，ink 无人引用</text>\n</svg>\n"
+    },
+    {
+      "id": "boundary-06-dangling",
+      "title": "边界06 悬空引用",
+      "width": 260,
+      "height": 170,
+      "expectedInkColor": "#7209B7",
+      "expectedInkStops": [
+        {
+          "offset": "0",
+          "color": "#7209B7"
+        },
+        {
+          "offset": "1",
+          "color": "#560BAD"
+        }
+      ],
+      "privatePaint": {
+        "id": "ink-private",
+        "stops": [
+          {
+            "offset": "0",
+            "color": "#3A0CA3"
+          }
+        ]
+      },
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"260\" height=\"170\" viewBox=\"0 0 260 170\">\n  <defs>\n    <linearGradient id=\"ink\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n      <stop offset=\"0\" stop-color=\"#7209B7\"/>\n      <stop offset=\"1\" stop-color=\"#560BAD\"/>\n    </linearGradient>\n    <linearGradient id=\"ink-private\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n      <stop offset=\"0\" stop-color=\"#3A0CA3\"/>\n    </linearGradient>\n  </defs>\n  <rect x=\"20\" y=\"20\" width=\"220\" height=\"120\" rx=\"12\" fill=\"url(#ink-missing)\" stroke=\"#B00020\" stroke-width=\"3\" stroke-dasharray=\"8 6\"/>\n  <text x=\"20\" y=\"160\" font-family=\"sans-serif\" font-size=\"14\" fill=\"#111827\">B06 引用 #ink-missing 不存在</text>\n</svg>\n"
+    },
+    {
+      "id": "boundary-07-radial",
+      "title": "边界07 径向渐变同名 ink",
+      "width": 260,
+      "height": 170,
+      "expectedInkColor": "#FFD166",
+      "expectedInkStops": [
+        {
+          "offset": "0",
+          "color": "#FFD166"
+        },
+        {
+          "offset": "1",
+          "color": "#EF476F"
+        }
+      ],
+      "privatePaint": null,
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"260\" height=\"170\" viewBox=\"0 0 260 170\">\n  <defs>\n    <radialGradient id=\"ink\" cx=\"0.35\" cy=\"0.35\" r=\"0.9\">\n      <stop offset=\"0\" stop-color=\"#FFD166\"/>\n      <stop offset=\"1\" stop-color=\"#EF476F\"/>\n    </radialGradient>\n  </defs>\n  <circle cx=\"130\" cy=\"80\" r=\"58\" fill=\"url(#ink)\"/>\n</svg>\n"
+    },
+    {
+      "id": "boundary-08-no-defs",
+      "title": "边界08 无定义片段",
+      "width": 260,
+      "height": 170,
+      "expectedInkColor": null,
+      "expectedInkStops": [],
+      "privatePaint": null,
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"260\" height=\"170\" viewBox=\"0 0 260 170\">\n  <defs>\n\n  </defs>\n  <rect x=\"20\" y=\"24\" width=\"220\" height=\"112\" rx=\"12\" fill=\"#2A9D8F\"/>\n  <text x=\"20\" y=\"160\" font-family=\"sans-serif\" font-size=\"14\" fill=\"#111827\">B08 没有任何 defs</text>\n</svg>\n"
+    }
+  ],
+  "expected": {
+    "fragmentCount": 8,
+    "resolvedLegendIndexes": [
+      0,
+      1,
+      2,
+      3,
+      6
+    ],
+    "keptDefinitionCount": 5,
+    "removedPrivateCount": 4,
+    "brokenReferenceIndexes": [
+      5
+    ]
+  }
+}

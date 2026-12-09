@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="no-referrer" />
+  <title>浏览器测试 · 图例 ink 合并与颜料最小化</title>
+  <link rel="stylesheet" href="../src/styles.css" />
+  <style>
+    body { background: var(--bg); }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 28px 20px 60px; }
+    .bar { display: flex; gap: 12px; align-items: center; margin: 14px 0; flex-wrap: wrap; }
+    pre.runlog { background: #10182b; color: #d7e0ff; padding: 12px 14px; border-radius: 10px; font-size: 12.5px; overflow:auto; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="app-header" style="border-radius:16px; padding:22px 24px;">
+      <h1 style="font-size:21px;">浏览器真实测试套件</h1>
+      <p>在真实浏览器中执行核心不变量，并使用原生 DOMParser 解析导出 SVG、按浏览器首定义语义解析 <code>url(#id)</code> 落点。全部输入为随题合成数据。</p>
+    </header>
+
+    <section class="card" style="margin-top:18px;">
+      <div class="bar">
+        <button id="rerun" class="primary" type="button">重新运行全部浏览器测试</button>
+        <a href="../index.html">← 返回合并工作台</a>
+      </div>
+      <div class="test-summary" id="browser-test-summary">正在运行…</div>
+      <div id="browser-test-results"></div>
+    </section>
+
+    <section class="card">
+      <h2>命令行等价测试</h2>
+      <p style="color:var(--muted);font-size:14px;margin:0 0 10px;">
+        Node 侧测试覆盖同样的 32/45 不变量、故障样例复现、边界条件与 2000 片段性能，运行：
+      </p>
+      <pre class="runlog">npm test
+# 或：node --test tests/merge.test.mjs
+
+node scripts/verify.mjs
+# 端到端核验并写出 dist/merged-32.svg、dist/merged-45.svg、dist/verification-report.json</pre>
+    </section>
+  </div>
+
+  <script type="module">
+    import { runBrowserChecks } from '../src/app/browser-checks.js';
+
+    const summary = document.getElementById('browser-test-summary');
+    const container = document.getElementById('browser-test-results');
+    const rerun = document.getElementById('rerun');
+
+    function render(report) {
+      summary.textContent = `${report.passed}/${report.total} 项通过，${report.failed} 项失败`;
+      summary.className = `test-summary ${report.failed === 0 ? 'pass' : 'fail'}`;
+      container.innerHTML = '';
+      for (const r of report.results) {
+        const row = document.createElement('div');
+        row.className = `test-row ${r.ok ? 'pass' : 'fail'}`;
+        const mark = document.createElement('span');
+        mark.className = 'test-mark';
+        mark.textContent = r.ok ? '✓' : '✗';
+        const name = document.createElement('span');
+        name.className = 'test-name';
+        name.textContent = r.name;
+        const detail = document.createElement('span');
+        detail.className = 'test-detail';
+        detail.textContent = r.detail ?? '';
+        row.append(mark, name, detail);
+        container.appendChild(row);
+      }
+      document.title = report.failed === 0 ? `浏览器测试通过 ${report.passed}/${report.total}` : `浏览器测试失败 ${report.failed}/${report.total}`;
+    }
+
+    async function run() {
+      rerun.disabled = true;
+      summary.textContent = '正在运行…';
+      summary.className = 'test-summary';
+      container.innerHTML = '';
+      try {
+        render(await runBrowserChecks());
+      } catch (err) {
+        summary.textContent = `测试运行异常：${err?.message ?? err}`;
+        summary.className = 'test-summary fail';
+      } finally {
+        rerun.disabled = false;
+      }
+    }
+
+    rerun.addEventListener('click', run);
+    run();
+  </script>
+</body>
+</html>

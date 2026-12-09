@@ -1,0 +1,283 @@
+{
+  "generatedAt": "2026-12-09T06:30:09.403Z",
+  "node": "v24.15.0",
+  "summary": {
+    "checks": 30,
+    "passed": 30,
+    "failed": 0
+  },
+  "datasets": {
+    "32": {
+      "totals": {
+        "fragmentCount": 32,
+        "legendCountWithAnyPublicReference": 32,
+        "legendsWithResolvedReferences": 32,
+        "publicDefinitionCount": 32,
+        "removedPrivateDefinitionCount": 32,
+        "totalPublicReferences": 64,
+        "resolvedReferences": 64,
+        "brokenReferenceCount": 0,
+        "invariantDefinitionBound": true
+      },
+      "verification": {
+        "fragmentCount": 32,
+        "paintDefinitionCount": 32,
+        "duplicateIds": [],
+        "duplicateIdCount": 0,
+        "totalReferenceChecks": 64,
+        "matchedReferenceChecks": 64,
+        "failedReferenceChecks": 0,
+        "crossColorLegendCount": 0,
+        "unresolvedReferences": [],
+        "unresolvedReferenceCount": 0
+      },
+      "audit": {
+        "ok": true,
+        "removedCount": 32,
+        "leakedCount": 0
+      },
+      "output": "dist/merged-32.svg",
+      "bytes": 20377
+    },
+    "45": {
+      "totals": {
+        "fragmentCount": 45,
+        "legendCountWithAnyPublicReference": 45,
+        "legendsWithResolvedReferences": 45,
+        "publicDefinitionCount": 45,
+        "removedPrivateDefinitionCount": 45,
+        "totalPublicReferences": 90,
+        "resolvedReferences": 90,
+        "brokenReferenceCount": 0,
+        "invariantDefinitionBound": true
+      },
+      "verification": {
+        "fragmentCount": 45,
+        "paintDefinitionCount": 45,
+        "duplicateIds": [],
+        "duplicateIdCount": 0,
+        "totalReferenceChecks": 90,
+        "matchedReferenceChecks": 90,
+        "failedReferenceChecks": 0,
+        "crossColorLegendCount": 0,
+        "unresolvedReferences": [],
+        "unresolvedReferenceCount": 0
+      },
+      "audit": {
+        "ok": true,
+        "removedCount": 45,
+        "leakedCount": 0
+      },
+      "output": "dist/merged-45.svg",
+      "bytes": 28602
+    },
+    "boundary": {
+      "totals": {
+        "fragmentCount": 8,
+        "legendCountWithAnyPublicReference": 6,
+        "legendsWithResolvedReferences": 5,
+        "publicDefinitionCount": 5,
+        "removedPrivateDefinitionCount": 4,
+        "totalPublicReferences": 7,
+        "resolvedReferences": 6,
+        "brokenReferenceCount": 1,
+        "invariantDefinitionBound": true
+      },
+      "verification": {
+        "fragmentCount": 8,
+        "paintDefinitionCount": 5,
+        "duplicateIds": [],
+        "duplicateIdCount": 0,
+        "totalReferenceChecks": 7,
+        "matchedReferenceChecks": 6,
+        "failedReferenceChecks": 1,
+        "crossColorLegendCount": 1,
+        "unresolvedReferences": [
+          {
+            "elementTag": "rect",
+            "attr": "fill",
+            "target": "ink-missing"
+          }
+        ],
+        "unresolvedReferenceCount": 1
+      },
+      "audit": {
+        "ok": true,
+        "removedCount": 4,
+        "leakedCount": 0
+      },
+      "output": "dist/merged-boundary.svg",
+      "bytes": 3500
+    },
+    "buggy32": {
+      "totals": {
+        "fragmentCount": 32,
+        "paintDefinitionCount": 64,
+        "duplicateIds": [
+          "ink",
+          "ink-private"
+        ],
+        "duplicateIdCount": 2,
+        "totalReferenceChecks": 64,
+        "matchedReferenceChecks": 2,
+        "failedReferenceChecks": 62,
+        "crossColorLegendCount": 31,
+        "unresolvedReferences": [],
+        "unresolvedReferenceCount": 0
+      },
+      "output": "dist/buggy-export-32.svg"
+    }
+  },
+  "checks": [
+    {
+      "name": "32: 片段数",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "32: 有实际引用的图例数 = 32",
+      "ok": true,
+      "detail": "32"
+    },
+    {
+      "name": "32: 公开定义数 = 32（≤ 引用图例数）",
+      "ok": true,
+      "detail": "32"
+    },
+    {
+      "name": "32: 移除私有颜料 = 32",
+      "ok": true,
+      "detail": "32"
+    },
+    {
+      "name": "32: 全部 64 个引用落点颜色一致",
+      "ok": true,
+      "detail": "64/64"
+    },
+    {
+      "name": "32: 串色图例数 = 0",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "32: 无未解析本地引用",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "32: 私有颜料审计无泄漏",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "32: 下载文本不含 ink-private",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "45: 片段数",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "45: 有实际引用的图例数 = 45",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "45: 公开定义数 = 45（≤ 引用图例数）",
+      "ok": true,
+      "detail": "45"
+    },
+    {
+      "name": "45: 公开定义数 ≤ 有实际引用图例数",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "45: 移除私有颜料 = 45",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "45: 全部 90 个引用落点颜色一致",
+      "ok": true,
+      "detail": "90/90"
+    },
+    {
+      "name": "45: 串色图例数 = 0",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "45: 私有颜料审计无泄漏",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "故障样例: 含 64 个颜料定义（32 ink 重复 + 32 私有）",
+      "ok": true,
+      "detail": "64"
+    },
+    {
+      "name": "故障样例: 比实际需要多 32 个定义",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "故障样例: 31 个图例串色（仅第 1 份落点正确）",
+      "ok": true,
+      "detail": "31"
+    },
+    {
+      "name": "故障样例: 仅 2/64 引用落点颜色正确",
+      "ok": true,
+      "detail": "2"
+    },
+    {
+      "name": "边界: 8 个片段",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "边界: 5 个图例有可解析引用",
+      "ok": true,
+      "detail": "5"
+    },
+    {
+      "name": "边界: 5 个公开定义",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "边界: 移除 4 个无引用颜料",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "边界: 1 个悬空引用被报告",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "边界: 已解析图例全部颜色一致",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "边界: 悬空 #ink-missing 保持无落点",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "边界: 私有颜料审计无泄漏",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "data/legends-32.json: 32 片段且核验通过",
+      "ok": true,
+      "detail": null
+    }
+  ]
+}

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="no-referrer" />
+  <title>图例矢量片段合并 · ink 渐变同名异色修复与颜料最小化导出</title>
+  <link rel="stylesheet" href="./src/styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <h1>导出图例合并台：同名本地渐变 <code style="font-family:var(--mono);font-size:.82em;background:rgba(255,255,255,.16);padding:2px 8px;border-radius:8px">ink</code> 的落点消歧与私有颜料裁剪</h1>
+    <p>
+      同一份导出图例包含多个独立矢量片段，它们各自把本地渐变命名为 <strong>ink</strong> 但颜色不同。
+      本页对 32 份与 45 份合成图例逐一核对每个引用落点与停点颜色：合并后各色块保持原色，
+      未被公开图形引用的私有颜料描述不进入下载内容，公开定义数不超过有实际引用的图例数。
+    </p>
+    <span class="code-pill">纯本地合成输入 · localhost · 零依赖核心 · 不联网</span>
+  </header>
+
+  <main>
+    <section class="card" aria-label="操作工具栏">
+      <div class="toolbar">
+        <label for="datasetSelect">合成数据集</label>
+        <select id="datasetSelect" aria-label="选择数据集">
+          <option value="legends-32">32 份图例（题面样例规模，含每份 1 个私有颜料）</option>
+          <option value="legends-45">45 份图例（同一不变量的 45 份规模）</option>
+          <option value="boundary">边界条件集（8 片段：悬空/无引用/多停点/style/径向）</option>
+          <option value="perf-500">性能集（500 片段）</option>
+        </select>
+        <button id="runBtn" class="primary" type="button">执行合并与逐一核验</button>
+        <button id="downloadSvgBtn" type="button">下载合并 SVG</button>
+        <button id="downloadReportBtn" type="button">下载核验报告 JSON</button>
+        <button id="loadBuggyBtn" class="danger-ghost" type="button">载入题面故障样例（朴素合并 32）</button>
+        <button id="runBrowserTestsBtn" class="ghost" type="button">运行浏览器测试</button>
+      </div>
+      <div id="statusBanner" class="banner info" role="status" aria-live="polite"></div>
+    </section>
+
+    <section class="metrics" aria-label="核验指标">
+      <div class="metric"><div class="label">片段总数</div><div class="value" id="metricFragments">–</div><div class="hint">独立矢量片段</div></div>
+      <div class="metric"><div class="label">有实际引用的图例</div><div class="value" id="metricReferenced">–</div><div class="hint">存在可解析颜料落点</div></div>
+      <div class="metric"><div class="label">导出公开定义数</div><div class="value" id="metricDefs">–</div><div class="hint">≤ 有引用图例数</div></div>
+      <div class="metric"><div class="label">移除私有颜料</div><div class="value" id="metricRemoved">–</div><div class="hint">未被公开图形使用</div></div>
+      <div class="metric"><div class="label">串色/错色落点</div><div class="value" id="metricCross">–</div><div class="hint">重新解析导出物核对</div></div>
+      <div class="metric"><div class="label">总体核验</div><div class="value" id="metricStatus">–</div><div class="hint" id="metricStatusHint">等待执行</div></div>
+    </section>
+
+    <section class="grid-two">
+      <div class="card">
+        <h2>合并后图例预览 <span class="sub">（实际序列化的下载 SVG，可直接渲染）</span></h2>
+        <div class="preview-frame" id="previewFrame">
+          <div id="preview" class="preview-empty" style="padding:40px;text-align:center;color:var(--muted)">
+            选择数据集后点击「执行合并与逐一核验」。
+          </div>
+        </div>
+        <div class="preview-meta" id="previewMeta"></div>
+      </div>
+
+      <div class="card">
+        <h2>导出内容审计 <span class="sub">（独立重新解析 + 引用落点解析）</span></h2>
+        <ul class="check-list" id="checkList"><li><span class="check-mark pass">i</span><span>尚未运行核验。</span></li></ul>
+        <h2 style="margin-top:16px">下载内容中的公开颜料 id</h2>
+        <div class="def-list" id="defList"><span class="tag muted">—</span></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>32/45 份图例逐份核对表 <span class="sub">引用落点 id 与停点颜色逐项比对</span></h2>
+      <div class="table-wrap">
+        <table class="legend-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>图例</th>
+              <th>本地 ink 原色</th>
+              <th>公开引用落点（导出后 id）</th>
+              <th>落点颜色核对</th>
+              <th>私有颜料处置</th>
+              <th>状态</th>
+            </tr>
+          </thead>
+          <tbody id="legendTableBody">
+            <tr><td colspan="7" style="text-align:center;color:var(--muted);padding:28px">暂无数据</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card" id="buggyPanel" hidden>
+      <h2>题面故障样例分析 <span class="sub">samples/buggy-export-32.svg（由同一合成数据朴素拼接生成）</span></h2>
+      <div class="metrics" style="grid-template-columns:repeat(4,1fr)">
+        <div class="metric"><div class="label">故障导出颜料定义</div><div class="value bad" id="buggyDefs">–</div><div class="hint">32 个重复 ink + 32 个私有</div></div>
+        <div class="metric"><div class="label">比实际需要多出</div><div class="value bad" id="buggyExcess">–</div><div class="hint">需要 32 个独立颜色</div></div>
+        <div class="metric"><div class="label">串色图例</div><div class="value bad" id="buggyCross">–</div><div class="hint">url(#ink) 首定义命中</div></div>
+        <div class="metric"><div class="label">正确落点</div><div class="value warn" id="buggyMatched">–</div><div class="hint">64 个引用中</div></div>
+      </div>
+      <div class="buggy-grid">
+        <div>
+          <h2 style="font-size:15px">故障样例渲染（所有 ink 命中第一个渐变 → 串色）</h2>
+          <div class="buggy-preview" id="buggyPreview"></div>
+        </div>
+        <div>
+          <h2 style="font-size:15px">核验结论与修复</h2>
+          <ul class="check-list" id="buggyCheckList"></ul>
+          <div class="toolbar" style="margin-top:12px">
+            <button id="fixBuggyBtn" class="primary" type="button">用正确管线修复并下载 32 份结果</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="browserTestPanel">
+      <h2>浏览器内真实测试 <span class="sub">（核心不变量 + 原生 DOMParser DOM 落点解析 + 性能）</span></h2>
+      <div class="test-summary" id="browserTestSummary">点击「运行浏览器测试」执行。也可直接打开 tests/browser-tests.html。</div>
+      <div id="browserTestResults"></div>
+    </section>
+
+    <section class="card">
+      <details class="help">
+        <summary>运行与核验说明（本地静态服务 / 命令行测试）</summary>
+        <ul>
+          <li>启动静态服务（推荐，零依赖）：<code class="inline">node scripts/serve.mjs 8123</code>，然后浏览器打开 <code class="inline">http://127.0.0.1:8123/index.html</code>。</li>
+          <li>或使用 Python：<code class="inline">python3 -m http.server 8123 --bind 127.0.0.1</code>，打开 <code class="inline">http://localhost:8123/</code>。</li>
+          <li>命令行真实测试：<code class="inline">npm test</code>（会先重新生成 data/ 与 samples/ 合成样例，再运行 node:test）。</li>
+          <li>端到端核验并导出 dist/ 产物：<code class="inline">npm run verify</code>；单独重新生成样例：<code class="inline">npm run generate</code>。</li>
+          <li>浏览器测试页：<code class="inline">http://127.0.0.1:8123/tests/browser-tests.html</code>。</li>
+          <li>所有输入均为随仓合成数据（确定性工厂 src/core/synthetic-fixtures.js），仅访问 localhost；不联网安装、不访问外部目标、不读取凭据。</li>
+        </ul>
+      </details>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    本地前端功能 / 性能 / 防御性数据最小化验证 · 源码与样例均为本题合成材料 · 无第三方运行时依赖。
+  </footer>
+
+  <script type="module" src="./src/app/app.js"></script>
+</body>
+</html>

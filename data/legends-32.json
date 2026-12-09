@@ -1,0 +1,998 @@
+{
+  "name": "legends-32",
+  "description": "32 份合成矢量图例：每份含本地 id=\"ink\" 但颜色不同的渐变，以及 1 个未被公开图形引用的私有颜料。",
+  "fragments": [
+    {
+      "id": "legend-01",
+      "title": "图例 01",
+      "width": 260,
+      "height": 170,
+      "expectedInkColor": "#DF4E2A",
+      "expectedInkStops": [
+        {
+          "offset": "0",
+          "color": "#DF4E2A"
+        },
+        {
+          "offset": "1",
+          "color": "#A83619"
+        }
+      ],
+      "privatePaint": {
+        "id": "ink-private",
+        "stops": [
+          {
+            "offset": "0",
+            "color": "#5C7A7A"
+          },
+          {
+            "offset": "1",
+            "color": "#465D5D"
+          }
+        ]
+      },
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"260\" height=\"170\" viewBox=\"0 0 260 170\">\n  <defs>\n    <linearGradient id=\"ink\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n      <stop offset=\"0\" stop-color=\"#DF4E2A\"/>\n      <stop offset=\"1\" stop-color=\"#A83619\"/>\n    </linearGradient>\n    <linearGradient id=\"ink-private\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n      <stop offset=\"0\" stop-color=\"#5C7A7A\"/>\n      <stop offset=\"1\" stop-color=\"#465D5D\"/>\n    </linearGradient>\n  </defs>\n  <rect x=\"18\" y=\"18\" width=\"118\" height=\"118\" rx=\"14\" fill=\"url(#ink)\" stroke=\"#111827\" stroke-width=\"2\"/>\n  <circle cx=\"198\" cy=\"77\" r=\"42\" fill=\"url(#ink)\" stroke=\"#111827\" stroke-width=\"2\"/>\n  <text x=\"18\" y=\"158\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"15\" font-weight=\"600\" fill=\"#111827\">图例 01 · ink #DF4E2A</text>\n</svg>\n"
+    },
+    {
+      "id": "legend-02",
+      "title": "图例 02",
+      "width": 260,
+      "height": 170,
+      "expectedInkColor": "#2ADF83",
+      "expectedInkStops": [
+        {
+          "offset": "0",
+          "color": "#2ADF83"
+        },
+        {
+          "offset": "1",
+          "color": "#19A860"
+        }
+      ],
+      "privatePaint": {
+        "id": "ink-private",
+        "stops": [
+          {
+            "offset": "0",
+            "color": "#866576"
+          },
+          {
+            "offset": "1",
+            "color": "#694F5C"
+          }
+        ]
+      },
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"260\" height=\"170\" viewBox=\"0 0 260 170\">\n  <defs>\n    <linearGradient id=\"ink\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n      <stop offset=\"0\" stop-color=\"#2ADF83\"/>\n      <stop offset=\"1\" stop-color=\"#19A860\"/>\n    </linearGradient>\n    <linearGradient id=\"ink-private\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n      <stop offset=\"0\" stop-color=\"#866576\"/>\n      <stop offset=\"1\" stop-color=\"#694F5C\"/>\n    </linearGradient>\n  </defs>\n  <rect x=\"18\" y=\"18\" width=\"118\" height=\"118\" rx=\"14\" fill=\"url(#ink)\" stroke=\"#111827\" stroke-width=\"2\"/>\n  <circle cx=\"198\" cy=\"77\" r=\"42\" fill=\"url(#ink)\" stroke=\"#111827\" stroke-width=\"2\"/>\n  <text x=\"18\" y=\"158\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"15\" font-weight=\"600\" fill=\"#111827\">图例 02 · ink #2ADF83</text>\n</svg>\n"
+    },
+    {
+      "id": "legend-03",
+      "title": "图例 03",
+      "width": 260,
+      "height": 170,
+      "expectedInkColor": "#B82ADF",
+      "expectedInkStops": [
+        {
+          "offset": "0",
+          "color": "#B82ADF"
+        },
+        {
+          "offset": "1",
+          "color": "#8919A8"
+        }
+      ],
+      "privatePaint": {
+        "id": "ink-private",
+        "stops": [
+          {
+            "offset": "0",
+            "color": "#76916E"
+          },
+          {
+            "offset": "1",
+            "color": "#5E7458"
+          }
+        ]
+      },
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"260\" height=\"170\" viewBox=\"0 0 260 170\">\n  <defs>\n    <linearGradient id=\"ink\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n      <stop offset=\"0\" stop-color=\"#B82ADF\"/>\n      <stop offset=\"1\" stop-color=\"#8919A8\"/>\n    </linearGradient>\n    <linearGradient id=\"ink-private\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n      <stop offset=\"0\" stop-color=\"#76916E\"/>\n      <stop offset=\"1\" stop-color=\"#5E7458\"/>\n    </linearGradient>\n  </defs>\n  <rect x=\"18\" y=\"18\" width=\"118\" height=\"118\" rx=\"14\" fill=\"url(#ink)\" stroke=\"#111827\" stroke-width=\"2\"/>\n  <circle cx=\"198\" cy=\"77\" r=\"42\" fill=\"url(#ink)\" stroke=\"#111827\" stroke-width=\"2\"/>\n  <text x=\"18\" y=\"158\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"15\" font-weight=\"600\" fill=\"#111827\">图例 03 · ink #B82ADF</text>\n</svg>\n"
+    },
+    {
+      "id": "legend-04",
+      "title": "图例 04",
+      "width": 260,
+      "height": 170,
+      "expectedInkColor": "#D2DF2A",
+      "expectedInkStops": [
+        {
+          "offset": "0",
+          "color": "#D2DF2A"
+        },
+        {
+          "offset": "1",
+          "color": "#9EA819"
+        }
+      ],
+      "privatePaint": {
+        "id": "ink-private",
+        "stops": [
+          {
+            "offset": "0",
+            "color": "#5C5C7A"
+          },
+          {
+            "offset": "1",
+            "color": "#46465D"
+          }
+        ]
+      },
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"260\" height=\"170\" viewBox=\"0 0 260 170\">\n  <defs>\n    <linearGradient id=\"ink\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n      <stop offset=\"0\" stop-color=\"#D2DF2A\"/>\n      <stop offset=\"1\" stop-color=\"#9EA819\"/>\n    </linearGradient>\n    <linearGradient id=\"ink-private\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n      <stop offset=\"0\" stop-color=\"#5C5C7A\"/>\n      <stop offset=\"1\" stop-color=\"#46465D\"/>\n    </linearGradient>\n  </defs>\n  <rect x=\"18\" y=\"18\" width=\"118\" height=\"118\" rx=\"14\" fill=\"url(#ink)\" stroke=\"#111827\" stroke-width=\"2\"/>\n  <circle cx=\"198\" cy=\"77\" r=\"42\" fill=\"url(#ink)\" stroke=\"#111827\" stroke-width=\"2\"/>\n  <text x=\"18\" y=\"158\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"15\" font-weight=\"600\" fill=\"#111827\">图例 04 · ink #D2DF2A</text>\n</svg>\n"
+    },
+    {
+      "id": "legend-05",
+      "title": "图例 05",
+      "width": 260,
+      "height": 170,
+      "expectedInkColor": "#2A9DDF",
+      "expectedInkStops": [
+        {
+          "offset": "0",
+          "color": "#2A9DDF"
+        },
+        {
+          "offset": "1",
+          "color": "#1974A8"
+        }
+      ],
+      "privatePaint": {
+        "id": "ink-private",
+        "stops": [
+          {
+            "offset": "0",
+            "color": "#867465"
+          },
+          {
+            "offset": "1",
+            "color": "#695B4F"
+          }
+        ]
+      },
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"260\" height=\"170\" viewBox=\"0 0 260 170\">\n  <defs>\n    <linearGradient id=\"ink\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n      <stop offset=\"0\" stop-color=\"#2A9DDF\"/>\n      <stop offset=\"1\" stop-color=\"#1974A8\"/>\n    </linearGradient>\n    <linearGradient id=\"ink-private\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n      <stop offset=\"0\" stop-color=\"#867465\"/>\n      <stop offset=\"1\" stop-color=\"#695B4F\"/>\n    </linearGradient>\n  </defs>\n  <rect x=\"18\" y=\"18\" width=\"118\" height=\"118\" rx=\"14\" fill=\"url(#ink)\" stroke=\"#111827\" stroke-width=\"2\"/>\n  <circle cx=\"198\" cy=\"77\" r=\"42\" fill=\"url(#ink)\" stroke=\"#111827\" stroke-width=\"2\"/>\n  <text x=\"18\" y=\"158\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"15\" font-weight=\"600\" fill=\"#111827\">图例 05 · ink #2A9DDF</text>\n</svg>\n"
+    },
+    {
+      "id": "legend-06",
+      "title": "图例 06",
+      "width": 260,
+      "height": 170,
+      "expectedInkColor": "#DF2A68",
+      "expectedInkStops": [
+        {
+          "offset": "0",
+          "color": "#DF2A68"
+        },
+        {
+          "offset": "1",
+          "color": "#A8194A"
+        }
+      ],
+      "privatePaint": {
+        "id": "ink-private",
+        "stops": [
+          {
+            "offset": "0",
+            "color": "#6E9184"
+          },
+          {
+            "offset": "1",
+            "color": "#58746A"
+          }
+        ]
+      },
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"260\" height=\"170\" viewBox=\"0 0 260 170\">\n  <defs>\n    <linearGradient id=\"ink\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n      <stop offset=\"0\" stop-color=\"#DF2A68\"/>\n      <stop offset=\"1\" stop-color=\"#A8194A\"/>\n    </linearGradient>\n    <linearGradient id=\"ink-private\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n      <stop offset=\"0\" stop-color=\"#6E9184\"/>\n      <stop offset=\"1\" stop-color=\"#58746A\"/>\n    </linearGradient>\n  </defs>\n  <rect x=\"18\" y=\"18\" width=\"118\" height=\"118\" rx=\"14\" fill=\"url(#ink)\" stroke=\"#111827\" stroke-width=\"2\"/>\n  <circle cx=\"198\" cy=\"77\" r=\"42\" fill=\"url(#ink)\" stroke=\"#111827\" stroke-width=\"2\"/>\n  <text x=\"18\" y=\"158\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"15\" font-weight=\"600\" fill=\"#111827\">图例 06 · ink #DF2A68</text>\n</svg>\n"
+    },
+    {
+      "id": "legend-07",
+      "title": "图例 07",
+      "width": 260,
+      "height": 170,
+      "expectedInkColor": "#33DF2A",
+      "expectedInkStops": [
+        {
+          "offset": "0",
+          "color": "#33DF2A"
+        },
+        {
+          "offset": "1",
+          "color": "#20A819"
+        }
+      ],
+      "privatePaint": {
+        "id": "ink-private",
+        "stops": [
+          {
+            "offset": "0",
+            "color": "#745C7A"
+          },
+          {
+            "offset": "1",
+            "color": "#58465D"
+          }
+        ]
+      },
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"260\" height=\"170\" viewBox=\"0 0 260 170\">\n  <defs>\n    <linearGradient id=\"ink\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n      <stop offset=\"0\" stop-color=\"#33DF2A\"/>\n      <stop offset=\"1\" stop-color=\"#20A819\"/>\n    </linearGradient>\n    <linearGradient id=\"ink-private\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n      <stop offset=\"0\" stop-color=\"#745C7A\"/>\n      <stop offset=\"1\" stop-color=\"#58465D\"/>\n    </linearGradient>\n  </defs>\n  <rect x=\"18\" y=\"18\" width=\"118\" height=\"118\" rx=\"14\" fill=\"url(#ink)\" stroke=\"#111827\" stroke-width=\"2\"/>\n  <circle cx=\"198\" cy=\"77\" r=\"42\" fill=\"url(#ink)\" stroke=\"#111827\" stroke-width=\"2\"/>\n  <text x=\"18\" y=\"158\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"15\" font-weight=\"600\" fill=\"#111827\">图例 07 · ink #33DF2A</text>\n</svg>\n"
+    },
+    {
+      "id": "legend-08",
+      "title": "图例 08",
+      "width": 260,
+      "height": 170,
+      "expectedInkColor": "#562ADF",
+      "expectedInkStops": [
+        {
+          "offset": "0",
+          "color": "#562ADF"
+        },
+        {
+          "offset": "1",
+          "color": "#3C19A8"
+        }
+      ],
+      "privatePaint": {
+        "id": "ink-private",
+        "stops": [
+          {
+            "offset": "0",
+            "color": "#7E8665"
+          },
+          {
+            "offset": "1",
+            "color": "#63694F"
+          }
+        ]
+      },
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"260\" height=\"170\" viewBox=\"0 0 260 170\">\n  <defs>\n    <linearGradient id=\"ink\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n      <stop offset=\"0\" stop-color=\"#562ADF\"/>\n      <stop offset=\"1\" stop-color=\"#3C19A8\"/>\n    </linearGradient>\n    <linearGradient id=\"ink-private\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n      <stop offset=\"0\" stop-color=\"#7E8665\"/>\n      <stop offset=\"1\" stop-color=\"#63694F\"/>\n    </linearGradient>\n  </defs>\n  <rect x=\"18\" y=\"18\" width=\"118\" height=\"118\" rx=\"14\" fill=\"url(#ink)\" stroke=\"#111827\" stroke-width=\"2\"/>\n  <circle cx=\"198\" cy=\"77\" r=\"42\" fill=\"url(#ink)\" stroke=\"#111827\" stroke-width=\"2\"/>\n  <text x=\"18\" y=\"158\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"15\" font-weight=\"600\" fill=\"#111827\">图例 08 · ink #562ADF</text>\n</svg>\n"
+    },
+    {
+      "id": "legend-09",
+      "title": "图例 09",
+      "width": 260,
+      "height": 170,
+      "expectedInkColor": "#DF8B2A",
+      "expectedInkStops": [
+        {
+          "offset": "0",
+          "color": "#DF8B2A"
+        },
+        {
+          "offset": "1",
+          "color": "#A86619"
+        }
+      ],
+      "privatePaint": {
+        "id": "ink-private",
+        "stops": [
+          {
+            "offset": "0",
+            "color": "#6E8191"
+          },
+          {
+            "offset": "1",
+            "color": "#586774"
+          }
+        ]
+      },
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"260\" height=\"170\" viewBox=\"0 0 260 170\">\n  <defs>\n    <linearGradient id=\"ink\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n      <stop offset=\"0\" stop-color=\"#DF8B2A\"/>\n      <stop offset=\"1\" stop-color=\"#A86619\"/>\n    </linearGradient>\n    <linearGradient id=\"ink-private\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n      <stop offset=\"0\" stop-color=\"#6E8191\"/>\n      <stop offset=\"1\" stop-color=\"#586774\"/>\n    </linearGradient>\n  </defs>\n  <rect x=\"18\" y=\"18\" width=\"118\" height=\"118\" rx=\"14\" fill=\"url(#ink)\" stroke=\"#111827\" stroke-width=\"2\"/>\n  <circle cx=\"198\" cy=\"77\" r=\"42\" fill=\"url(#ink)\" stroke=\"#111827\" stroke-width=\"2\"/>\n  <text x=\"18\" y=\"158\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"15\" font-weight=\"600\" fill=\"#111827\">图例 09 · ink #DF8B2A</text>\n</svg>\n"
+    },
+    {
+      "id": "legend-10",
+      "title": "图例 10",
+      "width": 260,
+      "height": 170,
+      "expectedInkColor": "#2ADFC0",
+      "expectedInkStops": [
+        {
+          "offset": "0",
+          "color": "#2ADFC0"
+        },
+        {
+          "offset": "1",
+          "color": "#19A890"
+        }
+      ],
+      "privatePaint": {
+        "id": "ink-private",
+        "stops": [
+          {
+            "offset": "0",
+            "color": "#7A5C5E"
+          },
+          {
+            "offset": "1",
+            "color": "#5D4648"
+          }
+        ]
+      },
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"260\" height=\"170\" viewBox=\"0 0 260 170\">\n  <defs>\n    <linearGradient id=\"ink\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n      <stop offset=\"0\" stop-color=\"#2ADFC0\"/>\n      <stop offset=\"1\" stop-color=\"#19A890\"/>\n    </linearGradient>\n    <linearGradient id=\"ink-private\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n      <stop offset=\"0\" stop-color=\"#7A5C5E\"/>\n      <stop offset=\"1\" stop-color=\"#5D4648\"/>\n    </linearGradient>\n  </defs>\n  <rect x=\"18\" y=\"18\" width=\"118\" height=\"118\" rx=\"14\" fill=\"url(#ink)\" stroke=\"#111827\" stroke-width=\"2\"/>\n  <circle cx=\"198\" cy=\"77\" r=\"42\" fill=\"url(#ink)\" stroke=\"#111827\" stroke-width=\"2\"/>\n  <text x=\"18\" y=\"158\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"15\" font-weight=\"600\" fill=\"#111827\">图例 10 · ink #2ADFC0</text>\n</svg>\n"
+    },
+    {
+      "id": "legend-11",
+      "title": "图例 11",
+      "width": 260,
+      "height": 170,
+      "expectedInkColor": "#DF2ACA",
+      "expectedInkStops": [
+        {
+          "offset": "0",
+          "color": "#DF2ACA"
+        },
+        {
+          "offset": "1",
+          "color": "#A81998"
+        }
+      ],
+      "privatePaint": {
+        "id": "ink-private",
+        "stops": [
+          {
+            "offset": "0",
+            "color": "#678665"
+          },
+          {
+            "offset": "1",
+            "color": "#51694F"
+          }
+        ]
+      },
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"260\" height=\"170\" viewBox=\"0 0 260 170\">\n  <defs>\n    <linearGradient id=\"ink\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n      <stop offset=\"0\" stop-color=\"#DF2ACA\"/>\n      <stop offset=\"1\" stop-color=\"#A81998\"/>\n    </linearGradient>\n    <linearGradient id=\"ink-private\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n      <stop offset=\"0\" stop-color=\"#678665\"/>\n      <stop offset=\"1\" stop-color=\"#51694F\"/>\n    </linearGradient>\n  </defs>\n  <rect x=\"18\" y=\"18\" width=\"118\" height=\"118\" rx=\"14\" fill=\"url(#ink)\" stroke=\"#111827\" stroke-width=\"2\"/>\n  <circle cx=\"198\" cy=\"77\" r=\"42\" fill=\"url(#ink)\" stroke=\"#111827\" stroke-width=\"2\"/>\n  <text x=\"18\" y=\"158\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"15\" font-weight=\"600\" fill=\"#111827\">图例 11 · ink #DF2ACA</text>\n</svg>\n"
+    },
+    {
+      "id": "legend-12",
+      "title": "图例 12",
+      "width": 260,
+      "height": 170,
+      "expectedInkColor": "#95DF2A",
+      "expectedInkStops": [
+        {
+          "offset": "0",
+          "color": "#95DF2A"
+        },
+        {
+          "offset": "1",
+          "color": "#6EA819"
+        }
+      ],
+      "privatePaint": {
+        "id": "ink-private",
+        "stops": [
+          {
+            "offset": "0",
+            "color": "#7C6E91"
+          },
+          {
+            "offset": "1",
+            "color": "#635874"
+          }
+        ]
+      },
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"260\" height=\"170\" viewBox=\"0 0 260 170\">\n  <defs>\n    <linearGradient id=\"ink\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n      <stop offset=\"0\" stop-color=\"#95DF2A\"/>\n      <stop offset=\"1\" stop-color=\"#6EA819\"/>\n    </linearGradient>\n    <linearGradient id=\"ink-private\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n      <stop offset=\"0\" stop-color=\"#7C6E91\"/>\n      <stop offset=\"1\" stop-color=\"#635874\"/>\n    </linearGradient>\n  </defs>\n  <rect x=\"18\" y=\"18\" width=\"118\" height=\"118\" rx=\"14\" fill=\"url(#ink)\" stroke=\"#111827\" stroke-width=\"2\"/>\n  <circle cx=\"198\" cy=\"77\" r=\"42\" fill=\"url(#ink)\" stroke=\"#111827\" stroke-width=\"2\"/>\n  <text x=\"18\" y=\"158\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"15\" font-weight=\"600\" fill=\"#111827\">图例 12 · ink #95DF2A</text>\n</svg>\n"
+    },
+    {
+      "id": "legend-13",
+      "title": "图例 13",
+      "width": 260,
+      "height": 170,
+      "expectedInkColor": "#2A60DF",
+      "expectedInkStops": [
+        {
+          "offset": "0",
+          "color": "#2A60DF"
+        },
+        {
+          "offset": "1",
+          "color": "#1944A8"
+        }
+      ],
+      "privatePaint": {
+        "id": "ink-private",
+        "stops": [
+          {
+            "offset": "0",
+            "color": "#7A6D5C"
+          },
+          {
+            "offset": "1",
+            "color": "#5D5346"
+          }
+        ]
+      },
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"260\" height=\"170\" viewBox=\"0 0 260 170\">\n  <defs>\n    <linearGradient id=\"ink\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n      <stop offset=\"0\" stop-color=\"#2A60DF\"/>\n      <stop offset=\"1\" stop-color=\"#1944A8\"/>\n    </linearGradient>\n    <linearGradient id=\"ink-private\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n      <stop offset=\"0\" stop-color=\"#7A6D5C\"/>\n      <stop offset=\"1\" stop-color=\"#5D5346\"/>\n    </linearGradient>\n  </defs>\n  <rect x=\"18\" y=\"18\" width=\"118\" height=\"118\" rx=\"14\" fill=\"url(#ink)\" stroke=\"#111827\" stroke-width=\"2\"/>\n  <circle cx=\"198\" cy=\"77\" r=\"42\" fill=\"url(#ink)\" stroke=\"#111827\" stroke-width=\"2\"/>\n  <text x=\"18\" y=\"158\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"15\" font-weight=\"600\" fill=\"#111827\">图例 13 · ink #2A60DF</text>\n</svg>\n"
+    },
+    {
+      "id": "legend-14",
+      "title": "图例 14",
+      "width": 260,
+      "height": 170,
+      "expectedInkColor": "#DF2A2B",
+      "expectedInkStops": [
+        {
+          "offset": "0",
+          "color": "#DF2A2B"
+        },
+        {
+          "offset": "1",
+          "color": "#A8191A"
+        }
+      ],
+      "privatePaint": {
+        "id": "ink-private",
+        "stops": [
+          {
+            "offset": "0",
+            "color": "#658682"
+          },
+          {
+            "offset": "1",
+            "color": "#4F6966"
+          }
+        ]
+      },
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"260\" height=\"170\" viewBox=\"0 0 260 170\">\n  <defs>\n    <linearGradient id=\"ink\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n      <stop offset=\"0\" stop-color=\"#DF2A2B\"/>\n      <stop offset=\"1\" stop-color=\"#A8191A\"/>\n    </linearGradient>\n    <linearGradient id=\"ink-private\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n      <stop offset=\"0\" stop-color=\"#658682\"/>\n      <stop offset=\"1\" stop-color=\"#4F6966\"/>\n    </linearGradient>\n  </defs>\n  <rect x=\"18\" y=\"18\" width=\"118\" height=\"118\" rx=\"14\" fill=\"url(#ink)\" stroke=\"#111827\" stroke-width=\"2\"/>\n  <circle cx=\"198\" cy=\"77\" r=\"42\" fill=\"url(#ink)\" stroke=\"#111827\" stroke-width=\"2\"/>\n  <text x=\"18\" y=\"158\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"15\" font-weight=\"600\" fill=\"#111827\">图例 14 · ink #DF2A2B</text>\n</svg>\n"
+    },
+    {
+      "id": "legend-15",
+      "title": "图例 15",
+      "width": 260,
+      "height": 170,
+      "expectedInkColor": "#2ADF5E",
+      "expectedInkStops": [
+        {
+          "offset": "0",
+          "color": "#2ADF5E"
+        },
+        {
+          "offset": "1",
+          "color": "#19A842"
+        }
+      ],
+      "privatePaint": {
+        "id": "ink-private",
+        "stops": [
+          {
+            "offset": "0",
+            "color": "#916E8B"
+          },
+          {
+            "offset": "1",
+            "color": "#74586F"
+          }
+        ]
+      },
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"260\" height=\"170\" viewBox=\"0 0 260 170\">\n  <defs>\n    <linearGradient id=\"ink\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n      <stop offset=\"0\" stop-color=\"#2ADF5E\"/>\n      <stop offset=\"1\" stop-color=\"#19A842\"/>\n    </linearGradient>\n    <linearGradient id=\"ink-private\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n      <stop offset=\"0\" stop-color=\"#916E8B\"/>\n      <stop offset=\"1\" stop-color=\"#74586F\"/>\n    </linearGradient>\n  </defs>\n  <rect x=\"18\" y=\"18\" width=\"118\" height=\"118\" rx=\"14\" fill=\"url(#ink)\" stroke=\"#111827\" stroke-width=\"2\"/>\n  <circle cx=\"198\" cy=\"77\" r=\"42\" fill=\"url(#ink)\" stroke=\"#111827\" stroke-width=\"2\"/>\n  <text x=\"18\" y=\"158\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"15\" font-weight=\"600\" fill=\"#111827\">图例 15 · ink #2ADF5E</text>\n</svg>\n"
+    },
+    {
+      "id": "legend-16",
+      "title": "图例 16",
+      "width": 260,
+      "height": 170,
+      "expectedInkColor": "#932ADF",
+      "expectedInkStops": [
+        {
+          "offset": "0",
+          "color": "#932ADF"
+        },
+        {
+          "offset": "1",
+          "color": "#6C19A8"
+        }
+      ],
+      "privatePaint": {
+        "id": "ink-private",
+        "stops": [
+          {
+            "offset": "0",
+            "color": "#6E7A5C"
+          },
+          {
+            "offset": "1",
+            "color": "#545D46"
+          }
+        ]
+      },
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"260\" height=\"170\" viewBox=\"0 0 260 170\">\n  <defs>\n    <linearGradient id=\"ink\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n      <stop offset=\"0\" stop-color=\"#932ADF\"/>\n      <stop offset=\"1\" stop-color=\"#6C19A8\"/>\n    </linearGradient>\n    <linearGradient id=\"ink-private\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n      <stop offset=\"0\" stop-color=\"#6E7A5C\"/>\n      <stop offset=\"1\" stop-color=\"#545D46\"/>\n    </linearGradient>\n  </defs>\n  <rect x=\"18\" y=\"18\" width=\"118\" height=\"118\" rx=\"14\" fill=\"url(#ink)\" stroke=\"#111827\" stroke-width=\"2\"/>\n  <circle cx=\"198\" cy=\"77\" r=\"42\" fill=\"url(#ink)\" stroke=\"#111827\" stroke-width=\"2\"/>\n  <text x=\"18\" y=\"158\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"15\" font-weight=\"600\" fill=\"#111827\">图例 16 · ink #932ADF</text>\n</svg>\n"
+    },
+    {
+      "id": "legend-17",
+      "title": "图例 17",
+      "width": 260,
+      "height": 170,
+      "expectedInkColor": "#DFC72A",
+      "expectedInkStops": [
+        {
+          "offset": "0",
+          "color": "#DFC72A"
+        },
+        {
+          "offset": "1",
+          "color": "#A89519"
+        }
+      ],
+      "privatePaint": {
+        "id": "ink-private",
+        "stops": [
+          {
+            "offset": "0",
+            "color": "#656A86"
+          },
+          {
+            "offset": "1",
+            "color": "#4F5369"
+          }
+        ]
+      },
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"260\" height=\"170\" viewBox=\"0 0 260 170\">\n  <defs>\n    <linearGradient id=\"ink\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n      <stop offset=\"0\" stop-color=\"#DFC72A\"/>\n      <stop offset=\"1\" stop-color=\"#A89519\"/>\n    </linearGradient>\n    <linearGradient id=\"ink-private\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n      <stop offset=\"0\" stop-color=\"#656A86\"/>\n      <stop offset=\"1\" stop-color=\"#4F5369\"/>\n    </linearGradient>\n  </defs>\n  <rect x=\"18\" y=\"18\" width=\"118\" height=\"118\" rx=\"14\" fill=\"url(#ink)\" stroke=\"#111827\" stroke-width=\"2\"/>\n  <circle cx=\"198\" cy=\"77\" r=\"42\" fill=\"url(#ink)\" stroke=\"#111827\" stroke-width=\"2\"/>\n  <text x=\"18\" y=\"158\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"15\" font-weight=\"600\" fill=\"#111827\">图例 17 · ink #DFC72A</text>\n</svg>\n"
+    },
+    {
+      "id": "legend-18",
+      "title": "图例 18",
+      "width": 260,
+      "height": 170,
+      "expectedInkColor": "#2AC2DF",
+      "expectedInkStops": [
+        {
+          "offset": "0",
+          "color": "#2AC2DF"
+        },
+        {
+          "offset": "1",
+          "color": "#1991A8"
+        }
+      ],
+      "privatePaint": {
+        "id": "ink-private",
+        "stops": [
+          {
+            "offset": "0",
+            "color": "#91756E"
+          },
+          {
+            "offset": "1",
+            "color": "#745E58"
+          }
+        ]
+      },
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"260\" height=\"170\" viewBox=\"0 0 260 170\">\n  <defs>\n    <linearGradient id=\"ink\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n      <stop offset=\"0\" stop-color=\"#2AC2DF\"/>\n      <stop offset=\"1\" stop-color=\"#1991A8\"/>\n    </linearGradient>\n    <linearGradient id=\"ink-private\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n      <stop offset=\"0\" stop-color=\"#91756E\"/>\n      <stop offset=\"1\" stop-color=\"#745E58\"/>\n    </linearGradient>\n  </defs>\n  <rect x=\"18\" y=\"18\" width=\"118\" height=\"118\" rx=\"14\" fill=\"url(#ink)\" stroke=\"#111827\" stroke-width=\"2\"/>\n  <circle cx=\"198\" cy=\"77\" r=\"42\" fill=\"url(#ink)\" stroke=\"#111827\" stroke-width=\"2\"/>\n  <text x=\"18\" y=\"158\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"15\" font-weight=\"600\" fill=\"#111827\">图例 18 · ink #2AC2DF</text>\n</svg>\n"
+    },
+    {
+      "id": "legend-19",
+      "title": "图例 19",
+      "width": 260,
+      "height": 170,
+      "expectedInkColor": "#DF2A8D",
+      "expectedInkStops": [
+        {
+          "offset": "0",
+          "color": "#DF2A8D"
+        },
+        {
+          "offset": "1",
+          "color": "#A81968"
+        }
+      ],
+      "privatePaint": {
+        "id": "ink-private",
+        "stops": [
+          {
+            "offset": "0",
+            "color": "#5C7A6D"
+          },
+          {
+            "offset": "1",
+            "color": "#465D53"
+          }
+        ]
+      },
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"260\" height=\"170\" viewBox=\"0 0 260 170\">\n  <defs>\n    <linearGradient id=\"ink\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n      <stop offset=\"0\" stop-color=\"#DF2A8D\"/>\n      <stop offset=\"1\" stop-color=\"#A81968\"/>\n    </linearGradient>\n    <linearGradient id=\"ink-private\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n      <stop offset=\"0\" stop-color=\"#5C7A6D\"/>\n      <stop offset=\"1\" stop-color=\"#465D53\"/>\n    </linearGradient>\n  </defs>\n  <rect x=\"18\" y=\"18\" width=\"118\" height=\"118\" rx=\"14\" fill=\"url(#ink)\" stroke=\"#111827\" stroke-width=\"2\"/>\n  <circle cx=\"198\" cy=\"77\" r=\"42\" fill=\"url(#ink)\" stroke=\"#111827\" stroke-width=\"2\"/>\n  <text x=\"18\" y=\"158\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"15\" font-weight=\"600\" fill=\"#111827\">图例 19 · ink #DF2A8D</text>\n</svg>\n"
+    },
+    {
+      "id": "legend-20",
+      "title": "图例 20",
+      "width": 260,
+      "height": 170,
+      "expectedInkColor": "#58DF2A",
+      "expectedInkStops": [
+        {
+          "offset": "0",
+          "color": "#58DF2A"
+        },
+        {
+          "offset": "1",
+          "color": "#3EA819"
+        }
+      ],
+      "privatePaint": {
+        "id": "ink-private",
+        "stops": [
+          {
+            "offset": "0",
+            "color": "#7B6586"
+          },
+          {
+            "offset": "1",
+            "color": "#604F69"
+          }
+        ]
+      },
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"260\" height=\"170\" viewBox=\"0 0 260 170\">\n  <defs>\n    <linearGradient id=\"ink\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n      <stop offset=\"0\" stop-color=\"#58DF2A\"/>\n      <stop offset=\"1\" stop-color=\"#3EA819\"/>\n    </linearGradient>\n    <linearGradient id=\"ink-private\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n      <stop offset=\"0\" stop-color=\"#7B6586\"/>\n      <stop offset=\"1\" stop-color=\"#604F69\"/>\n    </linearGradient>\n  </defs>\n  <rect x=\"18\" y=\"18\" width=\"118\" height=\"118\" rx=\"14\" fill=\"url(#ink)\" stroke=\"#111827\" stroke-width=\"2\"/>\n  <circle cx=\"198\" cy=\"77\" r=\"42\" fill=\"url(#ink)\" stroke=\"#111827\" stroke-width=\"2\"/>\n  <text x=\"18\" y=\"158\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"15\" font-weight=\"600\" fill=\"#111827\">图例 20 · ink #58DF2A</text>\n</svg>\n"
+    },
+    {
+      "id": "legend-21",
+      "title": "图例 21",
+      "width": 260,
+      "height": 170,
+      "expectedInkColor": "#312ADF",
+      "expectedInkStops": [
+        {
+          "offset": "0",
+          "color": "#312ADF"
+        },
+        {
+          "offset": "1",
+          "color": "#1F19A8"
+        }
+      ],
+      "privatePaint": {
+        "id": "ink-private",
+        "stops": [
+          {
+            "offset": "0",
+            "color": "#918F6E"
+          },
+          {
+            "offset": "1",
+            "color": "#747258"
+          }
+        ]
+      },
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"260\" height=\"170\" viewBox=\"0 0 260 170\">\n  <defs>\n    <linearGradient id=\"ink\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n      <stop offset=\"0\" stop-color=\"#312ADF\"/>\n      <stop offset=\"1\" stop-color=\"#1F19A8\"/>\n    </linearGradient>\n    <linearGradient id=\"ink-private\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n      <stop offset=\"0\" stop-color=\"#918F6E\"/>\n      <stop offset=\"1\" stop-color=\"#747258\"/>\n    </linearGradient>\n  </defs>\n  <rect x=\"18\" y=\"18\" width=\"118\" height=\"118\" rx=\"14\" fill=\"url(#ink)\" stroke=\"#111827\" stroke-width=\"2\"/>\n  <circle cx=\"198\" cy=\"77\" r=\"42\" fill=\"url(#ink)\" stroke=\"#111827\" stroke-width=\"2\"/>\n  <text x=\"18\" y=\"158\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"15\" font-weight=\"600\" fill=\"#111827\">图例 21 · ink #312ADF</text>\n</svg>\n"
+    },
+    {
+      "id": "legend-22",
+      "title": "图例 22",
+      "width": 260,
+      "height": 170,
+      "expectedInkColor": "#DF652A",
+      "expectedInkStops": [
+        {
+          "offset": "0",
+          "color": "#DF652A"
+        },
+        {
+          "offset": "1",
+          "color": "#A84819"
+        }
+      ],
+      "privatePaint": {
+        "id": "ink-private",
+        "stops": [
+          {
+            "offset": "0",
+            "color": "#5C737A"
+          },
+          {
+            "offset": "1",
+            "color": "#46585D"
+          }
+        ]
+      },
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"260\" height=\"170\" viewBox=\"0 0 260 170\">\n  <defs>\n    <linearGradient id=\"ink\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n      <stop offset=\"0\" stop-color=\"#DF652A\"/>\n      <stop offset=\"1\" stop-color=\"#A84819\"/>\n    </linearGradient>\n    <linearGradient id=\"ink-private\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n      <stop offset=\"0\" stop-color=\"#5C737A\"/>\n      <stop offset=\"1\" stop-color=\"#46585D\"/>\n    </linearGradient>\n  </defs>\n  <rect x=\"18\" y=\"18\" width=\"118\" height=\"118\" rx=\"14\" fill=\"url(#ink)\" stroke=\"#111827\" stroke-width=\"2\"/>\n  <circle cx=\"198\" cy=\"77\" r=\"42\" fill=\"url(#ink)\" stroke=\"#111827\" stroke-width=\"2\"/>\n  <text x=\"18\" y=\"158\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"15\" font-weight=\"600\" fill=\"#111827\">图例 22 · ink #DF652A</text>\n</svg>\n"
+    },
+    {
+      "id": "legend-23",
+      "title": "图例 23",
+      "width": 260,
+      "height": 170,
+      "expectedInkColor": "#2ADF9A",
+      "expectedInkStops": [
+        {
+          "offset": "0",
+          "color": "#2ADF9A"
+        },
+        {
+          "offset": "1",
+          "color": "#19A872"
+        }
+      ],
+      "privatePaint": {
+        "id": "ink-private",
+        "stops": [
+          {
+            "offset": "0",
+            "color": "#866574"
+          },
+          {
+            "offset": "1",
+            "color": "#694F5B"
+          }
+        ]
+      },
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"260\" height=\"170\" viewBox=\"0 0 260 170\">\n  <defs>\n    <linearGradient id=\"ink\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n      <stop offset=\"0\" stop-color=\"#2ADF9A\"/>\n      <stop offset=\"1\" stop-color=\"#19A872\"/>\n    </linearGradient>\n    <linearGradient id=\"ink-private\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n      <stop offset=\"0\" stop-color=\"#866574\"/>\n      <stop offset=\"1\" stop-color=\"#694F5B\"/>\n    </linearGradient>\n  </defs>\n  <rect x=\"18\" y=\"18\" width=\"118\" height=\"118\" rx=\"14\" fill=\"url(#ink)\" stroke=\"#111827\" stroke-width=\"2\"/>\n  <circle cx=\"198\" cy=\"77\" r=\"42\" fill=\"url(#ink)\" stroke=\"#111827\" stroke-width=\"2\"/>\n  <text x=\"18\" y=\"158\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"15\" font-weight=\"600\" fill=\"#111827\">图例 23 · ink #2ADF9A</text>\n</svg>\n"
+    },
+    {
+      "id": "legend-24",
+      "title": "图例 24",
+      "width": 260,
+      "height": 170,
+      "expectedInkColor": "#CF2ADF",
+      "expectedInkStops": [
+        {
+          "offset": "0",
+          "color": "#CF2ADF"
+        },
+        {
+          "offset": "1",
+          "color": "#9C19A8"
+        }
+      ],
+      "privatePaint": {
+        "id": "ink-private",
+        "stops": [
+          {
+            "offset": "0",
+            "color": "#78916E"
+          },
+          {
+            "offset": "1",
+            "color": "#607458"
+          }
+        ]
+      },
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"260\" height=\"170\" viewBox=\"0 0 260 170\">\n  <defs>\n    <linearGradient id=\"ink\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n      <stop offset=\"0\" stop-color=\"#CF2ADF\"/>\n      <stop offset=\"1\" stop-color=\"#9C19A8\"/>\n    </linearGradient>\n    <linearGradient id=\"ink-private\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n      <stop offset=\"0\" stop-color=\"#78916E\"/>\n      <stop offset=\"1\" stop-color=\"#607458\"/>\n    </linearGradient>\n  </defs>\n  <rect x=\"18\" y=\"18\" width=\"118\" height=\"118\" rx=\"14\" fill=\"url(#ink)\" stroke=\"#111827\" stroke-width=\"2\"/>\n  <circle cx=\"198\" cy=\"77\" r=\"42\" fill=\"url(#ink)\" stroke=\"#111827\" stroke-width=\"2\"/>\n  <text x=\"18\" y=\"158\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"15\" font-weight=\"600\" fill=\"#111827\">图例 24 · ink #CF2ADF</text>\n</svg>\n"
+    },
+    {
+      "id": "legend-25",
+      "title": "图例 25",
+      "width": 260,
+      "height": 170,
+      "expectedInkColor": "#BADF2A",
+      "expectedInkStops": [
+        {
+          "offset": "0",
+          "color": "#BADF2A"
+        },
+        {
+          "offset": "1",
+          "color": "#8BA819"
+        }
+      ],
+      "privatePaint": {
+        "id": "ink-private",
+        "stops": [
+          {
+            "offset": "0",
+            "color": "#655C7A"
+          },
+          {
+            "offset": "1",
+            "color": "#4D465D"
+          }
+        ]
+      },
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"260\" height=\"170\" viewBox=\"0 0 260 170\">\n  <defs>\n    <linearGradient id=\"ink\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n      <stop offset=\"0\" stop-color=\"#BADF2A\"/>\n      <stop offset=\"1\" stop-color=\"#8BA819\"/>\n    </linearGradient>\n    <linearGradient id=\"ink-private\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n      <stop offset=\"0\" stop-color=\"#655C7A\"/>\n      <stop offset=\"1\" stop-color=\"#4D465D\"/>\n    </linearGradient>\n  </defs>\n  <rect x=\"18\" y=\"18\" width=\"118\" height=\"118\" rx=\"14\" fill=\"url(#ink)\" stroke=\"#111827\" stroke-width=\"2\"/>\n  <circle cx=\"198\" cy=\"77\" r=\"42\" fill=\"url(#ink)\" stroke=\"#111827\" stroke-width=\"2\"/>\n  <text x=\"18\" y=\"158\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"15\" font-weight=\"600\" fill=\"#111827\">图例 25 · ink #BADF2A</text>\n</svg>\n"
+    },
+    {
+      "id": "legend-26",
+      "title": "图例 26",
+      "width": 260,
+      "height": 170,
+      "expectedInkColor": "#2A86DF",
+      "expectedInkStops": [
+        {
+          "offset": "0",
+          "color": "#2A86DF"
+        },
+        {
+          "offset": "1",
+          "color": "#1962A8"
+        }
+      ],
+      "privatePaint": {
+        "id": "ink-private",
+        "stops": [
+          {
+            "offset": "0",
+            "color": "#867165"
+          },
+          {
+            "offset": "1",
+            "color": "#69584F"
+          }
+        ]
+      },
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"260\" height=\"170\" viewBox=\"0 0 260 170\">\n  <defs>\n    <linearGradient id=\"ink\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n      <stop offset=\"0\" stop-color=\"#2A86DF\"/>\n      <stop offset=\"1\" stop-color=\"#1962A8\"/>\n    </linearGradient>\n    <linearGradient id=\"ink-private\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n      <stop offset=\"0\" stop-color=\"#867165\"/>\n      <stop offset=\"1\" stop-color=\"#69584F\"/>\n    </linearGradient>\n  </defs>\n  <rect x=\"18\" y=\"18\" width=\"118\" height=\"118\" rx=\"14\" fill=\"url(#ink)\" stroke=\"#111827\" stroke-width=\"2\"/>\n  <circle cx=\"198\" cy=\"77\" r=\"42\" fill=\"url(#ink)\" stroke=\"#111827\" stroke-width=\"2\"/>\n  <text x=\"18\" y=\"158\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"15\" font-weight=\"600\" fill=\"#111827\">图例 26 · ink #2A86DF</text>\n</svg>\n"
+    },
+    {
+      "id": "legend-27",
+      "title": "图例 27",
+      "width": 260,
+      "height": 170,
+      "expectedInkColor": "#DF2A51",
+      "expectedInkStops": [
+        {
+          "offset": "0",
+          "color": "#DF2A51"
+        },
+        {
+          "offset": "1",
+          "color": "#A81938"
+        }
+      ],
+      "privatePaint": {
+        "id": "ink-private",
+        "stops": [
+          {
+            "offset": "0",
+            "color": "#6E9185"
+          },
+          {
+            "offset": "1",
+            "color": "#58746A"
+          }
+        ]
+      },
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"260\" height=\"170\" viewBox=\"0 0 260 170\">\n  <defs>\n    <linearGradient id=\"ink\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n      <stop offset=\"0\" stop-color=\"#DF2A51\"/>\n      <stop offset=\"1\" stop-color=\"#A81938\"/>\n    </linearGradient>\n    <linearGradient id=\"ink-private\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n      <stop offset=\"0\" stop-color=\"#6E9185\"/>\n      <stop offset=\"1\" stop-color=\"#58746A\"/>\n    </linearGradient>\n  </defs>\n  <rect x=\"18\" y=\"18\" width=\"118\" height=\"118\" rx=\"14\" fill=\"url(#ink)\" stroke=\"#111827\" stroke-width=\"2\"/>\n  <circle cx=\"198\" cy=\"77\" r=\"42\" fill=\"url(#ink)\" stroke=\"#111827\" stroke-width=\"2\"/>\n  <text x=\"18\" y=\"158\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"15\" font-weight=\"600\" fill=\"#111827\">图例 27 · ink #DF2A51</text>\n</svg>\n"
+    },
+    {
+      "id": "legend-28",
+      "title": "图例 28",
+      "width": 260,
+      "height": 170,
+      "expectedInkColor": "#2ADF38",
+      "expectedInkStops": [
+        {
+          "offset": "0",
+          "color": "#2ADF38"
+        },
+        {
+          "offset": "1",
+          "color": "#19A824"
+        }
+      ],
+      "privatePaint": {
+        "id": "ink-private",
+        "stops": [
+          {
+            "offset": "0",
+            "color": "#795C7A"
+          },
+          {
+            "offset": "1",
+            "color": "#5C465D"
+          }
+        ]
+      },
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"260\" height=\"170\" viewBox=\"0 0 260 170\">\n  <defs>\n    <linearGradient id=\"ink\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n      <stop offset=\"0\" stop-color=\"#2ADF38\"/>\n      <stop offset=\"1\" stop-color=\"#19A824\"/>\n    </linearGradient>\n    <linearGradient id=\"ink-private\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n      <stop offset=\"0\" stop-color=\"#795C7A\"/>\n      <stop offset=\"1\" stop-color=\"#5C465D\"/>\n    </linearGradient>\n  </defs>\n  <rect x=\"18\" y=\"18\" width=\"118\" height=\"118\" rx=\"14\" fill=\"url(#ink)\" stroke=\"#111827\" stroke-width=\"2\"/>\n  <circle cx=\"198\" cy=\"77\" r=\"42\" fill=\"url(#ink)\" stroke=\"#111827\" stroke-width=\"2\"/>\n  <text x=\"18\" y=\"158\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"15\" font-weight=\"600\" fill=\"#111827\">图例 28 · ink #2ADF38</text>\n</svg>\n"
+    },
+    {
+      "id": "legend-29",
+      "title": "图例 29",
+      "width": 260,
+      "height": 170,
+      "expectedInkColor": "#6D2ADF",
+      "expectedInkStops": [
+        {
+          "offset": "0",
+          "color": "#6D2ADF"
+        },
+        {
+          "offset": "1",
+          "color": "#4E19A8"
+        }
+      ],
+      "privatePaint": {
+        "id": "ink-private",
+        "stops": [
+          {
+            "offset": "0",
+            "color": "#7B8665"
+          },
+          {
+            "offset": "1",
+            "color": "#60694F"
+          }
+        ]
+      },
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"260\" height=\"170\" viewBox=\"0 0 260 170\">\n  <defs>\n    <linearGradient id=\"ink\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n      <stop offset=\"0\" stop-color=\"#6D2ADF\"/>\n      <stop offset=\"1\" stop-color=\"#4E19A8\"/>\n    </linearGradient>\n    <linearGradient id=\"ink-private\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n      <stop offset=\"0\" stop-color=\"#7B8665\"/>\n      <stop offset=\"1\" stop-color=\"#60694F\"/>\n    </linearGradient>\n  </defs>\n  <rect x=\"18\" y=\"18\" width=\"118\" height=\"118\" rx=\"14\" fill=\"url(#ink)\" stroke=\"#111827\" stroke-width=\"2\"/>\n  <circle cx=\"198\" cy=\"77\" r=\"42\" fill=\"url(#ink)\" stroke=\"#111827\" stroke-width=\"2\"/>\n  <text x=\"18\" y=\"158\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"15\" font-weight=\"600\" fill=\"#111827\">图例 29 · ink #6D2ADF</text>\n</svg>\n"
+    },
+    {
+      "id": "legend-30",
+      "title": "图例 30",
+      "width": 260,
+      "height": 170,
+      "expectedInkColor": "#DFA22A",
+      "expectedInkStops": [
+        {
+          "offset": "0",
+          "color": "#DFA22A"
+        },
+        {
+          "offset": "1",
+          "color": "#A87819"
+        }
+      ],
+      "privatePaint": {
+        "id": "ink-private",
+        "stops": [
+          {
+            "offset": "0",
+            "color": "#6E8191"
+          },
+          {
+            "offset": "1",
+            "color": "#586774"
+          }
+        ]
+      },
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"260\" height=\"170\" viewBox=\"0 0 260 170\">\n  <defs>\n    <linearGradient id=\"ink\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n      <stop offset=\"0\" stop-color=\"#DFA22A\"/>\n      <stop offset=\"1\" stop-color=\"#A87819\"/>\n    </linearGradient>\n    <linearGradient id=\"ink-private\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n      <stop offset=\"0\" stop-color=\"#6E8191\"/>\n      <stop offset=\"1\" stop-color=\"#586774\"/>\n    </linearGradient>\n  </defs>\n  <rect x=\"18\" y=\"18\" width=\"118\" height=\"118\" rx=\"14\" fill=\"url(#ink)\" stroke=\"#111827\" stroke-width=\"2\"/>\n  <circle cx=\"198\" cy=\"77\" r=\"42\" fill=\"url(#ink)\" stroke=\"#111827\" stroke-width=\"2\"/>\n  <text x=\"18\" y=\"158\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"15\" font-weight=\"600\" fill=\"#111827\">图例 30 · ink #DFA22A</text>\n</svg>\n"
+    },
+    {
+      "id": "legend-31",
+      "title": "图例 31",
+      "width": 260,
+      "height": 170,
+      "expectedInkColor": "#2ADFD7",
+      "expectedInkStops": [
+        {
+          "offset": "0",
+          "color": "#2ADFD7"
+        },
+        {
+          "offset": "1",
+          "color": "#19A8A2"
+        }
+      ],
+      "privatePaint": {
+        "id": "ink-private",
+        "stops": [
+          {
+            "offset": "0",
+            "color": "#7A5C5F"
+          },
+          {
+            "offset": "1",
+            "color": "#5D4648"
+          }
+        ]
+      },
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"260\" height=\"170\" viewBox=\"0 0 260 170\">\n  <defs>\n    <linearGradient id=\"ink\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n      <stop offset=\"0\" stop-color=\"#2ADFD7\"/>\n      <stop offset=\"1\" stop-color=\"#19A8A2\"/>\n    </linearGradient>\n    <linearGradient id=\"ink-private\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n      <stop offset=\"0\" stop-color=\"#7A5C5F\"/>\n      <stop offset=\"1\" stop-color=\"#5D4648\"/>\n    </linearGradient>\n  </defs>\n  <rect x=\"18\" y=\"18\" width=\"118\" height=\"118\" rx=\"14\" fill=\"url(#ink)\" stroke=\"#111827\" stroke-width=\"2\"/>\n  <circle cx=\"198\" cy=\"77\" r=\"42\" fill=\"url(#ink)\" stroke=\"#111827\" stroke-width=\"2\"/>\n  <text x=\"18\" y=\"158\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"15\" font-weight=\"600\" fill=\"#111827\">图例 31 · ink #2ADFD7</text>\n</svg>\n"
+    },
+    {
+      "id": "legend-32",
+      "title": "图例 32",
+      "width": 260,
+      "height": 170,
+      "expectedInkColor": "#DF2AB3",
+      "expectedInkStops": [
+        {
+          "offset": "0",
+          "color": "#DF2AB3"
+        },
+        {
+          "offset": "1",
+          "color": "#A81986"
+        }
+      ],
+      "privatePaint": {
+        "id": "ink-private",
+        "stops": [
+          {
+            "offset": "0",
+            "color": "#658669"
+          },
+          {
+            "offset": "1",
+            "color": "#4F6952"
+          }
+        ]
+      },
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"260\" height=\"170\" viewBox=\"0 0 260 170\">\n  <defs>\n    <linearGradient id=\"ink\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n      <stop offset=\"0\" stop-color=\"#DF2AB3\"/>\n      <stop offset=\"1\" stop-color=\"#A81986\"/>\n    </linearGradient>\n    <linearGradient id=\"ink-private\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n      <stop offset=\"0\" stop-color=\"#658669\"/>\n      <stop offset=\"1\" stop-color=\"#4F6952\"/>\n    </linearGradient>\n  </defs>\n  <rect x=\"18\" y=\"18\" width=\"118\" height=\"118\" rx=\"14\" fill=\"url(#ink)\" stroke=\"#111827\" stroke-width=\"2\"/>\n  <circle cx=\"198\" cy=\"77\" r=\"42\" fill=\"url(#ink)\" stroke=\"#111827\" stroke-width=\"2\"/>\n  <text x=\"18\" y=\"158\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"15\" font-weight=\"600\" fill=\"#111827\">图例 32 · ink #DF2AB3</text>\n</svg>\n"
+    }
+  ]
+}
