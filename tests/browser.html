@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>字幕重组 · 浏览器自动测试</title>
+<style>
+  body { margin:0; font:14px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;
+         background:#0f1220; color:#e8eaf6; padding:24px; }
+  h1 { font-size:17px; }
+  .summary { font-size:15px; margin:12px 0; }
+  .pass { color:#3ddc97; } .fail { color:#ff6b81; }
+  .group { border:1px solid #2a3052; border-radius:8px; padding:10px 14px; margin:8px 0; background:#181c2f; }
+  .group h2 { font-size:13px; margin:0 0 4px; }
+  .err { color:#ff6b81; white-space:pre-wrap; font-family:ui-monospace,Menlo,monospace; font-size:12px; }
+  .meta { color:#9aa3c7; font-size:12px; }
+  a { color:#7aa2ff; }
+</style>
+</head>
+<body>
+<h1>浏览器自动测试（与 Node 共用 tests/suite.mjs）</h1>
+<p class="meta"><a href="../index.html">← 返回演示台</a> · 全部输入本地合成</p>
+<div class="summary" id="summary">运行中…</div>
+<div id="results"></div>
+
+<script type="module">
+import { runAll, getPerformanceReport } from './suite.mjs';
+
+const root = document.getElementById('results');
+const summary = document.getElementById('summary');
+
+runAll((results) => {
+  let total = 0, failed = 0, checks = 0;
+  for (const r of results) {
+    total++;
+    checks += r.passes + r.failures.length;
+    if (r.failures.length) failed++;
+    const div = document.createElement('div');
+    div.className = 'group';
+    div.innerHTML = r.failures.length === 0
+      ? `<h2 class="pass">PASS · ${r.name}</h2><div class="meta">${r.passes} 项检查</div>`
+      : `<h2 class="fail">FAIL · ${r.name}</h2><div class="err">${r.failures.map((f) => String(f).replace(/[&<>]/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))).join('\n')}</div>`;
+    root.appendChild(div);
+  }
+  const perf = getPerformanceReport();
+  const perfLine = perf
+    ? ` · 性能 ${(perf.bytes / 1048576).toFixed(2)}MiB / ${perf.elapsedMs.toFixed(1)}ms / ${perf.mbPerSec.toFixed(2)}MiB/s / 峰值${perf.peak}B`
+    : '';
+  summary.innerHTML = failed === 0
+    ? `<span class="pass">全部通过：${total}/${total} 组，共 ${checks} 项检查${perfLine}</span>`
+    : `<span class="fail">${failed}/${total} 组失败，共 ${checks} 项检查${perfLine}</span>`;
+  document.title = failed === 0 ? 'PASS' : 'FAIL';
+  window.__TEST_RESULT__ = { total, failed, checks, results };
+});
+</script>
+</body>
+</html>

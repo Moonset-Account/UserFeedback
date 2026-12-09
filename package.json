@@ -1,0 +1,11 @@
+{
+  "name": "subtitle-byte-reassembly",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "按字节偏移的乱序/重传字幕片段重组（纯前端，合成输入，localhost 验证）",
+  "scripts": {
+    "test": "node tests/run-node.mjs",
+    "serve": "node server/serve.mjs"
+  }
+}

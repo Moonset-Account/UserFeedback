@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>字幕字节流重组 · 本地验证台</title>
+<style>
+  :root { --bg:#0f1220; --panel:#181c2f; --line:#2a3052; --fg:#e8eaf6; --dim:#9aa3c7;
+          --ok:#3ddc97; --bad:#ff6b81; --accent:#7aa2ff; --warn:#ffd166; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:14px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+         background:var(--bg); color:var(--fg); }
+  header { padding:18px 24px; border-bottom:1px solid var(--line); }
+  header h1 { margin:0 0 4px; font-size:18px; }
+  header p { margin:0; color:var(--dim); font-size:13px; }
+  main { display:grid; grid-template-columns: 320px 1fr; gap:16px; padding:16px 24px; }
+  .panel { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:14px; }
+  .panel h2 { margin:0 0 10px; font-size:14px; color:var(--accent); }
+  label { display:block; font-size:12px; color:var(--dim); margin:10px 0 4px; }
+  select, button { width:100%; padding:8px 10px; border-radius:8px; border:1px solid var(--line);
+                   background:#11152a; color:var(--fg); font-size:13px; }
+  button { cursor:pointer; margin-top:8px; }
+  button.primary { background:var(--accent); color:#0b1020; border-color:var(--accent); font-weight:600; }
+  button:disabled { opacity:.45; cursor:not-allowed; }
+  .row { display:flex; gap:8px; }
+  .row button { margin-top:8px; }
+  .screen { min-height:64px; border:1px solid var(--line); border-radius:8px; padding:10px;
+            background:#0b0f22; white-space:pre-wrap; word-break:break-all; }
+  .screen.good { border-color:rgba(61,220,151,.5); }
+  .screen.naive { border-color:rgba(255,107,129,.5); }
+  .tag { display:inline-block; font-size:11px; padding:1px 7px; border-radius:99px; margin-right:6px; }
+  .tag.g { background:rgba(61,220,151,.15); color:var(--ok); }
+  .tag.n { background:rgba(255,107,129,.15); color:var(--bad); }
+  .stats { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-top:10px; }
+  .stat { background:#0b0f22; border:1px solid var(--line); border-radius:8px; padding:8px; }
+  .stat b { display:block; font-size:16px; }
+  .stat span { font-size:11px; color:var(--dim); }
+  .invariants { margin-top:10px; font-size:12px; }
+  .inv { padding:3px 0; }
+  .inv::before { content:"● "; }
+  .inv.pass { color:var(--ok); } .inv.fail { color:var(--bad); } .inv.idle { color:var(--dim); }
+  table { width:100%; border-collapse:collapse; font-size:12px; margin-top:8px; }
+  th,td { text-align:left; padding:4px 6px; border-bottom:1px solid var(--line); font-variant-numeric:tabular-nums; }
+  th { color:var(--dim); font-weight:500; }
+  .bytes { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; color:var(--warn); }
+  #log { max-height:220px; overflow:auto; font-family:ui-monospace,Menlo,monospace; font-size:11px; color:var(--dim); }
+  .pill { font-size:11px; padding:0 6px; border-radius:6px; background:#22284a; margin-left:4px; }
+  a { color:var(--accent); }
+</style>
+</head>
+<body>
+<header>
+  <h1>按字节偏移的字幕片段重组 · 本地验证台</h1>
+  <p>合成输入 · 纯前端 · 无网络请求。规则：连接未关时屏幕文字始终是从起点连续的完整字符；重复区不再次发布；缺口 ≤ 6 字节；关闭时残缺尾仅替换一次。</p>
+</header>
+<main>
+  <section class="panel">
+    <h2>交付场景</h2>
+    <label>场景</label>
+    <select id="scenario"></select>
+    <label>每步投递间隔（毫秒）</label>
+    <select id="speed">
+      <option value="500">500（慢放）</option>
+      <option value="150" selected>150</option>
+      <option value="30">30（快放）</option>
+      <option value="0">0（瞬时）</option>
+    </select>
+    <div class="row">
+      <button class="primary" id="play">开始回放</button>
+      <button id="step">单步</button>
+      <button id="reset">复位</button>
+    </div>
+    <div class="invariants">
+      <h2 style="margin-top:16px">不变量核验（每步）</h2>
+      <div class="inv idle" id="inv-prefix">屏幕文字 == 原文连续完整前缀</div>
+      <div class="inv idle" id="inv-fffd">连接未关时无 U+FFFD</div>
+      <div class="inv idle" id="inv-gap">缺口 ≤ 6 字节</div>
+      <div class="inv idle" id="inv-peak">待发布唯一字节 ≤ 12</div>
+      <div class="inv idle" id="inv-oracle">与 TextDecoder 参考实现一致</div>
+      <div class="inv idle" id="inv-once">回调每个字符恰好发布一次</div>
+    </div>
+    <p style="margin-top:14px"><a href="browser.html">→ 浏览器自动测试页</a></p>
+  </section>
+
+  <section>
+    <div class="panel">
+      <h2><span class="tag g">正确接收层</span>连续重组结果</h2>
+      <div class="screen good" id="good-screen">（等待投递）</div>
+      <h2 style="margin-top:14px"><span class="tag n">朴素缺陷实现</span>逐片独立解码（复现题面偏离）</h2>
+      <div class="screen naive" id="bad-screen">（等待投递）</div>
+      <div class="stats">
+        <div class="stat"><b id="st-frontier">0</b><span>连续字节 frontier</span></div>
+        <div class="stat"><b id="st-gap">0</b><span>当前缺口(字节)</span></div>
+        <div class="stat"><b id="st-pending">0</b><span>待发布唯一字节</span></div>
+        <div class="stat"><b id="st-peak">0</b><span>唯一字节峰值</span></div>
+        <div class="stat"><b id="st-held">0</b><span>held 不完整尾</span></div>
+        <div class="stat"><b id="st-dup">0</b><span>重复丢弃字节</span></div>
+        <div class="stat"><b id="st-maxgap">0</b><span>最大缺口</span></div>
+        <div class="stat"><b id="st-step">0</b><span>已投递片段</span></div>
+      </div>
+    </div>
+    <div class="panel" style="margin-top:16px">
+      <h2>字节时间线</h2>
+      <table>
+        <thead><tr><th>#</th><th>标签</th><th>偏移</th><th>字节</th><th>发布字符</th></tr></thead>
+        <tbody id="timeline"></tbody>
+      </table>
+    </div>
+    <div class="panel" style="margin-top:16px">
+      <h2>接收层事件</h2>
+      <div id="log"></div>
+    </div>
+  </section>
+</main>
+
+<script type="module">
+import { SubtitleByteStream } from '../src/receiver.js';
+import { OracleStream, NaiveChunkStream } from '../src/oracle.js';
+import {
+  SAMPLE_TEXT, buildText, splitIntoSegments, planDeliveries,
+  planInOrder, handcraftedScenarios, mulberry32,
+} from '../src/scenarios.js';
+
+const enc = new TextEncoder();
+const dec = new TextDecoder();
+const $ = (id) => document.getElementById(id);
+
+// 复用测试同款完整前缀计算
+function completePrefixOf(bytes, frontier) {
+  let i = 0; const len = Math.min(frontier, bytes.length);
+  while (i < len) {
+    const b0 = bytes[i]; let n;
+    if (b0 < 0x80) n = 1;
+    else if ((b0 & 0xe0) === 0xc0) n = 2;
+    else if ((b0 & 0xf0) === 0xe0) n = 3;
+    else if ((b0 & 0xf8) === 0xf0) n = 4;
+    else return i;
+    if (i + n > len) return i;
+    let good = true;
+    for (let k = 1; k < n; k++) if ((bytes[i + k] & 0xc0) !== 0x80) good = false;
+    if (!good) return i;
+    i += n;
+  }
+  return i;
+}
+const hex = (u8) => [...u8].map((b) => b.toString(16).padStart(2, '0')).join(' ');
+
+function buildScenarioList() {
+  const list = [];
+  for (const sc of handcraftedScenarios()) {
+    const data = enc.encode(sc.full);
+    list.push({ name: `边界 · ${sc.id}`, full: sc.full, data, steps: sc.steps });
+  }
+  for (const count of [32, 45]) {
+    const rng = mulberry32(1000 + count);
+    const data = enc.encode(SAMPLE_TEXT);
+    const segs = splitIntoSegments(data, count, rng);
+    const { steps } = planDeliveries(segs, { seed: 2000 + count });
+    list.push({ name: `回放 · ${count} 段（乱序+重传）`, full: SAMPLE_TEXT, data, steps });
+  }
+  {
+    const rng = mulberry32(42);
+    const data = enc.encode(SAMPLE_TEXT);
+    const segs = splitIntoSegments(data, 20, rng);
+    const { steps } = planInOrder(segs);
+    list.push({ name: '正常路径 · 顺序+整段重传', full: SAMPLE_TEXT, data, steps });
+  }
+  for (const seed of [1, 7, 21]) {
+    const rng = mulberry32(seed * 97);
+    const text = buildText(140, rng);
+    const data = enc.encode(text);
+    const segs = splitIntoSegments(data, 30, rng);
+    const { steps } = planDeliveries(segs, { seed: seed * 31 });
+    list.push({ name: `模糊 · 混合字符 seed=${seed}`, full: text, data, steps });
+  }
+  return list;
+}
+
+const scenarios = buildScenarioList();
+const sel = $('scenario');
+scenarios.forEach((s, i) => {
+  const o = document.createElement('option');
+  o.value = String(i); o.textContent = s.name;
+  sel.appendChild(o);
+});
+
+let recv, oracle, naive, collected, timer = null, idx = 0, current = null;
+
+function reset() {
+  if (timer) { clearTimeout(timer); timer = null; }
+  current = scenarios[Number(sel.value)];
+  let published = '';
+  collected = '';
+  recv = new SubtitleByteStream((p) => { collected += p; });
+  oracle = new OracleStream();
+  naive = new NaiveChunkStream();
+  idx = 0;
+  $('timeline').innerHTML = '';
+  $('log').innerHTML = '';
+  render(true);
+}
+
+function setInv(id, pass, idle) {
+  const el = $(id);
+  el.className = 'inv ' + (idle ? 'idle' : pass ? 'pass' : 'fail');
+}
+
+function render(idle) {
+  const s = recv.stats;
+  $('good-screen').textContent = recv.text || '（等待投递）';
+  $('bad-screen').textContent = naive.text || '（等待投递）';
+  $('st-frontier').textContent = s.frontier;
+  $('st-gap').textContent = s.gapBytes;
+  $('st-pending').textContent = s.pendingUniqueBytes;
+  $('st-peak').textContent = s.maxPendingUniqueBytes;
+  $('st-held').textContent = s.heldBytes;
+  $('st-dup').textContent = s.duplicateBytes;
+  $('st-maxgap').textContent = s.maxGapBytes;
+  $('st-step').textContent = idx;
+
+  if (idle) {
+    ['inv-prefix','inv-fffd','inv-gap','inv-peak','inv-oracle','inv-once']
+      .forEach((i) => setInv(i, false, true));
+    return;
+  }
+  const cut = completePrefixOf(current.data, recv.frontier);
+  const expected = dec.decode(current.data.subarray(0, cut));
+  setInv('inv-prefix', recv.text === expected);
+  setInv('inv-fffd', !recv.text.includes('�'));
+  setInv('inv-gap', recv.maxGapBytes <= 6);
+  setInv('inv-peak', recv.pendingUniqueBytes <= 12);
+  setInv('inv-oracle', recv.text === oracle.text);
+  setInv('inv-once', collected === recv.text);
+}
+
+function deliver(step) {
+  const before = recv.text.length;
+  try {
+    recv.ingest(step.offset, step.bytes);
+    oracle.ingest(step.offset, step.bytes);
+    naive.ingest(step.offset, step.bytes);
+  } catch (e) {
+    logLine(`错误：${e.constructor.name} — ${e.message}`);
+    return false;
+  }
+  const published = recv.text.slice(before);
+  const tr = document.createElement('tr');
+  tr.innerHTML = `<td>${idx + 1}</td><td>${step.label || ''}<span class="pill">${step.bytes.length}B</span></td>`
+    + `<td>${step.offset}</td><td class="bytes">${hex(step.bytes)}</td><td>${published.replace(/</g,'&lt;') || '—'}</td>`;
+  $('timeline').prepend(tr);
+  for (const ev of recv.events.splice(0, recv.events.length)) {
+    logLine(`${ev.kind} ${JSON.stringify(Object.fromEntries(Object.entries(ev).filter(([k]) => k !== 'stats')))}`);
+  }
+  render(false);
+  return true;
+}
+
+function logLine(t) {
+  const d = document.createElement('div');
+  d.textContent = '› ' + t;
+  $('log').prepend(d);
+}
+
+function stepOnce() {
+  if (idx >= current.steps.length) { finish(); return; }
+  const step = current.steps[idx++];
+  if (!deliver(step)) { stopButtons(); return; }
+  if (idx >= current.steps.length) finish();
+}
+
+function finish() {
+  if (timer) { clearTimeout(timer); timer = null; }
+  const finalText = recv.close();
+  try { oracle.close(); } catch { /* 边界场景允许 oracle 状态差异 */ }
+  naive.close();
+  logLine(`close：尾部替换=${recv.text.includes('�') ? '是（仅一次）' : '无'}；最终一致=${finalText === current.full || current.steps.some((x) => x.conflict)}`);
+  render(false);
+  $('play').disabled = false;
+}
+
+function stopButtons() {
+  if (timer) { clearTimeout(timer); timer = null; }
+  $('play').disabled = false;
+}
+
+function loop() {
+  stepOnce();
+  if (idx < current.steps.length && !$('play').disabled) {
+    timer = setTimeout(loop, Number($('speed').value));
+  }
+}
+
+$('play').addEventListener('click', () => {
+  reset();
+  $('play').disabled = true;
+  loop();
+});
+$('step').addEventListener('click', () => {
+  if (timer) { clearTimeout(timer); timer = null; $('play').disabled = false; }
+  if (idx === 0 || idx >= current.steps.length) reset();
+  stepOnce();
+});
+$('reset').addEventListener('click', () => { reset(); $('play').disabled = false; });
+$('scenario').addEventListener('change', reset);
+
+reset();
+</script>
+</body>
+</html>
