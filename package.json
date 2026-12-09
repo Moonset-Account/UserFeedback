@@ -1,0 +1,11 @@
+{
+  "name": "feedback-cas-draft",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "草稿版本与内容寻址附件存储验证台（纯前端、本地、无外部依赖）",
+  "scripts": {
+    "test": "node tests/node-runner.js",
+    "serve": "python3 -m http.server 8000"
+  }
+}

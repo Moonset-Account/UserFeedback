@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>自动化测试 · 草稿版本与附件存储</title>
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <header>
+    <h1>自动化测试（真实功能与边界条件）</h1>
+    <p class="muted">
+      全部输入为合成数据，仅访问本机内存与 IndexedDB，不联网、不访问外部目标。
+      内存后端用例与 Node 冒烟测试共用同一套断言；IndexedDB 用例验证真实浏览器持久化与跨连接读取。
+    </p>
+    <p><a href="../index.html">← 返回验证台</a></p>
+  </header>
+
+  <main>
+    <section>
+      <h2>测试执行</h2>
+      <button class="primary" id="run-tests">运行全部测试</button>
+      <span id="summary" class="muted"></span>
+      <div id="results" style="margin-top:14px"></div>
+    </section>
+  </main>
+
+  <script type="module" src="browser-runner.js"></script>
+</body>
+</html>

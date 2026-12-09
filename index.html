@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>草稿版本与内容寻址附件存储验证台</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <h1>草稿版本与内容寻址附件存储验证台</h1>
+    <p>
+      两个浏览器读取者分别持有旧草稿与新草稿；正文连续保存 32 次，每个版本按顺序引用四份 256 字节附件中的两份。
+      附件区采用内容寻址存储（Content-Addressable Storage）：相同字节只落盘一次，版本只保存哈希引用与顺序。
+    </p>
+    <p class="muted">
+      纯前端实现，数据仅保存在本机浏览器 IndexedDB，不发起任何网络请求。另可打开
+      <a href="tests/browser-tests.html">浏览器测试页</a> 查看完整自动化测试结果。
+    </p>
+  </header>
+
+  <main>
+    <section>
+      <h2>① 场景控制台</h2>
+      <button class="primary" id="run-round">重置并执行 32 次保存</button>
+      <button id="run-edge">运行“同名换内容”边界场景（独立成轮）</button>
+      <button id="refresh">重新读取持久化数据</button>
+      <button class="danger" id="clear">清空本地数据</button>
+      <div class="stats" id="stats"></div>
+    </section>
+
+    <section>
+      <h2>② 两个浏览器读取者（可在两个标签页同时打开本页验证跨标签页同步）</h2>
+      <div class="readers">
+        <div class="reader" id="reader-a">
+          <h3>读取者 A —— 旧草稿持有者</h3>
+          <div class="controls">
+            <select id="version-a" aria-label="读取者A版本选择"></select>
+            <label class="checkbox"><input type="checkbox" id="reverse-a" /> 倒序读取</label>
+          </div>
+          <div class="content"><p class="muted">等待版本数据…</p></div>
+        </div>
+        <div class="reader" id="reader-b">
+          <h3>读取者 B —— 新草稿持有者</h3>
+          <div class="controls">
+            <select id="version-b" aria-label="读取者B版本选择"></select>
+            <label class="checkbox"><input type="checkbox" id="follow-b" checked /> 始终跟随最新版</label>
+            <label class="checkbox"><input type="checkbox" id="reverse-b" /> 倒序读取</label>
+          </div>
+          <div class="content"><p class="muted">等待版本数据…</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>③ 版本时间线（32 次保存的有序引用全量记录）</h2>
+      <div id="timeline"><p class="muted">尚无版本。</p></div>
+    </section>
+
+    <section>
+      <h2>④ 运行日志</h2>
+      <div id="log"></div>
+    </section>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
