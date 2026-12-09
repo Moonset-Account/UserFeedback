@@ -1,0 +1,17 @@
+{
+  "name": "feishu-proof-style-cascade",
+  "version": "1.0.0",
+  "private": true,
+  "description": "校样页三组样式优先级与异步到达顺序的前端实现 + 真实浏览器核验（合成输入、仅 localhost）",
+  "scripts": {
+    "serve": "bash scripts/serve.sh",
+    "test": "node tests/browser-check.mjs",
+    "verify": "bash scripts/verify.sh",
+    "test:pw": "playwright test --config tests/playwright.config.js",
+    "env": "node scripts/probe-env.cjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "license": "UNLICENSED"
+}

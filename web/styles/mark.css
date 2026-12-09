@@ -1,0 +1,16 @@
+/* ============================================================
+ * 标记组样式（mark）——用户在页面上打开“标记”组时才动态挂载
+ * 可能先于或后于警示组到达；层位置在 base.css 中已固定：
+ *   字色：text-mark 弱于 text-warning、强于 text-base
+ *   边线：edge-mark 弱于 edge-base、强于 edge-warning（反向序）
+ * ============================================================ */
+
+@layer text-mark {
+  /* T_MARK：标记组字色（与本组边线色不同） */
+  .proof { color: #b45309; }
+}
+
+@layer edge-mark {
+  /* E_MARK：标记组强制上边线色，仅参与带强制标记的偶数样张竞争 */
+  .proof[data-forced="true"] { border-top-color: #7e22ce; }
+}

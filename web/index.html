@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>校样页 · 三组样式级联与逐张两色核验</title>
+  <!-- 内联空图标，避免任何额外 favicon 网络请求 -->
+  <link rel="icon" href="data:," />
+  <!-- 冷页面唯一的样式表：基础组（内含层优先级声明与全部页面结构样式） -->
+  <link id="base-stylesheet" rel="stylesheet" href="styles/base.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="page-head">
+      <h1>校样页 · 样式组到达顺序核验台</h1>
+      <p class="lead">
+        冷页面挂入 24–37 张编号校样。基础、标记、警示三个启用组各提供一对不同的
+        「字色 / 上边线色」；标记与警示可能以任意顺序到达。页面按题面约定的固定优先级
+        计算实际颜色，后到的弱规则不会让颜色倒退。
+      </p>
+      <section class="convention" aria-label="颜色优先级约定">
+        <div class="rule"><strong>普通字色：</strong>警示 &gt; 标记 &gt; 基础（与到达顺序无关）</div>
+        <div class="rule"><strong>强制上边线：</strong>基础 &gt; 标记 &gt; 警示（优先级恰好相反）</div>
+        <div class="rule"><strong>编号规则：</strong>基础只对偶数编号样张指定强制边线；奇数号上边线沿用本张字色</div>
+      </section>
+      <div class="pills" id="group-pills" aria-live="polite">
+        <span class="pill is-on" data-group="base"><span class="dot"></span>基础组 · 已随冷页加载</span>
+        <span class="pill" data-group="mark"><span class="dot"></span>标记组 · 未打开</span>
+        <span class="pill" data-group="warning"><span class="dot"></span>警示组 · 未打开</span>
+        <span class="pill" data-group="archive"><span class="dot"></span>存档组 · 未启用（不预取）</span>
+      </div>
+    </header>
+
+    <section class="toolbar" aria-label="样式组与样张数量控制">
+      <span class="field">
+        <label for="count-select">样张数量</label>
+        <select id="count-select" class="select">
+          <option value="">随机 24–37（冷页默认）</option>
+          <option value="24">24 张（下界）</option>
+          <option value="27">27 张</option>
+          <option value="30">30 张</option>
+          <option value="37">37 张（上界）</option>
+        </select>
+      </span>
+      <button type="button" class="btn btn--mark" id="open-mark" data-open="mark">打开「标记」样式组</button>
+      <button type="button" class="btn btn--warning" id="open-warning" data-open="warning">打开「警示」样式组</button>
+      <button type="button" class="btn btn--archive" id="open-archive" data-open="archive" disabled
+              title="存档样式未启用：页面不会引用或预取 styles/archive.css">存档组（未启用）</button>
+      <button type="button" class="btn btn--ghost" id="reset-page">重置为冷页面</button>
+    </section>
+
+    <section class="verify-panel" aria-label="逐张核验结果">
+      <h2>浏览器实际计算色逐张核验</h2>
+      <div class="verify-summary" id="verify-summary">正在挂载校样…</div>
+      <ul class="event-log" id="event-log" aria-label="样式到达事件记录"></ul>
+    </section>
+
+    <main>
+      <ol class="proof-list" id="proof-list" aria-label="校样样张列表"></ol>
+    </main>
+
+    <footer class="page-foot">
+      合成输入 · 仅使用 localhost 与本机浏览器 · 颜色为合成令牌；自动化核验通过 CDP / Playwright
+      读取 getComputedStyle 的实际 rgb 值，而非样式表文本。
+    </footer>
+  </div>
+
+  <script src="js/app.js" defer></script>
+</body>
+</html>

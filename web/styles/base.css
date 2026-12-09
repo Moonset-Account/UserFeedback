@@ -1,0 +1,274 @@
+/* ============================================================
+ * 基础组样式（base）——冷页面唯一随 HTML 加载的样式表
+ *
+ * 优先级约定（与样式表到达顺序无关，靠 cascade layer 顺序固定）：
+ *   字色通道 text：  警示 > 标记 > 基础
+ *   强制上边线 edge：基础 > 标记 > 警示（恰好相反）
+ *
+ * cascade layer 按“先声明者弱、后声明者强”排序，
+ * 这里一次性声明全部层顺序；mark.css / warning.css 即使
+ * 任意顺序到达，也只会落入已固定的层位置，不会造成颜色倒退。
+ * ============================================================ */
+@layer structural, edge-warning, edge-mark, edge-base,
+       text-base, text-mark, text-warning;
+
+/* ---------- 结构与页面外观（最低层，不参与组间优先级） ---------- */
+@layer structural {
+  :root {
+    --ink: #111827;
+    --ink-soft: #4b5563;
+    --line: #e2e8f0;
+    --panel: #ffffff;
+    --page-bg: #eef2f7;
+    --ok: #15803d;
+    --bad: #b91c1c;
+    --chip-bg: #f1f5f9;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body { margin: 0; padding: 0; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+      "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+    color: var(--ink);
+    background: var(--page-bg);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 28px 20px 64px;
+  }
+
+  header.page-head h1 {
+    margin: 0 0 6px;
+    font-size: 26px;
+    letter-spacing: 0.02em;
+  }
+
+  header.page-head p.lead {
+    margin: 0 0 16px;
+    color: var(--ink-soft);
+    font-size: 14px;
+    max-width: 820px;
+  }
+
+  .convention {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 10px;
+    margin: 0 0 18px;
+  }
+
+  .convention .rule {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+
+  .convention .rule strong { color: var(--ink); }
+
+  .pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border: 1px solid var(--line);
+    background: var(--panel);
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-size: 12.5px;
+    color: var(--ink-soft);
+  }
+
+  .pill .dot { width: 10px; height: 10px; border-radius: 50%; background: #cbd5e1; }
+  .pill.is-on { border-color: #94a3b8; color: var(--ink); font-weight: 600; }
+  .pill.is-on .dot { background: currentColor; }
+  .pill[data-group="base"] .dot { background: #1e40af; }
+  .pill[data-group="mark"] .dot { background: #b45309; }
+  .pill[data-group="warning"] .dot { background: #dc2626; }
+  .pill.is-on[data-group="base"] .dot { background: #1e40af; }
+  .pill.is-on[data-group="mark"] .dot { background: #b45309; }
+  .pill.is-on[data-group="warning"] .dot { background: #dc2626; }
+
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin-bottom: 16px;
+  }
+
+  .toolbar .field { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--ink-soft); }
+
+  button.btn {
+    appearance: none;
+    border: 1px solid #334155;
+    background: #0f172a;
+    color: #fff;
+    font-size: 13.5px;
+    font-weight: 600;
+    padding: 8px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: transform 0.05s ease, opacity 0.15s ease;
+  }
+
+  button.btn:hover:not(:disabled) { background: #1e293b; }
+  button.btn:active:not(:disabled) { transform: translateY(1px); }
+  button.btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+  button.btn--mark { border-color: #b45309; background: #b45309; }
+  button.btn--mark:hover:not(:disabled) { background: #92400e; }
+  button.btn--warning { border-color: #dc2626; background: #dc2626; }
+  button.btn--warning:hover:not(:disabled) { background: #b91c1c; }
+  button.btn--ghost { background: #fff; color: var(--ink); border-color: var(--line); }
+  button.btn--ghost:hover:not(:disabled) { background: #f8fafc; }
+  button.btn--archive { background: #e5e7eb; border-color: #d1d5db; color: #6b7280; }
+
+  select.select {
+    font-size: 13px;
+    padding: 7px 8px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: #fff;
+    color: var(--ink);
+  }
+
+  .verify-panel {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 18px;
+  }
+
+  .verify-panel h2 { margin: 0 0 8px; font-size: 15px; }
+
+  .verify-summary {
+    font-size: 14px;
+    font-weight: 600;
+    padding: 8px 12px;
+    border-radius: 8px;
+    background: #f8fafc;
+    border: 1px dashed var(--line);
+  }
+
+  .verify-summary.is-pass { color: var(--ok); border-color: #bbf7d0; background: #f0fdf4; }
+  .verify-summary.is-fail { color: var(--bad); border-color: #fecaca; background: #fef2f2; }
+
+  .event-log {
+    margin: 10px 0 0;
+    padding: 0;
+    list-style: none;
+    max-height: 132px;
+    overflow: auto;
+    font-size: 12.5px;
+    color: var(--ink-soft);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .event-log li { padding: 2px 0; border-bottom: 1px dotted var(--line); }
+  .event-log li:last-child { border-bottom: none; }
+
+  .proof-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 14px;
+  }
+
+  .proof {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 12px 14px 14px;
+    /* 奇数号（无强制边线）：上边线 2px、颜色 currentColor —— 始终沿用本张字色 */
+    border-top: 2px solid currentColor;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  }
+
+  /* 基础只对偶数编号样张指定“强制上边线”：更粗的线宽与强制标记 */
+  .proof[data-forced="true"] { border-top-width: 4px; }
+
+  .proof__meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+
+  .proof__no { font-weight: 700; font-size: 13px; letter-spacing: 0.04em; }
+
+  .proof__badge {
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--chip-bg);
+    color: var(--ink-soft);
+    white-space: nowrap;
+  }
+
+  .proof[data-forced="true"] .proof__badge {
+    background: #ecfeff;
+    color: #155e75;
+    border: 1px solid #a5f3fc;
+  }
+
+  .proof__body { margin: 0 0 10px; font-size: 13.5px; }
+
+  .proof__readouts { display: flex; flex-wrap: wrap; gap: 6px; }
+
+  .color-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11.5px;
+    color: var(--ink-soft);
+    background: var(--chip-bg);
+    border-radius: 6px;
+    padding: 3px 8px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .color-chip .swatch {
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+    border: 1px solid rgba(15, 23, 42, 0.18);
+    display: inline-block;
+  }
+
+  .color-chip code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; }
+
+  footer.page-foot {
+    margin-top: 26px;
+    font-size: 12px;
+    color: #64748b;
+  }
+}
+
+/* ---------- 基础组字色 T_base ---------- */
+@layer text-base {
+  .proof { color: #1e40af; /* T_BASE 字色 */ }
+}
+
+/* ---------- 基础组强制上边线色 E_base（仅偶数样张，反向优先级中最强） ---------- */
+@layer edge-base {
+  .proof[data-forced="true"] { border-top-color: #0d9488; /* E_BASE 边线色 */ }
+}
