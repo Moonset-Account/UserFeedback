@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>浏览器录入回执 · 本地防御性数据最小化验证</title>
+  <link rel="stylesheet" href="./css/app.css" />
+</head>
+<body>
+  <header class="app-header">
+    <h1>浏览器录入回执 · 公开选项与文本外发</h1>
+    <p>
+      纯本地静态页面，所有数据均为合成样例，仅在本机内存中模拟“外发”，不发起任何网络请求、
+      不读取凭据、不访问外部目标。公开回执只包含当前选中的公开选项与公开文本；
+      内部字段、禁用字段组（legend 第一段豁免除外）、未勾选项、空值与录入关闭项一律抑制，
+      且服务端读回模拟按原始顺序返回每个合法键值对，回执内内部项计数为零。
+    </p>
+  </header>
+
+  <main id="app"></main>
+
+  <script type="module">
+    import { createApp } from './js/app.js';
+    const app = createApp(document.getElementById('app'));
+    app.render();
+    window.__receiptApp = app; // 供浏览器测试页与人工控制台核验
+  </script>
+</body>
+</html>

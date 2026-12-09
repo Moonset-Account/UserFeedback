@@ -1,0 +1,11 @@
+{
+  "name": "browser-receipt-defensive-minimization",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "本地浏览器录入回执与防御性数据最小化验证（纯静态、零依赖、仅 localhost）",
+  "scripts": {
+    "test:node": "node tests/node/node-tests.mjs",
+    "serve": "python3 -m http.server 8123 --bind 127.0.0.1"
+  }
+}

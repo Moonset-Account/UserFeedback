@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>浏览器 DOM 测试 · 录入回执</title>
+  <link rel="stylesheet" href="../css/app.css" />
+</head>
+<body>
+  <header class="app-header">
+    <h1>浏览器 DOM 测试（真实表单控件 · 本地合成数据）</h1>
+    <p>测试在当前页面真实渲染 fieldset / legend / checkbox / radio / select 后执行，不访问网络。</p>
+  </header>
+  <main id="app"></main>
+  <section class="test-results">
+    <h2>测试结果</h2>
+    <div id="summary" class="test-summary">运行中…</div>
+    <div id="results"></div>
+  </section>
+  <script type="module" src="./browser-tests.js"></script>
+</body>
+</html>
