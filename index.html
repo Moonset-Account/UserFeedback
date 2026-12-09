@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>卡片两层结构独立说明页 · 甲乙交错版本核验（合成样例）</title>
+  <meta name="description" content="甲、乙两种卡片的两层结构说明页：每个卡位含可见标题层与延迟实例化的样板层；整页仅含两个顶层可复用样板，24至37个卡位交错并逐卡对应版本。">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#card-board">跳到卡位列表</a>
+
+  <header class="page-header">
+    <p class="eyebrow">独立说明页 · 本地静态核验 · 仅用随题合成输入 · localhost</p>
+    <h1>甲、乙两种卡片的两层结构与逐卡版本对应</h1>
+    <p class="lede">
+      本页说明并实现题面要求的结构：甲、乙两种卡片各有一层<strong>始终可见的标题</strong>，
+      以及一层<strong>首次展开时才由顶层样板实例化的正文</strong>。
+      任意一层的序列化源码都只包含获准的合成内容；当 <strong>24–37</strong> 个卡位甲乙交错出现时，
+      每处的立即标题与展开文字都标注并对应本卡自己的版本。整份静态 HTML 只保存
+      <strong>2 个顶层可复用样板</strong>（甲、乙各一），卡位增长通过克隆样板完成，不复制整套样板。
+    </p>
+    <ul class="fact-list">
+      <li><span class="fact-key">顶层样板</span><span class="fact-val">2 个：<code>#tpl-jia</code>、<code>#tpl-yi</code></span></li>
+      <li><span class="fact-key">卡位区间</span><span class="fact-val">24–37，默认 30，排布为 甲 → 乙 交错</span></li>
+      <li><span class="fact-key">两层结构</span><span class="fact-val">外层标题立即渲染；内层正文首次展开时惰性实例化</span></li>
+      <li><span class="fact-key">数据边界</span><span class="fact-val">全部为合成获准字段，经白名单投影后入 DOM</span></li>
+    </ul>
+  </header>
+
+  <section class="toolbar" aria-label="卡位数量与核验控制">
+    <label class="toolbar-field" for="count-select">卡位数量
+      <select id="count-select" aria-label="卡位数量，范围 24 到 37"></select>
+    </label>
+    <span class="pattern-pill" id="pattern-pill">排布：甲 / 乙 严格交错</span>
+    <button type="button" id="expand-all-btn" class="btn btn--primary">全部展开第二层</button>
+    <button type="button" id="collapse-all-btn" class="btn">全部收起第二层</button>
+    <button type="button" id="add-slot-btn" class="btn btn--secondary">追加一个卡位</button>
+    <button type="button" id="rerun-audit-btn" class="btn btn--secondary">重新序列化自检</button>
+    <p id="notice" class="notice" role="status" aria-live="polite"></p>
+  </section>
+
+  <section class="status-bar" aria-live="polite">
+    <span id="board-summary" class="status-pill status-pill--muted">正在生成卡位…</span>
+    <span id="template-summary" class="status-pill status-pill--muted">顶层可复用样板：统计中…</span>
+    <span id="audit-status" class="status-pill status-pill--muted">序列化自检：待运行</span>
+  </section>
+
+  <main>
+    <section id="card-board" class="card-board" aria-label="甲乙交错卡位列表">
+      <!-- 卡片由 assets/card-page.js 从下方两个样板节点克隆生成 -->
+    </section>
+  </main>
+
+  <section class="audit-panel" aria-labelledby="audit-title">
+    <h2 id="audit-title">序列化源码与版本对应自检</h2>
+    <p class="audit-intro">
+      自检会枚举两个顶层样板、每张卡的整卡序列化、标题层与内层序列化，并扫描受限内容探针、
+      核对标题与展开正文中的版本令牌。报告只展示结论与计数，不回显任何探针原文。
+      也可运行 <code>tests/verify.html</code> 执行 24–37 全矩阵与边界的真实浏览器测试。
+    </p>
+    <div id="audit-report" class="audit-report">
+      <p class="audit-placeholder">页面脚本加载后将自动运行首次自检。</p>
+    </div>
+  </section>
+
+  <footer class="page-footer">
+    <p>
+      本页面为离线静态前端核验产物：不连接外部站点、不安装依赖、不读取凭据、不上传任何数据。
+      所有卡片文字均为随题合成样例；运行与核验步骤见 <code>README.md</code>。
+    </p>
+  </footer>
+
+  <!--
+    两个且仅两个顶层可复用样板（直接作为 body 的子元素）。
+    每个样板描述一类卡片的完整两层骨架；运行时按记录 cloneNode 实例化，
+    卡位数量增长不会在此新增样板，也不会复制这套样板。
+  -->
+  <template id="tpl-jia" data-kind="jia">
+    <article class="card card--jia" data-role="card">
+      <details class="layer layer--outer" open>
+        <summary class="card__title">
+          <span class="card__glyph" data-role="glyph" aria-hidden="true">甲</span>
+          <span class="card__title-text" data-role="title-text"></span>
+          <span class="card__version-tag" data-role="version-tag"></span>
+        </summary>
+        <div class="layer__panel">
+          <p class="card__kicker" data-role="kicker"></p>
+          <details class="layer layer--inner">
+            <summary class="card__inner-summary">
+              <span class="card__inner-label" data-role="inner-label"></span>
+              <span class="card__inner-hint" aria-hidden="true">首次点开时实例化</span>
+            </summary>
+            <div class="card__detail" data-role="detail"></div>
+          </details>
+        </div>
+      </details>
+    </article>
+  </template>
+
+  <template id="tpl-yi" data-kind="yi">
+    <article class="card card--yi" data-role="card">
+      <details class="layer layer--outer" open>
+        <summary class="card__title">
+          <span class="card__glyph" data-role="glyph" aria-hidden="true">乙</span>
+          <span class="card__title-text" data-role="title-text"></span>
+          <span class="card__version-tag" data-role="version-tag"></span>
+        </summary>
+        <div class="layer__panel">
+          <p class="card__kicker" data-role="kicker"></p>
+          <details class="layer layer--inner">
+            <summary class="card__inner-summary">
+              <span class="card__inner-label" data-role="inner-label"></span>
+              <span class="card__inner-hint" aria-hidden="true">首次点开时实例化</span>
+            </summary>
+            <div class="card__detail" data-role="detail"></div>
+          </details>
+        </div>
+      </details>
+    </article>
+  </template>
+
+  <script type="module" src="assets/card-page.js"></script>
+</body>
+</html>

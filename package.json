@@ -1,0 +1,20 @@
+{
+  "name": "card-two-layer-explanation",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Offline static explanation page: two card families, two layers, two reusable templates, synthetic approved data only.",
+  "scripts": {
+    "serve": "node scripts/serve.mjs --port 8123",
+    "audit": "node scripts/audit-source.mjs",
+    "test:unit": "node --test tests/node/cards-data.test.mjs tests/node/source-audit.test.mjs",
+    "test:browser": "node --test tests/node/browser-cdp.test.mjs",
+    "test": "node --test tests/node/cards-data.test.mjs tests/node/source-audit.test.mjs tests/node/browser-cdp.test.mjs",
+    "verify": "bash scripts/verify.sh"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}

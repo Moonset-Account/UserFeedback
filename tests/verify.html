@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>真实浏览器核验 · 卡片两层结构</title>
+  <link rel="stylesheet" href="verify.css">
+</head>
+<body>
+  <header class="runner-header">
+    <h1>卡片两层结构 · 真实浏览器核验</h1>
+    <p>
+      本页通过同源 iframe 加载真正的入口 <code>../index.html</code>，在真实浏览器引擎中执行
+      正常路径、24/37 边界、24–37 全矩阵、惰性实例化、版本一一对应、样板复用增长与序列化扫描测试。
+      全部输入为随题合成样例。
+    </p>
+    <p id="runner-status" class="runner-status" data-state="running">正在启动核验…</p>
+  </header>
+
+  <section class="runner-stage-wrap" aria-label="被核验页面">
+    <h2>被核验入口（iframe 实时加载）</h2>
+    <iframe id="stage" title="被核验的独立说明页" src="../index.html?count=30"></iframe>
+  </section>
+
+  <section aria-labelledby="results-title">
+    <h2 id="results-title">用例结果</h2>
+    <ul id="results" class="results"></ul>
+  </section>
+
+  <section>
+    <h2>机器可读报告</h2>
+    <pre id="report-json" class="report-json">等待完成…</pre>
+  </section>
+
+  <script type="module" src="./verify.js"></script>
+</body>
+</html>
