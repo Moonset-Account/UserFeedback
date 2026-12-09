@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>自动校验 · 主校样页与副页</title>
+  <link rel="stylesheet" href="../assets/style.css" />
+  <style>
+    .summary { font-weight: 600; padding: 10px 14px; border-radius: 8px; }
+    .summary.ok { background: #e6f4ea; color: #1e6b3a; }
+    .summary.fail { background: #fde8e8; color: #b3261e; }
+    .row { padding: 8px 0; border-bottom: 1px solid #ececf0; font-size: 13.5px; }
+    .row .mark { display: inline-block; min-width: 44px; font-weight: 600; }
+    .row.ok .mark { color: #1e6b3a; }
+    .row.fail .mark { color: #b3261e; }
+    .row .detail { color: #6e6e73; font-size: 12.5px; margin-top: 2px; word-break: break-all; }
+    .frames { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .frames figure { margin: 0; }
+    .frames figcaption { font-size: 12px; color: #6e6e73; margin-bottom: 6px; }
+    .frames iframe { width: 100%; height: 520px; border: 1px solid #dcdce1; border-radius: 10px; background: #fff; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>自动校验</h1>
+    <span class="tag">真实浏览器 / 真实存储事件</span>
+    <nav>
+      <a href="../index.html">主校样页</a>
+      <a href="../side.html">副页</a>
+    </nav>
+  </header>
+
+  <main style="max-width: 1100px">
+    <section class="card">
+      <h2>检查结果</h2>
+      <div id="summary" class="summary">正在运行…</div>
+      <div id="results" style="margin-top: 12px"></div>
+      <p class="hint">本页会在同源下并排驱动真实的主校样页与副页，统计父窗口收到的真实 storage 事件。</p>
+    </section>
+
+    <section class="card">
+      <h2>被测页面</h2>
+      <div class="frames">
+        <figure>
+          <figcaption>主校样页（脚本通过它真实的输入框与按钮操作）</figcaption>
+          <iframe id="frame-main" title="主校样页"></iframe>
+        </figure>
+        <figure>
+          <figcaption>副页（脚本从它真实渲染的表格读取每轮最终值）</figcaption>
+          <iframe id="frame-side" title="副页"></iframe>
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="../assets/browser-check.mjs"></script>
+</body>
+</html>

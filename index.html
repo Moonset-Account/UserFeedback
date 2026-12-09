@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>主校样页 · 校样标记确认</title>
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+  <header>
+    <h1>主校样页</h1>
+    <span class="tag">校对中</span>
+    <nav>
+      <a href="side.html" target="_blank" rel="noopener">打开副页（观察者）</a>
+      <a href="tests/browser-check.html">自动校验</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>校样标记</h2>
+
+      <div class="field">
+        <label for="marker-a">标记 A · 版式备注</label>
+        <textarea id="marker-a" placeholder="在此输入标记 A 的内容；留空表示不设置该标记"></textarea>
+        <div class="state" id="marker-a-state">草稿未确认（仅内存）</div>
+      </div>
+
+      <div class="field">
+        <label for="marker-b">标记 B · 文字备注</label>
+        <textarea id="marker-b" placeholder="在此输入标记 B 的内容；留空表示撤掉该标记"></textarea>
+        <div class="state" id="marker-b-state">草稿未确认（仅内存）</div>
+      </div>
+
+      <div class="bar">
+        <button id="fill-sample">填入示例内容</button>
+        <button id="shuffle-sample">模拟交错改动 2 次</button>
+        <button id="clear-draft">清空草稿</button>
+      </div>
+      <p class="hint">编辑过程中不会写入浏览器存储，副页收不到任何存储事件；只有点“确认本轮”才会发布一次最终状态。</p>
+    </section>
+
+    <section class="card">
+      <h2>确认</h2>
+      <div class="bar">
+        <button class="primary" id="confirm">确认本轮</button>
+      </div>
+      <div class="meta">
+        <div id="round-label">第 1 轮待确认</div>
+        <div id="write-label">本轮已写入 0 次 · 累计值写入 0 次 / 确认标记 0 次</div>
+        <div id="edit-label">本轮编辑 0 次 · 累计 0 次</div>
+        <div id="last-commit">尚未确认任何一轮</div>
+        <div class="note" id="confirm-note">尚未发布任何一轮</div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>本轮及历史确认记录</h2>
+      <div id="round-log"></div>
+      <p class="hint">“值写入”只统计真正发生变化的标记（setItem / 移除缺席值）；确认结束标记单独计数，不出现在这里。</p>
+    </section>
+  </main>
+
+  <footer>本页与副页共享 localStorage；无网络请求，所有数据留在本机。</footer>
+
+  <script type="module" src="assets/main-page.mjs"></script>
+</body>
+</html>

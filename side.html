@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>副页 · 每轮确认后的最终值</title>
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+  <header>
+    <h1>副页</h1>
+    <span class="tag">只读观察者</span>
+    <nav>
+      <a href="index.html" target="_blank" rel="noopener">打开主校样页</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>当前共享存储中的值</h2>
+      <div class="meta">
+        <div>标记 A：<span id="live-a"></span></div>
+        <div>标记 B：<span id="live-b"></span></div>
+        <div class="note" id="pending-count">当前没有待归档的值事件</div>
+        <div class="note" id="event-summary">已收到值变更事件 0 个 · 已归档确认 0 轮</div>
+      </div>
+      <p class="hint">副页只归档确认结束标记到达时的最终值，不关心中间的编辑次数。</p>
+    </section>
+
+    <section class="card">
+      <h2>每次确认后的最终状态</h2>
+      <div id="round-list"><p class="empty">（还没有确认归档）</p></div>
+      <div class="bar">
+        <button id="clear-view">清空本页列表（不改变存储）</button>
+      </div>
+      <p class="hint">“缺席”表示该轮确认后标记 B 不存在（存储中为 null）。</p>
+    </section>
+  </main>
+
+  <footer>副页不写入任何存储，只读。</footer>
+
+  <script type="module" src="assets/side-page.mjs"></script>
+</body>
+</html>
