@@ -1,0 +1,6 @@
+# 本地测试/运行产物
+node_modules/
+.tmp/
+.chrome-profile/
+*.log
+.DS_Store

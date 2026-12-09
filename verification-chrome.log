@@ -1,0 +1,185 @@
+[cdp.test] 内嵌静态服务: http://127.0.0.1:59807；浏览器: /Applications/Google Chrome.app/Contents/MacOS/Google Chrome
+启动浏览器: /Applications/Google Chrome.app/Contents/MacOS/Google Chrome
+Chrome CDP 就绪: Chrome/158.0.8127.90
+打开测试页: http://127.0.0.1:59807/tests/browser/run.html
+
+================ 浏览器集成测试结果 ================
+[PASS] 【正常】Keyed 实现 32 轮：顺序/焦点业务编号/节点身份/选区/文本全部延续，每轮插入≤1 (1780ms)
+       info: {"apiMaxPerRound":1,"replayApiTotal":32,"replayCreated":0,"moAddedTotalAfterFlush":64,"selectionSignatures":23}
+[PASS] 【性能口径】MutationObserver 观测：32 轮每轮新增行节点 ≤ 1 (1297ms)
+       info: {"moDeltas":"1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1","moReplayTotal":32}
+[PASS] 【正常+边界】Keyed 实现 45 轮：焦点沿业务编号 1..32 回绕到 1..13，预算与身份保持，耗时可控 (355ms)
+       info: {"totalMs":"216.50","medianStepMs":"0.10","maxStepMs":"187.50","apiMaxPerRound":1}
+[PASS] 【缺陷对照】整表重建实现 32 轮精确产生 1024 次行节点插入与 1024 个新节点，身份全部更换 (573ms)
+       info: {"replayApiTotal":1024,"replayCreated":1024,"moReplayAdded":1024,"sameIdentity":0}
+[PASS] 【边界】单候选池 × 32 轮：每轮无需移动，插入 0，状态与身份保持 (81ms)
+       info: {"poolSize":1,"apiTotal":0}
+[PASS] 【边界】mover 已在队首时 0 次插入；选区起止 0/末尾/反向整段均可精确延续 (204ms)
+       info: {"edgeCases":3}
+[PASS] 【性能压力】64 候选 × 100 轮：每轮≤1 插入、零新建、节点数稳定、总耗时有界 (587ms)
+       info: {"pool":64,"rounds":100,"totalMs":"261.80"}
+[PASS] 【交互】键盘 ArrowDown/Up/Enter/Esc 经共享绑定驱动 aria-activedescendant (196ms)
+       info: {"keys":"ArrowDown/Up/Enter/Escape"}
+[PASS] 【测试自身有效性】共享 runSyncReplayCheck 对 Keyed 32 轮返回 ok 且指标齐全 (262ms)
+       info: {"checkedRounds":32}
+--------------------------------------------------
+合计 9 项：通过 9，失败 0
+
+---- 入口冒烟：index.html（正确实现） http://127.0.0.1:59807/index.html ----
+{
+  "mode": "keyed",
+  "playedRounds": 32,
+  "checkOk": true,
+  "functionalOk": true,
+  "budgetOk": true,
+  "failureCount": 0,
+  "firstFailures": [],
+  "metrics": {
+    "phase": "replay",
+    "roundsRecorded": 32,
+    "apiByRound": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "apiMaxPerRound": 1,
+    "initApiTotal": 32,
+    "replayApiTotal": 32,
+    "idleApiTotal": 0,
+    "totalApi": 64,
+    "initCreated": 32,
+    "replayCreated": 0,
+    "totalCreated": 32,
+    "moAddedTotal": 64,
+    "rowCount": 32
+  },
+  "selectionAfterLastRound": {
+    "start": 0,
+    "end": 0,
+    "direction": "none"
+  },
+  "activeIsInput": true,
+  "stepProbe": {
+    "r1": 1,
+    "i1": 1,
+    "r2": 2,
+    "i2": 1,
+    "focusAfterStep2": "BIZ-0002",
+    "orderHeadAfterStep2": "BIZ-0017"
+  },
+  "title": "IME 候选列表轮换回放 · 正确实现"
+}
+
+---- 入口冒烟：buggy.html（缺陷复现） http://127.0.0.1:59807/buggy.html ----
+{
+  "mode": "rebuild",
+  "playedRounds": 32,
+  "checkOk": true,
+  "functionalOk": true,
+  "budgetOk": false,
+  "failureCount": 0,
+  "firstFailures": [],
+  "metrics": {
+    "phase": "replay",
+    "roundsRecorded": 32,
+    "apiByRound": [
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32
+    ],
+    "apiMaxPerRound": 32,
+    "initApiTotal": 32,
+    "replayApiTotal": 1024,
+    "idleApiTotal": 0,
+    "totalApi": 1056,
+    "initCreated": 32,
+    "replayCreated": 1024,
+    "totalCreated": 1056,
+    "moAddedTotal": 1056,
+    "rowCount": 32
+  },
+  "selectionAfterLastRound": {
+    "start": 0,
+    "end": 0,
+    "direction": "none"
+  },
+  "activeIsInput": true,
+  "stepProbe": {
+    "r1": 1,
+    "i1": 32,
+    "r2": 2,
+    "i2": 32,
+    "focusAfterStep2": "BIZ-0002",
+    "orderHeadAfterStep2": "BIZ-0017"
+  },
+  "title": "IME 候选列表轮换回放 · 缺陷复现（整表重建）"
+}
+
+浏览器集成测试退出码: 0
+✔ 真实 Chrome：浏览器套件 9 项 + index/buggy 入口 32 轮核验全部通过 (15783.2105ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 15851.616333

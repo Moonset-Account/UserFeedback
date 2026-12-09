@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>浏览器集成测试 · IME 候选列表轮换</title>
+  <link rel="stylesheet" href="../../src/styles.css">
+</head>
+<body>
+  <div class="page">
+    <header class="page-header">
+      <h1>浏览器集成测试 <span class="mode-badge keyed">真实 Chrome / DOM</span></h1>
+      <p class="subtitle">
+        本页加载 <code>tests/browser/browser-suite.js</code>，在真实浏览器中挂载真实组件并执行
+        32/45 轮回放、1024 复现对照、边界与性能压力测试。CDP 运行器
+        <code>tests/browser/run-browser-tests.mjs</code> 读取 <code>window.__TEST_RESULTS__</code>
+        并据此设置退出码；也可以直接在浏览器打开本页人工核验。
+      </p>
+      <p class="top-links">
+        <a href="../../index.html">打开主入口（正确实现）</a>
+        <a href="../../buggy.html">打开缺陷复现页</a>
+        <a href="../../README.md" target="_blank" rel="noreferrer">README</a>
+      </p>
+    </header>
+
+    <section id="test-summary" class="test-summary" aria-live="polite">测试运行中…</section>
+    <section id="test-list" class="test-list"></section>
+
+    <section aria-label="测试夹具挂载点">
+      <h2 style="font-size:16px;margin:24px 0 8px;">组件夹具（真实挂载的 DOM）</h2>
+      <div id="fixtures"></div>
+    </section>
+
+    <footer class="page-footer">
+      仅使用合成输入与 localhost 静态服务；测试不访问网络、不读取凭据。
+    </footer>
+  </div>
+  <script type="module" src="./browser-suite.js"></script>
+</body>
+</html>
