@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>标本页 · 4×3 按钮键盘导航</title>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 24px; font-family: system-ui, -apple-system, "PingFang SC", sans-serif; background: #f5f6f8; }
+  h1 { font-size: 18px; margin: 0 0 4px; }
+  p.meta { margin: 0 0 16px; color: #555; font-size: 13px; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(4, 120px);
+    grid-template-rows: repeat(3, 64px);
+    gap: 12px;
+    justify-content: start;
+  }
+  .grid.flow-column { grid-auto-flow: column; }
+  .cell {
+    font-size: 15px; border: 1px solid #3367d6; border-radius: 8px;
+    background: #fff; color: #1a2b4a; cursor: pointer;
+  }
+  .cell:focus-visible, .cell:focus {
+    outline: 3px solid #d93025; outline-offset: 2px; background: #e8f0fe;
+  }
+  #status { margin-top: 16px; font-size: 13px; color: #333; font-family: ui-monospace, Menlo, monospace; }
+</style>
+</head>
+<body>
+  <h1>标本页：4 列 × 3 行按钮</h1>
+  <p class="meta">首次按方向键时冷启动懒加载键盘模块；模块到达前的按键会被完整缓冲，就绪后按序重放。可用 <code>?dir=rtl</code> 或 <code>?flow=column</code> 切换布局。</p>
+
+  <div id="grid" class="grid" role="grid" aria-label="标本按钮组"></div>
+
+  <div id="status">模块状态：<span id="phase">未加载</span> · 缓冲按键数：<span id="buffered">0</span></div>
+
+<script>
+  // ---- 由 URL 参数决定屏幕布局（横排 / 竖排 / 从右起读），DOM 顺序保持不变 ----
+  var params = new URLSearchParams(location.search);
+  var dir = params.get('dir') === 'rtl' ? 'rtl' : 'ltr';
+  var flowColumn = params.get('flow') === 'column';
+  var grid = document.getElementById('grid');
+  if (flowColumn) grid.classList.add('flow-column');
+  if (dir === 'rtl') grid.style.direction = 'rtl';
+
+  for (var i = 1; i <= 12; i++) {
+    var b = document.createElement('button');
+    b.className = 'cell';
+    b.type = 'button';
+    b.setAttribute('data-cell', String(i));
+    b.setAttribute('aria-label', '按钮 ' + i);
+    b.textContent = '按钮 ' + i;
+    grid.appendChild(b);
+  }
+
+  // 首屏初始焦点：左上角（屏幕第一格）
+  document.querySelector('[data-cell="1"]').focus();
+
+  // ---- 冷启动引导：只注入一次脚本；模块到达前缓冲全部方向键 ----
+  var ARROWS = { ArrowLeft: 1, ArrowRight: 1, ArrowUp: 1, ArrowDown: 1 };
+  var hub = window.__gridKbd = { phase: 'boot', buffer: [], flushed: false, replayed: 0 };
+  var scriptEl = null;
+  var phaseEl = document.getElementById('phase');
+  var bufferedEl = document.getElementById('buffered');
+
+  document.addEventListener('keydown', function (e) {
+    if (!ARROWS[e.key]) return;
+    e.preventDefault();
+    if (hub.phase === 'ready') return; // 模块已在捕获阶段处理
+    hub.buffer.push(e.key);            // 最早一串落点完整保留
+    bufferedEl.textContent = hub.buffer.length;
+    if (!scriptEl) {                   // 去重：无论按多少次只请求一次脚本
+      scriptEl = document.createElement('script');
+      scriptEl.src = '/keyboard-module.js';
+      document.head.appendChild(scriptEl);
+      phaseEl.textContent = '加载中';
+    }
+  }, true);
+
+  // 状态展示轮询（不参与导航逻辑）
+  setInterval(function () {
+    phaseEl.textContent = hub.phase === 'ready' ? '就绪（已重放 ' + hub.replayed + ' 键）'
+      : (scriptEl ? '加载中' : '未加载');
+    bufferedEl.textContent = hub.buffer.length;
+  }, 50);
+</script>
+</body>
+</html>

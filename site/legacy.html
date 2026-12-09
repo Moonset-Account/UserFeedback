@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>遗留实现（缺陷复现）· 每次按键重复请求同一脚本</title>
+<style>
+  body { margin: 0; padding: 24px; font-family: system-ui, "PingFang SC", sans-serif; background: #faf3f0; }
+  h1 { font-size: 18px; margin: 0 0 4px; }
+  p.meta { margin: 0 0 16px; color: #666; font-size: 13px; }
+  .grid { display: grid; grid-template-columns: repeat(4, 120px); grid-template-rows: repeat(3, 64px); gap: 12px; justify-content: start; }
+  .cell { font-size: 15px; border: 1px solid #999; border-radius: 8px; background: #fff; }
+  .cell:focus { outline: 3px solid #d93025; outline-offset: 2px; }
+</style>
+</head>
+<body>
+  <h1>遗留实现：模块未到达时每次按键都重新请求同一个脚本</h1>
+  <p class="meta">仅用于缺陷对照的表征测试页；正式标本页见 <a href="/">/</a>。</p>
+  <div id="grid" class="grid"></div>
+<script>
+  for (var i = 1; i <= 12; i++) {
+    var b = document.createElement('button');
+    b.className = 'cell';
+    b.type = 'button';
+    b.setAttribute('data-cell', String(i));
+    b.textContent = '按钮 ' + i;
+    document.getElementById('grid').appendChild(b);
+  }
+  document.querySelector('[data-cell="1"]').focus();
+
+  // 缺陷写法：每次方向键都新建一个带缓存破坏参数的 script 标签
+  document.addEventListener('keydown', function (e) {
+    if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].indexOf(e.key) < 0) return;
+    e.preventDefault();
+    var s = document.createElement('script');
+    s.src = '/keyboard-module.js?bug=' + Date.now() + '-' + Math.random();
+    document.head.appendChild(s);
+  }, true);
+</script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "name": "grid-keyboard-coldstart",
+  "version": "1.0.0",
+  "private": true,
+  "description": "4×3 按钮标本页：键盘模块冷启动缓冲、屏幕方向空间导航与 2048 字节传输预算验证",
+  "scripts": {
+    "start": "node server/server.js",
+    "test": "node tests/run-tests.js"
+  },
+  "engines": {
+    "node": ">=21"
+  }
+}
