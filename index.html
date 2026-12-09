@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>段标媒介标本页 · 屏幕/打印关键样式分流</title>
+<!-- 首帧关键样式：只保留当前媒介段标的实际颜色与字距，内联在头部，
+     保证第一个可读画面就使用正确令牌，不等待外部样式包。 -->
+<style id="critical-tokens">
+@media screen{.segment,.segment-label,.segment-marker,.duanbiao,[data-segment]{color:rgb(30,70,90);letter-spacing:1px}}
+@media print{.segment,.segment-label,.segment-marker,.duanbiao,[data-segment]{color:rgb(12,24,36);letter-spacing:2px}}
+</style>
+<script>
+/* 媒介样式分流：全新页面只请求当前媒介对应的一份样式正文。
+   屏幕模式只加载 css/screen.css（正文 <=600 字节）；
+   打印模式只加载 css/print.css（正文 <=1000 字节）。
+   两份无关样式绝不会同时进入请求清单；段标令牌已由内联关键样式保证首帧正确。 */
+(function () {
+  var MAP = { screen: 'css/screen.css', print: 'css/print.css' };
+  var mq = window.matchMedia('print');
+  var link = null;
+  function badgeText(media) {
+    return media === 'print'
+      ? '当前媒介：打印 print · 仅请求 css/print.css'
+      : '当前媒介：屏幕 screen · 仅请求 css/screen.css';
+  }
+  function paintBadge(media) {
+    var el = document.getElementById('media-badge');
+    if (el) { el.textContent = badgeText(media); }
+  }
+  function load(media) {
+    if (!MAP[media]) { media = 'screen'; }
+    if (link && link.getAttribute('data-medium') === media) { return; }
+    if (link && link.parentNode) { link.parentNode.removeChild(link); }
+    link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.type = 'text/css';
+    link.media = media;
+    link.href = MAP[media];
+    link.setAttribute('data-role', 'medium-package');
+    link.setAttribute('data-medium', media);
+    document.head.appendChild(link);
+    paintBadge(media);
+  }
+  window.__mediumCss = { current: function () { return mq.matches ? 'print' : 'screen'; } };
+  load(mq.matches ? 'print' : 'screen');
+  var onChange = function (event) { load(event.matches ? 'print' : 'screen'); };
+  if (mq.addEventListener) { mq.addEventListener('change', onChange); }
+  else if (mq.addListener) { mq.addListener(onChange); }
+  document.addEventListener('DOMContentLoaded', function () {
+    paintBadge(mq.matches ? 'print' : 'screen');
+  });
+})();
+</script>
+</head>
+<body>
+<header class="masthead">
+  <h1>段标媒介标本页</h1>
+  <p>同一份标本页 · 屏幕色 RGB(30,70,90) / 字距 1px；打印色 RGB(12,24,36) / 字距 2px<span class="badge" id="media-badge">媒介识别中…</span></p>
+</header>
+<main>
+  <p class="lead">本页含 30 个段标（处于 24–37 的要求区间，正常用例）。在屏幕或打印媒介下打开全新页面，第一个可读画面中的每个段标都使用当前媒介对应的实际颜色与字距；浏览器只下载当前媒介的样式正文。边界数量 24 与 37 见 examples/ 目录夹具。</p>
+  <nav class="toc" aria-label="段标目录">
+    <a href="#seg-01">01</a><a href="#seg-02">02</a><a href="#seg-03">03</a><a href="#seg-04">04</a><a href="#seg-05">05</a><a href="#seg-06">06</a><a href="#seg-07">07</a><a href="#seg-08">08</a><a href="#seg-09">09</a><a href="#seg-10">10</a><a href="#seg-11">11</a><a href="#seg-12">12</a><a href="#seg-13">13</a><a href="#seg-14">14</a><a href="#seg-15">15</a><a href="#seg-16">16</a><a href="#seg-17">17</a><a href="#seg-18">18</a><a href="#seg-19">19</a><a href="#seg-20">20</a><a href="#seg-21">21</a><a href="#seg-22">22</a><a href="#seg-23">23</a><a href="#seg-24">24</a><a href="#seg-25">25</a><a href="#seg-26">26</a><a href="#seg-27">27</a><a href="#seg-28">28</a><a href="#seg-29">29</a><a href="#seg-30">30</a>
+  </nav>
+
+  <section aria-labelledby="seg-01">
+    <h2 class="segment segment-label segment-marker duanbiao" data-testid="segment" id="seg-01" data-segment="1"><span class="seg-no">01</span>段标一 · 媒介令牌</h2>
+    <p>合成标本正文：两套媒介令牌分别是屏幕 RGB(30,70,90) 加 1 像素字距，以及打印 RGB(12,24,36) 加 2 像素字距，取值在本页所有段标上保持一致。</p>
+  </section>
+  <section aria-labelledby="seg-02">
+    <h2 class="segment segment-label segment-marker duanbiao" data-testid="segment" id="seg-02" data-segment="2"><span class="seg-no">02</span>段标二 · 首帧可读</h2>
+    <p>关键令牌以内联媒体规则写入头部，浏览器在第一次绘制前就拿到正确颜色与字距，因此首个可读画面不会出现默认黑色或错误字距的闪烁。</p>
+  </section>
+  <section aria-labelledby="seg-03">
+    <h2 class="segment segment-label segment-marker duanbiao" data-testid="segment" id="seg-03" data-segment="3"><span class="seg-no">03</span>段标三 · 按需分流</h2>
+    <p>头部脚本依据 matchMedia('print') 的结果，只创建当前媒介的 link 元素；屏幕页面不会请求 print.css，打印预览不会请求 screen.css。</p>
+  </section>
+  <section aria-labelledby="seg-04">
+    <h2 class="segment segment-label segment-marker duanbiao" data-testid="segment" id="seg-04" data-segment="4"><span class="seg-no">04</span>段标四 · 字节预算</h2>
+    <p>屏幕样式正文预算 600 字节，本页 css/screen.css 实测 580 字节；打印样式正文预算 1000 字节，css/print.css 实测 771 字节，均留有边界余量。</p>
+  </section>
+  <section aria-labelledby="seg-05">
+    <h2 class="segment segment-label segment-marker duanbiao" data-testid="segment" id="seg-05" data-segment="5"><span class="seg-no">05</span>段标五 · 打印预览</h2>
+    <p>直接打开打印预览等价于把媒介模拟为 print：请求清单中只出现 css/print.css，屏幕专用样式包不再被下载，打印包也不会反向拖慢屏幕阅读。</p>
+  </section>
+  <section aria-labelledby="seg-06">
+    <h2 class="segment segment-label segment-marker duanbiao" data-testid="segment" id="seg-06" data-segment="6"><span class="seg-no">06</span>段标六 · 屏幕阅读</h2>
+    <p>屏幕模式下仅加载轻量 screen.css，打印专用的分页、字号与 @page 规则不会进入屏幕页面的请求与解析路径，首屏资源体积受控。</p>
+  </section>
+  <section aria-labelledby="seg-07">
+    <h2 class="segment segment-label segment-marker duanbiao" data-testid="segment" id="seg-07" data-segment="7"><span class="seg-no">07</span>段标七 · 段标区间</h2>
+    <p>题面要求 24 至 37 个段标的第一个可读画面都正确；主页固定 30 个作为正常用例，tests 中的浏览器矩阵另测 24 与 37 两个边界夹具。</p>
+  </section>
+  <section aria-labelledby="seg-08">
+    <h2 class="segment segment-label segment-marker duanbiao" data-testid="segment" id="seg-08" data-segment="8"><span class="seg-no">08</span>段标八 · 计算样式</h2>
+    <p>核验脚本对每个段标读取 getComputedStyle 的 color 与 letterSpacing：屏幕应为 rgb(30, 70, 90) 与 1px，打印应为 rgb(12, 24, 36) 与 2px。</p>
+  </section>
+  <section aria-labelledby="seg-09">
+    <h2 class="segment segment-label segment-marker duanbiao" data-testid="segment" id="seg-09" data-segment="9"><span class="seg-no">09</span>段标九 · 网络清单</h2>
+    <p>真实 Chrome 通过 CDP 记录 Network.requestWillBeSent，断言每种媒介下样式请求只有对应一份，且跨媒介文件名从不出现。</p>
+  </section>
+  <section aria-labelledby="seg-10">
+    <h2 class="segment segment-label segment-marker duanbiao" data-testid="segment" id="seg-10" data-segment="10"><span class="seg-no">10</span>段标十 · 媒介查询</h2>
+    <p>matchMedia('print') 是分流开关；脚本同时监听 change 事件，运行中切换媒介时会替换 link 并重新应用对应样式包，无需刷新页面。</p>
+  </section>
+  <section aria-labelledby="seg-11">
+    <h2 class="segment segment-label segment-marker duanbiao" data-testid="segment" id="seg-11" data-segment="11"><span class="seg-no">11</span>段标十一 · 本地静态服务</h2>
+    <p>入口可由 node server.js 或 python3 -m http.server 在 127.0.0.1 的 localhost 端口打开，全部资源使用相对路径，不依赖任何外部主机。</p>
+  </section>
+  <section aria-labelledby="seg-12">
+    <h2 class="segment segment-label segment-marker duanbiao" data-testid="segment" id="seg-12" data-segment="12"><span class="seg-no">12</span>段标十二 · 合成输入</h2>
+    <p>本页所有正文、编号与数值均为合成输入，仅用于前端功能与性能验证；不包含真实用户数据、凭据或外部目标。</p>
+  </section>
+  <section aria-labelledby="seg-13">
+    <h2 class="segment segment-label segment-marker duanbiao" data-testid="segment" id="seg-13" data-segment="13"><span class="seg-no">13</span>段标十三 · 语义结构</h2>
+    <p>页面使用 header、main、nav、section 与 footer 地标，页标题为唯一 h1，30 个段标均为 h2 并带 aria-labelledby 关联，辅助技术可按标题层级浏览。</p>
+  </section>
+  <section aria-labelledby="seg-14">
+    <h2 class="segment segment-label segment-marker duanbiao" data-testid="segment" id="seg-14" data-segment="14"><span class="seg-no">14</span>段标十四 · 屏幕阅读器</h2>
+    <p>分流后屏幕阅读场景不再被打印包的下载与解析拖住；语义化大纲与稳定的段标编号保证屏幕阅读器用户能顺序定位每一段。</p>
+  </section>
+  <section aria-labelledby="seg-15">
+    <h2 class="segment segment-label segment-marker duanbiao" data-testid="segment" id="seg-15" data-segment="15"><span class="seg-no">15</span>段标十五 · 字距继承</h2>
+    <p>letter-spacing 是可继承属性，段标内部的编号 span 与标题文本会继承 1px 或 2px；核验以段标元素自身的计算值为准。</p>
+  </section>
+  <section aria-labelledby="seg-16">
+    <h2 class="segment segment-label segment-marker duanbiao" data-testid="segment" id="seg-16" data-segment="16"><span class="seg-no">16</span>段标十六 · 颜色序列化</h2>
+    <p>样式表中写无空格的 rgb(30,70,90)，浏览器计算值序列化为带空格的 rgb(30, 70, 90)；测试同时做通道数值比对与字符串精确比对。</p>
+  </section>
+  <section aria-labelledby="seg-17">
+    <h2 class="segment segment-label segment-marker duanbiao" data-testid="segment" id="seg-17" data-segment="17"><span class="seg-no">17</span>段标十七 · 下界夹具</h2>
+    <p>examples/segments-24.html 是 24 个段标的边界夹具，与主页共用同一套关键样式和分流脚本，用于验证区间下界的首帧令牌与请求行为。</p>
+  </section>
+  <section aria-labelledby="seg-18">
+    <h2 class="segment segment-label segment-marker duanbiao" data-testid="segment" id="seg-18" data-segment="18"><span class="seg-no">18</span>段标十八 · 上界夹具</h2>
+    <p>examples/segments-37.html 是 37 个段标的边界夹具，覆盖区间上界；计数断言为 24 ≤ 段标数 ≤ 37，两端都有真实浏览器用例。</p>
+  </section>
+  <section aria-labelledby="seg-19">
+    <h2 class="segment segment-label segment-marker duanbiao" data-testid="segment" id="seg-19" data-segment="19"><span class="seg-no">19</span>段标十九 · 正常用例</h2>
+    <p>index.html 的 30 个段标代表正常规模，浏览器矩阵在屏幕与打印两种媒介下分别核验计数、颜色、字距、请求清单与早期采样。</p>
+  </section>
+  <section aria-labelledby="seg-20">
+    <h2 class="segment segment-label segment-marker duanbiao" data-testid="segment" id="seg-20" data-segment="20"><span class="seg-no">20</span>段标二十 · 无外部依赖</h2>
+    <p>字体使用系统字体栈，样式与脚本均为仓内相对路径资源；整个验证过程不联网安装、不访问外部目标，满足 localhost 与合成输入约束。</p>
+  </section>
+  <section aria-labelledby="seg-21">
+    <h2 class="segment segment-label segment-marker duanbiao" data-testid="segment" id="seg-21" data-segment="21"><span class="seg-no">21</span>段标二十一 · 零依赖测试</h2>
+    <p>tests/run-all.mjs 仅使用 Node 内置模块与全局 WebSocket 驱动本机 Chrome 的 CDP，不需要 npm install，也不依赖 Playwright 或网络下载。</p>
+  </section>
+  <section aria-labelledby="seg-22">
+    <h2 class="segment segment-label segment-marker duanbiao" data-testid="segment" id="seg-22" data-segment="22"><span class="seg-no">22</span>段标二十二 · 真实浏览器</h2>
+    <p>测试启动真实 Google Chrome 无头进程，通过 DevTools 协议设置媒介模拟、收集网络事件、读取计算样式并保存截图，而非仅做字符串断言。</p>
+  </section>
+  <section aria-labelledby="seg-23">
+    <h2 class="segment segment-label segment-marker duanbiao" data-testid="segment" id="seg-23" data-segment="23"><span class="seg-no">23</span>段标二十三 · 截图核验</h2>
+    <p>测试在 tests/artifacts 下保存 index-screen.png、index-print.png 等截图，可用图片查看器或 Read 工具直接核对两种媒介的实际配色与字距。</p>
+  </section>
+  <section aria-labelledby="seg-24">
+    <h2 class="segment segment-label segment-marker duanbiao" data-testid="segment" id="seg-24" data-segment="24"><span class="seg-no">24</span>段标二十四 · 全新页面</h2>
+    <p>每个媒介场景都重新导航到全新文档并清空请求记录，模拟题面所说的全新页面；避免缓存或上一媒介的 link 残留影响结论。</p>
+  </section>
+  <section aria-labelledby="seg-25">
+    <h2 class="segment segment-label segment-marker duanbiao" data-testid="segment" id="seg-25" data-segment="25"><span class="seg-no">25</span>段标二十五 · 运行时切换</h2>
+    <p>除加载时分流外，用例还在屏幕加载后通过 CDP 切换到 print 媒介，验证 change 监听会替换样式包，段标计算值随之变为打印令牌。</p>
+  </section>
+  <section aria-labelledby="seg-26">
+    <h2 class="segment segment-label segment-marker duanbiao" data-testid="segment" id="seg-26" data-segment="26"><span class="seg-no">26</span>段标二十六 · 渐进增强</h2>
+    <p>即使脚本不执行，头部内联的 @media 关键规则仍保证段标颜色与字距正确；外部样式包只负责更完整的版式，属于增强而非首帧令牌的唯一来源。</p>
+  </section>
+  <section aria-labelledby="seg-27">
+    <h2 class="segment segment-label segment-marker duanbiao" data-testid="segment" id="seg-27" data-segment="27"><span class="seg-no">27</span>段标二十七 · 可复现</h2>
+    <p>段标数量、编号、颜色通道、字距像素与字节预算全部固定，测试结果可重复；README 给出启动服务、运行测试与人工核验的完整命令。</p>
+  </section>
+  <section aria-labelledby="seg-28">
+    <h2 class="segment segment-label segment-marker duanbiao" data-testid="segment" id="seg-28" data-segment="28"><span class="seg-no">28</span>段标二十八 · 性能预算</h2>
+    <p>静态检查用 Buffer.byteLength 核算两份样式正文的真实字节数并断言不超过 600/1000；浏览器用例再核验实际请求的 CSS 只有一份。</p>
+  </section>
+  <section aria-labelledby="seg-29">
+    <h2 class="segment segment-label segment-marker duanbiao" data-testid="segment" id="seg-29" data-segment="29"><span class="seg-no">29</span>段标二十九 · 核验说明</h2>
+    <p>运行 node server.js 后访问 http://127.0.0.1:8000/ ；运行 node tests/run-all.mjs 可一键执行静态预算检查与 Chrome 真实浏览器矩阵。</p>
+  </section>
+  <section aria-labelledby="seg-30">
+    <h2 class="segment segment-label segment-marker duanbiao" data-testid="segment" id="seg-30" data-segment="30"><span class="seg-no">30</span>段标三十 · 同一份标本页</h2>
+    <p>至此 30 个段标全部就位：同一 URL 在屏幕与打印媒介下分别呈现各自的实际颜色和字距，且各自只携带一份符合预算的样式正文。</p>
+  </section>
+</main>
+<footer>
+  <p>合成标本页 · 仅使用 localhost 与合成输入 · 屏幕样式正文 580/600 字节 · 打印样式正文 771/1000 字节 · 无外部网络资源</p>
+</footer>
+</body>
+</html>

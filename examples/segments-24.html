@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>边界夹具 · 24 个段标 · 媒介令牌</title>
+<style id="critical-tokens">
+@media screen{.segment,.segment-label,.segment-marker,.duanbiao,[data-segment]{color:rgb(30,70,90);letter-spacing:1px}}
+@media print{.segment,.segment-label,.segment-marker,.duanbiao,[data-segment]{color:rgb(12,24,36);letter-spacing:2px}}
+</style>
+<script>
+(function () {
+  var MAP = { screen: '../css/screen.css', print: '../css/print.css' };
+  var mq = window.matchMedia('print');
+  var link = null;
+  function paintBadge(media) {
+    var el = document.getElementById('media-badge');
+    if (el) { el.textContent = media === 'print' ? '打印媒介 print · 仅请求 ../css/print.css' : '屏幕媒介 screen · 仅请求 ../css/screen.css'; }
+  }
+  function load(media) {
+    if (!MAP[media]) { media = 'screen'; }
+    if (link && link.getAttribute('data-medium') === media) { return; }
+    if (link && link.parentNode) { link.parentNode.removeChild(link); }
+    link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.type = 'text/css';
+    link.media = media;
+    link.href = MAP[media];
+    link.setAttribute('data-role', 'medium-package');
+    link.setAttribute('data-medium', media);
+    document.head.appendChild(link);
+    paintBadge(media);
+  }
+  window.__mediumCss = { current: function () { return mq.matches ? 'print' : 'screen'; } };
+  load(mq.matches ? 'print' : 'screen');
+  var onChange = function (event) { load(event.matches ? 'print' : 'screen'); };
+  if (mq.addEventListener) { mq.addEventListener('change', onChange); }
+  else if (mq.addListener) { mq.addListener(onChange); }
+  document.addEventListener('DOMContentLoaded', function () { paintBadge(mq.matches ? 'print' : 'screen'); });
+})();
+</script>
+</head>
+<body>
+<header class="masthead">
+  <h1>段标边界夹具 · 24</h1>
+  <p>段标数量区间下界（24）· 屏幕 RGB(30,70,90)/1px · 打印 RGB(12,24,36)/2px<span class="badge" id="media-badge">媒介识别中…</span></p>
+</header>
+<main>
+  <p class="lead">本页为真实边界条件夹具，含恰好 24 个段标，与主页共用内联关键令牌和媒介样式分流逻辑。</p>
+  <section aria-labelledby="seg-01"><h2 class="segment segment-label segment-marker duanbiao" data-testid="segment" id="seg-01" data-segment="1"><span class="seg-no">01</span>段标 01 · 下界边界</h2><p>合成边界正文 01：首帧即使用当前媒介的实际颜色与字距。</p></section>
+  <section aria-labelledby="seg-02"><h2 class="segment segment-label segment-marker duanbiao" data-testid="segment" id="seg-02" data-segment="2"><span class="seg-no">02</span>段标 02 · 下界边界</h2><p>合成边界正文 02：屏幕模式只请求 screen.css。</p></section>
+  <section aria-labelledby="seg-03"><h2 class="segment segment-label segment-marker duanbiao" data-testid="segment" id="seg-03" data-segment="3"><span class="seg-no">03</span>段标 03 · 下界边界</h2><p>合成边界正文 03：打印模式只请求 print.css。</p></section>
+  <section aria-labelledby="seg-04"><h2 class="segment segment-label segment-marker duanbiao" data-testid="segment" id="seg-04" data-segment="4"><span class="seg-no">04</span>段标 04 · 下界边界</h2><p>合成边界正文 04：计算样式逐段标核验。</p></section>
+  <section aria-labelledby="seg-05"><h2 class="segment segment-label segment-marker duanbiao" data-testid="segment" id="seg-05" data-segment="5"><span class="seg-no">05</span>段标 05 · 下界边界</h2><p>合成边界正文 05：颜色通道精确匹配。</p></section>
+  <section aria-labelledby="seg-06"><h2 class="segment segment-label segment-marker duanbiao" data-testid="segment" id="seg-06" data-segment="6"><span class="seg-no">06</span>段标 06 · 下界边界</h2><p>合成边界正文 06：字距像素精确匹配。</p></section>
+  <section aria-labelledby="seg-07"><h2 class="segment segment-label segment-marker duanbiao" data-testid="segment" id="seg-07" data-segment="7"><span class="seg-no">07</span>段标 07 · 下界边界</h2><p>合成边界正文 07：内联关键样式先行生效。</p></section>
+  <section aria-labelledby="seg-08"><h2 class="segment segment-label segment-marker duanbiao" data-testid="segment" id="seg-08" data-segment="8"><span class="seg-no">08</span>段标 08 · 下界边界</h2><p>合成边界正文 08：全新页面重新导航验证。</p></section>
+  <section aria-labelledby="seg-09"><h2 class="segment segment-label segment-marker duanbiao" data-testid="segment" id="seg-09" data-segment="9"><span class="seg-no">09</span>段标 09 · 下界边界</h2><p>合成边界正文 09：请求清单不含跨媒介样式。</p></section>
+  <section aria-labelledby="seg-10"><h2 class="segment segment-label segment-marker duanbiao" data-testid="segment" id="seg-10" data-segment="10"><span class="seg-no">10</span>段标 10 · 下界边界</h2><p>合成边界正文 10：24 为区间最小允许值。</p></section>
+  <section aria-labelledby="seg-11"><h2 class="segment segment-label segment-marker duanbiao" data-testid="segment" id="seg-11" data-segment="11"><span class="seg-no">11</span>段标 11 · 下界边界</h2><p>合成边界正文 11：全部为合成输入。</p></section>
+  <section aria-labelledby="seg-12"><h2 class="segment segment-label segment-marker duanbiao" data-testid="segment" id="seg-12" data-segment="12"><span class="seg-no">12</span>段标 12 · 下界边界</h2><p>合成边界正文 12：仅使用 localhost。</p></section>
+  <section aria-labelledby="seg-13"><h2 class="segment segment-label segment-marker duanbiao" data-testid="segment" id="seg-13" data-segment="13"><span class="seg-no">13</span>段标 13 · 下界边界</h2><p>合成边界正文 13：语义化标题层级。</p></section>
+  <section aria-labelledby="seg-14"><h2 class="segment segment-label segment-marker duanbiao" data-testid="segment" id="seg-14" data-segment="14"><span class="seg-no">14</span>段标 14 · 下界边界</h2><p>合成边界正文 14：屏幕阅读器可顺序定位。</p></section>
+  <section aria-labelledby="seg-15"><h2 class="segment segment-label segment-marker duanbiao" data-testid="segment" id="seg-15" data-segment="15"><span class="seg-no">15</span>段标 15 · 下界边界</h2><p>合成边界正文 15：字距为继承属性。</p></section>
+  <section aria-labelledby="seg-16"><h2 class="segment segment-label segment-marker duanbiao" data-testid="segment" id="seg-16" data-segment="16"><span class="seg-no">16</span>段标 16 · 下界边界</h2><p>合成边界正文 16：计算颜色序列化格式。</p></section>
+  <section aria-labelledby="seg-17"><h2 class="segment segment-label segment-marker duanbiao" data-testid="segment" id="seg-17" data-segment="17"><span class="seg-no">17</span>段标 17 · 下界边界</h2><p>合成边界正文 17：预算按真实字节核算。</p></section>
+  <section aria-labelledby="seg-18"><h2 class="segment segment-label segment-marker duanbiao" data-testid="segment" id="seg-18" data-segment="18"><span class="seg-no">18</span>段标 18 · 下界边界</h2><p>合成边界正文 18：屏幕正文 580 字节。</p></section>
+  <section aria-labelledby="seg-19"><h2 class="segment segment-label segment-marker duanbiao" data-testid="segment" id="seg-19" data-segment="19"><span class="seg-no">19</span>段标 19 · 下界边界</h2><p>合成边界正文 19：打印正文 771 字节。</p></section>
+  <section aria-labelledby="seg-20"><h2 class="segment segment-label segment-marker duanbiao" data-testid="segment" id="seg-20" data-segment="20"><span class="seg-no">20</span>段标 20 · 下界边界</h2><p>合成边界正文 20：运行时切换有 change 监听。</p></section>
+  <section aria-labelledby="seg-21"><h2 class="segment segment-label segment-marker duanbiao" data-testid="segment" id="seg-21" data-segment="21"><span class="seg-no">21</span>段标 21 · 下界边界</h2><p>合成边界正文 21：无脚本时关键令牌仍在。</p></section>
+  <section aria-labelledby="seg-22"><h2 class="segment segment-label segment-marker duanbiao" data-testid="segment" id="seg-22" data-segment="22"><span class="seg-no">22</span>段标 22 · 下界边界</h2><p>合成边界正文 22：Chrome CDP 真实驱动。</p></section>
+  <section aria-labelledby="seg-23"><h2 class="segment segment-label segment-marker duanbiao" data-testid="segment" id="seg-23" data-segment="23"><span class="seg-no">23</span>段标 23 · 下界边界</h2><p>合成边界正文 23：截图保存到 tests/artifacts。</p></section>
+  <section aria-labelledby="seg-24"><h2 class="segment segment-label segment-marker duanbiao" data-testid="segment" id="seg-24" data-segment="24"><span class="seg-no">24</span>段标 24 · 下界边界</h2><p>合成边界正文 24：恰好 24 个段标，下界用例完成。</p></section>
+</main>
+<footer><p>边界夹具 segments-24.html · 24 个段标 · 合成输入 · localhost</p></footer>
+</body>
+</html>

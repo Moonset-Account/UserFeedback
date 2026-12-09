@@ -1,0 +1,19 @@
+{
+  "name": "segment-medium-specimen",
+  "version": "1.0.0",
+  "private": true,
+  "description": "同一份段标标本页的屏幕/打印关键样式分流：首帧令牌正确、跨媒介样式不下载、样式正文受 600/1000 字节预算约束",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "serve:py": "python3 -m http.server 8000 --bind 127.0.0.1",
+    "test": "node tests/run-all.mjs",
+    "test:static": "node tests/static-checks.mjs",
+    "test:browser": "node tests/browser-check.mjs",
+    "env": "node tools/check-env.js"
+  },
+  "license": "UNLICENSED"
+}

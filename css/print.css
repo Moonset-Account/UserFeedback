@@ -1,0 +1,15 @@
+:root{--ink:rgb(12,24,36);--line:#8fa3b3;--accent:#0c1824}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font:12pt/1.65 Georgia,"Songti SC","SimSun",serif}
+header{padding:0 0 10pt;border-bottom:1.5pt solid var(--accent);color:var(--ink)}
+h1{margin:0;font-size:18pt;letter-spacing:2px}
+header p{margin:3pt 0 0;font-size:9pt}
+.badge{font-size:9pt;border:0;padding:0}
+.toc{display:none}
+main{margin:0;padding:0;max-width:none}
+.segment{margin:0 0 11pt;padding:0;border:0;break-inside:avoid;page-break-inside:avoid}
+.segment{color:rgb(12,24,36);letter-spacing:2px}
+.seg-no{margin-right:6pt;font-weight:700}
+.segment+p{margin:3pt 0 0;text-align:justify}
+footer{padding-top:8pt;border-top:.5pt solid var(--line);font-size:9pt}
+@page{margin:16mm 14mm}

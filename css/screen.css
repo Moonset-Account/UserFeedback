@@ -1,0 +1,10 @@
+body{margin:0;background:#edf2f5;color:rgb(30,70,90);font:15px/1.6 sans-serif}
+header{padding:20px;background:#1e465a;color:#f4f8fa}
+h1{margin:0;font-size:20px;letter-spacing:1px}
+header p{margin:4px 0 0;font-size:13px;opacity:.9}
+.badge{font-size:12px;opacity:.9}
+main{max-width:760px;margin:auto;padding:16px 20px 64px}
+.toc a{color:rgb(30,70,90);font-size:12px;margin-right:8px}
+.segment{margin:18px 0;padding:12px 14px;background:#fff;border-left:4px solid #1e465a;border-radius:6px;color:rgb(30,70,90);letter-spacing:1px}
+.seg-no{margin-right:8px}
+.segment+p{margin:6px 0 0}
