@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>反例夹具 · 急切加载刻度脚本</title>
+  <!--
+    回归对照（不是交付的正式入口）：
+    复现题面中的旧实现——可选的刻度脚本被当作首屏阻塞资源放在 <head>，
+    且就绪按钮在脚本到达前保持 disabled。测试服务器会把 legacy-scale.js
+    人为延迟约 300ms，因此按钮约 250ms 以上点不动，与题面现象一致。
+  -->
+  <script src="./legacy-scale.js"></script>
+  <style>
+    body { font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; background: #f4f6fb; color: #16203a; margin: 0; }
+    main { max-width: 640px; margin: 64px auto; background: #fff; border: 1px solid #e3e8f4; border-radius: 14px; padding: 32px; }
+    code { background: #f5f7fc; border: 1px solid #e3e8f4; border-radius: 6px; padding: 1px 7px; }
+    button { font: inherit; font-weight: 600; padding: 14px 22px; min-height: 56px; width: 100%; border: 0; border-radius: 12px; background: #2f54eb; color: #fff; cursor: pointer; font-size: 18px; }
+    button:disabled { background: #a9b6e8; cursor: progress; }
+    .note { color: #7a86a3; font-size: 13px; }
+    #ready-result { margin-top: 20px; padding: 16px; border-radius: 10px; background: #e7f8f0; color: #15a05a; }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="note">反例夹具：首屏唯一按钮被可选刻度脚本的加载进度阻塞</p>
+    <h1>旧版首屏（急切加载）</h1>
+    <p>当前场次编号：<strong id="session-id">S-2026-01</strong></p>
+    <!-- 按钮初始禁用，由被延迟的 head 脚本在加载完成后启用 -->
+    <button id="ready-button" type="button" disabled>就绪｜场次 S-2026-01（等待刻度脚本）</button>
+    <p class="note" id="legacy-status">刻度脚本请求已发出，正在等待慢响应…</p>
+    <div id="ready-result" hidden></div>
+  </main>
+</body>
+</html>

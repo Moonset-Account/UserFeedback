@@ -1,0 +1,19 @@
+{
+  "name": "session-ready-scale-lazy",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "飞书原始题面实现：首屏就绪按钮即时可用，可选刻度面板按需动态加载、每场刻度标识与发行标签准确",
+  "scripts": {
+    "serve": "python3 -m http.server 8123 --bind 127.0.0.1",
+    "serve:node": "node tests/serve.mjs --port 8123",
+    "serve:slow-scale": "node tests/serve.mjs --port 8123 --delay-ms 300",
+    "test:unit": "node --test tests/unit/*.test.mjs",
+    "test:e2e": "node tests/e2e/run-e2e.mjs",
+    "test:browser": "node --test tests/e2e/browser.test.mjs",
+    "verify": "bash scripts/verify.sh"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

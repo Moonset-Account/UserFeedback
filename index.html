@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>场次就绪 · 首页</title>
+  <link rel="stylesheet" href="./assets/styles.css">
+</head>
+<body>
+  <main class="page">
+    <header class="page__header">
+      <p class="eyebrow">自有前端 · 场次工作台（合成演示）</p>
+      <h1>场次就绪</h1>
+      <p class="lede">首屏只有一个带当前场次编号的就绪按钮；刻度面板是稍后才打开的可选功能，不会在首屏发起任何请求。</p>
+    </header>
+
+    <section class="ready-card" aria-labelledby="ready-card-title">
+      <h2 id="ready-card-title" class="ready-card__title">当前场次</h2>
+      <p class="session-line">
+        场次编号：<strong id="session-id" data-testid="session-id">S-2026-01</strong>
+      </p>
+
+      <!-- 首屏唯一的主操作：按钮本身不依赖任何可选模块，HTML 中未禁用、立即可点击 -->
+      <button
+        id="ready-button"
+        class="btn btn--primary btn--large"
+        type="button"
+        data-session-id="S-2026-01"
+        aria-label="查看场次 S-2026-01 的就绪结果">
+        <span class="btn__label">查看就绪结果</span>
+        <span class="btn__session" id="ready-button-session">场次 S-2026-01</span>
+      </button>
+
+      <p id="ready-hint" class="hint">
+        点击后立即显示该场次的就绪结果与发行标签。刻度脚本仅在你稍后打开刻度面板时才下载。
+      </p>
+
+      <!-- 未知场次边界提示（默认隐藏） -->
+      <section id="session-error" class="error-card" role="alert" hidden>
+        <h3>未识别的场次编号</h3>
+        <p>没有找到场次 <code id="unknown-session-id">—</code>，无法匹配它的就绪结果、发行标签或刻度标识。</p>
+        <a id="default-session-link" class="btn btn--secondary" href="./index.html?session=S-2026-01">
+          返回默认场次 S-2026-01
+        </a>
+      </section>
+
+      <!-- 第一次点击就绪按钮后，结果注入这里 -->
+      <div id="ready-result" class="ready-result" role="status" aria-live="polite" hidden></div>
+    </section>
+
+    <!-- 刻度面板：首屏仅存在隐藏容器，不引用任何刻度脚本 -->
+    <section id="scale-panel" class="scale-panel" aria-labelledby="scale-panel-title" hidden>
+      <div class="scale-panel__head">
+        <h2 id="scale-panel-title">
+          刻度面板
+          <span class="badge badge--optional">可选模块 · 按需加载</span>
+        </h2>
+        <button id="close-scale-button" class="btn btn--ghost" type="button">关闭面板</button>
+      </div>
+
+      <p class="scale-panel__meta">
+        当前场次编号：<strong id="scale-panel-session-id">S-2026-01</strong>
+        <span class="dot" aria-hidden="true">·</span>
+        发行标签：<strong id="scale-panel-release-label" data-testid="scale-release-label">—</strong>
+      </p>
+
+      <label class="scale-switch" for="scale-session-select">
+        切换场次查看刻度：
+        <select id="scale-session-select" class="scale-switch__select"></select>
+      </label>
+
+      <div id="scale-panel-body" class="scale-panel__body" aria-live="polite">
+        <p class="scale-loading" id="scale-loading">刻度面板尚未打开。</p>
+      </div>
+    </section>
+
+    <footer class="page__footer">
+      <p>仅使用合成场次数据与 localhost 资源 · 无外部网络请求</p>
+    </footer>
+  </main>
+
+  <!-- 入口模块：静态依赖只有场次模型；刻度模块由 scale-loader 在打开面板时动态 import -->
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>

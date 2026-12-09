@@ -1,0 +1,5 @@
+.DS_Store
+*.log
+node_modules/
+tools/probe-env.log
+tools/shots/
