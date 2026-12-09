@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>刻度制作台 · 混排方向整数像素布局</title>
+    <link rel="stylesheet" href="./css/studio.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <h1>刻度制作台 · 左右混排的整数像素标尺</h1>
+        <p class="subtitle">
+          5 / 7 列标尺 · LTR / RTL 混排 · 侧栏行扣除 5px · 余数像素固定在阅读起点 ·
+          37 行一次换宽批次
+        </p>
+
+        <div class="control-panel" role="group" aria-label="宽度切换">
+          <span class="control-label">制作台宽度（一次切换，整批生效）</span>
+          <div class="segmented">
+            <button type="button" class="width-btn is-active" data-width-preset="960" aria-pressed="true">
+              标准 960px
+            </button>
+            <button type="button" class="width-btn" data-width-preset="1180" aria-pressed="false">
+              宽幅 1180px
+            </button>
+          </div>
+          <span class="width-readout">当前 <b id="current-width">960</b> px</span>
+          <a class="test-link" href="./tests.html" target="_blank" rel="noopener">打开浏览器自测页 →</a>
+          <div class="status-line" id="switch-status" data-tone="info">
+            就绪：点击宽度档位触发一次 37 行同批换宽；批次内不读取布局，帧末统一布局。
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="content">
+      <section aria-labelledby="canonical-heading">
+        <h2 class="section-title" id="canonical-heading">校准标本：127px 分给 7 列</h2>
+        <p class="section-desc">
+          127 = 7 × 18 + 1。蓝色底纹的列就是拿到多出 1px 的阅读起点列：左起时在物理最左，
+          右起时在物理最右。每列数字为该列整数宽度（px），黑色竖线为该列阅读起点侧边线。
+        </p>
+        <div class="canonical-grid" id="canonical-mount"></div>
+      </section>
+
+      <section aria-labelledby="samples-heading">
+        <h2 class="section-title" id="samples-heading">37 行合成样本制作台</h2>
+        <p class="section-desc" id="sample-stats"></p>
+        <div class="studio-scroll">
+          <div id="studio-mount"></div>
+        </div>
+        <div class="geometry-report" id="geometry-report" data-tone="info">
+          切换宽度后这里会给出真实 DOM 几何核验结果（铺满 / 整数宽 / 边线方向）。
+        </div>
+      </section>
+
+      <section aria-labelledby="bench-heading">
+        <h2 class="section-title" id="bench-heading">布局次数对照：朴素反例 vs 同批优化</h2>
+        <p class="section-desc">
+          朴素写法对 37 行逐行“写宽度 → 读 offsetWidth”，每行强制一次同步布局，
+          循环外再读一次 body 高度，精确对应题面的 <strong>38 次浏览器布局</strong>。
+          点击按钮在独立夹具上复现（不影响上方制作台）。
+        </p>
+        <div class="card">
+          <div class="bench-actions">
+            <button type="button" class="primary-btn" id="run-naive-bench">
+              运行 37 行朴素对照（预期 38 次布局读取）
+            </button>
+          </div>
+          <div class="bench-report" id="bench-report" data-tone="info">
+            尚未运行。页面内仪表统计批次内布局强制读取次数；原生 LayoutCount 用
+            <code>node test/cdp-layout-audit.mjs</code>（真实 Chrome + CDP）核验，目标 ≤ 5。
+          </div>
+          <div id="bench-mount"></div>
+        </div>
+      </section>
+
+      <p class="footnote">
+        纯合成输入 · 仅访问 localhost · 无联网安装 · 运行与核验说明见 <code>README.md</code> 与
+        <code>PROBLEM.md</code>
+      </p>
+    </main>
+
+    <script type="module" src="./js/main.js"></script>
+  </body>
+</html>

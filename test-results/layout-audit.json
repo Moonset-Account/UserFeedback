@@ -1,0 +1,54 @@
+{
+  "generatedAt": "2026-12-09T13:45:36.075Z",
+  "budget": 5,
+  "stages": {
+    "batchedWide": {
+      "actionResult": {
+        "width": 1180,
+        "meterTotal": 0,
+        "meterCounts": {},
+        "geometryOk": true,
+        "passedRows": 37,
+        "rowCount": 37,
+        "failures": []
+      },
+      "layoutDelta": 2,
+      "recalcStyleDelta": 5,
+      "layoutDurationDelta": 0.008076000000000014
+    },
+    "batchedBack": {
+      "actionResult": {
+        "width": 960,
+        "meterTotal": 0,
+        "geometryOk": true,
+        "failures": []
+      },
+      "layoutDelta": 2,
+      "recalcStyleDelta": 4,
+      "layoutDurationDelta": 0.0064569999999999905
+    },
+    "naiveBaseline": {
+      "actionResult": {
+        "meterTotal": 38,
+        "counts": {
+          "offsetWidth": 37,
+          "offsetHeight": 1
+        }
+      },
+      "layoutDelta": 38,
+      "recalcStyleDelta": 38,
+      "layoutDurationDelta": 0.009783000000000014
+    },
+    "batchedBench": {
+      "actionResult": {
+        "meterTotal": 0,
+        "counts": {}
+      },
+      "layoutDelta": 1,
+      "recalcStyleDelta": 1,
+      "layoutDurationDelta": 0.01271799999999998
+    }
+  },
+  "pageErrors": [],
+  "passed": true
+}

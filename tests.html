@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>标尺制作台 · 浏览器测试</title>
+    <link rel="stylesheet" href="./css/studio.css" />
+    <link rel="stylesheet" href="./css/tests.css" />
+  </head>
+  <body class="test-page">
+    <header class="test-header">
+      <div class="test-header-inner">
+        <h1>刻度制作台 · 真实浏览器测试套件</h1>
+        <p>
+          零依赖断言，覆盖整数分配正常/边界用例、37 行真实 DOM 几何与方向边线、
+          38 次反例与 ≤5 批次契约。结果挂在 <code style="background:rgba(255,255,255,.12);color:#fff">window.__TEST_RESULT__</code>，
+          可由 <code style="background:rgba(255,255,255,.12);color:#fff">node test/cdp-browser-tests.mjs</code> 在无头 Chrome 中读取。
+        </p>
+      </div>
+    </header>
+
+    <main class="test-main">
+      <div class="test-banner" id="test-banner">测试运行中…</div>
+      <p id="test-summary">正在加载…</p>
+      <ul id="test-results" aria-label="测试结果列表"></ul>
+
+      <section class="fixture-section">
+        <h2>被测 DOM 夹具 1：37 行制作台实例（960 → 1180 切换）</h2>
+        <p>由 js/tests.js 用与 index.html 相同的 createStudio 构建；测试会真实切换宽度并读取几何。</p>
+        <div class="fixture-host" id="dom-fixture"></div>
+      </section>
+
+      <section class="fixture-section">
+        <h2>被测 DOM 夹具 2：127px / 7 列题面标本</h2>
+        <p>LTR 与 RTL 各一，外加 7px/7 列、3px/7 列边界标尺。</p>
+        <div class="card">
+          <div class="canonical-grid" id="canonical-fixture"></div>
+          <div style="height:14px"></div>
+          <div id="boundary-fixture" style="display:flex;gap:24px;flex-wrap:wrap;align-items:flex-start"></div>
+        </div>
+      </section>
+
+      <section class="fixture-section">
+        <h2>被测 DOM 夹具 3：37 行朴素反例 / 优化对照基准</h2>
+        <p>性能用例在此夹具上运行；可能被后续用例重建，以最后一次运行为准。</p>
+        <div id="bench-fixture"></div>
+      </section>
+    </main>
+
+    <script type="module" src="./js/tests.js"></script>
+  </body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "name": "ruler-mixed-direction-studio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "飞书题面实现：真实浏览器中 LTR/RTL 混排的整数像素标尺制作台与布局批处理核验",
+  "type": "module",
+  "scripts": {
+    "serve": "python3 -m http.server 8123 --bind 127.0.0.1",
+    "test:unit": "node --test test/ruler-layout.test.mjs",
+    "test:browser": "node test/cdp-browser-tests.mjs",
+    "audit:layout": "node test/cdp-layout-audit.mjs",
+    "test": "npm run test:unit && npm run test:browser && npm run audit:layout"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [],
+  "license": "UNLICENSED"
+}

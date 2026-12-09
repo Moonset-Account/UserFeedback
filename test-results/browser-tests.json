@@ -1,0 +1,152 @@
+{
+  "total": 24,
+  "passed": 24,
+  "failed": 0,
+  "records": [
+    {
+      "suite": "A. 整数像素分配模型（题面核心规则）",
+      "name": "127px / 7 列 · LTR：余数 1px 给阅读起点列 → [19,18,18,18,18,18,18]",
+      "status": "pass",
+      "error": null
+    },
+    {
+      "suite": "A. 整数像素分配模型（题面核心规则）",
+      "name": "127px / 7 列 · RTL：阅读序分配相同，但 +1 列位于物理最右",
+      "status": "pass",
+      "error": null
+    },
+    {
+      "suite": "A. 整数像素分配模型（题面核心规则）",
+      "name": "127px / 5 列对照：127 = 5×25 + 2 → [26,26,25,25,25]",
+      "status": "pass",
+      "error": null
+    },
+    {
+      "suite": "A. 整数像素分配模型（题面核心规则）",
+      "name": "整除情形 126 / 7：每列严格 18px，无余数",
+      "status": "pass",
+      "error": null
+    },
+    {
+      "suite": "A. 整数像素分配模型（题面核心规则）",
+      "name": "边界：宽度恰好等于列数 7 / 7 → 每列 1px",
+      "status": "pass",
+      "error": null
+    },
+    {
+      "suite": "A. 整数像素分配模型（题面核心规则）",
+      "name": "边界：总宽小于列数 3 / 7 → [1,1,1,0,0,0,0]，仍为整数且求和正确",
+      "status": "pass",
+      "error": null
+    },
+    {
+      "suite": "A. 整数像素分配模型（题面核心规则）",
+      "name": "边界：0 / 7 → 全 0，不产生负数或半像素",
+      "status": "pass",
+      "error": null
+    },
+    {
+      "suite": "A. 整数像素分配模型（题面核心规则）",
+      "name": "非法输入全部抛错：列数/总宽/方向",
+      "status": "pass",
+      "error": null
+    },
+    {
+      "suite": "A. 整数像素分配模型（题面核心规则）",
+      "name": "属性测试：2000 组确定性组合下分配与物理拼接不变量成立",
+      "status": "pass",
+      "error": null
+    },
+    {
+      "suite": "A. 整数像素分配模型（题面核心规则）",
+      "name": "37 行样本在两个档位、扣除侧栏后全部通过模型拼接核验",
+      "status": "pass",
+      "error": null
+    },
+    {
+      "suite": "A. 整数像素分配模型（题面核心规则）",
+      "name": "样本数据集统计符合题面：37 行、5/7 列、双向混排、部分行侧栏 5px",
+      "status": "pass",
+      "error": null
+    },
+    {
+      "suite": "B. 真实浏览器 DOM：铺满、整数像素与边线方向",
+      "name": "制作台挂载了全部 37 行，每行列数与数据一致",
+      "status": "pass",
+      "error": null
+    },
+    {
+      "suite": "B. 真实浏览器 DOM：铺满、整数像素与边线方向",
+      "name": "初始档位 960px：37 行几何核验全部通过（铺满 + 1px 边线 + 方向侧）",
+      "status": "pass",
+      "error": null
+    },
+    {
+      "suite": "B. 真实浏览器 DOM：铺满、整数像素与边线方向",
+      "name": "一次切换到 1180px 后：37 行仍全部铺满且边线方向正确",
+      "status": "pass",
+      "error": null
+    },
+    {
+      "suite": "B. 真实浏览器 DOM：铺满、整数像素与边线方向",
+      "name": "侧栏行 R03（5 列? 实为 7 列 / LTR / 侧栏 5px）：标尺实际宽 1175 且余数在起点",
+      "status": "pass",
+      "error": null
+    },
+    {
+      "suite": "B. 真实浏览器 DOM：铺满、整数像素与边线方向",
+      "name": "RTL 行 R02：阅读起点（首列）贴物理右缘且拿到余数像素",
+      "status": "pass",
+      "error": null
+    },
+    {
+      "suite": "B. 真实浏览器 DOM：铺满、整数像素与边线方向",
+      "name": "LTR 行 R01：首列边线贴物理左缘",
+      "status": "pass",
+      "error": null
+    },
+    {
+      "suite": "B. 真实浏览器 DOM：铺满、整数像素与边线方向",
+      "name": "题面标本 127px/7 列 LTR 真实渲染：首列 19px 位于最左，边线 1px",
+      "status": "pass",
+      "error": null
+    },
+    {
+      "suite": "B. 真实浏览器 DOM：铺满、整数像素与边线方向",
+      "name": "题面标本 127px/7 列 RTL 真实渲染：19px 余数列位于物理最右",
+      "status": "pass",
+      "error": null
+    },
+    {
+      "suite": "B. 真实浏览器 DOM：铺满、整数像素与边线方向",
+      "name": "边界标尺 7px/7 列：每列 1px 且铺满",
+      "status": "pass",
+      "error": null
+    },
+    {
+      "suite": "B. 真实浏览器 DOM：铺满、整数像素与边线方向",
+      "name": "边界标尺 3px/7 列：三列 1px、四列 0px，无半像素且总和铺满",
+      "status": "pass",
+      "error": null
+    },
+    {
+      "suite": "C. 一次换宽的布局次数契约",
+      "name": "优化批处理（37 行一次切换）批次内布局强制读取 ≤ 5（实测 0）",
+      "status": "pass",
+      "error": null
+    },
+    {
+      "suite": "C. 一次换宽的布局次数契约",
+      "name": "朴素逐行反例在 37 行上精确产生 38 次布局强制读取",
+      "status": "pass",
+      "error": null
+    },
+    {
+      "suite": "C. 一次换宽的布局次数契约",
+      "name": "同一基准夹具上的优化批处理计数为 0，且最终几何仍全部正确",
+      "status": "pass",
+      "error": null
+    }
+  ],
+  "pageErrors": []
+}
