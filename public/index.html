@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>图册 · 图版预取</title>
+<!--
+  公开页唯一的图版预取请求：在 HTML 解析阶段（正文抵达前）即发出。
+  浏览器按当前栏宽（imagesizes 与下方 CSS 布局一致）与设备像素密度，
+  从这一份 srcset 中只选中一个候选：
+    340px 窄栏 → 绿色裁幅  plate-green-340.svg (1x) / plate-green-680.svg (2x)
+    700px 宽栏 → 蓝色裁幅  plate-blue-700.svg  (1x) / plate-blue-1400.svg (2x)
+  本页（含正文片段）只引用上述四个获准图版地址。
+-->
+<link rel="preload" as="image"
+      imagesrcset="/img/plate-green-340.svg 340w, /img/plate-green-680.svg 680w, /img/plate-blue-700.svg 700w, /img/plate-blue-1400.svg 1400w"
+      imagesizes="(min-width: 768px) 700px, 340px"
+      fetchpriority="high">
+<style>
+  body{margin:0;font:16px/1.6 -apple-system,"PingFang SC",system-ui,sans-serif;color:#222}
+  .column{width:340px;margin:0 auto;padding:16px 0}
+  @media (min-width:768px){.column{width:700px}}
+  .plate{margin:0}
+  .plate img{width:100%;height:auto;display:block;background:#eee}
+  figcaption{font-size:13px;color:#666;margin-top:6px}
+</style>
+</head>
+<body>
+<main class="column" id="content">
+  <p>正文加载中……（图版已在页头预取，不等正文）</p>
+</main>
+<script>
+  // 模拟正文晚到：正文片段 400ms 后才取回并注入；
+  // 预取请求在解析 <head> 时已发出，且正文注入的 <img> 复用同一份已取回的图像，
+  // 因此每次冷打开从源站只取一份图像。
+  setTimeout(async () => {
+    const res = await fetch('/fragment/content.html');
+    document.getElementById('content').innerHTML = await res.text();
+  }, 400);
+</script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="340" height="221" viewBox="0 0 340 221">
+  <defs>
+    <pattern id="g" width="2" height="2" patternUnits="userSpaceOnUse">
+      <rect width="2" height="2" fill="#00AA3C"/>
+      <rect width="1" height="1" fill="#009030"/>
+      <rect x="1" y="1" width="1" height="1" fill="#009030"/>
+    </pattern>
+  </defs>
+  <rect width="340" height="221" fill="url(#g)"/>
+  <text x="8" y="22" font-family="monospace" font-size="16" fill="#FFFFFF">绿 340×221 窄栏 1x</text>
+</svg>

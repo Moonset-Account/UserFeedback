@@ -1,0 +1,10 @@
+<figure class="plate">
+  <img id="plate"
+       src="/img/plate-green-340.svg"
+       srcset="/img/plate-green-340.svg 340w, /img/plate-green-680.svg 680w, /img/plate-blue-700.svg 700w, /img/plate-blue-1400.svg 1400w"
+       sizes="(min-width: 768px) 700px, 340px"
+       width="340" height="221"
+       alt="图版：340px 窄栏绿色裁幅，700px 宽栏蓝色裁幅">
+  <figcaption>图版 1：340px 窄栏绿色裁幅 / 700px 宽栏蓝色裁幅；普通屏 1x、双倍密度屏 2x。正文与页头预取使用同一份 srcset/sizes。</figcaption>
+</figure>
+<p>正文其余部分。图版在正文抵达前已由页头预取发出请求，此处注入的 &lt;img&gt; 直接复用该响应，不再产生第二份图像请求。</p>

@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>图册预取 · 验收测试</title>
+<style>
+  body{font:14px/1.6 -apple-system,"PingFang SC",system-ui,sans-serif;margin:24px;max-width:960px;color:#222}
+  h1{font-size:20px}
+  ol{padding-left:22px}
+  li.pass{color:#0a7a2f;margin:4px 0}
+  li.fail{color:#c00;font-weight:600;margin:4px 0}
+  #summary{font-size:16px;font-weight:700;margin:12px 0}
+  iframe{display:block;margin:8px 0;outline:1px dashed #ccc}
+  code{background:#f4f4f4;padding:1px 4px}
+</style>
+</head>
+<body>
+<h1>图册预取 · 验收测试</h1>
+<p>当前设备像素比 <code>devicePixelRatio = <span id="dpr"></span></code>。
+   建议在普通屏（1x）与双倍密度屏（2x，或用浏览器缩放模拟）各运行一遍，覆盖两套密度分档。</p>
+<button id="run">重新运行全部测试</button>
+<div id="summary"></div>
+<ol id="results"></ol>
+<div id="frames"></div>
+
+<script>
+'use strict';
+const BREAKPOINT = 768; // 与公开页 CSS / sizes 中的分档点一致
+const CANDIDATES = [
+  { w: 340,  url: '/img/plate-green-340.svg',  color: 'green' },
+  { w: 680,  url: '/img/plate-green-680.svg',  color: 'green' },
+  { w: 700,  url: '/img/plate-blue-700.svg',   color: 'blue'  },
+  { w: 1400, url: '/img/plate-blue-1400.svg',  color: 'blue'  },
+];
+const columnWidthFor = vw => (vw >= BREAKPOINT ? 700 : 340);
+// 与浏览器 w 描述符选择规则一致：取最小不小于 栏宽×dpr 的候选，否则取最大
+function pickCandidate(vw, dpr) {
+  const target = columnWidthFor(vw) * dpr;
+  return CANDIDATES.find(c => c.w >= target) || CANDIDATES[CANDIDATES.length - 1];
+}
+
+document.getElementById('dpr').textContent = String(devicePixelRatio);
+const $results = document.getElementById('results');
+const $summary = document.getElementById('summary');
+let passCount = 0, failCount = 0;
+
+function report(name, ok, detail) {
+  const li = document.createElement('li');
+  li.className = ok ? 'pass' : 'fail';
+  li.textContent = (ok ? 'PASS ' : 'FAIL ') + name + (detail ? ' — ' + detail : '');
+  $results.appendChild(li);
+  ok ? passCount++ : failCount++;
+  $summary.textContent = `结果：${passCount} 通过 / ${failCount} 失败`;
+  $summary.style.color = failCount ? '#c00' : '#0a7a2f';
+}
+function assert(cond, msg) { if (!cond) throw new Error(msg); }
+async function fetchText(url) {
+  const r = await fetch(url, { cache: 'no-store' });
+  assert(r.ok, url + ' HTTP ' + r.status);
+  return r.text();
+}
+const norm = s => (s || '').replace(/\s+/g, ' ').trim();
+
+/* ---------- 静态测试：公开 HTML 零内部校样地址 ---------- */
+async function testNoInternalRefs() {
+  const name = '公开 HTML 与正文片段不含内部校样地址';
+  try {
+    const html = await fetchText('/');
+    const frag = await fetchText('/fragment/content.html');
+    const bad = /internal|proof|样张|校样/i;
+    assert(!bad.test(html), 'index.html 含内部校样引用');
+    assert(!bad.test(frag), 'content.html 含内部校样引用');
+    report(name, true);
+  } catch (e) { report(name, false, e.message); }
+}
+
+/* ---------- 静态测试：恰一个预取，且与正文同一份图 ---------- */
+async function testPreloadMatchesContent() {
+  const name = '页头恰有一个图像预取，且与正文 img 的 srcset/sizes 完全一致';
+  try {
+    const html = await fetchText('/');
+    const frag = await fetchText('/fragment/content.html');
+    const d1 = new DOMParser().parseFromString(html, 'text/html');
+    const preloads = [...d1.querySelectorAll('link[rel="preload"][as="image"]')];
+    assert(preloads.length === 1, '图像 preload 数量=' + preloads.length);
+    const pre = preloads[0];
+    assert(pre.getAttribute('imagesrcset'), 'preload 缺少 imagesrcset');
+    assert(pre.getAttribute('imagesizes'), 'preload 缺少 imagesizes');
+    const d2 = new DOMParser().parseFromString(frag, 'text/html');
+    const img = d2.querySelector('img#plate');
+    assert(img, '正文片段缺少 img#plate');
+    assert(norm(pre.getAttribute('imagesrcset')) === norm(img.getAttribute('srcset')),
+      'imagesrcset 与正文 srcset 不一致');
+    assert(norm(pre.getAttribute('imagesizes')) === norm(img.getAttribute('sizes')),
+      'imagesizes 与正文 sizes 不一致');
+    report(name, true);
+  } catch (e) { report(name, false, e.message); }
+}
+
+/* ---------- 静态测试：候选覆盖两套裁幅 × 两档密度 ---------- */
+async function testCandidateCoverage() {
+  const name = 'srcset 覆盖 340/680（绿）与 700/1400（蓝）四个候选';
+  try {
+    const html = await fetchText('/');
+    const doc = new DOMParser().parseFromString(html, 'text/html');
+    const srcset = doc.querySelector('link[rel="preload"][as="image"]').getAttribute('imagesrcset');
+    const entries = srcset.split(',').map(s => s.trim().split(/\s+/));
+    assert(entries.length === 4, '候选数量=' + entries.length);
+    for (const c of CANDIDATES) {
+      assert(entries.some(([u, d]) => u === c.url && d === c.w + 'w'),
+        '缺少候选 ' + c.url + ' ' + c.w + 'w');
+    }
+    const sizes = doc.querySelector('link[rel="preload"][as="image"]').getAttribute('imagesizes');
+    assert(sizes.includes(String(BREAKPOINT)) && sizes.includes('700px') && sizes.includes('340px'),
+      'imagesizes 与栏宽分档不符: ' + sizes);
+    report(name, true);
+  } catch (e) { report(name, false, e.message); }
+}
+
+/* ---------- 单元测试：分档边界（含恰在断点上的情形） ---------- */
+function testBoundaries() {
+  const name = '栏宽/密度分档边界（767↔768 断点、1x/2x）';
+  try {
+    const cases = [
+      // [视口宽, dpr, 期望候选宽, 期望颜色]
+      [320,  1, 340,  'green'],
+      [767,  1, 340,  'green'],  // 断点下一像素仍窄栏
+      [768,  1, 700,  'blue'],   // 恰在断点 → 宽栏
+      [1280, 1, 700,  'blue'],
+      [320,  2, 680,  'green'],  // 窄栏 2x → 绿色 680
+      [767,  2, 680,  'green'],
+      [768,  2, 1400, 'blue'],   // 宽栏 2x → 蓝色 1400
+      [1280, 2, 1400, 'blue'],
+    ];
+    for (const [vw, dpr, w, color] of cases) {
+      const c = pickCandidate(vw, dpr);
+      assert(c.w === w && c.color === color,
+        `视口${vw}px dpr${dpr} → ${c.url}，期望 ${w}w/${color}`);
+    }
+    report(name, true);
+  } catch (e) { report(name, false, e.message); }
+}
+
+/* ---------- 集成测试：真实加载公开页（iframe 精确控制视口宽） ---------- */
+function loadFrame(width) {
+  return new Promise((resolve, reject) => {
+    const iframe = document.createElement('iframe');
+    iframe.style.cssText = `width:${width}px;height:1000px;border:0`;
+    iframe.src = '/';
+    const timer = setTimeout(() => { iframe.remove(); reject(new Error('加载超时')); }, 15000);
+    iframe.addEventListener('load', () => {
+      const poll = setInterval(() => {
+        const img = iframe.contentDocument && iframe.contentDocument.querySelector('#plate');
+        if (img && img.complete && img.naturalWidth > 0) {
+          clearInterval(poll); clearTimeout(timer);
+          setTimeout(() => resolve({ iframe, img }), 120); // 等 resource timing 落账
+        }
+      }, 50);
+    });
+    document.getElementById('frames').appendChild(iframe);
+  });
+}
+
+async function testViewport(width) {
+  const name = `冷打开 @视口${width}px（栏宽${columnWidthFor(width)}px）`;
+  let iframe;
+  try {
+    ({ iframe } = await loadFrame(width));
+    const win = iframe.contentWindow;
+    const img = iframe.contentDocument.querySelector('#plate');
+    const dpr = win.devicePixelRatio;
+    const expected = pickCandidate(width, dpr);
+    const res = win.performance.getEntriesByType('resource');
+
+    // 1) 每次冷打开从源站只取一份图像
+    const imgs = res.filter(e => e.name.includes('/img/'));
+    assert(imgs.length === 1,
+      `图像请求数=${imgs.length}（应为 1）：` + imgs.map(e => e.name).join(', '));
+
+    // 2) 正是当前栏宽与像素密度对应的那一个获准请求
+    assert(imgs[0].name.endsWith(expected.url),
+      `实际请求 ${imgs[0].name}，期望 ${expected.url}`);
+    assert(img.currentSrc.endsWith(expected.url), 'currentSrc=' + img.currentSrc);
+
+    // 3) 清晰度匹配：2x 屏必须取到 2x 文件
+    assert(img.naturalWidth === expected.w,
+      `naturalWidth=${img.naturalWidth}，期望 ${expected.w}`);
+
+    // 4) 实际像素颜色匹配裁幅：窄栏绿 / 宽栏蓝
+    const canvas = document.createElement('canvas');
+    canvas.width = img.naturalWidth; canvas.height = img.naturalHeight;
+    const ctx = canvas.getContext('2d');
+    ctx.drawImage(img, 0, 0);
+    const d = ctx.getImageData(canvas.width >> 1, canvas.height >> 1, 1, 1).data;
+    const dominant = (d[1] > d[0] && d[1] > d[2]) ? 'green'
+                   : (d[2] > d[0] && d[2] > d[1]) ? 'blue' : 'other';
+    assert(dominant === expected.color,
+      `中心像素 rgb(${d[0]},${d[1]},${d[2]}) 为 ${dominant}，期望 ${expected.color}`);
+
+    // 5) 时序：图像请求在正文抵达前已发出
+    const frag = res.find(e => e.name.includes('/fragment/'));
+    assert(frag, '缺少正文片段请求记录');
+    assert(imgs[0].fetchStart <= frag.responseEnd,
+      `图像 fetchStart=${imgs[0].fetchStart.toFixed(1)}ms 晚于正文抵达 ${frag.responseEnd.toFixed(1)}ms`);
+
+    // 6) 零内部校样请求
+    const internal = res.filter(e => /internal|proof/i.test(e.name));
+    assert(internal.length === 0, '存在内部校样请求：' + internal.map(e => e.name).join(','));
+
+    report(name + ` → ${expected.url.split('/').pop()}（dpr=${dpr}）`, true);
+  } catch (e) {
+    report(name, false, e.message);
+  } finally {
+    if (iframe) iframe.remove();
+  }
+}
+
+/* ---------- 汇总：跨全部视口零内部校样请求 ---------- */
+async function runAll() {
+  $results.innerHTML = ''; document.getElementById('frames').innerHTML = '';
+  passCount = 0; failCount = 0; $summary.textContent = '运行中…';
+  testBoundaries();
+  await testNoInternalRefs();
+  await testPreloadMatchesContent();
+  await testCandidateCoverage();
+  for (const w of [360, 767, 768, 1200]) await testViewport(w);
+  document.title = (failCount ? '✗ ' : '✓ ') + `图册测试 ${passCount}P/${failCount}F`;
+}
+
+document.getElementById('run').addEventListener('click', runAll);
+runAll();
+</script>
+</body>
+</html>

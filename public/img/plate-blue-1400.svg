@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="910" viewBox="0 0 1400 910">
+  <defs>
+    <pattern id="b" width="2" height="2" patternUnits="userSpaceOnUse">
+      <rect width="2" height="2" fill="#2850DC"/>
+      <rect width="1" height="1" fill="#1C40B8"/>
+      <rect x="1" y="1" width="1" height="1" fill="#1C40B8"/>
+    </pattern>
+  </defs>
+  <rect width="1400" height="910" fill="url(#b)"/>
+  <text x="20" y="64" font-family="monospace" font-size="52" fill="#FFFFFF">蓝 1400×910 宽栏 2x</text>
+</svg>
