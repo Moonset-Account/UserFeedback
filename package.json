@@ -1,0 +1,15 @@
+{
+  "name": "exhibit-label-halls",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "东西馆展签：单份样式冷开 + 会话缓存 + 代际令牌防迟到印记（纯前端，本地静态）",
+  "scripts": {
+    "build": "python3 -I tools/build_assets.py",
+    "serve": "python3 -I server/server.py 8123",
+    "test": "node tests/node-runner.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

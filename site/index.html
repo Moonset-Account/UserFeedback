@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>东西馆展签 · 本地静态演示</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 2rem; color: #222; }
+    #hall-menu { display: flex; gap: .5rem; margin-bottom: 1.5rem; }
+    .menu-button { padding: .5rem 1rem; font-size: 1rem; cursor: pointer; }
+    #exhibit-label { border: 1px solid #bbb; border-radius: 8px; padding: 1.5rem; max-width: 34rem; }
+    #stamp-host { margin-top: 1rem; min-height: 128px; }
+    #stamp-host svg { display: block; }
+    .is-hidden { display: none; }
+    #status-line { margin-top: 1rem; font-size: .9rem; color: #555; }
+    #race-demo { margin-left: .5rem; }
+    a.buttonlike { display: inline-block; margin-top: .75rem; padding: .4rem .8rem; border: 1px solid #888; border-radius: 6px; text-decoration: none; color: #222; }
+  </style>
+</head>
+<body>
+  <h1>东西馆展签</h1>
+  <nav id="hall-menu" aria-label="展厅菜单"></nav>
+
+  <section id="exhibit-label" class="hall-card">
+    <p class="hall-label">展签正文文字（颜色由最终选中馆的样式决定）</p>
+    <div id="stamp-host" aria-label="当前印记"></div>
+    <a id="stamp-download" class="buttonlike is-hidden" href="#">下载本馆 stamp.svg（跳转该馆发行目录）</a>
+  </section>
+
+  <p id="status-line">页面加载中…</p>
+  <p>
+    <button id="race-demo" type="button">运行迟到印记竞态演示</button>
+    <a class="buttonlike" href="/tests/browser.html">打开浏览器测试页</a>
+  </p>
+
+  <!-- The hall stylesheet is injected here as a single <style> element; on a
+       hall switch its text content is replaced, never duplicated. -->
+  <style id="hall-style-host"></style>
+  <script type="module" src="/src/app.js"></script>
+</body>
+</html>

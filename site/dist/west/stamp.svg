@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" data-hall="west" role="img" aria-label="west hall stamp">
+  <circle cx="64" cy="64" r="54" fill="none" stroke="#8a2f2a" stroke-width="5"/>
+  <circle cx="64" cy="64" r="44" fill="none" stroke="#8a2f2a" stroke-width="2"/>
+  <text x="64" y="71" text-anchor="middle" font-family="serif" font-size="22" fill="#8a2f2a">WEST</text>
+</svg>

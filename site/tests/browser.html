@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>展签加载器 · 浏览器端到端测试</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 2rem; }
+    #fixture { position: absolute; left: -9999px; top: 0; }
+    table { border-collapse: collapse; margin-top: 1rem; }
+    td, th { border: 1px solid #aaa; padding: .35rem .7rem; font-size: .9rem; }
+    .pass { color: #0a6b2f; font-weight: 600; }
+    .fail { color: #a11; font-weight: 700; }
+    #summary { font-size: 1.1rem; margin-top: 1rem; }
+  </style>
+</head>
+<body>
+  <h1>浏览器端到端测试（真实 DOM / getComputedStyle / fetch）</h1>
+  <p>本页与 Node 测试共用 <code>tests/scenarios.js</code>，对本地静态服务器发起真实请求。</p>
+  <div id="fixture">
+    <section class="hall-card">
+      <p class="hall-label">展签文字</p>
+      <div class="stamp-host"></div>
+    </section>
+    <style class="hall-style-host"></style>
+  </div>
+  <div id="summary">运行中…</div>
+  <table>
+    <thead><tr><th>结果</th><th>用例</th><th>细节</th></tr></thead>
+    <tbody id="results-body"></tbody>
+  </table>
+
+  <script type="module">
+    import { HallLabelLoader } from "/src/loader.js";
+    import { HALLS, MENU, resolveHall } from "/src/catalog.js";
+    import { runAllScenarios } from "/tests/scenarios.js";
+
+    const fixture = document.getElementById("fixture");
+
+    function createDom() {
+      const card = fixture.querySelector(".hall-card");
+      const label = card.querySelector(".hall-label");
+      const stampHost = card.querySelector(".stamp-host");
+      const styleHost = fixture.querySelector(".hall-style-host");
+      let hall = null;
+      return {
+        apply({ cssText, stampSvg, hall: h }) {
+          styleHost.textContent = cssText;
+          stampHost.innerHTML = stampSvg;
+          card.dataset.hall = h.id;
+          label.style.color = h.textColor;
+          hall = h;
+        },
+        color() {
+          return getComputedStyle(label).color;
+        },
+        stampHall() {
+          const svg = stampHost.querySelector("svg");
+          return svg ? svg.dataset.hall : null;
+        },
+        cssHall() {
+          const match = /hall=([a-z]+)\s+theme=/.exec(styleHost.textContent);
+          return match ? match[1] : null;
+        },
+        hallId() {
+          return hall ? hall.id : null;
+        },
+      };
+    }
+
+    // Compare the catalog's declared color with the actually rendered color.
+    function colorExpected(dom, hall) {
+      const probe = document.createElement("span");
+      probe.style.color = hall.textColor;
+      document.body.appendChild(probe);
+      const expected = getComputedStyle(probe).color;
+      probe.remove();
+      const actual = dom.color();
+      return { ok: actual === expected, expected, actual };
+    }
+
+    const env = {
+      baseUrl: location.origin,
+      http: (url, init) => fetch(new URL(url, location.origin), init),
+      newLoader: () => new HallLabelLoader((u) => fetch(u)),
+      createDom,
+      loadCatalog: async () => ({ HALLS, MENU }),
+      resolveMenu: (labelText) =>
+        resolveHall(MENU.find((m) => m.label === labelText).hallId),
+      resetStats: async () => {
+        await fetch("/__stats/reset", { method: "POST" });
+      },
+      getStats: async () => (await fetch("/__stats")).json(),
+      colorExpected,
+    };
+
+    const body = document.getElementById("results-body");
+    const { results, passed, total } = await runAllScenarios(env);
+    for (const r of results) {
+      const tr = document.createElement("tr");
+      tr.innerHTML =
+        `<td class="${r.ok ? "pass" : "fail"}">${r.ok ? "PASS" : "FAIL"}</td>` +
+        `<td>${r.name}</td><td>${r.ok ? "" : r.detail}</td>`;
+      body.appendChild(tr);
+    }
+    const summary = document.getElementById("summary");
+    summary.textContent = `${passed}/${total} checks passed`;
+    summary.className = passed === total ? "pass" : "fail";
+    document.title = `${passed}/${total} passed · 浏览器测试`;
+  </script>
+</body>
+</html>
