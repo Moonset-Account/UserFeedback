@@ -1,0 +1,32 @@
+	A<                       ;;NOTE-01<&
+ABCD	E&                     ;;NOTE-02
+ABCDEFGH	I<                 ;;NOTE-03
+X	Y2<                        ;;NOTE-04
+Z88	<&                         ;;NOTE-05
+Q		K                    ;;NOTE-06<&
+J5		&                      ;;NOTE-07
+ABCDE	F                      ;;NOTE-08
+GHIJKL	M<                     ;;NOTE-09
+N&O	P<Q                        ;;NOTE-10
+R<S&T	U                    ;;NOTE-11<&
+VW	X&Y<Z                      ;;NOTE-12
+A
+
+   x
+B2			C                ;;NOTE-16<&
+C3<D	E&F                    ;;NOTE-17
+D4	G>H                        ;;NOTE-18
+E&	I                          ;;NOTE-19
+F5	J<K	L                      ;;NOTE-20
+G6		M&                   ;;NOTE-21<&
+H7<N	O                      ;;NOTE-22
+I8	P&Q<R                      ;;NOTE-23
+J9			S<                 ;;NOTE-24
+K&	T                          ;;NOTE-25
+L1<U	V                    ;;NOTE-26<&
+M2	W&X                        ;;NOTE-27
+N3		Y<Z                    ;;NOTE-28
+O&P	Q                          ;;NOTE-29
+R4	S<T	U&                     ;;NOTE-30
+S5	V                        ;;NOTE-31<&
+T6&W	X<Y                    ;;NOTE-32

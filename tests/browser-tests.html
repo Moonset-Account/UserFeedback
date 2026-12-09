@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>浏览器端测试 — 定宽记录 5 列窗口外发</title>
+<style>
+  body { font-family: ui-monospace, Menlo, monospace; max-width: 900px; margin: 2rem auto; padding: 0 1rem; }
+  .pass { color: #0a7a2f; }
+  .fail { color: #b00020; font-weight: 700; }
+  #summary { font-size: 1.1rem; font-weight: 700; margin: 1rem 0; }
+  li { margin: 2px 0; }
+</style>
+</head>
+<body>
+<h1>浏览器端测试</h1>
+<p>本页通过本机静态服务加载 <code>src/exporter.js</code> 与合成样例，
+在真实 DOM 中渲染导出的 <code>&lt;pre&gt;</code> 并读取 <code>textContent</code>
+（即浏览器复制时得到的内容），核验每行恰好 5 列、含两端空白、尾注不泄漏。</p>
+<div id="summary">运行中…</div>
+<ul id="results"></ul>
+
+<script src="../src/exporter.js"></script>
+<script>
+(function () {
+  'use strict';
+  const X = window.RecordExporter;
+  const results = document.getElementById('results');
+  let passed = 0, failed = 0;
+
+  function ok(cond, name, extra) {
+    const li = document.createElement('li');
+    li.className = cond ? 'pass' : 'fail';
+    li.textContent = (cond ? 'PASS ' : 'FAIL ') + name + (extra !== undefined ? ' -- ' + extra : '');
+    results.appendChild(li);
+    cond ? passed++ : failed++;
+  }
+  function eq(a, b, name) { ok(a === b, name, '期望 ' + JSON.stringify(b) + '，实际 ' + JSON.stringify(a)); }
+
+  fetch('../sample/public-record.txt') // 仅本机静态服务下的合成样例
+    .then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
+    .then((sample) => {
+      const lines = X.splitLines(sample);
+      ok(lines.length >= 24 && lines.length <= 37, '样例行数在 24..37，实际 ' + lines.length);
+
+      for (let start = 2; start <= 5; start++) {
+        const r = X.exportRecord(sample, start);
+
+        // 在真实 DOM 中渲染导出的 HTML，读取 pre.textContent —— 即复制得到的内容
+        const host = document.createElement('div');
+        host.innerHTML = r.html;
+        const pre = host.querySelector('pre');
+        ok(!!pre, '起点 ' + start + '：导出可解析出 pre 元素');
+        const copied = pre.textContent;
+        const copiedLines = copied.split('\n');
+
+        eq(copiedLines.length, r.lineCount, '起点 ' + start + '：复制行数一致');
+        ok(copiedLines.every((w) => w.length === 5),
+          '起点 ' + start + '：复制出的每行恰好 5 列');
+        eq(copied, r.windows.join('\n'),
+          '起点 ' + start + '：复制文本逐行等于展开后裁出的窗口');
+        ok(copiedLines.some((w) => w.startsWith(' ')) && copiedLines.some((w) => w.endsWith(' ')),
+          '起点 ' + start + '：两端空白在复制中保留');
+        ok(!copied.includes('NOTE'), '起点 ' + start + '：复制内容不含尾注');
+        ok(copied.includes('<') && copied.includes('&'),
+          '起点 ' + start + '：复制内容还原出字面 < 和 &');
+        ok(r.bytes <= r.budget, '起点 ' + start + '：字节数 ' + r.bytes + ' 不超过预算 ' + r.budget);
+      }
+
+      // 空行 / 短行 / 前导空白行的复制结果
+      const r2 = X.exportRecord(sample, 2);
+      eq(r2.windows[13], '     ', '空行复制为 5 个空格');
+      eq(r2.windows[12], '     ', '短行复制为 5 个空格');
+      eq(r2.windows[14], ' x   ', '前导空白行复制为 " x   "');
+      eq(r2.windows[0], '  A< ', '首行从 tab 空白中间裁出 "  A< "');
+    })
+    .catch((e) => {
+      ok(false, '样例加载失败：' + e.message + '（需通过本机静态服务访问，见 README）');
+    })
+    .finally(() => {
+      const s = document.getElementById('summary');
+      s.textContent = '通过 ' + passed + ' 项，失败 ' + failed + ' 项';
+      s.className = failed === 0 ? 'pass' : 'fail';
+    });
+})();
+</script>
+</body>
+</html>

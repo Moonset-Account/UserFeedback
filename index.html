@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>定宽记录 5 列窗口外发工具</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font-family: -apple-system, "PingFang SC", "Helvetica Neue", sans-serif;
+         max-width: 960px; margin: 2rem auto; padding: 0 1rem; line-height: 1.6; }
+  h1 { font-size: 1.3rem; }
+  fieldset { border: 1px solid #9996; border-radius: 6px; margin: 1rem 0; }
+  legend { padding: 0 .4em; font-weight: 600; }
+  textarea { width: 100%; box-sizing: border-box; font-family: ui-monospace, Menlo, monospace;
+             font-size: 12px; }
+  button, input[type="file"] { margin: .2rem .4rem .2rem 0; }
+  .stat { font-family: ui-monospace, Menlo, monospace; font-size: 13px; }
+  .ok { color: #0a7a2f; font-weight: 700; }
+  .bad { color: #b00020; font-weight: 700; }
+  #preview { border: 1px dashed #999; border-radius: 6px; padding: .5rem .8rem;
+             overflow-x: auto; background: #8881; }
+  #preview pre { margin: 0; font-family: ui-monospace, Menlo, monospace; font-size: 13px; }
+  .hint { color: #777; font-size: 12px; }
+  label { margin-right: 1em; }
+</style>
+</head>
+<body>
+<h1>定宽记录 5 列窗口外发工具</h1>
+<p class="hint">
+  规则：制表位每 4 列；先展开制表符再裁窗口（窗口可能落在制表符空白中间）；
+  每行外发连续 5 个显示列，起点从零计、可取第 2–5 列；不足 5 列的行以空格补齐；
+  仅做必要转义（<code>&amp;</code>、<code>&lt;</code>）；
+  公开文件 = 一对 <code>&lt;pre&gt;</code> 标签 + 各行所选文字 + 行间换行，无其它字节；
+  窗口之外的内容（如靠右尾注）一律不外发。全部计算在本浏览器内完成，不发出任何网络请求。
+</p>
+
+<fieldset>
+  <legend>1. 原始定宽记录</legend>
+  <textarea id="src" rows="12" spellcheck="false"
+    placeholder="在此粘贴记录，或点击下方按钮载入合成样例 / 选择本地文件"></textarea>
+  <div>
+    <button id="loadSample" type="button">载入合成样例（sample/public-record.txt）</button>
+    <input id="file" type="file" accept=".txt,.log,.dat,text/plain">
+    <span id="srcStat" class="stat"></span>
+  </div>
+  <div id="loadErr" class="bad"></div>
+</fieldset>
+
+<fieldset>
+  <legend>2. 窗口起点列（从零计，2–5）</legend>
+  <label><input type="radio" name="start" value="2" checked> 2</label>
+  <label><input type="radio" name="start" value="3"> 3</label>
+  <label><input type="radio" name="start" value="4"> 4</label>
+  <label><input type="radio" name="start" value="5"> 5</label>
+</fieldset>
+
+<fieldset>
+  <legend>3. 外发结果</legend>
+  <div id="outStat" class="stat"></div>
+  <p>
+    <button id="copyHtml" type="button">复制 HTML 源码</button>
+    <button id="download" type="button">下载 export.html</button>
+  </p>
+  <textarea id="out" rows="10" readonly spellcheck="false"></textarea>
+  <p class="hint">预览（在下方 pre 内全选复制，即可得到每行恰好 5 列、含两端空白的纯文本）：</p>
+  <div id="preview"></div>
+</fieldset>
+
+<script src="src/exporter.js"></script>
+<script>
+(function () {
+  'use strict';
+  const X = window.RecordExporter;
+  const $ = (id) => document.getElementById(id);
+  const srcEl = $('src'), outEl = $('out'), previewEl = $('preview');
+  const srcStat = $('srcStat'), outStat = $('outStat'), loadErr = $('loadErr');
+
+  function currentStart() {
+    const r = document.querySelector('input[name="start"]:checked');
+    return Number(r.value);
+  }
+
+  function regenerate() {
+    loadErr.textContent = '';
+    const text = srcEl.value;
+    srcStat.textContent = text
+      ? ('输入 ' + X.splitLines(text).length + ' 行 / ' + X.byteLength(text) + ' 字节')
+      : '';
+    if (!text) { outEl.value = ''; previewEl.textContent = ''; outStat.textContent = ''; return; }
+    let result;
+    try {
+      result = X.exportRecord(text, currentStart());
+    } catch (e) {
+      outStat.innerHTML = '<span class="bad">' + X.escapeHtml(String(e.message || e)) + '</span>';
+      return;
+    }
+    outEl.value = result.html;
+    previewEl.innerHTML = result.html; // html 由本工具转义生成，可安全渲染
+    const within = result.bytes <= result.budget;
+    outStat.innerHTML =
+      '起点列 ' + result.start + '，共 ' + result.lineCount + ' 行；' +
+      '文件 ' + result.bytes + ' 字节，预算 ' + result.budget + ' 字节 → ' +
+      (within
+        ? '<span class="ok">满足预算（恰好等于，无多余字节）</span>'
+        : '<span class="bad">超出预算 ' + (result.bytes - result.budget) + ' 字节</span>');
+  }
+
+  $('loadSample').addEventListener('click', function () {
+    fetch('sample/public-record.txt') // 仅访问本机静态服务下的合成样例
+      .then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
+      .then((t) => { srcEl.value = t; regenerate(); })
+      .catch((e) => {
+        loadErr.textContent = '样例载入失败：' + e.message +
+          '。请确认通过本机静态服务访问（见 README），而不是 file:// 直接打开。';
+      });
+  });
+
+  $('file').addEventListener('change', function (ev) {
+    const f = ev.target.files && ev.target.files[0];
+    if (!f) return;
+    const reader = new FileReader(); // 仅在本地读取，不上传
+    reader.onload = () => { srcEl.value = String(reader.result); regenerate(); };
+    reader.onerror = () => { loadErr.textContent = '本地文件读取失败'; };
+    reader.readAsText(f, 'utf-8');
+  });
+
+  $('copyHtml').addEventListener('click', function () {
+    outEl.select();
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(outEl.value);
+    } else {
+      document.execCommand('copy');
+    }
+  });
+
+  $('download').addEventListener('click', function () {
+    const blob = new Blob([outEl.value], { type: 'text/html;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'export.html';
+    a.click();
+    URL.revokeObjectURL(a.href);
+  });
+
+  srcEl.addEventListener('input', regenerate);
+  document.querySelectorAll('input[name="start"]').forEach((r) =>
+    r.addEventListener('change', regenerate));
+})();
+</script>
+</body>
+</html>
