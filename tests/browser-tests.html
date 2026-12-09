@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>浏览器真实 DOM 测试（本地合成数据）</title>
+<style>
+  body { font-family: system-ui, -apple-system, "PingFang SC", sans-serif;
+         margin: 1.5rem; }
+  #summary { font-size: 1.1rem; font-weight: 700; }
+  .pass { color: #1f7a3d; }
+  .fail { color: #b42318; }
+  ul { line-height: 1.7; }
+</style>
+</head>
+<body>
+<h1>浏览器真实 DOM 测试</h1>
+<p>页面加载后自动运行；也可通过 <code>scripts/run-headless.sh</code> 无头执行。</p>
+<div id="summary">运行中…</div>
+<ul id="results"></ul>
+<script type="module" src="browser-tests.mjs"></script>
+</body>
+</html>

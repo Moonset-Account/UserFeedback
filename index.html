@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>多行批注公开片段构建器（本地合成数据）</title>
+<style>
+  body { font-family: system-ui, -apple-system, "PingFang SC", sans-serif;
+         margin: 1.25rem; color: #1d2430; background: #f7f8fa; }
+  h1 { font-size: 1.15rem; }
+  .toolbar { margin: 0.75rem 0; display: flex; gap: 0.5rem; flex-wrap: wrap; }
+  button { padding: 0.45rem 0.85rem; border: 1px solid #3a5a8c;
+           border-radius: 6px; background: #fff; cursor: pointer; }
+  button:hover { background: #eef3fb; }
+  #editor-grid { display: grid; gap: 0.6rem;
+                 grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
+  .box-wrap { display: flex; flex-direction: column; gap: 0.25rem; }
+  .box-wrap label { font-size: 0.8rem; color: #4a5568; }
+  textarea { width: 100%; box-sizing: border-box; font-family: ui-monospace,
+             SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.85rem;
+             white-space: pre-wrap; }
+  .status { font-weight: 600; }
+  .status.ok { color: #1f7a3d; }
+  .status.bad { color: #b42318; }
+  .meta { font-size: 0.85rem; color: #4a5568; margin: 0.35rem 0; }
+  #fragment-source { width: 100%; height: 180px; margin-top: 0.75rem;
+                     font-family: ui-monospace, SFMono-Regular, Menlo,
+                     Consolas, monospace; font-size: 0.75rem; }
+  #preview-frame { width: 100%; height: 260px; border: 1px solid #c7ced8;
+                   margin-top: 0.75rem; background: #fff; }
+  .note { font-size: 0.8rem; color: #667085; }
+</style>
+</head>
+<body>
+<h1>多行批注公开片段构建器</h1>
+<p class="note">
+  纯本地静态页面，全部输入为合成数据，无任何外部请求。24 个编辑框初始装入
+  带“内部底稿”标记的文字；点击“载入获准公开校样”后屏上文字被替换，
+  下载得到的只读 HTML 片段只包含屏上真正可见的文字。
+</p>
+<div class="toolbar">
+  <button id="load-approved" type="button">载入获准公开校样（24 框同校样）</button>
+  <button id="download-fragment" type="button">下载公开片段</button>
+  <button id="open-fragment" type="button">在下方预览打开片段</button>
+  <button id="reset-drafts" type="button">重置为内部底稿（演示泄漏防护）</button>
+</div>
+<div id="status" class="status" aria-live="polite"></div>
+<div id="size-line" class="meta"></div>
+<div id="editor-grid"></div>
+<label class="meta" for="fragment-source">即将下载的 HTML 源码（旧底稿不得出现在这里）：</label>
+<textarea id="fragment-source" readonly spellcheck="false"></textarea>
+<iframe id="preview-frame" title="公开片段只读预览"></iframe>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

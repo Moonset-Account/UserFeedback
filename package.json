@@ -1,0 +1,13 @@
+{
+  "name": "feedback-public-fragment-local",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "本地合成数据：多行批注公开片段构建与核验（无第三方依赖）",
+  "scripts": {
+    "test": "node --test tests/serialization.test.mjs tests/verify-sample.test.mjs",
+    "sample": "node tests/generate-sample.mjs",
+    "verify": "python3 -I tests/verify_fragment.py tests/sample-public-excerpt.html tests/sample-proof.txt",
+    "serve": "bash scripts/serve.sh"
+  }
+}
