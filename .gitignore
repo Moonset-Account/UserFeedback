@@ -1,0 +1,6 @@
+node_modules/
+.test-tmp/
+test-output/
+chrome-profile-*/
+.DS_Store
+*.log

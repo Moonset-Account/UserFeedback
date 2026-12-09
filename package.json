@@ -1,0 +1,22 @@
+{
+  "name": "proof-volumes-public-html",
+  "version": "1.0.0",
+  "private": true,
+  "description": "合成多卷校样公开 HTML：跨卷独立折叠、内部题签/旁批剔除、37 字节紧凑组标识预算（纯本地、零依赖、合成输入）",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node scripts/build-public.mjs",
+    "serve": "node scripts/serve.mjs",
+    "budget": "node scripts/tools/measure-budget.mjs",
+    "pretest": "node scripts/build-public.mjs",
+    "test:source": "node --test scripts/test/source.test.mjs",
+    "test:browser": "node --test scripts/test/browser.test.mjs",
+    "test:perf": "node --test scripts/test/perf.test.mjs",
+    "test": "node --test scripts/test/source.test.mjs scripts/test/browser.test.mjs scripts/test/perf.test.mjs",
+    "check": "node scripts/run-checks.mjs"
+  },
+  "license": "MIT"
+}

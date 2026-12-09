@@ -1,0 +1,567 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>校样公开合订本 · 三卷交错（合成样本）</title>
+  <style>
+:root {
+  --paper: #f7f3ea;
+  --sheet: #fffdf7;
+  --ink: #26221c;
+  --ink-soft: #5c5347;
+  --line: #e3dacd;
+  --accent: #8a4b2a;
+  --v1: #2f5d8a;
+  --v2: #1f7a63;
+  --v3: #9a6a12;
+  --radius: 10px;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC",
+    "SimSun", Georgia, "Times New Roman", serif;
+  line-height: 1.75;
+}
+.page {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 32px 20px 64px;
+}
+.page-header {
+  border-bottom: 3px double var(--line);
+  padding-bottom: 20px;
+  margin-bottom: 18px;
+}
+.page-header h1 {
+  margin: 0 0 8px;
+  font-size: 1.7rem;
+  letter-spacing: 0.04em;
+}
+.page-header .subtitle {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+}
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin: 16px 0 8px;
+}
+.toolbar button {
+  font: inherit;
+  font-size: 0.88rem;
+  padding: 7px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--sheet);
+  color: var(--ink);
+  cursor: pointer;
+}
+.toolbar button:hover { border-color: var(--accent); color: var(--accent); }
+.toolbar button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 22px;
+  padding: 0;
+  list-style: none;
+}
+.legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+  border: 1px solid var(--line);
+  background: var(--sheet);
+  border-radius: 999px;
+  padding: 3px 12px;
+}
+.legend .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.dot--v1 { background: var(--v1); }
+.dot--v2 { background: var(--v2); }
+.dot--v3 { background: var(--v3); }
+.proof-page { display: flex; flex-direction: column; gap: 14px; }
+.pf-fold {
+  background: var(--sheet);
+  border: 1px solid var(--line);
+  border-left: 5px solid var(--vol, var(--accent));
+  border-radius: var(--radius);
+  box-shadow: 0 1px 2px rgba(60, 45, 20, 0.05);
+  overflow: hidden;
+}
+.pf-fold--v1 { --vol: var(--v1); }
+.pf-fold--v2 { --vol: var(--v2); }
+.pf-fold--v3 { --vol: var(--v3); }
+.pf-summary {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 14px 18px;
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+}
+.pf-summary::-webkit-details-marker { display: none; }
+.pf-summary::after {
+  content: "\FF0B";
+  margin-left: auto;
+  flex: none;
+  width: 1.6em;
+  height: 1.6em;
+  line-height: 1.55em;
+  text-align: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--vol, var(--accent));
+  font-size: 0.95rem;
+  font-family: system-ui, sans-serif;
+}
+.pf-fold[open] .pf-summary::after { content: "\2212"; }
+.pf-summary:focus-visible { outline: 2px solid var(--vol, var(--accent)); outline-offset: -2px; }
+.pf-chip {
+  flex: none;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #fff;
+  background: var(--vol, var(--accent));
+  border-radius: 4px;
+  padding: 2px 8px;
+  transform: translateY(-1px);
+}
+.pf-title {
+  margin: 0;
+  flex: 1 1 auto;
+  font-size: 1.12rem;
+  line-height: 1.5;
+  font-weight: 700;
+}
+.pf-title em,
+.pf-body em {
+  font-style: normal;
+  font-weight: 800;
+  color: var(--vol, var(--accent));
+  border-bottom: 2px solid color-mix(in srgb, var(--vol, var(--accent)) 35%, transparent);
+  padding-bottom: 1px;
+}
+.pf-body {
+  padding: 2px 22px 18px 52px;
+  border-top: 1px dashed var(--line);
+}
+/* Explicit disclosure contract: keep the body hidden unless the native
+   disclosure element is open. Native details already do this via UA styling,
+   but the author rule makes the visual state guaranteed across embedded or
+   odd headless runtimes while leaving the open property as source of truth. */
+.pf-fold:not([open]) > .pf-body { display: none; }
+.pf-body p { margin: 12px 0; }
+.pf-body p:first-child { margin-top: 14px; }
+.page-footer {
+  margin-top: 34px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  color: var(--ink-soft);
+  font-size: 0.85rem;
+}
+@media (max-width: 640px) {
+  .page { padding: 22px 12px 48px; }
+  .page-header h1 { font-size: 1.35rem; }
+  .pf-summary { padding: 12px 14px; gap: 8px; flex-wrap: wrap; }
+  .pf-title { font-size: 1.02rem; flex-basis: 100%; order: 3; }
+  .pf-summary::after { order: 2; }
+  .pf-body { padding: 2px 16px 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
+
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="page-header">
+      <h1>校样公开合订本 · 三卷交错（合成样本）</h1>
+      <p class="subtitle">三卷校样同页交错排印；每卷保有自己的默认展开段，同名折叠组各自独立开合。</p>
+    </header>
+
+    <nav class="toolbar" aria-label="折叠组操作">
+      <button type="button" data-fold-action="expand">全部展开</button>
+      <button type="button" data-fold-action="collapse">全部收起</button>
+      <span aria-live="polite" style="color:var(--ink-soft);font-size:0.85rem;">
+        共 37 段 · 3 卷交错同页
+      </span>
+    </nav>
+
+    <ul class="legend">
+        <li><span class="dot dot--v1" aria-hidden="true"></span>卷一 · 灯窗校语</li>
+        <li><span class="dot dot--v2" aria-hidden="true"></span>卷二 · 河干漫稿</li>
+        <li><span class="dot dot--v3" aria-hidden="true"></span>卷三 · 芸台杂缀</li>
+    </ul>
+
+    <main class="proof-page" aria-label="校样条目">
+    <details class="pf-fold pf-fold--v1" id="a"
+      data-volume="v1"
+      data-volume-name="卷一" open>
+      <summary class="pf-summary">
+        <span class="pf-chip pf-chip--v1">卷一</span>
+        <h3 class="pf-title">灯窗第一 · <em>初校</em></h3>
+      </summary>
+      <div class="pf-body"><p>此卷为灯窗校语第一册，所记皆灯下校书的合成片段。校样初展，纸墨尚新，凡每卷第一段各置一个默认展开的折叠节，以便校者续读；卷一自本段始。</p><p>本段即卷一的默认展开段。无论同页之上卷二、卷三条目如何交错插入，本段的开合状态只随卷一自身的操作变化，不会因他卷展开标题而收起。</p></div>
+    </details>
+    <details class="pf-fold pf-fold--v2" id="b"
+      data-volume="v2"
+      data-volume-name="卷二" open>
+      <summary class="pf-summary">
+        <span class="pf-chip pf-chip--v2">卷二</span>
+        <h3 class="pf-title">河干第一 · <em>展卷</em></h3>
+      </summary>
+      <div class="pf-body"><p>卷二为河干漫稿，自渡口舟中诸记始。本段是卷二自己的默认展开段，与卷一开篇、卷三开篇在交错页上各居其位。</p><p>当读者在卷二展开另一个标题时，卷一正在读的正文不应跟着收起：每个折叠组以原生细节元素承载独立状态，且不使用同名互斥分组。</p></div>
+    </details>
+    <details class="pf-fold pf-fold--v3" id="c"
+      data-volume="v3"
+      data-volume-name="卷三" open>
+      <summary class="pf-summary">
+        <span class="pf-chip pf-chip--v3">卷三</span>
+        <h3 class="pf-title">芸台第一 · <em>开架</em></h3>
+      </summary>
+      <div class="pf-body"><p>卷三为芸台杂缀，记藏书、纸墨、刻工诸事。本段是卷三的默认展开段。</p><p>三卷的默认段在交错页的最前三轮分别出现，初始即呈三个各自展开的卡片，互不隶属。</p></div>
+    </details>
+    <details class="pf-fold pf-fold--v1" id="d"
+      data-volume="v1"
+      data-volume-name="卷一">
+      <summary class="pf-summary">
+        <span class="pf-chip pf-chip--v1">卷一</span>
+        <h3 class="pf-title"><em>夜读</em>偶记</h3>
+      </summary>
+      <div class="pf-body"><p>夜读既久，灯花屡落。偶记一条：标题里的强调文字是原生标题的一部分，合成公开 HTML 时应以强调元素原样保留其语义与着重效果。</p><p>校者又记：折叠组的标识应当短而唯一，带卷名的长标识虽可读，却会在多卷交错时消耗大量公开字节。</p></div>
+    </details>
+    <details class="pf-fold pf-fold--v2" id="e"
+      data-volume="v2"
+      data-volume-name="卷二">
+      <summary class="pf-summary">
+        <span class="pf-chip pf-chip--v2">卷二</span>
+        <h3 class="pf-title">舟中 · <em>夜话</em></h3>
+      </summary>
+      <div class="pf-body"><p>舟中夜话，说的是渡口往来的合成故事。舵声与水声相间，对话只作页面内容演示，不指向任何真实人物。</p><p>展开本条不会影响卷一、卷三任何已展开的段落。</p></div>
+    </details>
+    <details class="pf-fold pf-fold--v3" id="f"
+      data-volume="v3"
+      data-volume-name="卷三">
+      <summary class="pf-summary">
+        <span class="pf-chip pf-chip--v3">卷三</span>
+        <h3 class="pf-title">藏书 · <em>晒书</em></h3>
+      </summary>
+      <div class="pf-body"><p>藏书晒书，每年伏日取出卷册，防潮防虫。此条为合成的书林掌故，不对应真实书库。</p><p>展开本节时，其他卷的阅读状态保持不变。</p></div>
+    </details>
+    <details class="pf-fold pf-fold--v1" id="g"
+      data-volume="v1"
+      data-volume-name="卷一">
+      <summary class="pf-summary">
+        <span class="pf-chip pf-chip--v1">卷一</span>
+        <h3 class="pf-title">字里行间 · <em>讹字</em></h3>
+      </summary>
+      <div class="pf-body"><p>校字之法，先辨形近。如己、已、巳之半开半合，戊、戌、戍之横点之别，皆须逐笔对勘而后定。</p><p>本段为获准公开的校记正文；夹在标题与正文之间的内部编号、签条与边批，按数据最小化原则从公开源码中移除。</p></div>
+    </details>
+    <details class="pf-fold pf-fold--v2" id="h"
+      data-volume="v2"
+      data-volume-name="卷二">
+      <summary class="pf-summary">
+        <span class="pf-chip pf-chip--v2">卷二</span>
+        <h3 class="pf-title">渡口 · <em>风涛</em></h3>
+      </summary>
+      <div class="pf-body"><p>渡口风涛，晨昏异状。本段以白描手法记录合成校样中的天气与行旅，文字准予公开。</p><p>折叠状态由各元素自身维护，多卷交错也不产生牵连。</p></div>
+    </details>
+    <details class="pf-fold pf-fold--v3" id="i"
+      data-volume="v3"
+      data-volume-name="卷三">
+      <summary class="pf-summary">
+        <span class="pf-chip pf-chip--v3">卷三</span>
+        <h3 class="pf-title">书签 · <em>记签</em></h3>
+      </summary>
+      <div class="pf-body"><p>书签以竹纸或绫绢制成，题写书名卷次。这里的「记签」指夹在书中的阅读标记，与源稿里的内部签条不是一回事。</p><p>公开合成只保留获准的标题与正文，内部签条节点整体移除。</p></div>
+    </details>
+    <details class="pf-fold pf-fold--v1" id="j"
+      data-volume="v1"
+      data-volume-name="卷一" data-same-name="fanli">
+      <summary class="pf-summary">
+        <span class="pf-chip pf-chip--v1">卷一</span>
+        <h3 class="pf-title">凡例 · <em>校字三则</em></h3>
+      </summary>
+      <div class="pf-body"><p>凡例三则：一曰形近必校，二曰音近必核，三曰义可两存者出校而不径改。</p><p>同名的折叠组在不同卷中本不相干。公开页为每个组分配页内唯一的短标识，并以原生折叠元素承载状态，从而使两个「凡例」可以同时展开、各自收起。</p></div>
+    </details>
+    <details class="pf-fold pf-fold--v2" id="k"
+      data-volume="v2"
+      data-volume-name="卷二">
+      <summary class="pf-summary">
+        <span class="pf-chip pf-chip--v2">卷二</span>
+        <h3 class="pf-title">市集 · <em>物价</em></h3>
+      </summary>
+      <div class="pf-body"><p>市集物价，米、盐、布、茶各有标价；所有数字均为随题合成，不构成任何历史或经济数据。</p><p>正文保留叙述与强调，内部测算编号全部剔除。</p></div>
+    </details>
+    <details class="pf-fold pf-fold--v3" id="l"
+      data-volume="v3"
+      data-volume-name="卷三">
+      <summary class="pf-summary">
+        <span class="pf-chip pf-chip--v3">卷三</span>
+        <h3 class="pf-title">校勘 · <em>四法</em></h3>
+      </summary>
+      <div class="pf-body"><p>校勘四法：对校、本校、他校、理校。合成样本以此说明折叠页面的内容组织，不涉及任何真实校勘项目。</p><p>标题中的「四法」以强调元素保留。</p></div>
+    </details>
+    <details class="pf-fold pf-fold--v1" id="m"
+      data-volume="v1"
+      data-volume-name="卷一">
+      <summary class="pf-summary">
+        <span class="pf-chip pf-chip--v1">卷一</span>
+        <h3 class="pf-title">句读 · <em>断句</em></h3>
+      </summary>
+      <div class="pf-body"><p>古书无标点，句读之误常致义理全非。今依文意分段施读，句末用句号，语意未完用逗号，疑问处用问号。</p><p>断句结果属于获准正文，随公开稿保留；校者的临时批注则留在内部源稿中。</p></div>
+    </details>
+    <details class="pf-fold pf-fold--v2" id="n"
+      data-volume="v2"
+      data-volume-name="卷二">
+      <summary class="pf-summary">
+        <span class="pf-chip pf-chip--v2">卷二</span>
+        <h3 class="pf-title">驿路 · <em>行程</em></h3>
+      </summary>
+      <div class="pf-body"><p>驿路行程，按日记录合成的路线与里程。公开稿只保留行程概述，不附内部行程单。</p><p>本条与卷一、卷三条目在同一页交错出现，视觉上以卷别色标区分。</p></div>
+    </details>
+    <details class="pf-fold pf-fold--v3" id="o"
+      data-volume="v3"
+      data-volume-name="卷三">
+      <summary class="pf-summary">
+        <span class="pf-chip pf-chip--v3">卷三</span>
+        <h3 class="pf-title">纸墨 · <em>用料</em></h3>
+      </summary>
+      <div class="pf-body"><p>纸墨用料，纸取竹料，墨用松烟。校样所用纸墨皆为合成描述，页面本身则以浏览器默认字体与内联样式呈现。</p><p>无外部资源请求，离线静态服务即可完整打开。</p></div>
+    </details>
+    <details class="pf-fold pf-fold--v1" id="p"
+      data-volume="v1"
+      data-volume-name="卷一">
+      <summary class="pf-summary">
+        <span class="pf-chip pf-chip--v1">卷一</span>
+        <h3 class="pf-title">避讳 · <em>阙笔</em></h3>
+      </summary>
+      <div class="pf-body"><p>避讳之例，或改字，或阙笔，或空字。校样中凡遇前朝讳字，依时代先后标注，不擅自回改。</p><p>此段说明性文字准予公开，便于读者理解校样中的特殊字形。</p></div>
+    </details>
+    <details class="pf-fold pf-fold--v2" id="q"
+      data-volume="v2"
+      data-volume-name="卷二" data-same-name="fanli">
+      <summary class="pf-summary">
+        <span class="pf-chip pf-chip--v2">卷二</span>
+        <h3 class="pf-title">凡例 · <em>通例五条</em></h3>
+      </summary>
+      <div class="pf-body"><p>卷二通例五条：排版从宽，注释从简，异文两存，编号独立，公开稿不得携带内部签批。</p><p>本条与卷一的「凡例」在页面上是两个不同的折叠组，各有唯一短标识；测试会同时展开二者，确认它们可以并存。</p></div>
+    </details>
+    <details class="pf-fold pf-fold--v3" id="r"
+      data-volume="v3"
+      data-volume-name="卷三">
+      <summary class="pf-summary">
+        <span class="pf-chip pf-chip--v3">卷三</span>
+        <h3 class="pf-title">刻工 · <em>刀法</em></h3>
+      </summary>
+      <div class="pf-body"><p>刻工刀法，讲究仿宋与写刻之别。本条正文为合成说明，刻工名籍作为内部资料留在源文件。</p><p>公开源码中不会出现任何刻工代号。</p></div>
+    </details>
+    <details class="pf-fold pf-fold--v1" id="s"
+      data-volume="v1"
+      data-volume-name="卷一">
+      <summary class="pf-summary">
+        <span class="pf-chip pf-chip--v1">卷一</span>
+        <h3 class="pf-title">名物 · <em>笺注</em></h3>
+      </summary>
+      <div class="pf-body"><p>名物笺注重在名实对应。如灯、窗、砚、笺之类，各依合成样本中给定的释义，不引外部资料。</p><p>笺注正文保留原有的强调标记，便于读者抓住关键名物。</p></div>
+    </details>
+    <details class="pf-fold pf-fold--v2" id="t"
+      data-volume="v2"
+      data-volume-name="卷二">
+      <summary class="pf-summary">
+        <span class="pf-chip pf-chip--v2">卷二</span>
+        <h3 class="pf-title">时序 · <em>节候</em></h3>
+      </summary>
+      <div class="pf-body"><p>时序节候，从初春到残冬，记录合成校样中的物候变化。文字强调节令名称，便于检索。</p><p>折叠交互不依赖标题文字，而依赖页内唯一标识与原生状态。</p></div>
+    </details>
+    <details class="pf-fold pf-fold--v3" id="u"
+      data-volume="v3"
+      data-volume-name="卷三">
+      <summary class="pf-summary">
+        <span class="pf-chip pf-chip--v3">卷三</span>
+        <h3 class="pf-title">版式 · <em>行格</em></h3>
+      </summary>
+      <div class="pf-body"><p>版式行格，旧刻多为半页若干行、行若干字。公开网页采用自适应栏宽，正文行高约一点七五，便于屏幕阅读。</p><p>在窄屏上，卷别色标与标题自动换行，折叠功能不变。</p></div>
+    </details>
+    <details class="pf-fold pf-fold--v1" id="v"
+      data-volume="v1"
+      data-volume-name="卷一">
+      <summary class="pf-summary">
+        <span class="pf-chip pf-chip--v1">卷一</span>
+        <h3 class="pf-title">声韵 · <em>叶音</em></h3>
+      </summary>
+      <div class="pf-body"><p>声韵之学，古今不同。古诗叶韵，后人或以为某字叶音某，此为合成校样中的演示条目。</p><p>读者可折叠本节对照上下文；各节开合互不影响。</p></div>
+    </details>
+    <details class="pf-fold pf-fold--v2" id="w"
+      data-volume="v2"
+      data-volume-name="卷二">
+      <summary class="pf-summary">
+        <span class="pf-chip pf-chip--v2">卷二</span>
+        <h3 class="pf-title">山水 · <em>形胜</em></h3>
+      </summary>
+      <div class="pf-body"><p>山水形胜，写的是虚构河干沿线的丘壑与津渡。所有地名均为合成，仅用于前端页面的内容填充。</p><p>页面不请求任何外部地图或字体资源。</p></div>
+    </details>
+    <details class="pf-fold pf-fold--v3" id="x"
+      data-volume="v3"
+      data-volume-name="卷三">
+      <summary class="pf-summary">
+        <span class="pf-chip pf-chip--v3">卷三</span>
+        <h3 class="pf-title">印章 · <em>钤记</em></h3>
+      </summary>
+      <div class="pf-body"><p>印章钤记，朱红印泥落在卷首卷末。本合成页面不生成或引用任何印模图片，仅以文字描述。</p><p>这保证公开文件体积可控、请求面最小。</p></div>
+    </details>
+    <details class="pf-fold pf-fold--v1" id="y"
+      data-volume="v1"
+      data-volume-name="卷一">
+      <summary class="pf-summary">
+        <span class="pf-chip pf-chip--v1">卷一</span>
+        <h3 class="pf-title">版本 · <em>对勘</em></h3>
+      </summary>
+      <div class="pf-body"><p>版本对勘以甲本为底本，乙本为校本，逐条记录异同。合成样本中两本皆为虚构，仅用于演示交错页面的折叠行为。</p><p>对勘结论的概述属于获准正文；带内部代号的表格留在源稿。</p></div>
+    </details>
+    <details class="pf-fold pf-fold--v2" id="z"
+      data-volume="v2"
+      data-volume-name="卷二">
+      <summary class="pf-summary">
+        <span class="pf-chip pf-chip--v2">卷二</span>
+        <h3 class="pf-title">人物 · <em>交游</em></h3>
+      </summary>
+      <div class="pf-body"><p>人物交游，所涉姓名皆为虚构化名。正文只保留交往故事的概述，化名对照表属于内部资料，已从公开源码消失。</p><p>这是防御性数据最小化的直接验证点：公开文件中搜不到任何内部编号。</p></div>
+    </details>
+    <details class="pf-fold pf-fold--v3" id="A"
+      data-volume="v3"
+      data-volume-name="卷三">
+      <summary class="pf-summary">
+        <span class="pf-chip pf-chip--v3">卷三</span>
+        <h3 class="pf-title">目录 · <em>次第</em></h3>
+      </summary>
+      <div class="pf-body"><p>目录次第，在本公开页中体现为交错排列的卡片顺序：每一轮依次取卷一、卷二、卷三的下一段，卷二多出的一段排在最后。</p><p>每个卡片的短标识即其在交错序列中的序号编码。</p></div>
+    </details>
+    <details class="pf-fold pf-fold--v1" id="B"
+      data-volume="v1"
+      data-volume-name="卷一">
+      <summary class="pf-summary">
+        <span class="pf-chip pf-chip--v1">卷一</span>
+        <h3 class="pf-title">插图 · <em>图注</em></h3>
+      </summary>
+      <div class="pf-body"><p>插图位置以方框示意，图注文字居中排于图下。本合成公开稿不引用任何外部图片，全部样式内联，离线可开。</p><p>图注中的强调词同样保留原生强调元素。</p></div>
+    </details>
+    <details class="pf-fold pf-fold--v2" id="C"
+      data-volume="v2"
+      data-volume-name="卷二">
+      <summary class="pf-summary">
+        <span class="pf-chip pf-chip--v2">卷二</span>
+        <h3 class="pf-title">典故 · <em>出处</em></h3>
+      </summary>
+      <div class="pf-body"><p>典故出处，只给通行的解释方向，不附内部核档编号。合成样本中的典故为演示而设。</p><p>强调元素保留在原生标题之中。</p></div>
+    </details>
+    <details class="pf-fold pf-fold--v3" id="D"
+      data-volume="v3"
+      data-volume-name="卷三">
+      <summary class="pf-summary">
+        <span class="pf-chip pf-chip--v3">卷三</span>
+        <h3 class="pf-title">附录 · <em>索引</em></h3>
+      </summary>
+      <div class="pf-body"><p>附录索引，本合成任务不提供真实词表，仅以本条说明索引应指向公开段落的唯一标识。</p><p>短标识足以承担锚点与测试钩子，无需携带卷名。</p></div>
+    </details>
+    <details class="pf-fold pf-fold--v1" id="E"
+      data-volume="v1"
+      data-volume-name="卷一">
+      <summary class="pf-summary">
+        <span class="pf-chip pf-chip--v1">卷一</span>
+        <h3 class="pf-title">补遗 · <em>佚文</em></h3>
+      </summary>
+      <div class="pf-body"><p>补遗辑录未见正文的零星片段，皆为本任务虚构的合成文字。每条注明拟补位置，是否入正由编委会决定。</p><p>本页仅演示公开合成的剔除与保留规则。</p></div>
+    </details>
+    <details class="pf-fold pf-fold--v2" id="F"
+      data-volume="v2"
+      data-volume-name="卷二">
+      <summary class="pf-summary">
+        <span class="pf-chip pf-chip--v2">卷二</span>
+        <h3 class="pf-title">异文 · <em>两存</em></h3>
+      </summary>
+      <div class="pf-body"><p>异文两存，不改原文，只在校记中说明甲乙差异。公开正文呈现校后文字，校记细节按流程留存内部。</p><p>每个折叠组独立记忆开合，刷新前的操作不会串到别的卷。</p></div>
+    </details>
+    <details class="pf-fold pf-fold--v3" id="G"
+      data-volume="v3"
+      data-volume-name="卷三">
+      <summary class="pf-summary">
+        <span class="pf-chip pf-chip--v3">卷三</span>
+        <h3 class="pf-title">跋语 · <em>后序</em></h3>
+      </summary>
+      <div class="pf-body"><p>跋语后序，说明这三卷校样为流程验证而合成，所有内容皆假，规则皆真：独立折叠、默认段保留、强调与正文保留、内部签批消失、标识预算达标。</p><p>读者可在本页反复开合，验证状态隔离。</p></div>
+    </details>
+    <details class="pf-fold pf-fold--v1" id="H"
+      data-volume="v1"
+      data-volume-name="卷一">
+      <summary class="pf-summary">
+        <span class="pf-chip pf-chip--v1">卷一</span>
+        <h3 class="pf-title">卷末 · <em>校毕</em></h3>
+      </summary>
+      <div class="pf-body"><p>卷一十二段校读既毕，校者合卷。此卷的默认展开段仍为第一段，刷新或重新合成后恢复默认；用户本次的开合操作互不干扰他卷。</p><p>下一卷的条目已按交错顺序排入同一页，读者无需翻页即可对照。</p></div>
+    </details>
+    <details class="pf-fold pf-fold--v2" id="I"
+      data-volume="v2"
+      data-volume-name="卷二">
+      <summary class="pf-summary">
+        <span class="pf-chip pf-chip--v2">卷二</span>
+        <h3 class="pf-title">勘同 · <em>互见</em></h3>
+      </summary>
+      <div class="pf-body"><p>勘同互见，指出若干条目在不同卷中的呼应关系。呼应是内容上的，不要求折叠状态上的联动；各卷仍各自独立。</p><p>页内标识按交错顺序一次性分配，天然唯一且紧凑。</p></div>
+    </details>
+    <details class="pf-fold pf-fold--v3" id="J"
+      data-volume="v3"
+      data-volume-name="卷三">
+      <summary class="pf-summary">
+        <span class="pf-chip pf-chip--v3">卷三</span>
+        <h3 class="pf-title">全书 · <em>合校</em></h3>
+      </summary>
+      <div class="pf-body"><p>全书合校，三十七段、三卷、交错同页。公开文件的组标识合计三十七个字节，较带卷名的旧标识方案节省一千五百一十七个字节。</p><p>感谢阅读这份合成校样；所有核验均可由仓库中的脚本与测试本地复现。</p></div>
+    </details>
+    <details class="pf-fold pf-fold--v2" id="K"
+      data-volume="v2"
+      data-volume-name="卷二">
+      <summary class="pf-summary">
+        <span class="pf-chip pf-chip--v2">卷二</span>
+        <h3 class="pf-title">卷终 · <em>定稿</em></h3>
+      </summary>
+      <div class="pf-body"><p>卷二共十三段，至此定稿。本段之后，交错序列中只剩卷三的末段，页面顺序仍保持轮次排列。</p><p>公开文件到此包含全部三卷三十七段，标识总预算恰好三十七字节。</p></div>
+    </details>
+    </main>
+
+    <footer class="page-footer">
+      <p>本文件由随题合成的校样源稿在本地生成：源稿中夹在标题与获准正文之间的内部签条、边批及编号均已在合成时移除，不出现在公开源码中；全部人名、书名、编号与文字均为合成虚构，仅用于本地功能、性能与数据最小化核验。</p>
+    </footer>
+  </div>
+  <script>
+(function () {
+  document.addEventListener('click', function (event) {
+    var button = event.target.closest ? event.target.closest('[data-fold-action]') : null;
+    if (!button) return;
+    var shouldOpen = button.getAttribute('data-fold-action') === 'expand';
+    var groups = document.querySelectorAll('details.pf-fold');
+    for (var i = 0; i < groups.length; i += 1) {
+      groups[i].open = shouldOpen;
+    }
+  });
+})();
+
+  </script>
+</body>
+</html>

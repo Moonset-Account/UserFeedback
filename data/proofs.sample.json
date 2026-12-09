@@ -1,0 +1,273 @@
+{
+  "meta": {
+    "title": "校样公开合订本 · 三卷交错（合成样本）",
+    "subtitle": "三卷校样同页交错排印；每卷保有自己的默认展开段，同名折叠组各自独立开合。",
+    "footerNote": "本文件由随题合成的校样源稿在本地生成：源稿中夹在标题与获准正文之间的内部签条、边批及编号均已在合成时移除，不出现在公开源码中；全部人名、书名、编号与文字均为合成虚构，仅用于本地功能、性能与数据最小化核验。"
+  },
+  "volumes": [
+    { "key": "v1", "name": "卷一", "title": "灯窗校语" },
+    { "key": "v2", "name": "卷二", "title": "河干漫稿" },
+    { "key": "v3", "name": "卷三", "title": "芸台杂缀" }
+  ],
+  "entries": [
+    {
+      "volumeKey": "v1",
+      "seq": 1,
+      "defaultOpen": true,
+      "sameName": null,
+      "fragmentHtml": "<h3 class='proof-heading'>灯窗第一 · <em>初校</em></h3><!-- 内部题签 TQ-2026-001：卷一第一页，待主编签认，禁止随公开稿流出 --><div class='internal-ticket' data-ticket='TQ-2026-001'>【内部题签 TQ-2026-001｜卷一开篇｜未定稿｜校勘代号 QX-01】</div><aside class='margin-note' data-note='PN-2026-001'>旁批 PN-2026-001：此处版式与卷二首页相近，交错排印时须按卷别分配独立开合标识，切勿共用同名组。</aside><div class='proof-body'><p>此卷为灯窗校语第一册，所记皆灯下校书的合成片段。校样初展，纸墨尚新，凡每卷第一段各置一个默认展开的折叠节，以便校者续读；卷一自本段始。</p><p>本段即卷一的默认展开段。无论同页之上卷二、卷三条目如何交错插入，本段的开合状态只随卷一自身的操作变化，不会因他卷展开标题而收起。</p></div>"
+    },
+    {
+      "volumeKey": "v1",
+      "seq": 2,
+      "defaultOpen": false,
+      "sameName": null,
+      "fragmentHtml": "<h3 class='proof-heading'><em>夜读</em>偶记</h3><!-- 内部题签 TQ-2026-002：朱笔圈记，仅内部校勘流程使用 --><div class='internal-ticket' data-ticket='TQ-2026-002'>【内部题签 TQ-2026-002｜夜读条｜校勘代号 QX-02】</div><aside class='margin-note' data-note='PN-2026-002'>旁批 PN-2026-002：标题中「夜读」二字原有强调圈点，公开稿须保留原生强调元素，不得退化为普通文本。</aside><div class='proof-body'><p>夜读既久，灯花屡落。偶记一条：标题里的强调文字是原生标题的一部分，合成公开 HTML 时应以强调元素原样保留其语义与着重效果。</p><p>校者又记：折叠组的标识应当短而唯一，带卷名的长标识虽可读，却会在多卷交错时消耗大量公开字节。</p></div>"
+    },
+    {
+      "volumeKey": "v1",
+      "seq": 3,
+      "defaultOpen": false,
+      "sameName": null,
+      "fragmentHtml": "<h3 class='proof-heading'>字里行间 · <em>讹字</em></h3><!-- 内部题签 TQ-2026-003：讹字待核，内部流转 --><div class='internal-ticket' data-ticket='TQ-2026-003'>【内部题签 TQ-2026-003｜讹字条｜校勘代号 QX-03】</div><aside class='margin-note' data-note='PN-2026-003'>旁批 PN-2026-003：「暌」与「睽」、「己」与「已」须逐笔对勘；处理意见供内部校勘，不进入公开正文。</aside><div class='proof-body'><p>校字之法，先辨形近。如己、已、巳之半开半合，戊、戌、戍之横点之别，皆须逐笔对勘而后定。</p><p>本段为获准公开的校记正文；夹在标题与正文之间的内部编号、签条与边批，按数据最小化原则从公开源码中移除。</p></div>"
+    },
+    {
+      "volumeKey": "v1",
+      "seq": 4,
+      "defaultOpen": false,
+      "sameName": "fanli",
+      "fragmentHtml": "<h3 class='proof-heading'>凡例 · <em>校字三则</em></h3><!-- 内部题签 TQ-2026-004：与卷二凡例同名，注意隔离 --><div class='internal-ticket' data-ticket='TQ-2026-004'>【内部题签 TQ-2026-004｜凡例一｜校勘代号 QX-04】</div><aside class='margin-note' data-note='PN-2026-004'>旁批 PN-2026-004：本标题与卷二第六段同名「凡例」，二者分属不同卷、互不相干；旧稿以标题名为组标识，导致一处展开牵连另一卷。</aside><div class='proof-body'><p>凡例三则：一曰形近必校，二曰音近必核，三曰义可两存者出校而不径改。</p><p>同名的折叠组在不同卷中本不相干。公开页为每个组分配页内唯一的短标识，并以原生折叠元素承载状态，从而使两个「凡例」可以同时展开、各自收起。</p></div>"
+    },
+    {
+      "volumeKey": "v1",
+      "seq": 5,
+      "defaultOpen": false,
+      "sameName": null,
+      "fragmentHtml": "<h3 class='proof-heading'>句读 · <em>断句</em></h3><!-- 内部题签 TQ-2026-005：句读稿 --><div class='internal-ticket' data-ticket='TQ-2026-005'>【内部题签 TQ-2026-005｜句读条｜校勘代号 QX-05】</div><aside class='margin-note' data-note='PN-2026-005'>旁批 PN-2026-005：断句以文意为主，标点样式待版式统一。</aside><div class='proof-body'><p>古书无标点，句读之误常致义理全非。今依文意分段施读，句末用句号，语意未完用逗号，疑问处用问号。</p><p>断句结果属于获准正文，随公开稿保留；校者的临时批注则留在内部源稿中。</p></div>"
+    },
+    {
+      "volumeKey": "v1",
+      "seq": 6,
+      "defaultOpen": false,
+      "sameName": null,
+      "fragmentHtml": "<h3 class='proof-heading'>避讳 · <em>阙笔</em></h3><!-- 内部题签 TQ-2026-006：避讳核查 --><div class='internal-ticket' data-ticket='TQ-2026-006'>【内部题签 TQ-2026-006｜避讳条｜校勘代号 QX-06】</div><aside class='margin-note' data-note='PN-2026-006'>旁批 PN-2026-006：讳字阙笔与刻工省笔易混，需与原刻对照。</aside><div class='proof-body'><p>避讳之例，或改字，或阙笔，或空字。校样中凡遇前朝讳字，依时代先后标注，不擅自回改。</p><p>此段说明性文字准予公开，便于读者理解校样中的特殊字形。</p></div>"
+    },
+    {
+      "volumeKey": "v1",
+      "seq": 7,
+      "defaultOpen": false,
+      "sameName": null,
+      "fragmentHtml": "<h3 class='proof-heading'>名物 · <em>笺注</em></h3><!-- 内部题签 TQ-2026-007：名物笺注 --><div class='internal-ticket' data-ticket='TQ-2026-007'>【内部题签 TQ-2026-007｜名物条｜校勘代号 QX-07】</div><aside class='margin-note' data-note='PN-2026-007'>旁批 PN-2026-007：器物名称请与卷三「纸墨」条互参。</aside><div class='proof-body'><p>名物笺注重在名实对应。如灯、窗、砚、笺之类，各依合成样本中给定的释义，不引外部资料。</p><p>笺注正文保留原有的强调标记，便于读者抓住关键名物。</p></div>"
+    },
+    {
+      "volumeKey": "v1",
+      "seq": 8,
+      "defaultOpen": false,
+      "sameName": null,
+      "fragmentHtml": "<h3 class='proof-heading'>声韵 · <em>叶音</em></h3><!-- 内部题签 TQ-2026-008：声韵稿 --><div class='internal-ticket' data-ticket='TQ-2026-008'>【内部题签 TQ-2026-008｜声韵条｜校勘代号 QX-08】</div><aside class='margin-note' data-note='PN-2026-008'>旁批 PN-2026-008：叶音之说仅供参考，公开稿只保留结论性正文。</aside><div class='proof-body'><p>声韵之学，古今不同。古诗叶韵，后人或以为某字叶音某，此为合成校样中的演示条目。</p><p>读者可折叠本节对照上下文；各节开合互不影响。</p></div>"
+    },
+    {
+      "volumeKey": "v1",
+      "seq": 9,
+      "defaultOpen": false,
+      "sameName": null,
+      "fragmentHtml": "<h3 class='proof-heading'>版本 · <em>对勘</em></h3><!-- 内部题签 TQ-2026-009：版本对勘表 --><div class='internal-ticket' data-ticket='TQ-2026-009'>【内部题签 TQ-2026-009｜版本条｜校勘代号 QX-09】</div><aside class='margin-note' data-note='PN-2026-009'>旁批 PN-2026-009：对勘表含内部馆藏代号，整表不公开，仅保留概述正文。</aside><div class='proof-body'><p>版本对勘以甲本为底本，乙本为校本，逐条记录异同。合成样本中两本皆为虚构，仅用于演示交错页面的折叠行为。</p><p>对勘结论的概述属于获准正文；带内部代号的表格留在源稿。</p></div>"
+    },
+    {
+      "volumeKey": "v1",
+      "seq": 10,
+      "defaultOpen": false,
+      "sameName": null,
+      "fragmentHtml": "<h3 class='proof-heading'>插图 · <em>图注</em></h3><!-- 内部题签 TQ-2026-010：图注校样 --><div class='internal-ticket' data-ticket='TQ-2026-010'>【内部题签 TQ-2026-010｜插图条｜校勘代号 QX-10】</div><aside class='margin-note' data-note='PN-2026-010'>旁批 PN-2026-010：本页不嵌图，图注文字随正文保留即可。</aside><div class='proof-body'><p>插图位置以方框示意，图注文字居中排于图下。本合成公开稿不引用任何外部图片，全部样式内联，离线可开。</p><p>图注中的强调词同样保留原生强调元素。</p></div>"
+    },
+    {
+      "volumeKey": "v1",
+      "seq": 11,
+      "defaultOpen": false,
+      "sameName": null,
+      "fragmentHtml": "<h3 class='proof-heading'>补遗 · <em>佚文</em></h3><!-- 内部题签 TQ-2026-011：补遗待编 --><div class='internal-ticket' data-ticket='TQ-2026-011'>【内部题签 TQ-2026-011｜补遗条｜校勘代号 QX-11】</div><aside class='margin-note' data-note='PN-2026-011'>旁批 PN-2026-011：佚文来源标注为内部工作笔记，公开时删去出处细节。</aside><div class='proof-body'><p>补遗辑录未见正文的零星片段，皆为本任务虚构的合成文字。每条注明拟补位置，是否入正由编委会决定。</p><p>本页仅演示公开合成的剔除与保留规则。</p></div>"
+    },
+    {
+      "volumeKey": "v1",
+      "seq": 12,
+      "defaultOpen": false,
+      "sameName": null,
+      "fragmentHtml": "<h3 class='proof-heading'>卷末 · <em>校毕</em></h3><!-- 内部题签 TQ-2026-012：卷一校毕签 --><div class='internal-ticket' data-ticket='TQ-2026-012'>【内部题签 TQ-2026-012｜卷一末｜校勘代号 QX-12】</div><aside class='margin-note' data-note='PN-2026-012'>旁批 PN-2026-012：卷一校毕，签字栏与日期为内部信息，不进入公开 HTML。</aside><div class='proof-body'><p>卷一十二段校读既毕，校者合卷。此卷的默认展开段仍为第一段，刷新或重新合成后恢复默认；用户本次的开合操作互不干扰他卷。</p><p>下一卷的条目已按交错顺序排入同一页，读者无需翻页即可对照。</p></div>"
+    },
+    {
+      "volumeKey": "v2",
+      "seq": 1,
+      "defaultOpen": true,
+      "sameName": null,
+      "fragmentHtml": "<h3 class='proof-heading'>河干第一 · <em>展卷</em></h3><!-- 内部题签 TQ-2026-013：卷二开篇 --><div class='internal-ticket' data-ticket='TQ-2026-013'>【内部题签 TQ-2026-013｜卷二开篇｜校勘代号 QX-13】</div><aside class='margin-note' data-note='PN-2026-013'>旁批 PN-2026-013：卷二默认展开第一段；测试时在本段展开他条，须确认卷一默认段不收起。</aside><div class='proof-body'><p>卷二为河干漫稿，自渡口舟中诸记始。本段是卷二自己的默认展开段，与卷一开篇、卷三开篇在交错页上各居其位。</p><p>当读者在卷二展开另一个标题时，卷一正在读的正文不应跟着收起：每个折叠组以原生细节元素承载独立状态，且不使用同名互斥分组。</p></div>"
+    },
+    {
+      "volumeKey": "v2",
+      "seq": 2,
+      "defaultOpen": false,
+      "sameName": null,
+      "fragmentHtml": "<h3 class='proof-heading'>舟中 · <em>夜话</em></h3><!-- 内部题签 TQ-2026-014：舟中夜话 --><div class='internal-ticket' data-ticket='TQ-2026-014'>【内部题签 TQ-2026-014｜舟中条｜校勘代号 QX-14】</div><aside class='margin-note' data-note='PN-2026-014'>旁批 PN-2026-014：夜话对话为合成拟作，注意与真实史料区分。</aside><div class='proof-body'><p>舟中夜话，说的是渡口往来的合成故事。舵声与水声相间，对话只作页面内容演示，不指向任何真实人物。</p><p>展开本条不会影响卷一、卷三任何已展开的段落。</p></div>"
+    },
+    {
+      "volumeKey": "v2",
+      "seq": 3,
+      "defaultOpen": false,
+      "sameName": null,
+      "fragmentHtml": "<h3 class='proof-heading'>渡口 · <em>风涛</em></h3><!-- 内部题签 TQ-2026-015：风涛条 --><div class='internal-ticket' data-ticket='TQ-2026-015'>【内部题签 TQ-2026-015｜渡口条｜校勘代号 QX-15】</div><aside class='margin-note' data-note='PN-2026-015'>旁批 PN-2026-015：风涛描写的用词待与卷三「山水」条统一。</aside><div class='proof-body'><p>渡口风涛，晨昏异状。本段以白描手法记录合成校样中的天气与行旅，文字准予公开。</p><p>折叠状态由各元素自身维护，多卷交错也不产生牵连。</p></div>"
+    },
+    {
+      "volumeKey": "v2",
+      "seq": 4,
+      "defaultOpen": false,
+      "sameName": null,
+      "fragmentHtml": "<h3 class='proof-heading'>市集 · <em>物价</em></h3><!-- 内部题签 TQ-2026-016：物价表 --><div class='internal-ticket' data-ticket='TQ-2026-016'>【内部题签 TQ-2026-016｜市集条｜校勘代号 QX-16】</div><aside class='margin-note' data-note='PN-2026-016'>旁批 PN-2026-016：物价数字为随机合成，内部测算表不公开。</aside><div class='proof-body'><p>市集物价，米、盐、布、茶各有标价；所有数字均为随题合成，不构成任何历史或经济数据。</p><p>正文保留叙述与强调，内部测算编号全部剔除。</p></div>"
+    },
+    {
+      "volumeKey": "v2",
+      "seq": 5,
+      "defaultOpen": false,
+      "sameName": null,
+      "fragmentHtml": "<h3 class='proof-heading'>驿路 · <em>行程</em></h3><!-- 内部题签 TQ-2026-017：行程单 --><div class='internal-ticket' data-ticket='TQ-2026-017'>【内部题签 TQ-2026-017｜驿路条｜校勘代号 QX-17】</div><aside class='margin-note' data-note='PN-2026-017'>旁批 PN-2026-017：行程日期与驿站代号属内部工作记录。</aside><div class='proof-body'><p>驿路行程，按日记录合成的路线与里程。公开稿只保留行程概述，不附内部行程单。</p><p>本条与卷一、卷三条目在同一页交错出现，视觉上以卷别色标区分。</p></div>"
+    },
+    {
+      "volumeKey": "v2",
+      "seq": 6,
+      "defaultOpen": false,
+      "sameName": "fanli",
+      "fragmentHtml": "<h3 class='proof-heading'>凡例 · <em>通例五条</em></h3><!-- 内部题签 TQ-2026-018：卷二凡例，与卷一同名 --><div class='internal-ticket' data-ticket='TQ-2026-018'>【内部题签 TQ-2026-018｜凡例二｜校勘代号 QX-18】</div><aside class='margin-note' data-note='PN-2026-018'>旁批 PN-2026-018：此「凡例」与卷一第四段同名而实不相干；旧合成稿若按标题名生成互斥分组，展开本条会收起卷一的凡例。</aside><div class='proof-body'><p>卷二通例五条：排版从宽，注释从简，异文两存，编号独立，公开稿不得携带内部签批。</p><p>本条与卷一的「凡例」在页面上是两个不同的折叠组，各有唯一短标识；测试会同时展开二者，确认它们可以并存。</p></div>"
+    },
+    {
+      "volumeKey": "v2",
+      "seq": 7,
+      "defaultOpen": false,
+      "sameName": null,
+      "fragmentHtml": "<h3 class='proof-heading'>时序 · <em>节候</em></h3><!-- 内部题签 TQ-2026-019：节候稿 --><div class='internal-ticket' data-ticket='TQ-2026-019'>【内部题签 TQ-2026-019｜时序条｜校勘代号 QX-19】</div><aside class='margin-note' data-note='PN-2026-019'>旁批 PN-2026-019：节候物候描述为文学化合成。</aside><div class='proof-body'><p>时序节候，从初春到残冬，记录合成校样中的物候变化。文字强调节令名称，便于检索。</p><p>折叠交互不依赖标题文字，而依赖页内唯一标识与原生状态。</p></div>"
+    },
+    {
+      "volumeKey": "v2",
+      "seq": 8,
+      "defaultOpen": false,
+      "sameName": null,
+      "fragmentHtml": "<h3 class='proof-heading'>山水 · <em>形胜</em></h3><!-- 内部题签 TQ-2026-020：山水条 --><div class='internal-ticket' data-ticket='TQ-2026-020'>【内部题签 TQ-2026-020｜山水条｜校勘代号 QX-20】</div><aside class='margin-note' data-note='PN-2026-020'>旁批 PN-2026-020：地名皆为合成，勿与真实地理对应。</aside><div class='proof-body'><p>山水形胜，写的是虚构河干沿线的丘壑与津渡。所有地名均为合成，仅用于前端页面的内容填充。</p><p>页面不请求任何外部地图或字体资源。</p></div>"
+    },
+    {
+      "volumeKey": "v2",
+      "seq": 9,
+      "defaultOpen": false,
+      "sameName": null,
+      "fragmentHtml": "<h3 class='proof-heading'>人物 · <em>交游</em></h3><!-- 内部题签 TQ-2026-021：人物表 --><div class='internal-ticket' data-ticket='TQ-2026-021'>【内部题签 TQ-2026-021｜人物条｜校勘代号 QX-21】</div><aside class='margin-note' data-note='PN-2026-021'>旁批 PN-2026-021：人物表含内部化名对照，不得公开。</aside><div class='proof-body'><p>人物交游，所涉姓名皆为虚构化名。正文只保留交往故事的概述，化名对照表属于内部资料，已从公开源码消失。</p><p>这是防御性数据最小化的直接验证点：公开文件中搜不到任何内部编号。</p></div>"
+    },
+    {
+      "volumeKey": "v2",
+      "seq": 10,
+      "defaultOpen": false,
+      "sameName": null,
+      "fragmentHtml": "<h3 class='proof-heading'>典故 · <em>出处</em></h3><!-- 内部题签 TQ-2026-022：典故核档 --><div class='internal-ticket' data-ticket='TQ-2026-022'>【内部题签 TQ-2026-022｜典故条｜校勘代号 QX-22】</div><aside class='margin-note' data-note='PN-2026-022'>旁批 PN-2026-022：典故出处核档引用内部书目代号，公开版只写通行说法。</aside><div class='proof-body'><p>典故出处，只给通行的解释方向，不附内部核档编号。合成样本中的典故为演示而设。</p><p>强调元素保留在原生标题之中。</p></div>"
+    },
+    {
+      "volumeKey": "v2",
+      "seq": 11,
+      "defaultOpen": false,
+      "sameName": null,
+      "fragmentHtml": "<h3 class='proof-heading'>异文 · <em>两存</em></h3><!-- 内部题签 TQ-2026-023：异文校记 --><div class='internal-ticket' data-ticket='TQ-2026-023'>【内部题签 TQ-2026-023｜异文条｜校勘代号 QX-23】</div><aside class='margin-note' data-note='PN-2026-023'>旁批 PN-2026-023：异文取舍待主编会签，批注不公开。</aside><div class='proof-body'><p>异文两存，不改原文，只在校记中说明甲乙差异。公开正文呈现校后文字，校记细节按流程留存内部。</p><p>每个折叠组独立记忆开合，刷新前的操作不会串到别的卷。</p></div>"
+    },
+    {
+      "volumeKey": "v2",
+      "seq": 12,
+      "defaultOpen": false,
+      "sameName": null,
+      "fragmentHtml": "<h3 class='proof-heading'>勘同 · <em>互见</em></h3><!-- 内部题签 TQ-2026-024：互见条 --><div class='internal-ticket' data-ticket='TQ-2026-024'>【内部题签 TQ-2026-024｜互见条｜校勘代号 QX-24】</div><aside class='margin-note' data-note='PN-2026-024'>旁批 PN-2026-024：互见条目横跨卷一、卷三，链接标识不得复用。</aside><div class='proof-body'><p>勘同互见，指出若干条目在不同卷中的呼应关系。呼应是内容上的，不要求折叠状态上的联动；各卷仍各自独立。</p><p>页内标识按交错顺序一次性分配，天然唯一且紧凑。</p></div>"
+    },
+    {
+      "volumeKey": "v2",
+      "seq": 13,
+      "defaultOpen": false,
+      "sameName": null,
+      "fragmentHtml": "<h3 class='proof-heading'>卷终 · <em>定稿</em></h3><!-- 内部题签 TQ-2026-025：卷二定稿签 --><div class='internal-ticket' data-ticket='TQ-2026-025'>【内部题签 TQ-2026-025｜卷二末｜校勘代号 QX-25】</div><aside class='margin-note' data-note='PN-2026-025'>旁批 PN-2026-025：定稿日期与签批人不公开。</aside><div class='proof-body'><p>卷二共十三段，至此定稿。本段之后，交错序列中只剩卷三的末段，页面顺序仍保持轮次排列。</p><p>公开文件到此包含全部三卷三十七段，标识总预算恰好三十七字节。</p></div>"
+    },
+    {
+      "volumeKey": "v3",
+      "seq": 1,
+      "defaultOpen": true,
+      "sameName": null,
+      "fragmentHtml": "<h3 class='proof-heading'>芸台第一 · <em>开架</em></h3><!-- 内部题签 TQ-2026-026：卷三开篇 --><div class='internal-ticket' data-ticket='TQ-2026-026'>【内部题签 TQ-2026-026｜卷三开篇｜校勘代号 QX-26】</div><aside class='margin-note' data-note='PN-2026-026'>旁批 PN-2026-026：卷三默认展开第一段；浏览器测试将核验三卷默认段同时为开。</aside><div class='proof-body'><p>卷三为芸台杂缀，记藏书、纸墨、刻工诸事。本段是卷三的默认展开段。</p><p>三卷的默认段在交错页的最前三轮分别出现，初始即呈三个各自展开的卡片，互不隶属。</p></div>"
+    },
+    {
+      "volumeKey": "v3",
+      "seq": 2,
+      "defaultOpen": false,
+      "sameName": null,
+      "fragmentHtml": "<h3 class='proof-heading'>藏书 · <em>晒书</em></h3><!-- 内部题签 TQ-2026-027：晒书条 --><div class='internal-ticket' data-ticket='TQ-2026-027'>【内部题签 TQ-2026-027｜藏书条｜校勘代号 QX-27】</div><aside class='margin-note' data-note='PN-2026-027'>旁批 PN-2026-027：晒书日程与书库代号为内部信息。</aside><div class='proof-body'><p>藏书晒书，每年伏日取出卷册，防潮防虫。此条为合成的书林掌故，不对应真实书库。</p><p>展开本节时，其他卷的阅读状态保持不变。</p></div>"
+    },
+    {
+      "volumeKey": "v3",
+      "seq": 3,
+      "defaultOpen": false,
+      "sameName": null,
+      "fragmentHtml": "<h3 class='proof-heading'>书签 · <em>记签</em></h3><!-- 内部题签 TQ-2026-028：书签样式 --><div class='internal-ticket' data-ticket='TQ-2026-028'>【内部题签 TQ-2026-028｜书签条｜校勘代号 QX-28】</div><aside class='margin-note' data-note='PN-2026-028'>旁批 PN-2026-028：书签上的内部题签样式仅供源稿使用，公开页标题用「记签」措辞以免混淆。</aside><div class='proof-body'><p>书签以竹纸或绫绢制成，题写书名卷次。这里的「记签」指夹在书中的阅读标记，与源稿里的内部签条不是一回事。</p><p>公开合成只保留获准的标题与正文，内部签条节点整体移除。</p></div>"
+    },
+    {
+      "volumeKey": "v3",
+      "seq": 4,
+      "defaultOpen": false,
+      "sameName": null,
+      "fragmentHtml": "<h3 class='proof-heading'>校勘 · <em>四法</em></h3><!-- 内部题签 TQ-2026-029：校勘四法 --><div class='internal-ticket' data-ticket='TQ-2026-029'>【内部题签 TQ-2026-029｜校勘法条｜校勘代号 QX-29】</div><aside class='margin-note' data-note='PN-2026-029'>旁批 PN-2026-029：四法表述参考内部培训稿，公开版重写为简明说明。</aside><div class='proof-body'><p>校勘四法：对校、本校、他校、理校。合成样本以此说明折叠页面的内容组织，不涉及任何真实校勘项目。</p><p>标题中的「四法」以强调元素保留。</p></div>"
+    },
+    {
+      "volumeKey": "v3",
+      "seq": 5,
+      "defaultOpen": false,
+      "sameName": null,
+      "fragmentHtml": "<h3 class='proof-heading'>纸墨 · <em>用料</em></h3><!-- 内部题签 TQ-2026-030：纸墨样 --><div class='internal-ticket' data-ticket='TQ-2026-030'>【内部题签 TQ-2026-030｜纸墨条｜校勘代号 QX-30】</div><aside class='margin-note' data-note='PN-2026-030'>旁批 PN-2026-030：纸墨采购批次号不公开。</aside><div class='proof-body'><p>纸墨用料，纸取竹料，墨用松烟。校样所用纸墨皆为合成描述，页面本身则以浏览器默认字体与内联样式呈现。</p><p>无外部资源请求，离线静态服务即可完整打开。</p></div>"
+    },
+    {
+      "volumeKey": "v3",
+      "seq": 6,
+      "defaultOpen": false,
+      "sameName": null,
+      "fragmentHtml": "<h3 class='proof-heading'>刻工 · <em>刀法</em></h3><!-- 内部题签 TQ-2026-031：刻工名籍 --><div class='internal-ticket' data-ticket='TQ-2026-031'>【内部题签 TQ-2026-031｜刻工条｜校勘代号 QX-31】</div><aside class='margin-note' data-note='PN-2026-031'>旁批 PN-2026-031：刻工姓名对照表含内部编号，不公开。</aside><div class='proof-body'><p>刻工刀法，讲究仿宋与写刻之别。本条正文为合成说明，刻工名籍作为内部资料留在源文件。</p><p>公开源码中不会出现任何刻工代号。</p></div>"
+    },
+    {
+      "volumeKey": "v3",
+      "seq": 7,
+      "defaultOpen": false,
+      "sameName": null,
+      "fragmentHtml": "<h3 class='proof-heading'>版式 · <em>行格</em></h3><!-- 内部题签 TQ-2026-032：版式规格 --><div class='internal-ticket' data-ticket='TQ-2026-032'>【内部题签 TQ-2026-032｜版式条｜校勘代号 QX-32】</div><aside class='margin-note' data-note='PN-2026-032'>旁批 PN-2026-032：行格尺寸为生产参数，公开页采用响应式行宽。</aside><div class='proof-body'><p>版式行格，旧刻多为半页若干行、行若干字。公开网页采用自适应栏宽，正文行高约一点七五，便于屏幕阅读。</p><p>在窄屏上，卷别色标与标题自动换行，折叠功能不变。</p></div>"
+    },
+    {
+      "volumeKey": "v3",
+      "seq": 8,
+      "defaultOpen": false,
+      "sameName": null,
+      "fragmentHtml": "<h3 class='proof-heading'>印章 · <em>钤记</em></h3><!-- 内部题签 TQ-2026-033：印章印模 --><div class='internal-ticket' data-ticket='TQ-2026-033'>【内部题签 TQ-2026-033｜印章条｜校勘代号 QX-33】</div><aside class='margin-note' data-note='PN-2026-033'>旁批 PN-2026-033：印模图片与藏印编号不进入公开稿。</aside><div class='proof-body'><p>印章钤记，朱红印泥落在卷首卷末。本合成页面不生成或引用任何印模图片，仅以文字描述。</p><p>这保证公开文件体积可控、请求面最小。</p></div>"
+    },
+    {
+      "volumeKey": "v3",
+      "seq": 9,
+      "defaultOpen": false,
+      "sameName": null,
+      "fragmentHtml": "<h3 class='proof-heading'>目录 · <em>次第</em></h3><!-- 内部题签 TQ-2026-034：目录次第 --><div class='internal-ticket' data-ticket='TQ-2026-034'>【内部题签 TQ-2026-034｜目录条｜校勘代号 QX-34】</div><aside class='margin-note' data-note='PN-2026-034'>旁批 PN-2026-034：目录排序以交错页为准，旧的分卷目录标识废弃。</aside><div class='proof-body'><p>目录次第，在本公开页中体现为交错排列的卡片顺序：每一轮依次取卷一、卷二、卷三的下一段，卷二多出的一段排在最后。</p><p>每个卡片的短标识即其在交错序列中的序号编码。</p></div>"
+    },
+    {
+      "volumeKey": "v3",
+      "seq": 10,
+      "defaultOpen": false,
+      "sameName": null,
+      "fragmentHtml": "<h3 class='proof-heading'>附录 · <em>索引</em></h3><!-- 内部题签 TQ-2026-035：索引稿 --><div class='internal-ticket' data-ticket='TQ-2026-035'>【内部题签 TQ-2026-035｜附录条｜校勘代号 QX-35】</div><aside class='margin-note' data-note='PN-2026-035'>旁批 PN-2026-035：索引词表含内部代号映射，暂不公开。</aside><div class='proof-body'><p>附录索引，本合成任务不提供真实词表，仅以本条说明索引应指向公开段落的唯一标识。</p><p>短标识足以承担锚点与测试钩子，无需携带卷名。</p></div>"
+    },
+    {
+      "volumeKey": "v3",
+      "seq": 11,
+      "defaultOpen": false,
+      "sameName": null,
+      "fragmentHtml": "<h3 class='proof-heading'>跋语 · <em>后序</em></h3><!-- 内部题签 TQ-2026-036：跋语稿 --><div class='internal-ticket' data-ticket='TQ-2026-036'>【内部题签 TQ-2026-036｜跋语条｜校勘代号 QX-36】</div><aside class='margin-note' data-note='PN-2026-036'>旁批 PN-2026-036：跋语落款含真实风格的虚构人名，按合成声明处理。</aside><div class='proof-body'><p>跋语后序，说明这三卷校样为流程验证而合成，所有内容皆假，规则皆真：独立折叠、默认段保留、强调与正文保留、内部签批消失、标识预算达标。</p><p>读者可在本页反复开合，验证状态隔离。</p></div>"
+    },
+    {
+      "volumeKey": "v3",
+      "seq": 12,
+      "defaultOpen": false,
+      "sameName": null,
+      "fragmentHtml": "<h3 class='proof-heading'>全书 · <em>合校</em></h3><!-- 内部题签 TQ-2026-037：全书合校签 --><div class='internal-ticket' data-ticket='TQ-2026-037'>【内部题签 TQ-2026-037｜全书末｜校勘代号 QX-37】</div><aside class='margin-note' data-note='PN-2026-037'>旁批 PN-2026-037：合校总签与全部内部编号仅存于源数据，公开 HTML 以此条为最后一段。</aside><div class='proof-body'><p>全书合校，三十七段、三卷、交错同页。公开文件的组标识合计三十七个字节，较带卷名的旧标识方案节省一千五百一十七个字节。</p><p>感谢阅读这份合成校样；所有核验均可由仓库中的脚本与测试本地复现。</p></div>"
+    }
+  ]
+}

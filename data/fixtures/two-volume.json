@@ -1,0 +1,55 @@
+{
+  "meta": {
+    "title": "两卷交错边界样本（合成）",
+    "subtitle": "两卷各三段，同名组跨卷并存。",
+    "footerNote": "合成边界样本，仅用于测试。"
+  },
+  "volumes": [
+    { "key": "a", "name": "卷甲", "title": "甲册" },
+    { "key": "b", "name": "卷乙", "title": "乙册" }
+  ],
+  "entries": [
+    {
+      "volumeKey": "a",
+      "seq": 1,
+      "defaultOpen": true,
+      "sameName": null,
+      "fragmentHtml": "<h3 class='proof-heading'>甲册首段 · <em>默认展开</em></h3><!-- 内部题签 TQ-F2-001 --><div class='internal-ticket' data-ticket='TQ-F2-001'>【题签 TQ-F2-001】</div><aside class='margin-note' data-note='PN-F2-001'>旁批 PN-F2-001：两卷测试。</aside><div class='proof-body'><p>卷甲默认段正文，获准保留。</p></div>"
+    },
+    {
+      "volumeKey": "b",
+      "seq": 1,
+      "defaultOpen": true,
+      "sameName": null,
+      "fragmentHtml": "<h3 class='proof-heading'>乙册首段 · <em>默认展开</em></h3><!-- 内部题签 TQ-F2-002 --><div class='internal-ticket' data-ticket='TQ-F2-002'>【题签 TQ-F2-002】</div><aside class='margin-note' data-note='PN-F2-002'>旁批 PN-F2-002：两卷测试。</aside><div class='proof-body'><p>卷乙默认段正文，获准保留。</p></div>"
+    },
+    {
+      "volumeKey": "a",
+      "seq": 2,
+      "defaultOpen": false,
+      "sameName": "tongti",
+      "fragmentHtml": "<h3 class='proof-heading'>同题 · <em>甲卷说法</em></h3><!-- 内部题签 TQ-F2-003 --><div class='internal-ticket' data-ticket='TQ-F2-003'>【题签 TQ-F2-003】</div><aside class='margin-note' data-note='PN-F2-003'>旁批 PN-F2-003：同名组甲。</aside><div class='proof-body'><p>卷甲的「同题」段落。</p></div>"
+    },
+    {
+      "volumeKey": "b",
+      "seq": 2,
+      "defaultOpen": false,
+      "sameName": "tongti",
+      "fragmentHtml": "<h3 class='proof-heading'>同题 · <em>乙卷说法</em></h3><!-- 内部题签 TQ-F2-004 --><div class='internal-ticket' data-ticket='TQ-F2-004'>【题签 TQ-F2-004】</div><aside class='margin-note' data-note='PN-F2-004'>旁批 PN-F2-004：同名组乙。</aside><div class='proof-body'><p>卷乙的「同题」段落。</p></div>"
+    },
+    {
+      "volumeKey": "a",
+      "seq": 3,
+      "defaultOpen": false,
+      "sameName": null,
+      "fragmentHtml": "<h3 class='proof-heading'>甲册末段 · <strong>粗体强调</strong></h3><!-- 内部题签 TQ-F2-005 --><div class='internal-ticket' data-ticket='TQ-F2-005'>【题签 TQ-F2-005】</div><aside class='margin-note' data-note='PN-F2-005'>旁批 PN-F2-005：甲末。</aside><div class='proof-body'><p>卷甲末段，含<strong>粗体</strong>与<em>斜义强调</em>。</p></div>"
+    },
+    {
+      "volumeKey": "b",
+      "seq": 3,
+      "defaultOpen": false,
+      "sameName": null,
+      "fragmentHtml": "<h3 class='proof-heading'>乙册末段 · <em>收束</em></h3><!-- 内部题签 TQ-F2-006 --><div class='internal-ticket' data-ticket='TQ-F2-006'>【题签 TQ-F2-006】</div><aside class='margin-note' data-note='PN-F2-006'>旁批 PN-F2-006：乙末。</aside><div class='proof-body'><p>卷乙末段。</p></div>"
+    }
+  ]
+}

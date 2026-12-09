@@ -1,0 +1,19 @@
+{
+  "meta": {
+    "title": "边界与编码样本（合成）",
+    "subtitle": "单卷、越界标签中性化测试。",
+    "footerNote": "边界样本，仅用于本地防御性编码核验。"
+  },
+  "volumes": [
+    { "key": "solo", "name": "独卷", "title": "边界册" }
+  ],
+  "entries": [
+    {
+      "volumeKey": "solo",
+      "seq": 1,
+      "defaultOpen": true,
+      "sameName": null,
+      "fragmentHtml": "<h3 class='proof-heading'>唯一一段 · <strong>粗</strong>与<em>强调</em></h3><!-- 内部题签 TQ-BD-001 --><div class='internal-ticket' data-ticket='TQ-BD-001'>【题签 TQ-BD-001】</div><aside class='margin-note' data-note='PN-BD-001'>旁批 PN-BD-001：边界。</aside><div class='proof-body'><p>这是获准正文，包含 <strong>粗体</strong> 与 <em>强调</em>。</p><p>越界标签必须被中性化为文本：<img src='synthetic-only.png' alt='边界图片' /><script>var boundaryProbe = 1;</script></p></div>"
+    }
+  ]
+}
