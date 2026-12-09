@@ -1,0 +1,25 @@
+{
+  "ok": true,
+  "content": "coordinates",
+  "schemaVersion": "1.0",
+  "plateId": "amber",
+  "plateName": "琥珀矿带图版",
+  "revision": "R3",
+  "sheetCode": "AMBER-07",
+  "coordinateSystem": "LOCAL-GRID-1000x640",
+  "synthetic": true,
+  "features": [
+    { "id": "Z-AM-01", "kind": "polygon", "name": "琥珀采区勘界", "points": [[120, 140], [420, 92], [880, 262], [822, 556], [300, 592], [92, 420]] },
+    { "id": "F-AM-01", "kind": "polyline", "name": "F1 断层线", "points": [[252, 122], [378, 262], [420, 420], [468, 558]], "dashed": true },
+    { "id": "V-AM-01", "kind": "polyline", "name": "主矿脉 V1", "points": [[150, 430], [300, 360], [470, 300], [640, 250], [820, 212]] },
+    { "id": "V-AM-02", "kind": "polyline", "name": "支矿脉 V2", "points": [[470, 300], [520, 420], [598, 502]] },
+    { "id": "T-AM-01", "kind": "point", "name": "勘界控制点 T1", "x": 120, "y": 140, "marker": "triangle" },
+    { "id": "T-AM-02", "kind": "point", "name": "勘界控制点 T2", "x": 880, "y": 262, "marker": "triangle" },
+    { "id": "B-AM-01", "kind": "point", "name": "钻孔 A-01", "x": 180, "y": 420 },
+    { "id": "B-AM-02", "kind": "point", "name": "钻孔 A-02", "x": 300, "y": 360 },
+    { "id": "B-AM-03", "kind": "point", "name": "钻孔 A-03", "x": 470, "y": 300 },
+    { "id": "B-AM-04", "kind": "point", "name": "钻孔 A-04", "x": 640, "y": 250 },
+    { "id": "B-AM-05", "kind": "point", "name": "钻孔 A-05", "x": 800, "y": 215 },
+    { "id": "B-AM-06", "kind": "point", "name": "钻孔 A-06", "x": 590, "y": 500 }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "mode": "api",
+  "samples": [
+    {
+      "plate": "amber",
+      "convMs": 550
+    },
+    {
+      "plate": "blue",
+      "convMs": 220
+    }
+  ],
+  "screenshots": [
+    "/Users/xingyaolei/Desktop/feedback-studio/runs/feedback-20261209-evening-44-original/UID-49634/round-1/attempt-1/workspace/tests/browser/artifacts/e2e-api-1-amber-ready.png",
+    "/Users/xingyaolei/Desktop/feedback-studio/runs/feedback-20261209-evening-44-original/UID-49634/round-1/attempt-1/workspace/tests/browser/artifacts/e2e-api-2-blue-ready.png",
+    "/Users/xingyaolei/Desktop/feedback-studio/runs/feedback-20261209-evening-44-original/UID-49634/round-1/attempt-1/workspace/tests/browser/artifacts/e2e-api-3-race-green.png",
+    "/Users/xingyaolei/Desktop/feedback-studio/runs/feedback-20261209-evening-44-original/UID-49634/round-1/attempt-1/workspace/tests/browser/artifacts/e2e-api-4-fault-mismatch.png",
+    "/Users/xingyaolei/Desktop/feedback-studio/runs/feedback-20261209-evening-44-original/UID-49634/round-1/attempt-1/workspace/tests/browser/artifacts/e2e-api-5-fault-timeout.png",
+    "/Users/xingyaolei/Desktop/feedback-studio/runs/feedback-20261209-evening-44-original/UID-49634/round-1/attempt-1/workspace/tests/browser/artifacts/e2e-api-6-recovery-green.png"
+  ],
+  "perf": {
+    "windowMs": 450,
+    "samples": [
+      {
+        "plate": "amber",
+        "convMs": 188
+      },
+      {
+        "plate": "blue",
+        "convMs": 167
+      },
+      {
+        "plate": "amber",
+        "convMs": 174
+      },
+      {
+        "plate": "blue",
+        "convMs": 173
+      },
+      {
+        "plate": "amber",
+        "convMs": 168
+      },
+      {
+        "plate": "blue",
+        "convMs": 173
+      }
+    ],
+    "p50": 173,
+    "p95": 188,
+    "max": 188
+  }
+}

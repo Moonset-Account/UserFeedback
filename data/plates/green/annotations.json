@@ -1,0 +1,27 @@
+{
+  "ok": true,
+  "content": "annotations",
+  "schemaVersion": "1.0",
+  "plateId": "green",
+  "plateName": "绿野林相图版",
+  "revision": "R2",
+  "sheetCode": "GREEN-11",
+  "coordinateSystem": "LOCAL-GRID-1000x640",
+  "synthetic": true,
+  "labels": [
+    { "id": "N-GR-01", "ref": "P-GR-01", "text": "Ⅰ 号林班 · 松", "x": 210, "y": 214, "dx": 0, "dy": 0, "textAnchor": "middle" },
+    { "id": "N-GR-02", "ref": "P-GR-02", "text": "Ⅱ 号林班 · 杉", "x": 470, "y": 208, "dx": 0, "dy": 0, "textAnchor": "middle" },
+    { "id": "N-GR-03", "ref": "P-GR-03", "text": "Ⅲ 号林班 · 栎", "x": 770, "y": 244, "dx": 0, "dy": 0, "textAnchor": "middle" },
+    { "id": "N-GR-04", "ref": "P-GR-04", "text": "Ⅳ 号林班 · 桦", "x": 140, "y": 482, "dx": 0, "dy": 0, "textAnchor": "middle" },
+    { "id": "N-GR-05", "ref": "P-GR-05", "text": "Ⅴ 号林班 · 混交", "x": 402, "y": 300, "dx": 0, "dy": 0, "textAnchor": "middle" },
+    { "id": "N-GR-06", "ref": "P-GR-06", "text": "Ⅵ 号林班 · 栎", "x": 720, "y": 502, "dx": 0, "dy": 0, "textAnchor": "middle" },
+    { "id": "N-GR-07", "ref": "RD-GR-01", "text": "巡护道路", "x": 420, "y": 360, "dx": 0, "dy": -14, "textAnchor": "middle" },
+    { "id": "N-GR-08", "ref": "ST-GR-01", "text": "林间断续溪", "x": 520, "y": 540, "dx": 0, "dy": 28, "textAnchor": "middle" },
+    { "id": "N-GR-09", "ref": "T-GR-01", "text": "样地 G-01", "x": 180, "y": 170, "dx": -14, "dy": -16, "textAnchor": "end" },
+    { "id": "N-GR-10", "ref": "T-GR-02", "text": "样地 G-02", "x": 480, "y": 160, "dx": 12, "dy": -16, "textAnchor": "start" },
+    { "id": "N-GR-11", "ref": "T-GR-03", "text": "样地 G-03", "x": 760, "y": 180, "dx": 12, "dy": -16, "textAnchor": "start" },
+    { "id": "N-GR-12", "ref": "T-GR-04", "text": "样地 G-04", "x": 180, "y": 430, "dx": -14, "dy": 20, "textAnchor": "end" },
+    { "id": "N-GR-13", "ref": "T-GR-05", "text": "样地 G-05", "x": 470, "y": 360, "dx": 12, "dy": -14, "textAnchor": "start" },
+    { "id": "N-GR-14", "ref": "T-GR-06", "text": "样地 G-06", "x": 760, "y": 420, "dx": 12, "dy": 20, "textAnchor": "start" }
+  ]
+}

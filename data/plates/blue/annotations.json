@@ -1,0 +1,25 @@
+{
+  "ok": true,
+  "content": "annotations",
+  "schemaVersion": "1.0",
+  "plateId": "blue",
+  "plateName": "蓝河水系图版",
+  "revision": "R1",
+  "sheetCode": "BLUE-02",
+  "coordinateSystem": "LOCAL-GRID-1000x640",
+  "synthetic": true,
+  "labels": [
+    { "id": "N-BL-01", "ref": "L-BL-01", "text": "镜湖", "x": 215, "y": 512, "dx": -18, "dy": 6, "textAnchor": "middle" },
+    { "id": "N-BL-02", "ref": "R-BL-01", "text": "蓝河干流", "x": 180, "y": 150, "dx": 12, "dy": -12, "textAnchor": "start" },
+    { "id": "N-BL-03", "ref": "R-BL-02", "text": "北支流", "x": 500, "y": 170, "dx": 12, "dy": -12, "textAnchor": "start" },
+    { "id": "N-BL-04", "ref": "R-BL-03", "text": "东支流", "x": 830, "y": 230, "dx": 12, "dy": -12, "textAnchor": "start" },
+    { "id": "N-BL-05", "ref": "S-BL-01", "text": "蓝桥水文站", "x": 260, "y": 240, "dx": 12, "dy": -14, "textAnchor": "start" },
+    { "id": "N-BL-06", "ref": "S-BL-02", "text": "两河交汇站", "x": 380, "y": 300, "dx": 12, "dy": -16, "textAnchor": "start" },
+    { "id": "N-BL-07", "ref": "S-BL-03", "text": "青石站", "x": 470, "y": 400, "dx": 12, "dy": 18, "textAnchor": "start" },
+    { "id": "N-BL-08", "ref": "S-BL-04", "text": "河口控制站", "x": 600, "y": 470, "dx": 12, "dy": 20, "textAnchor": "start" },
+    { "id": "N-BL-09", "ref": "S-BL-05", "text": "东湾站", "x": 760, "y": 520, "dx": 12, "dy": 20, "textAnchor": "start" },
+    { "id": "N-BL-10", "ref": "S-BL-06", "text": "湖口站", "x": 200, "y": 500, "dx": -12, "dy": 22, "textAnchor": "end" },
+    { "id": "N-BL-11", "ref": "G-BL-01", "text": "雨量 G1", "x": 500, "y": 170, "dx": -12, "dy": -14, "textAnchor": "end" },
+    { "id": "N-BL-12", "ref": "G-BL-02", "text": "雨量 G2", "x": 830, "y": 230, "dx": -12, "dy": 22, "textAnchor": "end" }
+  ]
+}

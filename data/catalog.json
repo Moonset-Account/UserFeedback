@@ -1,0 +1,43 @@
+{
+  "ok": true,
+  "service": "plate-atlas-synthetic",
+  "schemaVersion": "1.0",
+  "description": "合成图版目录：琥珀 / 蓝 / 绿 三张图版，各自携带图版名与修订编号。全部为本地虚构数据。",
+  "convergenceWindowMs": 450,
+  "coordinateSystem": "LOCAL-GRID-1000x640",
+  "plates": [
+    {
+      "id": "amber",
+      "colorKey": "amber",
+      "color": "#E2A23C",
+      "colorDeep": "#8A5A17",
+      "name": "琥珀矿带图版",
+      "sheetCode": "AMBER-07",
+      "revision": "R3",
+      "topic": "琥珀矿带钻孔坐标、矿脉线与采区边界",
+      "viewBox": { "width": 1000, "height": 640 }
+    },
+    {
+      "id": "blue",
+      "colorKey": "blue",
+      "color": "#4C9AFF",
+      "colorDeep": "#1F5FA8",
+      "name": "蓝河水系图版",
+      "sheetCode": "BLUE-02",
+      "revision": "R1",
+      "topic": "蓝河干支流、湖泊与水文站点坐标",
+      "viewBox": { "width": 1000, "height": 640 }
+    },
+    {
+      "id": "green",
+      "colorKey": "green",
+      "color": "#35C489",
+      "colorDeep": "#177A52",
+      "name": "绿野林相图版",
+      "sheetCode": "GREEN-11",
+      "revision": "R2",
+      "topic": "绿野林班边界、样地与巡护道路坐标",
+      "viewBox": { "width": 1000, "height": 640 }
+    }
+  ]
+}

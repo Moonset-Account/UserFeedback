@@ -1,0 +1,15 @@
+[chrome-smoke] chromeBin = /Applications/Google Chrome.app/Contents/MacOS/Google Chrome
+[chrome-smoke] version = Google Chrome 158.0.8127.90
+[chrome-smoke] eval 1+41 = 42
+[chrome-smoke] page = smoke|hello
+[chrome-smoke] screenshot bytes(base64) = 10080
+[chrome-smoke] closed
+✔ Chrome 可执行且 CDP 启动/求值/截图正常 (6021.707625ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6108.207625

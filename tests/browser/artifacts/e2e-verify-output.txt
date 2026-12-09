@@ -1,0 +1,74 @@
+使用浏览器: /Applications/Google Chrome.app/Contents/MacOS/Google Chrome
+
+━━━ 真实浏览器 E2E · 合成后端 API（含延迟/台账/故障） ━━━
+  PASS  首屏：未发起任何图版坐标/注名请求
+  PASS  首屏：传输模式自动识别为 api
+  PASS  首屏：舞台处于 idle 且图层不可见
+  PASS  琥珀：点击后进入 ready
+  PASS  琥珀：图层首次可见标记为 true
+  PASS  琥珀：提交身份 = 琥珀矿带图版 / R3
+  PASS  琥珀：坐标要素与注名均已渲染（非空白）
+  PASS  琥珀：首次汇合成功且耗时在冷启余量内（严格 450ms 窗口见稳态性能/服务端测试）
+  PASS  琥珀：汇合时序中注名晚于坐标到齐（复现题面延迟结构）
+  PASS  蓝：点击后进入 ready
+  PASS  蓝：提交身份 = 蓝河水系图版 / R1
+  PASS  蓝：坐标要素与注名均已渲染
+  PASS  蓝：第二次打开汇合成功且耗时在冷启余量内
+  PASS  两张图版恰好发出 4 个图版数据请求
+  PASS  每个被打开图版各有坐标、注名两条独立地址
+  PASS  四条地址两两不同（坐标/注名独立地址）
+  PASS  【核心验收】琥珀、蓝、绿中只打开两张时，未选绿图版请求数为零
+  PASS  正常两阶段网络请求全部完成、无中止
+  PASS  侧栏累计计数：琥珀/蓝各 1 坐标 + 1 注名，未选绿为 0/0
+  PASS  服务端台账与浏览器网络一致：amber=2 blue=2 green=0
+  [race] 第 1 轮未达 green ready（terminal=error, state=error, code=CONVERGENCE_TIMEOUT），重试
+  [race] 第 2 轮紧发连切成功收敛到 green/R2（conv=219ms）
+  PASS  竞态：快速连切后最终可见的是最后选中的绿 / R2
+  PASS  竞态：坐标层与注名层 dataset 身份均为 green（无跨图版残留）
+  PASS  竞态：选中卡片 aria 状态与最终选择一致
+  PASS  竞态：紧发窗口内蓝/绿各发出两条请求（共 4 条）
+  PASS  竞态：紧发窗口标记在琥珀就绪之后，不含琥珀请求
+  PASS  竞态：被取代的蓝请求被 AbortController 中止
+  PASS  边界 split-revision：UI 进入 error 且错误码 IDENTITY_MISMATCH
+  PASS  边界 split-revision：图层保持隐藏、零要素渲染
+  PASS  边界 slow-labels：450ms 汇合门判定 CONVERGENCE_TIMEOUT
+  PASS  边界 slow-labels：超时后图层不可见且无要素
+  PASS  边界 slow-labels：UI 超时发生在窗口附近（400~900ms）
+  PASS  恢复：去掉故障参数后打开绿图版正常汇合 R2
+  PASS  性能：6 次连续打开汇合耗时全部 ≤ 450ms（samples=amber:168, blue:168, amber:171, blue:168, amber:169, blue:168；p50=168 p95=171 max=171）
+  PASS  浏览器：无未捕获的页面异常
+  PASS  浏览器：无应用侧 console.error
+
+━━━ 真实浏览器 E2E · 纯静态 HTTP 服务 ━━━
+  PASS  首屏：未发起任何图版坐标/注名请求
+  PASS  首屏：传输模式自动识别为 static
+  PASS  首屏：舞台处于 idle 且图层不可见
+  PASS  琥珀：点击后进入 ready
+  PASS  琥珀：图层首次可见标记为 true
+  PASS  琥珀：提交身份 = 琥珀矿带图版 / R3
+  PASS  琥珀：坐标要素与注名均已渲染（非空白）
+  PASS  琥珀：首次汇合成功且耗时在冷启余量内（严格 450ms 窗口见稳态性能/服务端测试）
+  PASS  蓝：点击后进入 ready
+  PASS  蓝：提交身份 = 蓝河水系图版 / R1
+  PASS  蓝：坐标要素与注名均已渲染
+  PASS  蓝：第二次打开汇合成功且耗时在冷启余量内
+  PASS  两张图版恰好发出 4 个图版数据请求
+  PASS  每个被打开图版各有坐标、注名两条独立地址
+  PASS  四条地址两两不同（坐标/注名独立地址）
+  PASS  【核心验收】琥珀、蓝、绿中只打开两张时，未选绿图版请求数为零
+  PASS  正常两阶段网络请求全部完成、无中止
+  PASS  侧栏累计计数：琥珀/蓝各 1 坐标 + 1 注名，未选绿为 0/0
+  PASS  浏览器：无未捕获的页面异常
+  PASS  浏览器：无应用侧 console.error
+
+━━━ E2E 汇总：55 通过 / 0 失败 ━━━
+全部浏览器端到端断言通过。截图与 JSON 见 tests/artifacts/。
+✔ Chrome 端到端：两张图版访问、零未选请求、竞态、边界与性能 (28167.35675ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 28220.800083

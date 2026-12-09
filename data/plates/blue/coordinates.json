@@ -1,0 +1,25 @@
+{
+  "ok": true,
+  "content": "coordinates",
+  "schemaVersion": "1.0",
+  "plateId": "blue",
+  "plateName": "蓝河水系图版",
+  "revision": "R1",
+  "sheetCode": "BLUE-02",
+  "coordinateSystem": "LOCAL-GRID-1000x640",
+  "synthetic": true,
+  "features": [
+    { "id": "L-BL-01", "kind": "polygon", "name": "镜湖水面", "points": [[120, 470], [220, 430], [330, 470], [320, 560], [200, 590], [110, 550]] },
+    { "id": "R-BL-01", "kind": "polyline", "name": "蓝河干流", "points": [[60, 90], [180, 150], [260, 240], [380, 300], [470, 400], [600, 470], [760, 520], [940, 560]] },
+    { "id": "R-BL-02", "kind": "polyline", "name": "北支流", "points": [[520, 60], [500, 170], [420, 250], [380, 300]] },
+    { "id": "R-BL-03", "kind": "polyline", "name": "东支流", "points": [[900, 120], [830, 230], [720, 330], [600, 470]] },
+    { "id": "S-BL-01", "kind": "point", "name": "蓝桥水文站", "x": 260, "y": 240, "marker": "station" },
+    { "id": "S-BL-02", "kind": "point", "name": "两河交汇站", "x": 380, "y": 300, "marker": "station" },
+    { "id": "S-BL-03", "kind": "point", "name": "青石站", "x": 470, "y": 400, "marker": "station" },
+    { "id": "S-BL-04", "kind": "point", "name": "河口控制站", "x": 600, "y": 470, "marker": "station" },
+    { "id": "S-BL-05", "kind": "point", "name": "东湾站", "x": 760, "y": 520, "marker": "station" },
+    { "id": "S-BL-06", "kind": "point", "name": "湖口站", "x": 200, "y": 500, "marker": "station" },
+    { "id": "G-BL-01", "kind": "point", "name": "雨量站 G1", "x": 500, "y": 170, "marker": "gauge" },
+    { "id": "G-BL-02", "kind": "point", "name": "雨量站 G2", "x": 830, "y": 230, "marker": "gauge" }
+  ]
+}

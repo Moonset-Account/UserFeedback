@@ -1,0 +1,18 @@
+{
+  "name": "plate-atlas-convergence",
+  "version": "1.0.0",
+  "private": true,
+  "description": "图版浏览器：坐标与注名两条独立请求在 450ms 汇合窗口内按同一图版名/修订编号汇合后首次可见",
+  "type": "module",
+  "scripts": {
+    "server": "python3 server/mock_server.py --host 127.0.0.1 --port 8123",
+    "static": "python3 -m http.server 8000 --bind 127.0.0.1",
+    "test": "node --test tests/unit/convergence.test.mjs tests/unit/selection.test.mjs tests/server/api.test.mjs",
+    "e2e": "node tests/browser/e2e.mjs",
+    "verify": "bash scripts/verify.sh"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT"
+}

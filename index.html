@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>图版浏览器 · 坐标与注名 450ms 汇合</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b1f33'/%3E%3Cpath d='M6 22 L12 15 L17 19 L26 9' fill='none' stroke='%234C9AFF' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='12' cy='15' r='2' fill='%23E2A23C'/%3E%3Ccircle cx='26' cy='9' r='2' fill='%2335C489'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./assets/styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="34" height="34">
+            <rect x="1.5" y="1.5" width="29" height="29" rx="6" fill="none" stroke="currentColor" stroke-width="2" opacity="0.55" />
+            <path d="M6 22 L12 15 L17 19 L26 9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="12" cy="15" r="2.1" fill="#E2A23C" />
+            <circle cx="26" cy="9" r="2.1" fill="#35C489" />
+          </svg>
+        </span>
+        <div class="brand-text">
+          <h1>图版浏览器</h1>
+          <p class="brand-sub">坐标 × 注名 · 同一图版、同一修订首次可见</p>
+        </div>
+      </div>
+      <div class="topbar-meta">
+        <span id="mode-badge" class="badge badge-mode" data-mode="detecting">数据源检测中…</span>
+        <span class="badge badge-window">汇合窗口 <strong id="window-ms-text">450</strong> ms</span>
+      </div>
+    </header>
+
+    <main class="layout">
+      <aside class="sidebar" aria-label="图版选择与请求观察">
+        <section class="plate-section">
+          <h2 class="panel-title">读者选择的图版</h2>
+          <p class="panel-hint">点击卡片才发起该图版的两条请求；首屏不预取任何图版。</p>
+          <div id="plate-list" class="plate-list" role="group" aria-label="琥珀、蓝、绿三张图版"></div>
+          <div id="access-counts" class="access-counts" aria-label="各图版已发出请求计数"></div>
+        </section>
+
+        <section class="log-panel" aria-label="请求记录">
+          <div class="log-head">
+            <h2 class="panel-title">请求记录</h2>
+            <button id="clear-log" class="btn btn-ghost btn-small" type="button">清空台账</button>
+          </div>
+          <ol id="request-log" class="request-log" aria-live="off"></ol>
+          <p class="log-foot">每条记录对应一个独立地址；响应信封携带图版名与修订编号。</p>
+        </section>
+      </aside>
+
+      <section class="viewer" aria-label="图版查看区">
+        <div class="viewer-toolbar">
+          <div id="selection-id" class="selection-id">
+            <span class="selection-placeholder">尚未选择图版</span>
+          </div>
+          <div id="identity-badges" class="identity-badges" hidden>
+            <span class="id-badge" data-kind="coordinates">
+              <span class="id-badge-label">坐标响应</span>
+              <b id="identity-coord" data-identity-coord>—</b>
+            </span>
+            <span class="id-equals" aria-hidden="true">＝</span>
+            <span class="id-badge" data-kind="annotations">
+              <span class="id-badge-label">注名响应</span>
+              <b id="identity-ann" data-identity-ann>—</b>
+            </span>
+            <span id="match-pill" class="match-pill">一致</span>
+          </div>
+          <div id="status-pill" class="status-pill" data-state="idle" role="status" aria-live="polite">待选择</div>
+        </div>
+
+        <div class="stage-wrap">
+          <div class="stage" id="stage" data-state="idle" data-layer-visible="false">
+            <svg id="plate-svg" viewBox="0 0 1000 640" preserveAspectRatio="xMidYMid meet" role="img" aria-label="图版坐标与注名汇合图层">
+              <defs>
+                <pattern id="grid-minor" width="40" height="40" patternUnits="userSpaceOnUse">
+                  <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(148,197,255,0.10)" stroke-width="1" />
+                </pattern>
+                <pattern id="grid-major" width="200" height="200" patternUnits="userSpaceOnUse">
+                  <path d="M 200 0 L 0 0 0 200" fill="none" stroke="rgba(148,197,255,0.22)" stroke-width="1.2" />
+                </pattern>
+              </defs>
+              <rect x="0" y="0" width="1000" height="640" class="canvas-bg" />
+              <rect x="0" y="0" width="1000" height="640" fill="url(#grid-minor)" />
+              <rect x="0" y="0" width="1000" height="640" fill="url(#grid-major)" />
+
+              <g id="coord-layer" class="layer-coords"></g>
+              <g id="label-layer" class="layer-labels"></g>
+
+              <g class="map-chrome" aria-hidden="true">
+                <g transform="translate(952 74)">
+                  <circle r="26" fill="rgba(6,20,34,0.55)" stroke="rgba(230,240,255,0.35)" stroke-width="1.2" />
+                  <path d="M 0 -17 L 7 8 L 0 3 L -7 8 Z" fill="#e8f1ff" />
+                  <text x="0" y="-28" text-anchor="middle" class="chrome-text">N</text>
+                </g>
+                <g transform="translate(56 600)">
+                  <rect x="-10" y="-26" width="190" height="34" rx="6" fill="rgba(6,20,34,0.55)" />
+                  <line x1="0" y1="0" x2="100" y2="0" stroke="#e8f1ff" stroke-width="3" />
+                  <line x1="0" y1="-6" x2="0" y2="6" stroke="#e8f1ff" stroke-width="2" />
+                  <line x1="100" y1="-6" x2="100" y2="6" stroke="#e8f1ff" stroke-width="2" />
+                  <text x="50" y="-10" text-anchor="middle" class="chrome-text">200 网格单位</text>
+                </g>
+              </g>
+            </svg>
+
+            <div class="stage-overlay" id="stage-overlay">
+              <div class="overlay-card" id="overlay-card" data-kind="idle">
+                <div class="overlay-icon" id="overlay-icon"></div>
+                <h2 class="overlay-title" id="overlay-title">选择一张图版</h2>
+                <p class="overlay-detail" id="overlay-detail"></p>
+                <ul class="branch-state" id="branch-state" hidden>
+                  <li data-branch="coordinates" data-state="waiting">
+                    <span class="branch-dot" aria-hidden="true"></span>
+                    <span class="branch-name">坐标</span>
+                    <span class="branch-text" id="branch-coordinates-text">等待请求…</span>
+                  </li>
+                  <li data-branch="annotations" data-state="waiting">
+                    <span class="branch-dot" aria-hidden="true"></span>
+                    <span class="branch-name">注名</span>
+                    <span class="branch-text" id="branch-annotations-text">等待请求…</span>
+                  </li>
+                </ul>
+                <div class="overlay-actions" id="overlay-actions"></div>
+              </div>
+            </div>
+          </div>
+
+          <aside class="merge-panel" id="merge-panel" data-window-ms="450" data-convergence-ms="" aria-label="汇合时序">
+            <div class="merge-head">
+              <h3>汇合时序</h3>
+              <span class="merge-window">后端汇合窗口 <b id="window-ms-inline">450</b> ms</span>
+            </div>
+            <div class="timing-bar" aria-hidden="true">
+              <div class="timing-deadline"></div>
+              <div class="timing-marker marker-coords" id="marker-coords"><span>坐标</span></div>
+              <div class="timing-marker marker-labels" id="marker-labels"><span>注名</span></div>
+              <div class="timing-marker marker-commit" id="marker-commit"><span>首见</span></div>
+            </div>
+            <dl class="timing-rows">
+              <div><dt>坐标到齐</dt><dd id="timing-coords">—</dd></div>
+              <div><dt>注名到齐</dt><dd id="timing-labels">—</dd></div>
+              <div><dt>图层首次可见</dt><dd id="timing-commit">—</dd></div>
+            </dl>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>全部为合成输入 · 仅访问 localhost · 坐标与注名独立地址，响应携带图版名及修订编号</span>
+      <a href="./README.md" target="_blank" rel="noreferrer">运行与核验说明 README</a>
+    </footer>
+  </div>
+
+  <script type="module" src="./src/ui/browser.js"></script>
+</body>
+</html>

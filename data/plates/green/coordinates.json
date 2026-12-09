@@ -1,0 +1,27 @@
+{
+  "ok": true,
+  "content": "coordinates",
+  "schemaVersion": "1.0",
+  "plateId": "green",
+  "plateName": "绿野林相图版",
+  "revision": "R2",
+  "sheetCode": "GREEN-11",
+  "coordinateSystem": "LOCAL-GRID-1000x640",
+  "synthetic": true,
+  "features": [
+    { "id": "P-GR-01", "kind": "polygon", "name": "Ⅰ 号林班 · 松", "points": [[80, 80], [300, 60], [340, 220], [200, 300], [70, 240]] },
+    { "id": "P-GR-02", "kind": "polygon", "name": "Ⅱ 号林班 · 杉", "points": [[340, 60], [620, 80], [600, 260], [340, 220]] },
+    { "id": "P-GR-03", "kind": "polygon", "name": "Ⅲ 号林班 · 栎", "points": [[620, 80], [930, 120], [900, 300], [600, 260]] },
+    { "id": "P-GR-04", "kind": "polygon", "name": "Ⅳ 号林班 · 桦", "points": [[70, 240], [200, 300], [300, 420], [180, 590], [60, 520]] },
+    { "id": "P-GR-05", "kind": "polygon", "name": "Ⅴ 号林班 · 混交", "points": [[200, 300], [340, 220], [600, 260], [560, 470], [300, 420]] },
+    { "id": "P-GR-06", "kind": "polygon", "name": "Ⅵ 号林班 · 栎", "points": [[600, 260], [900, 300], [940, 520], [700, 590], [560, 470]] },
+    { "id": "RD-GR-01", "kind": "polyline", "name": "巡护道路", "points": [[40, 300], [200, 320], [420, 360], [640, 400], [960, 420]] },
+    { "id": "ST-GR-01", "kind": "polyline", "name": "林间断续溪", "points": [[900, 560], [700, 520], [520, 540], [360, 560]], "dashed": true },
+    { "id": "T-GR-01", "kind": "point", "name": "固定样地 G-01", "x": 180, "y": 170, "marker": "plot" },
+    { "id": "T-GR-02", "kind": "point", "name": "固定样地 G-02", "x": 480, "y": 160, "marker": "plot" },
+    { "id": "T-GR-03", "kind": "point", "name": "固定样地 G-03", "x": 760, "y": 180, "marker": "plot" },
+    { "id": "T-GR-04", "kind": "point", "name": "固定样地 G-04", "x": 180, "y": 430, "marker": "plot" },
+    { "id": "T-GR-05", "kind": "point", "name": "固定样地 G-05", "x": 470, "y": 360, "marker": "plot" },
+    { "id": "T-GR-06", "kind": "point", "name": "固定样地 G-06", "x": 760, "y": 420, "marker": "plot" }
+  ]
+}

@@ -1,0 +1,15 @@
+# 操作系统 / 编辑器
+.DS_Store
+*.swp
+.vscode/
+.idea/
+
+# Python
+__pycache__/
+*.pyc
+
+# Node（本项目零第三方依赖，无 node_modules）
+node_modules/
+
+# 核验运行时产生的逐请求服务端日志（截图 / JSON 结果 / 输出文本保留作为证据）
+tests/browser/artifacts/server-requests-*.log

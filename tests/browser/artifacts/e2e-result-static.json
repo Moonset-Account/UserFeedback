@@ -1,0 +1,17 @@
+{
+  "mode": "static",
+  "samples": [
+    {
+      "plate": "amber",
+      "convMs": 487
+    },
+    {
+      "plate": "blue",
+      "convMs": 87
+    }
+  ],
+  "screenshots": [
+    "/Users/xingyaolei/Desktop/feedback-studio/runs/feedback-20261209-evening-44-original/UID-49634/round-1/attempt-1/workspace/tests/browser/artifacts/e2e-static-1-amber-ready.png",
+    "/Users/xingyaolei/Desktop/feedback-studio/runs/feedback-20261209-evening-44-original/UID-49634/round-1/attempt-1/workspace/tests/browser/artifacts/e2e-static-2-blue-ready.png"
+  ]
+}

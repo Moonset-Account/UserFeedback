@@ -1,0 +1,23 @@
+{
+  "ok": true,
+  "content": "annotations",
+  "schemaVersion": "1.0",
+  "plateId": "amber",
+  "plateName": "琥珀矿带图版",
+  "revision": "R3",
+  "sheetCode": "AMBER-07",
+  "coordinateSystem": "LOCAL-GRID-1000x640",
+  "synthetic": true,
+  "labels": [
+    { "id": "N-AM-01", "ref": "Z-AM-01", "text": "琥珀采区 Z-07 · R3 勘界", "x": 120, "y": 140, "dx": 12, "dy": -12, "textAnchor": "start" },
+    { "id": "N-AM-02", "ref": "F-AM-01", "text": "断层 F1", "x": 420, "y": 420, "dx": 14, "dy": 20, "textAnchor": "start" },
+    { "id": "N-AM-03", "ref": "V-AM-01", "text": "主矿脉 V1", "x": 300, "y": 360, "dx": -70, "dy": -30, "textAnchor": "end" },
+    { "id": "N-AM-04", "ref": "V-AM-02", "text": "支矿脉 V2", "x": 520, "y": 420, "dx": 14, "dy": 6, "textAnchor": "start" },
+    { "id": "N-AM-05", "ref": "B-AM-01", "text": "钻孔 A-01 · 见矿 12.4m", "x": 180, "y": 420, "dx": -12, "dy": 30, "textAnchor": "end" },
+    { "id": "N-AM-06", "ref": "B-AM-02", "text": "钻孔 A-02", "x": 300, "y": 360, "dx": 10, "dy": -14, "textAnchor": "start" },
+    { "id": "N-AM-07", "ref": "B-AM-03", "text": "A-03 主脉交汇", "x": 470, "y": 300, "dx": 12, "dy": -16, "textAnchor": "start" },
+    { "id": "N-AM-08", "ref": "B-AM-04", "text": "钻孔 A-04", "x": 640, "y": 250, "dx": 10, "dy": -14, "textAnchor": "start" },
+    { "id": "N-AM-09", "ref": "B-AM-05", "text": "A-05 东端", "x": 800, "y": 215, "dx": 10, "dy": -14, "textAnchor": "start" },
+    { "id": "N-AM-10", "ref": "B-AM-06", "text": "钻孔 A-06", "x": 590, "y": 500, "dx": 12, "dy": 18, "textAnchor": "start" }
+  ]
+}
