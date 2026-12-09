@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>浏览器内断言 · 32 目标拖动合并题面</title>
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body class="browser-test-page">
+    <h1>真实浏览器断言套件</h1>
+    <p class="muted">
+      本页在真实 Chrome 中执行：核心场景断言、真实 DOM style 写入计数、requestAnimationFrame
+      合并、createDragApp 端到端场景与合成 PointerEvent 拖动。由
+      <code>npm run test:browser</code>（CDP）自动执行，也可在 <code>npm start</code> 后手动打开。
+    </p>
+
+    <div id="core-fixture" class="test-fixture"></div>
+    <div id="app-fixture-canonical" class="test-fixture"></div>
+    <div id="app-fixture-pointer" class="test-fixture"></div>
+
+    <pre id="browser-report">running…</pre>
+
+    <script type="module" src="./browser-tests.js"></script>
+  </body>
+</html>

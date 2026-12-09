@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>拖动标记 × 32 个高度不同目标 · 刷新合并与经过序列保留</title>
+    <meta
+      name="description"
+      content="飞书原始题面的纯前端实现：多条移动记录全量保留目标编号与顺序，标记位置按刷新窗口合并写入（3 窗口至多 3 次 vs 旧实现 96 次），跨缝隙返回无命中。"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div id="app">
+      <noscript>
+        <p style="padding: 24px; font-family: sans-serif">
+          本实验台需要启用 JavaScript（零依赖，仅使用浏览器原生 API）。
+          请通过本地静态服务器访问本页面，例如 <code>npm start</code> 后打开
+          <code>http://127.0.0.1:8123</code>。
+        </p>
+      </noscript>
+    </div>
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>

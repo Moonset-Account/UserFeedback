@@ -1,0 +1,29 @@
+{
+  "name": "drag-target-refresh-coalescing-lab",
+  "version": "1.0.0",
+  "private": true,
+  "description": "飞书原始题面实现：拖动标记经过 32 个高度不同的目标——移动记录全量保留目标编号与顺序，标记位置按刷新窗口合并写入（3 窗口至多 3 次 vs 旧实现 96 次），跨缝隙返回无命中。",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "serve": "node scripts/serve.mjs",
+    "test": "node --test test/core.test.mjs test/server.test.mjs",
+    "test:core": "node --test test/core.test.mjs test/server.test.mjs",
+    "test:browser": "node scripts/browser-check.mjs",
+    "perf": "node scripts/perf.mjs",
+    "verify": "node --test test/core.test.mjs test/server.test.mjs test/browser-cdp.test.mjs test/index-smoke.test.mjs",
+    "verify:shell": "bash scripts/verify.sh"
+  },
+  "keywords": [
+    "frontend",
+    "requestanimationframe",
+    "event-coalescing",
+    "drag-and-drop",
+    "hit-testing",
+    "zero-dependency"
+  ],
+  "license": "MIT"
+}
