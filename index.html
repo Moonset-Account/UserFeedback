@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>编译诊断列定位器 · 本地合成演示</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="page-header">
+    <h1>编译诊断列定位器</h1>
+    <p class="subtitle">
+      同一条编译后语句的 <strong>左 / 右</strong> 两个诊断点，即使行号相同，也必须在原始文本中
+      高亮各自正确的起始列；原始文本含补充平面字符（码点 ≥ U+10000，UTF-16 中占两个码元）。
+      全部数据为本地合成，仅访问 localhost。
+    </p>
+  </header>
+
+  <main class="layout">
+    <section class="panel controls-panel">
+      <h2>1. 选择语句与诊断侧</h2>
+      <div class="control-row">
+        <label for="statement-select">编译后语句：</label>
+        <select id="statement-select"></select>
+      </div>
+      <div class="control-row side-row">
+        <span>诊断侧：</span>
+        <button type="button" id="side-left" class="side-btn" data-side="left">左诊断点</button>
+        <button type="button" id="side-right" class="side-btn" data-side="right">右诊断点</button>
+      </div>
+      <div class="control-row">
+        <button type="button" id="locate-btn" class="primary-btn">定位并高亮</button>
+        <button type="button" id="toggle-btn" class="ghost-btn">切换左右诊断点</button>
+      </div>
+
+      <h2>2. 性能与反向抵达（合成场景）</h2>
+      <div class="control-row wrap">
+        <button type="button" id="interleave-32-btn" class="ghost-btn">32 次交错定位</button>
+        <button type="button" id="reverse-45-btn" class="ghost-btn">45 次左右反向抵达</button>
+        <button type="button" id="reset-btn" class="ghost-btn">重置载入/缓存</button>
+      </div>
+      <dl class="stats">
+        <div><dt>单元载入次数</dt><dd id="stat-loads">0</dd></div>
+        <div><dt>各单元载入计数</dt><dd id="stat-load-detail">—</dd></div>
+        <div><dt>定位缓存项</dt><dd id="stat-cache">0</dd></div>
+        <div><dt>最近一次场景</dt><dd id="stat-scenario">尚未运行</dd></div>
+      </dl>
+      <p class="note">
+        预期：32 次交错定位中同一发布单元只载入 1 次；45 次反向抵达后左右列各自保留、绝不合并。
+      </p>
+      <p><a class="test-link" href="tests/browser-tests.html">打开浏览器测试页（真实断言）→</a></p>
+    </section>
+
+    <section class="panel viewer-panel">
+      <h2>原始文本（按发布单元渲染）</h2>
+      <div id="unit-badge" class="unit-badge">未载入</div>
+      <pre id="source-view" class="source-view" aria-label="原始文本"></pre>
+
+      <h2>当前诊断信息</h2>
+      <div id="diag-panel" class="diag-panel empty">尚未定位</div>
+    </section>
+  </main>
+
+  <footer class="page-footer">
+    本地静态页面 · 无外部网络请求 · 无凭据读取 · 数据均为合成样例
+  </footer>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

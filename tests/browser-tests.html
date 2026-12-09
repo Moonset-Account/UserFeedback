@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>浏览器测试页 · 编译诊断列定位器</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header class="page-header">
+    <h1>浏览器测试页（真实断言）</h1>
+    <p class="subtitle">
+      与 Node 端共用同一份测试套件 <code>tests/tests.js</code>，在浏览器内执行并渲染结果。
+      全部输入为本地合成数据，无任何外部请求。
+      <a href="../index.html">← 返回演示页</a>
+    </p>
+  </header>
+  <main class="panel" style="margin: 18px 28px;">
+    <div id="summary" class="test-summary">测试运行中…</div>
+    <div id="results" class="test-results"></div>
+  </main>
+
+  <script type="module">
+    const { groups, run } = await import('./tests.js');
+    const resultsEl = document.getElementById('results');
+    const summaryEl = document.getElementById('summary');
+
+    const results = await run((entry) => {
+      // 逐条流式渲染
+    });
+
+    let passed = 0;
+    let failed = 0;
+    const html = groups.map((group) => {
+      const rows = group.cases
+        .map((c) => {
+          const r = results.find((x) => x.group === group.name && x.name === c.name);
+          if (r.ok) passed += 1;
+          else failed += 1;
+          const err = r.ok ? '' : `<span class="err">${r.error ? String(r.error.stack || r.error.message || r.error) : ''}</span>`;
+          return `<div class="test-case ${r.ok ? 'ok' : 'fail'}">${r.ok ? '✓' : '✗'} ${c.name}${err}</div>`;
+        })
+        .join('');
+      return `<div class="test-group"><h3>${group.name}</h3>${rows}</div>`;
+    }).join('');
+
+    resultsEl.innerHTML = html;
+    summaryEl.textContent = `合计 ${passed + failed} 项：通过 ${passed}，失败 ${failed}`;
+    summaryEl.style.color = failed === 0 ? '#1e7e44' : '#c0392b';
+  </script>
+</body>
+</html>

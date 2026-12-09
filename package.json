@@ -1,0 +1,11 @@
+{
+  "name": "diagnostic-column-locator",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "本地合成样例：编译语句左右诊断点在含补充平面字符的原始文本中的正确列定位",
+  "scripts": {
+    "test": "node tests/tests.js",
+    "serve": "python3 -m http.server 8000"
+  }
+}
