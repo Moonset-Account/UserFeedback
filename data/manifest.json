@@ -1,0 +1,328 @@
+{
+  "version": 1,
+  "note": "随题合成样例：单行交错发布包与显式无原稿区间；全部输入为合成数据。",
+  "generatedFile": "bundle.js",
+  "mapFile": "bundle.js.map",
+  "unitByteSize": 128,
+  "units": [
+    {
+      "unitId": "jia",
+      "label": "甲单元",
+      "file": "jia.js",
+      "bytes": 128,
+      "errorLines": [
+        3,
+        4
+      ],
+      "errorCodes": {
+        "3": "JIA_NEG",
+        "4": "JIA_ZERO"
+      }
+    },
+    {
+      "unitId": "yi",
+      "label": "乙单元",
+      "file": "yi.js",
+      "bytes": 128,
+      "errorLines": [
+        3,
+        4
+      ],
+      "errorCodes": {
+        "3": "YI_EMPTY",
+        "4": "YI_X"
+      }
+    }
+  ],
+  "sources": [
+    "jia.js",
+    "yi.js"
+  ],
+  "segments": [
+    {
+      "id": "w0-prefix-runtime",
+      "kind": "wrap",
+      "generatedLine": 1,
+      "generatedColumn": 0,
+      "intervalEnd": 142,
+      "source": null,
+      "sourceLine": null,
+      "sourceColumn": null
+    },
+    {
+      "id": "w-jia-l3-open",
+      "kind": "wrap",
+      "generatedLine": 1,
+      "generatedColumn": 142,
+      "intervalEnd": 160,
+      "source": null,
+      "sourceLine": null,
+      "sourceColumn": null
+    },
+    {
+      "id": "j-l3",
+      "kind": "original",
+      "generatedLine": 1,
+      "generatedColumn": 160,
+      "intervalEnd": 193,
+      "source": "jia.js",
+      "sourceLine": 3,
+      "sourceColumn": 0
+    },
+    {
+      "id": "w-jia-l3-close",
+      "kind": "wrap",
+      "generatedLine": 1,
+      "generatedColumn": 193,
+      "intervalEnd": 194,
+      "source": null,
+      "sourceLine": null,
+      "sourceColumn": null
+    },
+    {
+      "id": "w-yi-l3-open",
+      "kind": "wrap",
+      "generatedLine": 1,
+      "generatedColumn": 194,
+      "intervalEnd": 211,
+      "source": null,
+      "sourceLine": null,
+      "sourceColumn": null
+    },
+    {
+      "id": "y-l3",
+      "kind": "original",
+      "generatedLine": 1,
+      "generatedColumn": 211,
+      "intervalEnd": 244,
+      "source": "yi.js",
+      "sourceLine": 3,
+      "sourceColumn": 0
+    },
+    {
+      "id": "w-yi-l3-close",
+      "kind": "wrap",
+      "generatedLine": 1,
+      "generatedColumn": 244,
+      "intervalEnd": 245,
+      "source": null,
+      "sourceLine": null,
+      "sourceColumn": null
+    },
+    {
+      "id": "w-jia-l4-open",
+      "kind": "wrap",
+      "generatedLine": 1,
+      "generatedColumn": 245,
+      "intervalEnd": 263,
+      "source": null,
+      "sourceLine": null,
+      "sourceColumn": null
+    },
+    {
+      "id": "j-l4",
+      "kind": "original",
+      "generatedLine": 1,
+      "generatedColumn": 263,
+      "intervalEnd": 296,
+      "source": "jia.js",
+      "sourceLine": 4,
+      "sourceColumn": 0
+    },
+    {
+      "id": "w-jia-l4-close",
+      "kind": "wrap",
+      "generatedLine": 1,
+      "generatedColumn": 296,
+      "intervalEnd": 297,
+      "source": null,
+      "sourceLine": null,
+      "sourceColumn": null
+    },
+    {
+      "id": "w-yi-l4-open",
+      "kind": "wrap",
+      "generatedLine": 1,
+      "generatedColumn": 297,
+      "intervalEnd": 314,
+      "source": null,
+      "sourceLine": null,
+      "sourceColumn": null
+    },
+    {
+      "id": "y-l4",
+      "kind": "original",
+      "generatedLine": 1,
+      "generatedColumn": 314,
+      "intervalEnd": 351,
+      "source": "yi.js",
+      "sourceLine": 4,
+      "sourceColumn": 0
+    },
+    {
+      "id": "w-yi-l4-close",
+      "kind": "wrap",
+      "generatedLine": 1,
+      "generatedColumn": 351,
+      "intervalEnd": 352,
+      "source": null,
+      "sourceLine": null,
+      "sourceColumn": null
+    },
+    {
+      "id": "w-guard-throw",
+      "kind": "wrap",
+      "generatedLine": 1,
+      "generatedColumn": 352,
+      "intervalEnd": 404,
+      "source": null,
+      "sourceLine": null,
+      "sourceColumn": null
+    },
+    {
+      "id": "w-runner-invoke",
+      "kind": "wrap",
+      "generatedLine": 1,
+      "generatedColumn": 404,
+      "intervalEnd": null,
+      "source": null,
+      "sourceLine": null,
+      "sourceColumn": null
+    }
+  ],
+  "noOriginalRanges": [
+    {
+      "segmentId": "w0-prefix-runtime",
+      "generatedLine": 1,
+      "start": 0,
+      "end": 142,
+      "text": "[0, 142)"
+    },
+    {
+      "segmentId": "w-jia-l3-open",
+      "generatedLine": 1,
+      "start": 142,
+      "end": 160,
+      "text": "[142, 160)"
+    },
+    {
+      "segmentId": "w-jia-l3-close",
+      "generatedLine": 1,
+      "start": 193,
+      "end": 194,
+      "text": "[193, 194)"
+    },
+    {
+      "segmentId": "w-yi-l3-open",
+      "generatedLine": 1,
+      "start": 194,
+      "end": 211,
+      "text": "[194, 211)"
+    },
+    {
+      "segmentId": "w-yi-l3-close",
+      "generatedLine": 1,
+      "start": 244,
+      "end": 245,
+      "text": "[244, 245)"
+    },
+    {
+      "segmentId": "w-jia-l4-open",
+      "generatedLine": 1,
+      "start": 245,
+      "end": 263,
+      "text": "[245, 263)"
+    },
+    {
+      "segmentId": "w-jia-l4-close",
+      "generatedLine": 1,
+      "start": 296,
+      "end": 297,
+      "text": "[296, 297)"
+    },
+    {
+      "segmentId": "w-yi-l4-open",
+      "generatedLine": 1,
+      "start": 297,
+      "end": 314,
+      "text": "[297, 314)"
+    },
+    {
+      "segmentId": "w-yi-l4-close",
+      "generatedLine": 1,
+      "start": 351,
+      "end": 352,
+      "text": "[351, 352)"
+    },
+    {
+      "segmentId": "w-guard-throw",
+      "generatedLine": 1,
+      "start": 352,
+      "end": 404,
+      "text": "[352, 404)"
+    },
+    {
+      "segmentId": "w-runner-invoke",
+      "generatedLine": 1,
+      "start": 404,
+      "end": null,
+      "text": "[404,行尾)"
+    }
+  ],
+  "scenarios": [
+    {
+      "name": "jia-l3",
+      "collectorName": "jia-l3",
+      "atomId": "j-l3",
+      "throwColumn0": 170,
+      "expect": {
+        "status": "original",
+        "source": "jia.js",
+        "sourceLine": 3
+      }
+    },
+    {
+      "name": "jia-l4",
+      "collectorName": "jia-l4",
+      "atomId": "j-l4",
+      "throwColumn0": 272,
+      "expect": {
+        "status": "original",
+        "source": "jia.js",
+        "sourceLine": 4
+      }
+    },
+    {
+      "name": "yi-l3",
+      "collectorName": "yi-l3",
+      "atomId": "y-l3",
+      "throwColumn0": 220,
+      "expect": {
+        "status": "original",
+        "source": "yi.js",
+        "sourceLine": 3
+      }
+    },
+    {
+      "name": "yi-l4",
+      "collectorName": "yi-l4",
+      "atomId": "y-l4",
+      "throwColumn0": 331,
+      "expect": {
+        "status": "original",
+        "source": "yi.js",
+        "sourceLine": 4
+      }
+    },
+    {
+      "name": "wrap-guard",
+      "collectorName": "wrap-guard",
+      "atomId": "w-guard-throw",
+      "throwColumn0": 373,
+      "expect": {
+        "status": "no-original",
+        "reason": "one-field-segment"
+      }
+    }
+  ]
+}

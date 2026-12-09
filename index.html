@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="referrer" content="no-referrer" />
+  <title>无原稿区间 · SourceMap 错误卡核验台（合成样例）</title>
+  <link rel="stylesheet" href="src/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <h1>SourceMap「无原稿区间」错误卡核验台</h1>
+      <p class="subtitle">
+        随题合成样例：一行发布包 <code>data/bundle.js</code> 同时含
+        <span class="tag tag-jia">甲单元 jia.js（128B）</span>、
+        <span class="tag tag-yi">乙单元 yi.js（128B）</span> 业务语句与
+        <span class="tag tag-wrap">自动包装段</span>；
+        <code>data/bundle.js.map</code> 用 1 字段 segment 显式标记无原稿区间。
+        全部输入为合成数据，仅经 localhost 本地核验，不联网、不访问外部目标。
+      </p>
+      <div class="header-actions">
+        <button id="btn-rerun" type="button" class="btn">重新运行页面自检与工单核验</button>
+        <a class="btn btn-ghost" href="data/bundle.js.map" target="_blank" rel="noreferrer">查看 bundle.js.map</a>
+        <a class="btn btn-ghost" href="data/manifest.json" target="_blank" rel="noreferrer">查看 manifest.json</a>
+      </div>
+      <p id="load-status" class="load-status" role="status">正在加载合成夹具…</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- 1. 生成行交错可视化 -->
+    <section class="panel" aria-labelledby="viz-title">
+      <h2 id="viz-title">① 同一生成行上的交错区间（点击任一段落可检查列）</h2>
+      <p class="hint">
+        色条按 0 基生成列等比绘制；灰色斜纹 = SourceMap 显式无原稿的包装段，
+        蓝色 = 甲单元映射，绿色 = 乙单元映射。下方是按 atom 切分的真实单行代码。
+      </p>
+      <div id="interval-bar" class="interval-bar" aria-label="生成列区间色条"></div>
+      <div class="legend">
+        <span><i class="sw sw-jia"></i>甲 jia.js</span>
+        <span><i class="sw sw-yi"></i>乙 yi.js</span>
+        <span><i class="sw sw-wrap"></i>包装段 / 无原稿</span>
+        <span class="legend-total">bundle.js 共 <b id="bundle-length">–</b> 字符（物理 1 行）</span>
+      </div>
+      <div id="line-viz" class="line-viz" aria-label="单行 bundle 分段代码"></div>
+    </section>
+
+    <!-- 2. 列检查器 -->
+    <section class="panel" aria-labelledby="inspector-title">
+      <h2 id="inspector-title">② 生成列检查器（正常 / 边界列）</h2>
+      <div class="inspector-controls">
+        <label for="column-input">生成列（0 基）</label>
+        <input id="column-input" type="number" min="0" max="546" value="373" />
+        <input id="column-range" type="range" min="0" max="546" value="373" aria-label="列滑块" />
+        <button id="btn-inspect" type="button" class="btn">解析该列</button>
+        <label class="switch-label">
+          <input id="chk-snippet" type="checkbox" /> 附加原稿行摘录（会真实读取单元正文并记账）
+        </label>
+      </div>
+      <div id="inspector-result" class="inspector-result">
+        <p class="hint">输入或拖动列号后点击“解析该列”。默认只生成公开错误卡，不读取任何原稿正文。</p>
+      </div>
+    </section>
+
+    <!-- 3. 场景错误卡 -->
+    <section class="panel" aria-labelledby="cards-title">
+      <h2 id="cards-title">③ 五个真实执行场景的公开错误卡</h2>
+      <p class="hint">
+        列来自页面内 Web Worker 真实执行 <code>data/bundle.js</code> 捕获的 V8 堆栈
+        （与 Node vm 测试同源）；卡片同时给出“旧逻辑借用”对照。
+      </p>
+      <div id="scenario-cards" class="card-grid">
+        <p class="hint">等待核验结果…</p>
+      </div>
+      <div id="worker-status" class="worker-status" role="status"></div>
+    </section>
+
+    <!-- 4. 工单 / 诊断批次 + 数据最小化台账 -->
+    <section class="panel" aria-labelledby="tickets-title">
+      <h2 id="tickets-title">④ 工单与诊断批次：归因结果 + 原稿读取台账</h2>
+      <div id="tickets"></div>
+    </section>
+
+    <!-- 5. 浏览器内自检 -->
+    <section class="panel panel-selftest" aria-labelledby="selftest-title">
+      <h2 id="selftest-title">⑤ 浏览器内断言自检</h2>
+      <div id="selftest-panel" data-selftest="running">
+        <p id="selftest-summary" class="selftest-summary">自检运行中…</p>
+        <ul id="selftest-list" class="selftest-list"></ul>
+      </div>
+      <p id="selftest-marker" hidden></p>
+      <p class="hint">
+        完整的 Node 测试套件（含 VLQ、map 解析、边界矩阵、真实 vm 堆栈、最小化预算、
+        HTTP 服务器）请在仓库根目录运行 <code>node --test</code>，详见 README.md。
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>本地合成核验台 · 仅访问 127.0.0.1 静态服务 · 无外部网络请求 · 不读取凭据 · 不上传数据</p>
+    </div>
+  </footer>
+
+  <script type="module" src="src/app/main.js"></script>
+</body>
+</html>

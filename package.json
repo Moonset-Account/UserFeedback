@@ -1,0 +1,18 @@
+{
+  "name": "sourcemap-no-origin-error-card",
+  "version": "1.0.0",
+  "private": true,
+  "description": "合成样例：单行交错发布包 + SourceMap 显式无原稿区间的错误卡归因与数据最小化核验",
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build:fixtures": "node scripts/build-fixtures.mjs",
+    "serve": "node scripts/serve.mjs",
+    "test": "node --test",
+    "verify": "node scripts/verify.mjs",
+    "smoke:browser": "node scripts/browser-smoke.mjs"
+  },
+  "license": "MIT"
+}
