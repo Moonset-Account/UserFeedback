@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>展签流动展厅 · 投屏窗（同源第二文档）</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./src/styles/app.css">
+</head>
+<body>
+  <div class="app-shell cast-shell">
+    <header class="topbar">
+      <div class="brand">
+        <h1>展签流动展厅 · 投屏窗</h1>
+        <div class="sub">同源投屏文档 B：由主窗把带 Shadow Root 的展签移动到这里；字色跟随本文档当轮主题表</div>
+      </div>
+      <span class="role-tag cast">投屏窗 · DOCUMENT B</span>
+    </header>
+
+    <section class="topbar" aria-label="主题与窗口控制">
+      <div class="control-group" role="group" aria-label="切换主题">
+        <span class="control-label">当轮主题</span>
+        <button type="button" class="theme-btn" data-theme="red" style="--swatch:#d92d20" aria-pressed="true">
+          <span class="dot" aria-hidden="true"></span>红
+        </button>
+        <button type="button" class="theme-btn" data-theme="blue" style="--swatch:#1d4ed8" aria-pressed="false">
+          <span class="dot" aria-hidden="true"></span>蓝
+        </button>
+        <button type="button" class="theme-btn" data-theme="green" style="--swatch:#15803d" aria-pressed="false">
+          <span class="dot" aria-hidden="true"></span>绿
+        </button>
+      </div>
+
+      <div class="control-group">
+        <label class="switch" for="link-toggle">
+          <input type="checkbox" id="link-toggle" checked>
+          主题联动主窗
+        </label>
+      </div>
+
+      <div class="control-group">
+        <button type="button" class="btn" id="cast-return-all">全部收回主窗</button>
+        <button type="button" class="btn ghost" id="cast-audit">请求主窗双窗自检</button>
+      </div>
+    </section>
+
+    <section class="hud-row" aria-label="样式表预算与分布指标">
+      <div class="hud-card">
+        <span class="k">本窗构造样式表对象</span>
+        <span class="v" id="hud-cast-sheets">–</span>
+        <span class="hint">红 / 蓝 / 绿各一张，全部展签共享</span>
+      </div>
+      <div class="hud-card">
+        <span class="k">主窗构造样式表对象</span>
+        <span class="v" id="hud-main-sheets">–</span>
+        <span class="hint">同源另一文档的计数</span>
+      </div>
+      <div class="hud-card">
+        <span class="k">两窗合计 / 上限</span>
+        <span class="v good" id="hud-total-sheets">–</span>
+        <span class="hint" id="hud-budget-state">上限 6，初次挂载计入</span>
+      </div>
+      <div class="hud-card">
+        <span class="k">投屏在驻</span>
+        <span class="v" id="hud-residents">0</span>
+        <span class="hint" id="hud-theme">当前主题：红</span>
+      </div>
+    </section>
+
+    <div class="statusbar" role="status" aria-live="polite">
+      <span class="pulse" aria-hidden="true"></span>
+      <span class="msg" id="status-msg">投屏窗正在初始化主题表…</span>
+    </div>
+
+    <section class="stage-panel cast-stage-panel" aria-label="投屏舞台">
+      <div class="stage-head cast-stage-head">
+        <h2>投屏舞台（展签由主窗移动而来）</h2>
+        <span class="resident-pill cast-resident-pill" id="cast-resident-pill">投屏中 0 张</span>
+      </div>
+
+      <div id="cast-empty" class="empty-state cast-empty show">
+        <strong>投屏舞台为空</strong>
+        请在主窗点击“打开投屏窗”，然后把展签逐张或“全部投屏”移动到这里。
+      </div>
+
+      <div id="cast-stage" class="label-grid cast-grid" aria-live="polite"></div>
+    </section>
+
+    <section class="stage-panel audit-panel" aria-label="自检结果">
+      <div class="stage-head">
+        <h2>双窗不变量自检（由主窗协调器执行）</h2>
+        <span class="audit-badge" id="cast-audit-badge">未运行</span>
+      </div>
+      <pre id="cast-audit-output">点击“请求主窗双窗自检”，或在主窗运行自检 / 自动化测试。</pre>
+    </section>
+
+    <p class="footer-note" style="color:#94a3b8">
+      投屏窗与主窗是同源但相互独立的两份文档：各自持有 3 张主题构造表，
+      移动的是同一个带 Shadow Root 的展签实例；换位与换色交错时，两份文档互不串色。
+    </p>
+  </div>
+  <div class="toast" id="toast" role="alert"></div>
+  <script type="module" src="./src/cast.js"></script>
+</body>
+</html>

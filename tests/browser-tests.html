@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>浏览器双窗核验 · 展签换位 / 换色</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../src/styles/app.css">
+  <style>
+    .runner-wrap { max-width: 980px; margin: 0 auto; padding: 28px 20px 60px; display:flex; flex-direction:column; gap:14px; }
+    .runner-log { background:#0b1220; color:#dbeafe; border-radius:14px; padding:16px 18px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size:12.5px; line-height:1.75; min-height:220px; max-height:60vh; overflow:auto; white-space:pre-wrap; }
+    .line.pass { color:#86efac; }
+    .line.fail { color:#fca5a5; }
+    .line.info { color:#93c5fd; }
+    .line.warn { color:#fcd34d; }
+    #summary { font-size:15px; font-weight:800; }
+  </style>
+</head>
+<body>
+  <div class="runner-wrap">
+    <header class="topbar" style="margin:0">
+      <div class="brand">
+        <h1>浏览器双窗核验页</h1>
+        <div class="sub">点击按钮后会弹出真实的主窗与投屏窗（同源两份文档），自动执行正常 / 边界 / 交错序列并逐张核验</div>
+      </div>
+      <span class="role-tag">TEST RUNNER</span>
+    </header>
+
+    <section class="topbar" style="margin:0">
+      <div class="control-group">
+        <button type="button" class="btn primary" id="start-btn">开始浏览器核验（30 张默认）</button>
+        <button type="button" class="btn" id="start-24-btn">边界 24 张</button>
+        <button type="button" class="btn" id="start-37-btn">边界 37 张</button>
+      </div>
+      <div class="control-group">
+        <span id="summary" class="control-label">尚未运行</span>
+      </div>
+    </section>
+
+    <div class="runner-log" id="log" aria-live="polite"></div>
+
+    <p class="footer-note" style="color:var(--ink-soft)">
+      本页面是零依赖的人工 / 浏览器核验入口；自动化 CI 请运行 <code>npm test</code>（Node 内置测试 + 本机 Chrome CDP）。
+      若浏览器拦截弹窗，请允许 127.0.0.1 的弹出窗口后重试。所有数据均为合成输入，仅访问 localhost。
+    </p>
+  </div>
+  <script type="module" src="./browser-tests.js"></script>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>展签流动展厅 · 主窗（同源双文档）</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./src/styles/app.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <h1>展签流动展厅 · 主窗</h1>
+        <div class="sub">同源投屏与主窗是两份文档；带 Shadow Root 的展签可在二者之间移动，红 / 蓝 / 绿主题可交错切换</div>
+      </div>
+      <span class="role-tag">主窗 · DOCUMENT A</span>
+    </header>
+
+    <section class="topbar" aria-label="主题与窗口控制">
+      <div class="control-group" role="group" aria-label="切换主题">
+        <span class="control-label">当轮主题</span>
+        <button type="button" class="theme-btn" data-theme="red" style="--swatch:#d92d20" aria-pressed="true">
+          <span class="dot" aria-hidden="true"></span>红
+        </button>
+        <button type="button" class="theme-btn" data-theme="blue" style="--swatch:#1d4ed8" aria-pressed="false">
+          <span class="dot" aria-hidden="true"></span>蓝
+        </button>
+        <button type="button" class="theme-btn" data-theme="green" style="--swatch:#15803d" aria-pressed="false">
+          <span class="dot" aria-hidden="true"></span>绿
+        </button>
+      </div>
+
+      <div class="control-group">
+        <label class="switch" for="link-toggle">
+          <input type="checkbox" id="link-toggle" checked>
+          主题联动投屏窗
+        </label>
+      </div>
+
+      <div class="control-group">
+        <label class="control-label" for="count-select">展签数量</label>
+        <select id="count-select" class="count-select">
+          <option value="24">24（下界）</option>
+          <option value="30" selected>30（默认）</option>
+          <option value="37">37（上界）</option>
+        </select>
+      </div>
+
+      <div class="control-group">
+        <button type="button" class="btn primary" id="open-cast">打开投屏窗</button>
+        <button type="button" class="btn" id="move-all-cast">全部投屏</button>
+        <button type="button" class="btn" id="move-all-main">全部收回</button>
+        <button type="button" class="btn" id="demo-interleave">自动交错演示</button>
+        <button type="button" class="btn ghost" id="run-audit">运行双窗自检</button>
+      </div>
+    </section>
+
+    <section class="hud-row" aria-label="样式表预算与分布指标">
+      <div class="hud-card">
+        <span class="k">主窗构造样式表对象</span>
+        <span class="v" id="hud-main-sheets">–</span>
+        <span class="hint">new CSSStyleSheet() 计数（初次挂载计入）</span>
+      </div>
+      <div class="hud-card">
+        <span class="k">投屏窗构造样式表对象</span>
+        <span class="v" id="hud-cast-sheets">–</span>
+        <span class="hint">两窗合计上限 6</span>
+      </div>
+      <div class="hud-card">
+        <span class="k">两窗合计 / 上限</span>
+        <span class="v good" id="hud-total-sheets">–</span>
+        <span class="hint" id="hud-budget-state">初次挂载同样计入</span>
+      </div>
+      <div class="hud-card">
+        <span class="k">主窗 / 投屏在驻</span>
+        <span class="v" id="hud-residents">–</span>
+        <span class="hint" id="hud-theme">当前主题：红</span>
+      </div>
+    </section>
+
+    <div class="statusbar" role="status" aria-live="polite">
+      <span class="pulse" aria-hidden="true"></span>
+      <span class="msg" id="status-msg">主窗正在挂载展签…</span>
+    </div>
+
+    <section class="stage-panel" aria-label="主窗展签池">
+      <div class="stage-head">
+        <h2>主窗展签池（Shadow Root 随节点迁移）</h2>
+        <span class="resident-pill" id="main-resident-pill">0 张</span>
+        <span class="spacer"></span>
+        <span class="control-label">每张展签上的按钮可单独换位</span>
+      </div>
+      <div id="label-grid" class="label-grid"></div>
+    </section>
+
+    <section class="stage-panel audit-panel" aria-label="双窗不变量自检结果">
+      <div class="stage-head">
+        <h2>双窗不变量自检</h2>
+        <span class="audit-badge" id="audit-badge">未运行</span>
+      </div>
+      <pre id="audit-output">点击“运行双窗自检”，或在控制台 / 测试中调用 await window.__EXHIBIT__.audit()。
+核验项：24–37 张文字逐张一致、当轮 computed 字色正确、adoptedStyleSheets 归属正确、两窗构造表合计 ≤ 6、无跨文档共享表对象。</pre>
+    </section>
+
+    <p class="footer-note">
+      本页与 <code>cast.html</code> 是同源（127.0.0.1）的两份独立文档；全部展签文字均为合成输入。
+      控制台 API：<code>window.__EXHIBIT__.setTheme('blue')</code>、<code>window.__EXHIBIT__.moveLabel('EL-001','cast')</code>、
+      <code>await window.__EXHIBIT__.audit()</code>。自动化测试见 <code>tests/</code>。
+    </p>
+  </div>
+  <div class="toast" id="toast" role="alert"></div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

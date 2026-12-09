@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>故障基线 · 主窗（朴素实现 / 负面对照）</title>
+  <link rel="icon" href="data:,">
+  <style>
+    body { margin:0; font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; background:#f1f5f9; color:#0f172a; }
+    header { padding:14px 20px; background:#1e293b; color:#f8fafc; display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
+    header h1 { font-size:16px; margin:0; }
+    .warn { background:#7f1d1d; color:#fee2e2; font-size:12px; font-weight:700; padding:4px 10px; border-radius:999px; }
+    .bar { padding:10px 20px; background:#fff; border-bottom:1px solid #e2e8f0; display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+    button { font: inherit; }
+    .tbtn { border:1px solid #cbd5e1; background:#fff; border-radius:999px; padding:6px 14px; font-weight:700; cursor:pointer; }
+    #legacy-grid { display:grid; grid-template-columns: repeat(auto-fill, minmax(240px,1fr)); gap:12px; padding:20px; }
+    .note { padding:0 20px 20px; color:#b91c1c; font-size:12.5px; line-height:1.7; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>故障基线 · 主窗（legacy，非交付实现）</h1>
+    <span class="warn">用于 S5 负面对照：旧色残留 + 样式表对象爆炸</span>
+    <span id="legacy-theme-label" style="margin-left:auto;font-size:13px">红色（red）</span>
+  </header>
+  <div class="bar">
+    <span style="font-size:12.5px;color:#475569;font-weight:700">朴素换色：</span>
+    <button type="button" class="tbtn" data-legacy-theme="red" style="--c:#d92d20">红</button>
+    <button type="button" class="tbtn" data-legacy-theme="blue" style="--c:#1d4ed8">蓝</button>
+    <button type="button" class="tbtn" data-legacy-theme="green" style="--c:#15803d">绿</button>
+    <button type="button" class="tbtn" id="legacy-open-cast">打开 legacy 投屏窗</button>
+  </div>
+  <main id="legacy-grid"></main>
+  <p class="note">
+    本页刻意保留题面中的两种错误写法：每张展签各建一张整份样式表；换色只更新主窗内在驻展签；
+    每次换位都重建样式表。正式修复请见 ../index.html 与 ../cast.html（每文档仅 3 张共享主题表，两窗合计 6）。
+  </p>
+  <script type="module" src="./legacy-main.js"></script>
+</body>
+</html>
