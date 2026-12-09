@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>私有区域遮盖导出工具</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <h1>私有区域遮盖导出工具</h1>
+  <p class="note">
+    纯本地运行：不联网、不存储、不上传任何数据。预览以 CSS 坐标标出半开矩形
+    <code>[x0,x1)×[y0,y1)</code>，导出时按倍率换算为物理像素并逐像素精确遮盖：
+    与私有矩形有面积相交的物理像素被完全遮盖，其余像素逐点不变。
+  </p>
+</header>
+
+<section id="controls">
+  <label>导出倍率
+    <select id="scale">
+      <option value="1">1.0</option>
+      <option value="1.25" selected>1.25</option>
+      <option value="1.5">1.5</option>
+    </select>
+  </label>
+  <label>遮盖色 <input type="color" id="fillColor" value="#000000"></label>
+  <button id="addSample" type="button">生成 32 个示例标记</button>
+  <button id="clearRects" type="button">清除全部标记</button>
+  <button id="exportBtn" type="button">导出并逐像素核验</button>
+  <button id="selfTestBtn" type="button">运行内置自检</button>
+</section>
+
+<section id="stage">
+  <div class="canvas-wrap">
+    <canvas id="preview" width="640" height="480"></canvas>
+    <p class="hint">在预览图上拖拽即可添加半开矩形标记（CSS 坐标）。</p>
+  </div>
+  <div class="side">
+    <h2>标记列表（<span id="rectCount">0</span>）</h2>
+    <ul id="rectList"></ul>
+  </div>
+</section>
+
+<section id="output">
+  <h2>导出结果</h2>
+  <pre id="result">尚未导出。</pre>
+  <canvas id="exported" width="1" height="1"></canvas>
+  <p><a id="download" download="redacted.png" href="#">下载导出图（PNG，本地生成）</a></p>
+</section>
+
+<script src="src/redact-core.js"></script>
+<script src="src/selftest.js"></script>
+<script src="src/app.js"></script>
+</body>
+</html>
