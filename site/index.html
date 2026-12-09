@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>字样展牌 · 本地合成展区</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="masthead">
+    <p class="kicker">本地合成测试展区 · 不联网</p>
+    <h1>字样展牌</h1>
+    <p class="lede">
+      每个展区只声明自己用到的两套字样；展牌按自己的字样渲染，
+      逐标签测量宽度须与所选字样的度量一致。
+    </p>
+    <nav class="zone-nav" aria-label="展区入口">
+      <a href="index.html?zone=alpha&amp;labels=24&amp;swap=0">进入甲展区</a>
+      <a href="index.html?zone=beta&amp;labels=24&amp;swap=0">进入乙展区</a>
+    </nav>
+  </header>
+
+  <main id="stage" aria-live="polite"></main>
+
+  <aside class="inspector" id="inspector" hidden>
+    <h2>切换与核查</h2>
+    <div class="controls">
+      <button type="button" id="toggle">切换字样交替</button>
+      <label>标签数
+        <select id="count">
+          <option value="1">1</option>
+          <option value="24" selected>24</option>
+          <option value="37">37</option>
+        </select>
+      </label>
+      <label class="check">
+        <input type="checkbox" id="swap-start">
+        调换首次出现的字样
+      </label>
+      <button type="button" id="rebuild">重建展区</button>
+    </div>
+    <ul class="metrics" id="metrics"></ul>
+    <h3>本次会话的字体文件响应</h3>
+    <ul class="network" id="network"></ul>
+    <p class="hint">
+      提示：字体文件已设为不可变缓存；切换字样只复用已取回的文件，
+      不会产生新的字体请求。
+    </p>
+  </aside>
+
+  <footer class="foot">
+    <p>合成字样：A1（A，20px 宽 11px）· A2（A，20px 宽 15px）· B（0，20px 宽 9px）</p>
+  </footer>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

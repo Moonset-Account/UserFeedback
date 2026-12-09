@@ -1,0 +1,218 @@
+:root {
+  color-scheme: light;
+  --ink: #1d1f24;
+  --muted: #5d6270;
+  --paper: #f4f1ea;
+  --card: #fffdf8;
+  --line: #d8d2c4;
+  --accent: #8a4b2a;
+  --ok: #2f6b45;
+  --bad: #a1282f;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0 auto;
+  max-width: 1180px;
+  padding: 32px 28px 64px;
+  font-family: "Helvetica Neue", "PingFang SC", "Hiragino Sans GB", sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  line-height: 1.6;
+}
+
+.masthead {
+  border-bottom: 2px solid var(--ink);
+  padding-bottom: 20px;
+  margin-bottom: 32px;
+}
+
+.kicker {
+  margin: 0;
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+h1 {
+  margin: 8px 0 12px;
+  font-size: 34px;
+  letter-spacing: 0.02em;
+}
+
+.lede {
+  margin: 0;
+  max-width: 62ch;
+  color: var(--muted);
+}
+
+.zone-nav {
+  display: flex;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.zone-nav a {
+  padding: 7px 14px;
+  border: 1px solid var(--ink);
+  border-radius: 4px;
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.zone-nav a:hover {
+  background: var(--ink);
+  color: var(--card);
+}
+
+#stage {
+  display: grid;
+  gap: 20px;
+}
+
+#stage h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.plaque-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 14px;
+}
+
+.sign {
+  display: grid;
+  gap: 8px;
+  padding: 14px 12px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  box-shadow: 0 1px 0 rgba(29, 31, 36, 0.04);
+}
+
+.plaque {
+  font-size: 20px;
+  line-height: 1.5;
+  min-height: 34px;
+  display: flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-left: 3px solid var(--accent);
+  background: #fbf7ee;
+  white-space: pre;
+  /* 固定字距为零，保证逐标签测得的宽度就是字样的行进宽度 */
+  letter-spacing: 0;
+  font-kerning: none;
+  font-variant-ligatures: none;
+  overflow: hidden;
+}
+
+.plaque[data-face="a1"] { border-left-color: #8a4b2a; }
+.plaque[data-face="a2"] { border-left-color: #3d5a80; }
+.plaque[data-face="b"]  { border-left-color: #5b7553; }
+
+.caption {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.inspector {
+  margin-top: 40px;
+  padding: 20px 22px 24px;
+  border: 1px dashed var(--line);
+  border-radius: 8px;
+  background: #faf7f1;
+}
+
+.inspector h2 {
+  margin: 0 0 12px;
+  font-size: 16px;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  font-size: 14px;
+}
+
+.controls button,
+.controls select {
+  font: inherit;
+  padding: 6px 12px;
+  border: 1px solid var(--ink);
+  border-radius: 4px;
+  background: var(--card);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.controls button:hover {
+  background: var(--ink);
+  color: var(--card);
+}
+
+.controls .check {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.metrics,
+.network {
+  margin: 14px 0 0;
+  padding-left: 18px;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.metrics li[data-status="ok"] { color: var(--ok); }
+.metrics li[data-status="MISMATCH"] { color: var(--bad); font-weight: 700; }
+
+.metrics .more,
+.network .more {
+  color: var(--muted);
+  list-style: none;
+  margin-left: -18px;
+}
+
+.inspector h3 {
+  margin: 22px 0 0;
+  font-size: 14px;
+}
+
+.hint {
+  margin: 12px 0 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.foot {
+  margin-top: 36px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --ink: #ece7dc;
+    --muted: #a4abba;
+    --paper: #16171b;
+    --card: #1e2027;
+    --line: #353844;
+    --accent: #d69b6c;
+  }
+  .plaque { background: #23252d; }
+  .inspector { background: #1b1d23; }
+}

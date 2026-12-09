@@ -1,0 +1,317 @@
+[
+  {
+    "name": "HTTP：入口与 JS/CSS 均 200 且类型正确",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "HTTP：三个字体文件 200、font/ttf、不可变缓存、TTF 魔数正确",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "HTTP：缺失资源返回 404",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "甲展区 24 标签 ×30 次切换: 标签数",
+    "ok": true,
+    "detail": "expect 24, got 24"
+  },
+  {
+    "name": "甲展区 24 标签 ×30 次切换: 每个标签按所选字样显示且测量一致",
+    "ok": true,
+    "detail": "[\"0:a1:11\", \"1:a2:15\", \"2:a1:11\", \"3:a2:15\", \"4:a1:11\", \"5:a2:15\"]"
+  },
+  {
+    "name": "甲展区 24 标签 ×30 次切换: 两种字样交替出现",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "甲展区 24 标签 ×30 次切换: 首次出现的字样",
+    "ok": true,
+    "detail": "first face a1"
+  },
+  {
+    "name": "甲展区 24 标签 ×30 次切换: 切换 30 次后测量仍一致",
+    "ok": true,
+    "detail": "30 toggles"
+  },
+  {
+    "name": "甲展区 24 标签 ×30 次切换: 切换耗时",
+    "ok": true,
+    "detail": "max 22.60ms over 30 toggles"
+  },
+  {
+    "name": "甲展区 24 标签 ×30 次切换: 仅取回本展区两个字体文件",
+    "ok": true,
+    "detail": "requests ['exhibit-a1.ttf', 'exhibit-a2.ttf']"
+  },
+  {
+    "name": "甲展区 24 标签 ×30 次切换: 字体文件响应数（无重复取回）",
+    "ok": true,
+    "detail": "2 requests / 2 responses"
+  },
+  {
+    "name": "甲展区 24 标签 ×30 次切换: Resource Timing 只含两个字体文件",
+    "ok": true,
+    "detail": "resources ['exhibit-a1.ttf', 'exhibit-a2.ttf']"
+  },
+  {
+    "name": "甲展区 24 标签 ×30 次切换: 计算字体族与所选字样一致",
+    "ok": true,
+    "detail": "24 plaques"
+  },
+  {
+    "name": "甲展区 24 标签 ×30 次切换: 仅声明本展区的 @font-face",
+    "ok": true,
+    "detail": "declared ['a1', 'a2']"
+  },
+  {
+    "name": "甲展区 24 标签 ×30 次切换: 实际加载的字样不含第三种",
+    "ok": true,
+    "detail": "loaded ['a1', 'a2']"
+  },
+  {
+    "name": "甲展区 24 标签 ×30 次切换: 第三套字体文件始终未被取回",
+    "ok": true,
+    "detail": "exhibit-b.ttf"
+  },
+  {
+    "name": "甲展区 24 标签 ×30 次切换: 冷页面无脚本错误与控制台错误",
+    "ok": true,
+    "detail": "pageErrors [] console []"
+  },
+  {
+    "name": "乙展区 24 标签 ×30 次切换: 标签数",
+    "ok": true,
+    "detail": "expect 24, got 24"
+  },
+  {
+    "name": "乙展区 24 标签 ×30 次切换: 每个标签按所选字样显示且测量一致",
+    "ok": true,
+    "detail": "[\"0:a1:11\", \"1:b:9\", \"2:a1:11\", \"3:b:9\", \"4:a1:11\", \"5:b:9\"]"
+  },
+  {
+    "name": "乙展区 24 标签 ×30 次切换: 两种字样交替出现",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "乙展区 24 标签 ×30 次切换: 首次出现的字样",
+    "ok": true,
+    "detail": "first face a1"
+  },
+  {
+    "name": "乙展区 24 标签 ×30 次切换: 切换 30 次后测量仍一致",
+    "ok": true,
+    "detail": "30 toggles"
+  },
+  {
+    "name": "乙展区 24 标签 ×30 次切换: 切换耗时",
+    "ok": true,
+    "detail": "max 1.90ms over 30 toggles"
+  },
+  {
+    "name": "乙展区 24 标签 ×30 次切换: 仅取回本展区两个字体文件",
+    "ok": true,
+    "detail": "requests ['exhibit-a1.ttf', 'exhibit-b.ttf']"
+  },
+  {
+    "name": "乙展区 24 标签 ×30 次切换: 字体文件响应数（无重复取回）",
+    "ok": true,
+    "detail": "2 requests / 2 responses"
+  },
+  {
+    "name": "乙展区 24 标签 ×30 次切换: Resource Timing 只含两个字体文件",
+    "ok": true,
+    "detail": "resources ['exhibit-a1.ttf', 'exhibit-b.ttf']"
+  },
+  {
+    "name": "乙展区 24 标签 ×30 次切换: 计算字体族与所选字样一致",
+    "ok": true,
+    "detail": "24 plaques"
+  },
+  {
+    "name": "乙展区 24 标签 ×30 次切换: 仅声明本展区的 @font-face",
+    "ok": true,
+    "detail": "declared ['a1', 'b']"
+  },
+  {
+    "name": "乙展区 24 标签 ×30 次切换: 实际加载的字样不含第三种",
+    "ok": true,
+    "detail": "loaded ['a1', 'b']"
+  },
+  {
+    "name": "乙展区 24 标签 ×30 次切换: 第三套字体文件始终未被取回",
+    "ok": true,
+    "detail": "exhibit-a2.ttf"
+  },
+  {
+    "name": "乙展区 24 标签 ×30 次切换: 冷页面无脚本错误与控制台错误",
+    "ok": true,
+    "detail": "pageErrors [] console []"
+  },
+  {
+    "name": "甲展区 37 标签·调换首字样: 标签数",
+    "ok": true,
+    "detail": "expect 37, got 37"
+  },
+  {
+    "name": "甲展区 37 标签·调换首字样: 每个标签按所选字样显示且测量一致",
+    "ok": true,
+    "detail": "[\"0:a2:15\", \"1:a1:11\", \"2:a2:15\", \"3:a1:11\", \"4:a2:15\", \"5:a1:11\"]"
+  },
+  {
+    "name": "甲展区 37 标签·调换首字样: 两种字样交替出现",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "甲展区 37 标签·调换首字样: 首次出现的字样",
+    "ok": true,
+    "detail": "first face a2"
+  },
+  {
+    "name": "甲展区 37 标签·调换首字样: 切换 12 次后测量仍一致",
+    "ok": true,
+    "detail": "12 toggles"
+  },
+  {
+    "name": "甲展区 37 标签·调换首字样: 切换耗时",
+    "ok": true,
+    "detail": "max 1.90ms over 12 toggles"
+  },
+  {
+    "name": "甲展区 37 标签·调换首字样: 仅取回本展区两个字体文件",
+    "ok": true,
+    "detail": "requests ['exhibit-a1.ttf', 'exhibit-a2.ttf']"
+  },
+  {
+    "name": "甲展区 37 标签·调换首字样: 字体文件响应数（无重复取回）",
+    "ok": true,
+    "detail": "2 requests / 2 responses"
+  },
+  {
+    "name": "甲展区 37 标签·调换首字样: Resource Timing 只含两个字体文件",
+    "ok": true,
+    "detail": "resources ['exhibit-a1.ttf', 'exhibit-a2.ttf']"
+  },
+  {
+    "name": "甲展区 37 标签·调换首字样: 计算字体族与所选字样一致",
+    "ok": true,
+    "detail": "37 plaques"
+  },
+  {
+    "name": "甲展区 37 标签·调换首字样: 仅声明本展区的 @font-face",
+    "ok": true,
+    "detail": "declared ['a1', 'a2']"
+  },
+  {
+    "name": "甲展区 37 标签·调换首字样: 实际加载的字样不含第三种",
+    "ok": true,
+    "detail": "loaded ['a2', 'a1']"
+  },
+  {
+    "name": "甲展区 37 标签·调换首字样: 第三套字体文件始终未被取回",
+    "ok": true,
+    "detail": "exhibit-b.ttf"
+  },
+  {
+    "name": "甲展区 37 标签·调换首字样: 冷页面无脚本错误与控制台错误",
+    "ok": true,
+    "detail": "pageErrors [] console []"
+  },
+  {
+    "name": "乙展区 37 标签·调换首字样: 标签数",
+    "ok": true,
+    "detail": "expect 37, got 37"
+  },
+  {
+    "name": "乙展区 37 标签·调换首字样: 每个标签按所选字样显示且测量一致",
+    "ok": true,
+    "detail": "[\"0:b:9\", \"1:a1:11\", \"2:b:9\", \"3:a1:11\", \"4:b:9\", \"5:a1:11\"]"
+  },
+  {
+    "name": "乙展区 37 标签·调换首字样: 两种字样交替出现",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "乙展区 37 标签·调换首字样: 首次出现的字样",
+    "ok": true,
+    "detail": "first face b"
+  },
+  {
+    "name": "乙展区 37 标签·调换首字样: 切换 12 次后测量仍一致",
+    "ok": true,
+    "detail": "12 toggles"
+  },
+  {
+    "name": "乙展区 37 标签·调换首字样: 切换耗时",
+    "ok": true,
+    "detail": "max 1.90ms over 12 toggles"
+  },
+  {
+    "name": "乙展区 37 标签·调换首字样: 仅取回本展区两个字体文件",
+    "ok": true,
+    "detail": "requests ['exhibit-a1.ttf', 'exhibit-b.ttf']"
+  },
+  {
+    "name": "乙展区 37 标签·调换首字样: 字体文件响应数（无重复取回）",
+    "ok": true,
+    "detail": "2 requests / 2 responses"
+  },
+  {
+    "name": "乙展区 37 标签·调换首字样: Resource Timing 只含两个字体文件",
+    "ok": true,
+    "detail": "resources ['exhibit-a1.ttf', 'exhibit-b.ttf']"
+  },
+  {
+    "name": "乙展区 37 标签·调换首字样: 计算字体族与所选字样一致",
+    "ok": true,
+    "detail": "37 plaques"
+  },
+  {
+    "name": "乙展区 37 标签·调换首字样: 仅声明本展区的 @font-face",
+    "ok": true,
+    "detail": "declared ['a1', 'b']"
+  },
+  {
+    "name": "乙展区 37 标签·调换首字样: 实际加载的字样不含第三种",
+    "ok": true,
+    "detail": "loaded ['b', 'a1']"
+  },
+  {
+    "name": "乙展区 37 标签·调换首字样: 第三套字体文件始终未被取回",
+    "ok": true,
+    "detail": "exhibit-a2.ttf"
+  },
+  {
+    "name": "乙展区 37 标签·调换首字样: 冷页面无脚本错误与控制台错误",
+    "ok": true,
+    "detail": "pageErrors [] console []"
+  },
+  {
+    "name": "单标签边界：仍有正确字样与宽度",
+    "ok": true,
+    "detail": "{\"index\": 0, \"face\": \"a1\", \"family\": \"Exhibit A1\", \"glyph\": \"A\", \"expectedPx\": 11, \"measuredPx\": 11}"
+  },
+  {
+    "name": "单标签边界：只取回一个实际使用的字体文件（绝不出现第三种）",
+    "ok": true,
+    "detail": "requests ['exhibit-a1.ttf']"
+  },
+  {
+    "name": "单标签边界：切换后显示另一字样且宽度为 9px",
+    "ok": true,
+    "detail": "{\"index\": 0, \"face\": \"b\", \"family\": \"Exhibit B\", \"glyph\": \"0\", \"expectedPx\": 9, \"measuredPx\": 9}"
+  },
+  {
+    "name": "单标签边界：切换后才补齐 B，第三个字样仍未被请求",
+    "ok": true,
+    "detail": "requests ['exhibit-a1.ttf', 'exhibit-b.ttf']"
+  }
+]
