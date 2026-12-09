@@ -1,0 +1,15 @@
+{
+  "name": "proofing-worker-split",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "校版页轮廓/色阶/网版模块工作线程代码分割与冷访问预算核验（纯前端、本地静态）",
+  "scripts": {
+    "generate": "node tools/generate-modes.mjs",
+    "test": "node --test \"tests/node/*.test.mjs\"",
+    "serve": "node tools/static-server.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

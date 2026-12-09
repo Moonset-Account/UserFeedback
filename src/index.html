@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>校版页 · 模块工作线程代码分割核验台</title>
+  <link rel="stylesheet" href="./styles/page.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>校版页工作线程核验台</h1>
+    <p class="subtitle">
+      轮廓 1 KiB · 色阶 2 KiB · 网版 4 KiB ｜ 每线程处理 24–37 个合成输入并返回本模式标识 ｜
+      <a href="../tests/browser/harness.html">打开自动化测试页</a>
+    </p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>1. 选择读者打开的模式</h2>
+      <div class="mode-grid" id="modeGrid"></div>
+
+      <h2>2. 输入数量（题面范围 24–37）</h2>
+      <div class="range-row">
+        <input type="range" id="inputCount" min="24" max="37" value="24" />
+        <span id="inputCountLabel">24 个输入</span>
+      </div>
+
+      <h2>3. 冷访问执行</h2>
+      <div class="button-row">
+        <button id="runLazy" class="primary">运行懒加载方案（动态 import）</button>
+        <button id="runEager" class="danger">运行反模式对照（静态全量拉取）</button>
+        <button id="runBoth">两种方案依次对照</button>
+      </div>
+      <p class="hint">每次运行使用带随机令牌的冷访问 URL，确保处理脚本被真实抓取而非读缓存。</p>
+    </section>
+
+    <section class="card" id="resultCard" hidden>
+      <h2>核验结果</h2>
+      <div id="resultPanels"></div>
+    </section>
+  </main>
+
+  <script type="module" src="./ui/app.mjs"></script>
+</body>
+</html>

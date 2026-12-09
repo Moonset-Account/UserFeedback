@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>浏览器自动化测试 · 校版页工作线程</title>
+  <link rel="stylesheet" href="../../src/styles/page.css" />
+  <style>
+    .test-line { padding: 6px 10px; border-bottom: 1px solid var(--line); font-size: 13px; }
+    .test-line .name { margin-left: 8px; }
+    .test-line .detail { color: var(--muted); margin-left: 24px; font-size: 12px; white-space: pre-wrap; }
+    #summary { font-size: 16px; padding: 14px 10px; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <h1>浏览器自动化测试</h1>
+    <p class="subtitle">
+      真实模块工作线程 + 动态 import + Resource Timing。全部输入为本地合成数据，仅访问 localhost。
+      ｜ <a href="../../src/index.html">返回核验台</a>
+    </p>
+  </header>
+  <main>
+    <section class="card">
+      <div id="summary">运行中…</div>
+      <div id="results"></div>
+    </section>
+  </main>
+  <script type="module" src="./suite.mjs"></script>
+</body>
+</html>
