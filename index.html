@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>飞书风格评审屏幕稿 · 秋季校园开放日方案（45 组批注）</title>
+  <meta name="description" content="本地合成的飞书风格文档：45 组署名批注、内部审阅补充区、导出数据最小化与打印前后字节核验">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!-- 顶部工具栏：应用外壳，属于屏幕交互层，绝不进入公开导出 HTML -->
+  <header class="app-toolbar" data-app-chrome>
+    <div class="brand">
+      <span class="brand-mark">文</span>
+      <div>
+        <strong>飞书文档 · 本地防御性导出核验</strong>
+        <small>合成样例 · 仅 localhost · 无外部请求</small>
+      </div>
+    </div>
+    <div class="toolbar-actions">
+      <button id="btn-export" class="btn btn-secondary" type="button">导出公开打印 HTML</button>
+      <button id="btn-print" class="btn btn-primary" type="button">打印公开稿（打印前后自动核验）</button>
+      <a class="btn btn-link" href="tests/browser-tests.html" target="_blank" rel="noopener">浏览器测试页</a>
+    </div>
+  </header>
+
+  <main class="page">
+    <!-- 外发字节核验面板：检查“导出/打印所用字节”，不是屏幕 DOM -->
+    <section id="verification-panel" class="verify-panel" data-app-chrome aria-live="polite">
+      <h2>外发字节核验（私密标记计数口径）</h2>
+      <div class="stat-grid">
+        <div class="stat-card">
+          <span id="stat-groups" class="stat-value">–</span>
+          <label>批注组总数（题面 45）</label>
+        </div>
+        <div class="stat-card stat-approved">
+          <span id="stat-approved" class="stat-value">–</span>
+          <label>已批准 · 允许公开</label>
+        </div>
+        <div class="stat-card stat-internal">
+          <span id="stat-internal" class="stat-value">–</span>
+          <label>内部审阅 · 导出剔除</label>
+        </div>
+        <div class="stat-card stat-source">
+          <span id="stat-source-markers" class="stat-value">–</span>
+          <label>屏幕源数据私密标记（模型层）</label>
+        </div>
+      </div>
+      <table class="check-table">
+        <thead>
+          <tr>
+            <th scope="col">检查点</th>
+            <th scope="col">外发字节数</th>
+            <th scope="col">私密标记出现次数</th>
+            <th scope="col">结果</th>
+            <th scope="col">检查时间</th>
+          </tr>
+        </thead>
+        <tbody id="check-rows">
+          <tr id="check-before">
+            <td>导出构建后 · 打印前</td>
+            <td data-cell="bytes">–</td>
+            <td data-cell="markers" class="marker-count-cell">–</td>
+            <td data-cell="status" class="cell-status pending">初始化中</td>
+            <td data-cell="time">–</td>
+          </tr>
+          <tr id="check-after">
+            <td>打印调用后</td>
+            <td data-cell="bytes">–</td>
+            <td data-cell="markers" class="marker-count-cell">–</td>
+            <td data-cell="status" class="cell-status pending">等待打印</td>
+            <td data-cell="time">–</td>
+          </tr>
+        </tbody>
+      </table>
+      <p id="verify-summary" class="verify-summary">正在初始化核验基线…</p>
+      <details class="export-preview-details">
+        <summary>查看本次导出的 HTML 字节（可手动复制后用任意工具扫描）</summary>
+        <pre id="export-preview" class="export-preview">（点击“导出公开打印 HTML”后，这里显示实际外发的完整字节）</pre>
+      </details>
+      <p class="verify-hint">
+        核验口径：对导出/打印通道使用的 UTF-8 字节统计「私密标记」字面出现次数与标准标记正则；
+        打印前、打印后两个检查点都必须为 <strong>0</strong>。屏幕稿中的内部批注、隐藏补充区与模板仍保留标记，
+        但它们不会被序列化进公开导出。
+      </p>
+    </section>
+
+    <!-- 屏幕稿纸张：飞书风格文档 -->
+    <article class="paper" id="paper" aria-label="屏幕稿：正文与署名批注">
+      <header class="doc-header">
+        <p class="doc-kicker" id="doc-kicker">Feishu Doc · 合成样例</p>
+        <h1 id="doc-title">加载中…</h1>
+        <p class="doc-meta" id="doc-meta"></p>
+      </header>
+
+      <section class="doc-body" id="doc-body" aria-label="正文"></section>
+
+      <!-- 隐藏区：仅供内部审阅的补充内容。
+           屏幕媒体下以内部样式展示给评审组；打印媒体下由 CSS 视觉隐藏；
+           主导出通道按模型状态整体不构建该区域，DOM 净化路线也会移除 [data-private-region]。 -->
+      <section id="internal-supplement" class="internal-region" data-private-region aria-label="内部审阅补充">
+        <h2>内部审阅补充材料</h2>
+        <div id="internal-supplement-body"></div>
+      </section>
+
+      <section class="annotations-section" aria-label="署名批注">
+        <h2 class="annotations-title">署名批注 <span class="count-badge" id="annotation-heading-count"></span></h2>
+        <p class="section-hint" data-export-omit>
+          屏幕稿展示全部批注组（含内部审阅组）；公开打印稿与导出 HTML 只保留
+          <span class="hint-approved">已批准</span> 组，内部组的私密标记不会以任何可恢复形式进入外发字节。
+        </p>
+        <ol class="annotation-list" id="annotation-list"></ol>
+      </section>
+
+      <!-- 模板泄漏面：内部批注草稿模板，内含私密标记。
+           旧版整页 outerHTML 导出会把 <template> 内容一并带出；
+           新导出从数据模型重建，且 DOM 净化会先移除 template 节点。 -->
+      <template id="internal-comment-template" data-template-scope="internal">
+        <div class="annotation-card is-internal template-draft">
+          <div class="annotation-head">
+            <span class="annotation-id">TPL-INTERNAL</span>
+            <span class="badge badge-internal">内部模板草稿</span>
+            <code class="private-marker-token">[[私密标记:PRIV-TPL-20261108-01]]</code>
+          </div>
+          <p class="annotation-body">该模板用于内部批注草稿的结构复用，含未发布标记与草稿占位，禁止进入公开导出 HTML。</p>
+          <p class="annotation-sign">
+            <span class="sig-name">草稿署名：{{内部审阅人}}</span>
+            <span class="sig-role">（未批准）</span>
+          </p>
+        </div>
+      </template>
+
+      <!-- 注释泄漏面：查看网页源代码即可见的 HTML 注释；DOM 净化会移除全部注释节点。 -->
+      <!-- 内部留档：[[私密标记:PRIV-COMMENT-20261108-01]] 仅限评审组，禁止随导出外发 -->
+    </article>
+  </main>
+
+  <footer class="app-footer" data-app-chrome>
+    <p>
+      本地合成样例 · 所有数据均为虚构 · 不联网安装、不访问外部目标、不读取凭据、不上传任何内容 ·
+      自动化核验：<a href="tests/browser-tests.html">tests/browser-tests.html</a> ｜
+      <code>bash tests/run-all.sh</code>
+    </p>
+  </footer>
+
+  <!-- 打印用隐藏帧：其 srcdoc 为经过最小化构建与扫描的公开 HTML，打印的就是外发字节 -->
+  <iframe id="print-frame" title="公开打印稿" aria-hidden="true" tabindex="-1"></iframe>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "name": "feishu-defensive-export-workspace",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "飞书风格屏幕稿：45 组批注的防御性数据最小化导出与打印前后字节核验（纯本地合成样例）",
+  "scripts": {
+    "serve": "bash serve.sh",
+    "test": "node tests/run-node-tests.mjs",
+    "generate": "node scripts/generate-export.mjs",
+    "verify:bytes": "node scripts/generate-export.mjs && python3 tests/verify-bytes.py",
+    "test:browser": "bash tests/run-browser-tests.sh",
+    "all": "bash tests/run-all.sh"
+  },
+  "engines": {
+    "node": ">=16"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,342 @@
+/* styles.css — 屏幕稿样式 + 主页面打印媒体样式
+   注意：@media print 的视觉隐藏只是体验层；真正的导出安全由 js/export-core.js
+   按状态重建 + 字节扫描保证，不依赖 CSS 隐藏。 */
+
+:root {
+  --feishu-blue: #3370ff;
+  --feishu-blue-dark: #245bdb;
+  --ink: #1f2329;
+  --ink-2: #646a73;
+  --ink-3: #8f959e;
+  --line: #e5e6eb;
+  --bg: #f5f6f7;
+  --paper: #ffffff;
+  --ok-bg: #e8f5e9;
+  --ok-ink: #1a7f37;
+  --ok-line: #b7dfbd;
+  --internal-bg: #fff7e8;
+  --internal-ink: #9a5b00;
+  --internal-line: #f0d9a8;
+  --marker-bg: #fdecea;
+  --marker-ink: #b3261e;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
+    "Microsoft YaHei", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+a { color: var(--feishu-blue-dark); }
+
+/* ---------- 顶部工具栏 ---------- */
+
+.app-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 10px 24px;
+  background: rgba(255, 255, 255, 0.96);
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: saturate(1.2) blur(6px);
+}
+
+.brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: var(--feishu-blue);
+  color: #fff;
+  font-weight: 700;
+  font-size: 17px;
+  flex: none;
+}
+.brand strong { display: block; font-size: 14.5px; line-height: 1.3; }
+.brand small { display: block; color: var(--ink-3); font-size: 11.5px; }
+
+.toolbar-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.05s ease;
+}
+.btn:active { transform: translateY(1px); }
+.btn-primary { background: var(--feishu-blue); color: #fff; }
+.btn-primary:hover { background: var(--feishu-blue-dark); }
+.btn-secondary { background: #fff; color: var(--feishu-blue-dark); border-color: var(--feishu-blue); }
+.btn-secondary:hover { background: #eef3ff; }
+.btn-link { background: transparent; color: var(--ink-2); border-color: var(--line); }
+.btn-link:hover { color: var(--feishu-blue-dark); border-color: var(--feishu-blue); }
+
+/* ---------- 页面布局 ---------- */
+
+.page {
+  max-width: 980px;
+  margin: 22px auto 48px;
+  padding: 0 20px;
+  display: grid;
+  gap: 20px;
+}
+
+/* ---------- 核验面板 ---------- */
+
+.verify-panel {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 18px 20px;
+  box-shadow: 0 1px 2px rgba(31, 35, 41, 0.04);
+}
+.verify-panel h2 { margin: 0 0 14px; font-size: 16px; }
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.stat-card {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 12px;
+  background: #fafbfc;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.stat-value { font-size: 24px; font-weight: 700; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.stat-card label { font-size: 12px; color: var(--ink-2); }
+.stat-approved .stat-value { color: var(--ok-ink); }
+.stat-internal .stat-value { color: var(--internal-ink); }
+.stat-source .stat-value { color: var(--marker-ink); }
+
+.check-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+.check-table th, .check-table td {
+  text-align: left;
+  padding: 9px 10px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: middle;
+}
+.check-table th { color: var(--ink-2); font-weight: 600; font-size: 12.5px; background: #fafbfc; }
+.marker-count-cell { font-weight: 700; font-variant-numeric: tabular-nums; }
+
+.cell-status { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 600; }
+.cell-status.ok { color: var(--ok-ink); background: var(--ok-bg); border: 1px solid var(--ok-line); }
+.cell-status.bad { color: var(--marker-ink); background: var(--marker-bg); border: 1px solid #f3b8b2; }
+.cell-status.pending { color: var(--ink-2); background: #f2f3f5; border: 1px solid var(--line); }
+
+.verify-summary { margin: 12px 0 8px; font-weight: 600; font-size: 14px; }
+.verify-summary.ok { color: var(--ok-ink); }
+.verify-summary.bad { color: var(--marker-ink); }
+.verify-hint { margin: 8px 0 0; font-size: 12.5px; color: var(--ink-2); }
+
+.export-preview-details { margin-top: 10px; }
+.export-preview-details summary { cursor: pointer; font-size: 13px; color: var(--feishu-blue-dark); font-weight: 600; }
+.export-preview {
+  margin: 10px 0 0;
+  max-height: 320px;
+  overflow: auto;
+  padding: 12px;
+  background: #1f2329;
+  color: #d6d9de;
+  border-radius: 8px;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+/* ---------- 纸张 / 文档 ---------- */
+
+.paper {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 40px 48px 48px;
+  box-shadow: 0 2px 12px rgba(31, 35, 41, 0.06);
+}
+
+.doc-header { border-bottom: 2px solid var(--feishu-blue); padding-bottom: 18px; margin-bottom: 22px; }
+.doc-kicker { margin: 0 0 8px; font-size: 12px; letter-spacing: 0.08em; color: var(--ink-3); }
+.doc-header h1 { margin: 0 0 10px; font-size: 27px; line-height: 1.4; }
+.doc-meta { margin: 0; font-size: 12.5px; color: var(--ink-2); }
+
+.doc-body .body-paragraph { margin: 0 0 14px; text-align: justify; }
+.doc-body strong { font-weight: 700; color: #111318; }
+.doc-body em { font-style: italic; }
+
+.block-heading { font-size: 14px; margin: 18px 0 8px; color: var(--ink-2); }
+.body-signatures {
+  margin-top: 18px;
+  padding: 14px 16px;
+  background: #f7f8fa;
+  border-left: 3px solid var(--feishu-blue);
+  border-radius: 4px;
+}
+.body-sign-line { margin: 6px 0; font-size: 13.5px; }
+
+/* ---------- 内部补充区（隐藏区） ---------- */
+
+.internal-region {
+  margin: 26px 0;
+  padding: 16px 18px;
+  border: 1px dashed var(--internal-line);
+  border-radius: 10px;
+  background: var(--internal-bg);
+}
+.internal-region h2 { margin: 0 0 10px; font-size: 16px; color: var(--internal-ink); }
+.internal-paragraph { margin: 0 0 8px; font-size: 13.5px; }
+.internal-note { margin: 10px 0 0; font-size: 12.5px; color: var(--internal-ink); }
+.internal-markers { display: flex; flex-direction: column; gap: 6px; margin: 10px 0; }
+
+.private-marker-token {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--marker-ink);
+  background: var(--marker-bg);
+  border: 1px solid #f3b8b2;
+  border-radius: 5px;
+  padding: 2px 7px;
+  word-break: break-all;
+}
+
+/* ---------- 批注列表 ---------- */
+
+.annotations-section { margin-top: 30px; }
+.annotations-title { margin: 0 0 6px; font-size: 20px; display: flex; align-items: center; gap: 10px; }
+.count-badge {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--feishu-blue-dark);
+  background: #eef3ff;
+  border-radius: 999px;
+  padding: 2px 11px;
+}
+.section-hint { margin: 0 0 16px; font-size: 13px; color: var(--ink-2); }
+.hint-approved { color: var(--ok-ink); font-weight: 700; }
+
+.annotation-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+
+.annotation-card {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 15px 18px;
+  background: #fff;
+  break-inside: avoid;
+}
+.annotation-card.is-approved { border-left: 4px solid var(--ok-ink); }
+.annotation-card.is-internal {
+  border-left: 4px solid #d98a1f;
+  background: #fffdf8;
+  border-color: var(--internal-line);
+}
+.annotation-head { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+.annotation-id {
+  font-family: var(--mono);
+  font-size: 12px;
+  background: #eef3ff;
+  color: var(--feishu-blue-dark);
+  border-radius: 4px;
+  padding: 2px 7px;
+}
+.is-internal .annotation-id { background: #fbeed7; color: var(--internal-ink); }
+.annotation-anchor { font-size: 12.5px; color: var(--ink-2); }
+.annotation-anchor::before { content: "锚点 · "; color: var(--ink-3); }
+
+.badge { font-size: 12px; font-weight: 700; border-radius: 999px; padding: 1px 10px; }
+.badge-approved { color: var(--ok-ink); background: var(--ok-bg); border: 1px solid var(--ok-line); }
+.badge-internal { color: var(--internal-ink); background: var(--internal-bg); border: 1px solid var(--internal-line); }
+
+.annotation-body { margin: 0 0 10px; }
+.annotation-private { margin: 0 0 10px; display: flex; align-items: flex-start; gap: 8px; flex-wrap: wrap; }
+.private-label { font-size: 12.5px; color: var(--marker-ink); font-weight: 600; padding-top: 2px; }
+.annotation-sign { margin: 0; font-size: 13px; }
+.annotation-sign .sig-name { font-weight: 700; }
+.annotation-sign .sig-role, .annotation-sign .sig-date { color: var(--ink-2); margin-left: 2px; }
+
+.template-draft { opacity: 0.9; }
+
+/* ---------- 页脚 / 打印帧 ---------- */
+
+.app-footer {
+  max-width: 980px;
+  margin: 0 auto 30px;
+  padding: 0 24px;
+  color: var(--ink-3);
+  font-size: 12.5px;
+}
+.app-footer code { font-family: var(--mono); background: #eceef1; padding: 1px 5px; border-radius: 4px; }
+
+#print-frame {
+  position: fixed;
+  left: -10000px;
+  top: 0;
+  width: 820px;
+  height: 1100px;
+  border: 0;
+  pointer-events: none;
+}
+
+/* ---------- 响应式 ---------- */
+
+@media (max-width: 760px) {
+  .paper { padding: 24px 20px 32px; }
+  .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .app-toolbar { padding: 10px 14px; }
+  .toolbar-actions .btn { padding: 8px 12px; font-size: 13px; }
+  .check-table { display: block; overflow-x: auto; }
+}
+
+/* ---------- 主页面直接打印（Cmd+P）时的视觉隐藏层 ----------
+   即便用户不经过“打印公开稿”按钮而直接打印屏幕，内部内容也不显示；
+   但这不能替代导出侧的字节级剔除（见 export-core.js）。 */
+@media print {
+  body { background: #fff; font-size: 12pt; }
+  .app-toolbar,
+  .app-footer,
+  .verify-panel,
+  #print-frame,
+  .internal-region,
+  .annotation-card.is-internal,
+  #internal-comment-template,
+  .toolbar-actions { display: none !important; }
+
+  .page { display: block; max-width: none; margin: 0; padding: 0; }
+  .paper {
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    padding: 0;
+  }
+  .annotation-card { break-inside: avoid; page-break-inside: avoid; }
+  .annotation-card.is-approved { border-left: 3px solid #3370ff; }
+  @page { margin: 18mm 16mm; }
+}

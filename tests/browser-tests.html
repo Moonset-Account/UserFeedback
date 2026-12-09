@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Browser Tests Running</title>
+  <style>
+    body { margin: 0; padding: 20px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: #fafbfc; color: #1f2329; }
+    h1 { font-size: 17px; }
+    #output { white-space: pre-wrap; word-break: break-all; font-size: 13px; line-height: 1.7; background: #fff; border: 1px solid #e5e6eb; border-radius: 8px; padding: 14px; min-height: 200px; }
+    .line-pass { color: #1a7f37; }
+    .line-fail { color: #b3261e; font-weight: 700; }
+    .line-info { color: #646a73; }
+    #app-frame { position: fixed; right: -10000px; bottom: 0; width: 1000px; height: 800px; border: 0; }
+  </style>
+</head>
+<body>
+  <h1>浏览器真实环境测试 · 飞书防御性导出（Chrome / 现代浏览器）</h1>
+  <pre id="output">测试开始…</pre>
+  <!-- 真实应用入口在隐藏 iframe 中加载，测试读取其渲染后的 DOM 与 window.FeedbackStudioAPI -->
+  <iframe id="app-frame" src="../index.html" title="应用被测帧"></iframe>
+
+  <script type="module">
+    import { DOCUMENT_MODEL, ANNOTATIONS } from '../js/data.js';
+    import { scanOutboundBytes } from '../js/markers.js';
+    import {
+      buildPublicPrintHtml,
+      runPrintByteChecks,
+      sanitizeDomClone,
+      serializeDomRoot,
+      renderInlineRuns,
+    } from '../js/export-core.js';
+
+    const output = document.getElementById('output');
+    const lines = [];
+    let passed = 0;
+    const failures = [];
+
+    function emit(text, cls) {
+      lines.push(text);
+      const span = document.createElement('div');
+      span.className = cls || '';
+      span.textContent = text;
+      output.appendChild(span);
+    }
+    function check(name, cond, detail) {
+      if (cond) {
+        passed += 1;
+        emit(`  ✓ ${name}`, 'line-pass');
+      } else {
+        failures.push({ name, detail: detail || '' });
+        emit(`  ✗ ${name}${detail ? ' — ' + detail : ''}`, 'line-fail');
+      }
+    }
+    function section(name) { emit(`\n▸ ${name}`); }
+
+    const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+
+    async function waitForAppFrame(timeoutMs = 15000) {
+      const frame = document.getElementById('app-frame');
+      const deadline = Date.now() + timeoutMs;
+      while (Date.now() < deadline) {
+        try {
+          const win = frame.contentWindow;
+          const doc = frame.contentDocument;
+          if (win && win.FeedbackStudioAPI && doc &&
+              doc.querySelectorAll('[data-annotation-group]').length === 45) {
+            // 再等一个微任务周期，确保初始核验行已渲染
+            await wait(120);
+            return frame;
+          }
+        } catch (error) {
+          // 跨源或尚未就绪时继续轮询
+        }
+        await wait(150);
+      }
+      throw new Error('应用 iframe 在超时内未完成 45 组渲染');
+    }
+
+    async function run() {
+      output.textContent = '';
+      emit('浏览器测试运行于 ' + navigator.userAgent);
+
+      // ---------- 1. 核心模块在浏览器中的等价断言 ----------
+      section('B1. 数据夹具（浏览器内导入同一模块）');
+      check('批注组总数 = 45', ANNOTATIONS.length === 45, `实际 ${ANNOTATIONS.length}`);
+      const approved = ANNOTATIONS.filter((g) => g.status === 'approved');
+      const internal = ANNOTATIONS.filter((g) => g.status === 'internal');
+      check('已批准 30 / 内部 15', approved.length === 30 && internal.length === 15,
+        `${approved.length}/${internal.length}`);
+
+      section('B2. 模型构建的公开导出字节');
+      const html = buildPublicPrintHtml(DOCUMENT_MODEL);
+      const report = scanOutboundBytes(html);
+      check('导出 clean 且标记/词面计数为 0', report.clean && report.markerCount === 0 && report.labelCount === 0,
+        JSON.stringify({ m: report.markerCount, l: report.labelCount }));
+      check('导出含 30 个 data-annotation-id',
+        (html.match(/data-annotation-id=/g) || []).length === 30);
+      check('导出不含内部组 A-003/A-045', !html.includes('A-003') && !html.includes('A-045'));
+      const p1Expected = renderInlineRuns(DOCUMENT_MODEL.bodyParagraphs[0].runs);
+      check('正文首段强调 HTML 逐字保留', html.includes(p1Expected));
+      check('正文署名行保留', html.includes(DOCUMENT_MODEL.bodySignatures[0].line));
+
+      section('B3. 打印前后检查流程（浏览器内注入打印桩）');
+      let printCalled = 0;
+      const cycle = runPrintByteChecks(html, { printTrigger: () => { printCalled += 1; return 'ok'; } });
+      check('打印触发器被调用且前后检查均为 0',
+        printCalled === 1 && cycle.pass && cycle.before.labelCount === 0 && cycle.after.labelCount === 0);
+      const cycleThrow = runPrintByteChecks(html, { printTrigger: () => { throw new Error('x'); } });
+      check('打印抛错后打印后核验仍完成且字节判定通过', cycleThrow.pass && !!cycleThrow.printError);
+
+      // ---------- 2. 真实 index.html 应用帧 ----------
+      section('B4. 真实应用入口 index.html（iframe 渲染）');
+      const frame = await waitForAppFrame();
+      const idoc = frame.contentDocument;
+      const iwin = frame.contentWindow;
+      const api = iwin.FeedbackStudioAPI;
+      check('window.FeedbackStudioAPI 已暴露', !!api && typeof api.buildExportHtml === 'function');
+      check('屏幕 DOM 渲染 45 个 [data-annotation-group]',
+        idoc.querySelectorAll('[data-annotation-group]').length === 45);
+      check('屏幕 DOM 中内部卡片 15 个（data-internal-group）',
+        idoc.querySelectorAll('[data-internal-group="true"]').length === 15);
+      check('屏幕 DOM 中已批准卡片 30 个',
+        idoc.querySelectorAll('.annotation-card.is-approved').length === 30);
+      check('屏幕源侧可见 18 个标记 code（15 批注 + 3 补充区；template 内容不在文档树）',
+        idoc.querySelectorAll('.private-marker-token').length === 18,
+        `实际 ${idoc.querySelectorAll('.private-marker-token').length}`);
+      check('核验面板统计文本为 45 / 30 / 15',
+        idoc.querySelector('#stat-groups').textContent === '45' &&
+        idoc.querySelector('#stat-approved').textContent === '30' &&
+        idoc.querySelector('#stat-internal').textContent === '15');
+
+      const liveExport = api.buildExportHtml();
+      const liveScan = scanOutboundBytes(liveExport);
+      check('应用 API 构建的导出字节标记数为 0', liveScan.clean && liveScan.labelCount === 0,
+        JSON.stringify({ m: liveScan.markerCount, l: liveScan.labelCount }));
+      const apiCycle = api.runPrintChecks(() => 'stub-print');
+      check('应用 API 的打印前后检查 pass', apiCycle.pass &&
+        apiCycle.before.labelCount === 0 && apiCycle.after.labelCount === 0);
+
+      // 应用初始化时已完成“打印前”基线并写入面板单元格
+      const beforeMarkerCell = idoc.querySelector('#check-before [data-cell="markers"]').textContent;
+      check('面板“打印前”单元格显示 0', beforeMarkerCell === '0', `实际 ${beforeMarkerCell}`);
+
+      // ---------- 3. DOM 克隆净化路线（纵深防御） ----------
+      section('B5. DOM 克隆 + 净化路线对真实屏幕 DOM 的结果');
+      const sanitized = sanitizeDomClone(idoc);
+      const serialized = serializeDomRoot(sanitized);
+      const domScan = scanOutboundBytes(serialized);
+      check('净化后整页序列化字节中标准标记 = 0', domScan.markerCount === 0,
+        `markerCount=${domScan.markerCount}`);
+      check('净化后整页序列化字节中“私密标记”词面 = 0', domScan.labelCount === 0,
+        `labelCount=${domScan.labelCount}`);
+      check('净化结果保留已批准组 A-001', serialized.includes('data-annotation-id="A-001"'));
+      check('净化结果保留正文关键强调文本', serialized.includes('2026 年秋季校园开放日'));
+      check('净化结果保留已批准署名', serialized.includes('林知夏'));
+      check('净化结果移除内部组 A-003', !serialized.includes('A-003'));
+      check('净化结果移除内部组 A-045', !serialized.includes('A-045'));
+      check('净化结果移除 <template> 节点', !serialized.includes('internal-comment-template'));
+      check('净化结果移除 HTML 注释标记', !serialized.includes('PRIV-COMMENT'));
+      check('净化结果移除补充区标记', !serialized.includes('PRIV-SUP'));
+      check('净化结果不含任何 PRIV- 编号', !serialized.includes('PRIV-'));
+
+      // ---------- 汇总 ----------
+      const total = passed + failures.length;
+      const ok = failures.length === 0;
+      emit('', ok ? 'BROWSER_TESTS_PASS' : 'BROWSER_TESTS_FAIL');
+      emit(`浏览器测试结果：${passed}/${total} 通过` + (ok ? ' — ALL BROWSER TESTS PASSED' : `，失败 ${failures.length}`),
+        ok ? 'line-pass' : 'line-fail');
+      document.title = ok ? 'BROWSER_TESTS_PASS' : 'BROWSER_TESTS_FAIL';
+      document.body.dataset.status = ok ? 'PASS' : 'FAIL';
+      window.__BROWSER_TEST_RESULT__ = { ok, passed, total, failures };
+    }
+
+    run().catch((error) => {
+      emit('BROWSER_TESTS_FAIL', 'line-fail');
+      emit('测试运行器异常：' + (error && error.stack ? error.stack : String(error)), 'line-fail');
+      document.title = 'BROWSER_TESTS_FAIL';
+      document.body.dataset.status = 'FAIL';
+      window.__BROWSER_TEST_RESULT__ = { ok: false, fatal: String(error) };
+    });
+  </script>
+</body>
+</html>
