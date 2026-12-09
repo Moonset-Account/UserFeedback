@@ -1,0 +1,11 @@
+{
+  "name": "narrow-column-grapheme-truncation",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "窄栏标本名截断：完整字素前缀 + 固定尾标 …/07，二分查找把候选串测量压到预算内。纯前端、零依赖、仅 localhost。",
+  "scripts": {
+    "test": "node tests/node-tests.mjs",
+    "serve": "python3 -m http.server 8123 --bind 127.0.0.1"
+  }
+}

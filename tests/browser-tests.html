@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>浏览器真实测宽测试 — 窄栏标本名截断</title>
+<style>
+  :root { color-scheme: light dark; }
+  body {
+    font: 14px/1.6 -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+    margin: 24px; max-width: 980px;
+  }
+  h1 { font-size: 18px; }
+  .summary { font-weight: 700; font-size: 16px; padding: 8px 12px; border-radius: 6px; margin: 12px 0; }
+  .summary.pass { background: #e6f6ec; color: #176b34; }
+  .summary.fail { background: #fde8e8; color: #9b1c1c; }
+  ul { list-style: none; padding: 0; }
+  li { padding: 2px 0; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12.5px; }
+  li.ok::before { content: "✓ "; color: #176b34; }
+  li.fail::before { content: "✗ "; color: #9b1c1c; }
+  .meta { opacity: .7; font-size: 12px; white-space: pre-wrap; }
+  #dom-render-host { margin: 16px 0; }
+  .specimen-box {
+    font: 16px ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+    white-space: nowrap;
+    overflow: hidden;
+    border: 1px solid #8884;
+    margin: 4px 0;
+    padding: 2px 4px;
+    box-sizing: content-box;
+  }
+  a { color: inherit; }
+</style>
+</head>
+<body>
+  <h1>浏览器真实测宽测试（Canvas measureText，16px 等宽字体）</h1>
+  <p>本页只使用 <code>localhost</code> 本地静态服务与系统字体，不访问任何外部资源。</p>
+  <p><a href="../index.html">← 返回交互演示</a></p>
+  <div id="results"><p>运行中…</p></div>
+  <h2>DOM 真实渲染宿主（每个字素临界宽度一个盒子）</h2>
+  <div id="dom-render-host"></div>
+  <script type="module">
+    import { run } from './browser-tests.mjs';
+    run();
+  </script>
+</body>
+</html>
