@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-mode="narrow">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>栏宽切换 · 两版裁图到达竞态核验台</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Crect width='16' height='16' rx='3' fill='%233370ff'/%3E%3Crect x='3' y='4' width='5' height='8' rx='1' fill='white'/%3E%3Crect x='9' y='3' width='4' height='10' rx='1' fill='%23ffd666'/%3E%3C/svg%3E" />
+  <!-- First-screen dimension manifest for BOTH crop editions (synchronous). -->
+  <script src="assets/manifest.js"></script>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-text">栏宽 × 裁图竞态核验台</span>
+        <span id="metric-badge" class="metric-badge is-ok">首字额外位移 0.00 px / ≤ 1 px</span>
+      </div>
+      <div class="controls" role="group" aria-label="栏宽与样例控制">
+        <div class="seg" role="group" aria-label="选择栏宽">
+          <button type="button" class="seg-btn" data-mode-btn="narrow">窄栏 · 80px 裁图</button>
+          <button type="button" class="seg-btn" data-mode-btn="wide">宽栏 · 120px 裁图</button>
+        </div>
+        <label class="ctl">篇数
+          <select id="count-select" aria-label="文章图片篇数">
+            <option value="24">24</option>
+            <option value="30" selected>30</option>
+            <option value="37">37</option>
+          </select>
+        </label>
+        <label class="ctl ctl-check">
+          <input type="checkbox" id="impl-buggy" />
+          <span>复现旧响应覆盖缺陷</span>
+        </label>
+      </div>
+    </div>
+    <div class="topbar-sub">
+      <span class="ctl-label">场景脚本</span>
+      <button type="button" class="script-btn" data-scenario="normal">正常加载</button>
+      <button type="button" class="script-btn" data-scenario="stale-last" data-mode-for="narrow">旧响应晚到（窄→宽）</button>
+      <button type="button" class="script-btn" data-scenario="stale-last" data-mode-for="wide">旧响应晚到（宽→窄）</button>
+      <button type="button" class="script-btn" data-scenario="rapid">快速连续切换</button>
+      <span id="status-pill" class="pill pill-run">初始化…</span>
+      <span class="topbar-note">仅访问 localhost 合成素材 · 无外部请求</span>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <div class="article-column" id="article-column">
+      <article id="article">
+        <header class="article-header">
+          <p class="kicker">合成样例 · 前端功能与布局稳定性核验</p>
+          <h1 id="article-title">两种栏宽与两版裁图的到达竞态</h1>
+          <p class="article-meta" id="article-meta">合成长文样例</p>
+        </header>
+        <div class="article-body" id="article-body" aria-live="off"></div>
+        <footer class="article-end">
+          <p>— 全文完 · 本页所有图片、文字与延迟脚本均为本地合成输入 —</p>
+        </footer>
+      </article>
+    </div>
+
+    <section class="diagnostics" id="diagnostics" aria-label="实时核验面板">
+      <p class="diag-loading">正在初始化核验面板…</p>
+    </section>
+
+    <section class="howto" aria-label="核验说明">
+      <h2>如何核验</h2>
+      <ol>
+        <li>用本地静态服务打开本目录的 <code>web/</code>：<code>python3 -m http.server 8123 --directory web</code>，访问 <code>http://127.0.0.1:8123/index.html</code>。</li>
+        <li>默认窄栏：首屏清单已给出每张图窄版 80px、宽版 120px 的固有尺寸；图片到达前后占位盒不变。</li>
+        <li>点击“旧响应晚到（窄→宽）”：宽版先应用，旧窄版响应最后到达并被世代校验拦截；观察首字位移始终 ≤ 1px。</li>
+        <li>勾选“复现旧响应覆盖缺陷”后重放：可看到首字位移超标、实际图版被旧响应换回——这是测试阈值的负对照。</li>
+        <li>自动化真实浏览器测试：<code>npm test</code>（零依赖，使用本机 Chrome 与 CDP），结果见 <code>tests/results/report.json</code> 与截图目录。</li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="page-footer">
+    <span>Feishu 题面本地实现 · 合成输入 · localhost-only · 仅前端功能与性能验证</span>
+  </footer>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

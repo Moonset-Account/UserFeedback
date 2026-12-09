@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="80" height="108" viewBox="0 0 80 108" role="img" aria-label="slot 1 portrait narrow crop 80x108">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="hsl(150,62%,55%)"/><stop offset="1" stop-color="hsl(190,70%,32%)"/></linearGradient></defs>
+<rect width="80" height="108" fill="url(#g)"/>
+<pattern id="grid" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M 8 0 L 0 0 0 8" fill="none" stroke="rgba(255,255,255,0.10)" stroke-width="0.6"/></pattern>
+<rect width="80" height="108" fill="url(#grid)"/>
+<circle cx="42" cy="38" r="26" fill="rgba(255,255,255,0.20)"/>
+<circle cx="52" cy="82" r="14" fill="hsl(45,88%,68%,0.8)"/>
+<rect x="8" y="16" width="40" height="10" rx="5" fill="rgba(0,0,0,0.22)"/>
+<polygon points="0,108 80,108 0,66" fill="hsl(190,70%,26%,0.55)"/>
+<rect x="0.75" y="0.75" width="78.5" height="106.5" fill="none" stroke="rgba(255,255,255,0.75)" stroke-width="1.5"/>
+<rect x="4" y="4" width="28" height="11" rx="3" fill="rgba(20,24,33,0.55)"/>
+<text x="8" y="12.5" font-size="8" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" fill="#ffffff" font-weight="700">S1</text>
+<text x="75" y="103" font-size="9" text-anchor="end" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" fill="#ffffff" stroke="rgba(0,0,0,0.45)" stroke-width="2.5" paint-order="stroke" font-weight="600">竖·窄 80×108</text>
+</svg>

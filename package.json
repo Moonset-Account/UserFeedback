@@ -1,0 +1,26 @@
+{
+  "name": "crop-race-column-width-verification",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Feishu-style long article switching between 80px narrow and 120px wide crop editions: stale-response race guard and <=1px first-character displacement verification. Zero runtime dependencies.",
+  "scripts": {
+    "serve": "python3 -m http.server 8123 --bind 127.0.0.1 --directory web",
+    "serve:helper": "python3 tools/serve.py 8123",
+    "gen-assets": "python3 tools/generate_assets.py",
+    "test": "node tests/run-tests.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "keywords": [
+    "frontend",
+    "layout-stability",
+    "race-condition",
+    "crop",
+    "cdp",
+    "chrome-headless",
+    "verification"
+  ],
+  "license": "MIT"
+}

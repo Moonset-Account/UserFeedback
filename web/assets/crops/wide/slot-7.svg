@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="80" viewBox="0 0 120 80" role="img" aria-label="slot 7 landscape wide crop 120x80">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="hsl(250,65%,62%)"/><stop offset="1" stop-color="hsl(290,60%,38%)"/></linearGradient></defs>
+<rect width="120" height="80" fill="url(#g)"/>
+<pattern id="grid" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M 12 0 L 0 0 0 12" fill="none" stroke="rgba(255,255,255,0.10)" stroke-width="0.6"/></pattern>
+<rect width="120" height="80" fill="url(#grid)"/>
+<circle cx="91" cy="22" r="12" fill="hsl(170,80%,68%,0.9)"/>
+<rect x="12" y="42" width="17" height="22" rx="3" fill="rgba(255,255,255,0.20)"/>
+<rect x="40" y="38" width="19" height="28" rx="3" fill="hsl(170,80%,66%,0.55)"/>
+<rect x="68" y="45" width="16" height="19" rx="3" fill="rgba(255,255,255,0.20)"/>
+<rect x="96" y="41" width="17" height="25" rx="3" fill="hsl(170,80%,66%,0.55)"/>
+<polygon points="0,64 120,48 120,80 0,80" fill="rgba(0,0,0,0.18)"/>
+<rect x="0.75" y="0.75" width="118.5" height="78.5" fill="none" stroke="rgba(255,255,255,0.75)" stroke-width="1.5"/>
+<rect x="5" y="5" width="34" height="15" rx="4" fill="rgba(20,24,33,0.55)"/>
+<text x="10" y="16" font-size="11" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" fill="#ffffff" font-weight="700">S7</text>
+<text x="114" y="74" font-size="12" text-anchor="end" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" fill="#ffffff" stroke="rgba(0,0,0,0.45)" stroke-width="3" paint-order="stroke" font-weight="600">横·宽 120×80</text>
+</svg>

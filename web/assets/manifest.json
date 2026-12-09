@@ -1,0 +1,18 @@
+{
+  "schema": "crop-manifest/v1",
+  "source": "Static descriptor for the shipped slot crops. The runtime first-screen list is assets/manifest.js (window.__CROP_MANIFEST__).",
+  "narrowWidthCssPx": 80,
+  "wideWidthCssPx": 120,
+  "figureCount": 40,
+  "orientationPattern": ["landscape", "portrait", "landscape", "portrait", "portrait", "landscape", "portrait", "landscape"],
+  "slots": [
+    { "slot": 0, "orientation": "landscape", "narrow": { "src": "assets/crops/narrow/slot-0.svg", "w": 80, "h": 54 }, "wide": { "src": "assets/crops/wide/slot-0.svg", "w": 120, "h": 80 } },
+    { "slot": 1, "orientation": "portrait",  "narrow": { "src": "assets/crops/narrow/slot-1.svg", "w": 80, "h": 108 }, "wide": { "src": "assets/crops/wide/slot-1.svg", "w": 120, "h": 150 } },
+    { "slot": 2, "orientation": "landscape", "narrow": { "src": "assets/crops/narrow/slot-2.svg", "w": 80, "h": 54 }, "wide": { "src": "assets/crops/wide/slot-2.svg", "w": 120, "h": 80 } },
+    { "slot": 3, "orientation": "portrait",  "narrow": { "src": "assets/crops/narrow/slot-3.svg", "w": 80, "h": 108 }, "wide": { "src": "assets/crops/wide/slot-3.svg", "w": 120, "h": 150 } },
+    { "slot": 4, "orientation": "portrait",  "narrow": { "src": "assets/crops/narrow/slot-4.svg", "w": 80, "h": 108 }, "wide": { "src": "assets/crops/wide/slot-4.svg", "w": 120, "h": 150 } },
+    { "slot": 5, "orientation": "landscape", "narrow": { "src": "assets/crops/narrow/slot-5.svg", "w": 80, "h": 54 }, "wide": { "src": "assets/crops/wide/slot-5.svg", "w": 120, "h": 80 } },
+    { "slot": 6, "orientation": "portrait",  "narrow": { "src": "assets/crops/narrow/slot-6.svg", "w": 80, "h": 108 }, "wide": { "src": "assets/crops/wide/slot-6.svg", "w": 120, "h": 150 } },
+    { "slot": 7, "orientation": "landscape", "narrow": { "src": "assets/crops/narrow/slot-7.svg", "w": 80, "h": 54 }, "wide": { "src": "assets/crops/wide/slot-7.svg", "w": 120, "h": 80 } }
+  ]
+}
