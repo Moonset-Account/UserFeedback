@@ -1,0 +1,10 @@
+# 依赖（本项目零依赖，预留）
+node_modules/
+
+# 无头浏览器运行产物（截图与临时 profile 由 tests/run-headless.mjs 生成）
+tests/.artifacts/chrome-profile-*/
+tests/.artifacts/*.tmp
+
+# 系统杂项
+.DS_Store
+*.log

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>浏览器核验入口 · 底片巡看预览</title>
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 14px/1.6 -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; background: #0b0e17; color: #e8edff; }
+    header { padding: 16px 22px; border-bottom: 1px solid #2a3350; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+    h1 { font-size: 18px; margin: 0; }
+    #runner-summary { font-weight: 700; padding: 5px 14px; border-radius: 999px; border: 1px solid #2a3350; background: #1b2236; color: #9aa6c8; }
+    #runner-summary[data-status="pass"] { background: #35d07f; color: #08130c; border-color: #35d07f; }
+    #runner-summary[data-status="fail"] { background: #ff5d73; color: #2a0a12; border-color: #ff5d73; }
+    a { color: #8fb0ff; }
+    #runner-output { padding: 14px 22px; display: grid; gap: 8px; }
+    .r-check { display: flex; gap: 10px; align-items: flex-start; border: 1px solid #2a3350; border-radius: 10px; padding: 10px 12px; background: #141927; }
+    .r-check[data-check-status="pass"] { border-color: rgba(53,208,127,.45); }
+    .r-check[data-check-status="fail"] { border-color: rgba(255,93,115,.6); background: #2a1620; }
+    .r-icon { width: 22px; height: 22px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; flex: 0 0 auto; }
+    .r-check[data-check-status="pass"] .r-icon { background: #35d07f; color: #08130c; }
+    .r-check[data-check-status="fail"] .r-icon { background: #ff5d73; color: #2a0a12; }
+    .r-name { font-weight: 650; }
+    .r-detail { font-size: 12px; color: #9aa6c8; font-family: ui-monospace, Menlo, Consolas, monospace; white-space: pre-wrap; word-break: break-word; }
+    iframe { width: 100%; height: 0; border: 0; }
+    .frame-link { font-size: 13px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>浏览器真实核验 · 底片巡看预览</h1>
+    <div id="runner-summary" data-status="running">正在加载 index.html?selftest=1 …</div>
+    <a class="frame-link" href="../index.html?selftest=1" target="_blank" rel="noopener">在新标签直接打开自测页 ↗</a>
+  </header>
+  <div id="runner-output" aria-live="polite"></div>
+  <!-- 应用自测页在同源 iframe 中运行；本页轮询其 window.__SELFTEST_RESULT__。 -->
+  <iframe id="app-frame" title="底片预览自测应用" src="../index.html?selftest=1" loading="eager"></iframe>
+  <script type="module" src="./browser-tests.js"></script>
+</body>
+</html>

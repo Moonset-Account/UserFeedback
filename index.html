@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23151722'/%3E%3Crect x='1' y='1' width='14' height='14' fill='none' stroke='%233d4a75'/%3E%3Crect x='10' y='10' width='4' height='4' fill='%23ff00ff'/%3E%3C/svg%3E" />
+  <title>底片巡看预览 · 四分之一像素平移与重建预算核验</title>
+  <script>
+    // 最早的错误收集：供浏览器自测断言“页面生命周期无未捕获异常”。
+    window.__pageErrors = [];
+    window.addEventListener('error', function (e) {
+      window.__pageErrors.push({ message: e.message, source: e.filename, line: e.lineno });
+    });
+    window.addEventListener('unhandledrejection', function (e) {
+      window.__pageErrors.push({ message: 'unhandledrejection: ' + (e.reason && e.reason.message || e.reason) });
+    });
+  </script>
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <header class="page-header">
+    <div class="header-inner">
+      <h1>底片巡看预览 <span class="title-sub">31×17 → 36×15 · 1/4 px 水平平移 · 导出倍率 1.25 / 1.5 / 2</span></h1>
+      <p class="lede">
+        题面记录：24 次平移中朴素实现把底片<strong>重建并重绘了 24 次</strong>。
+        本实现把每种尺寸的底片光栅化一次并缓存，平移只写 <code>transform</code>，
+        因此<strong>初次出现 + 一次尺寸改变全过程最多重建重绘 2 次</strong>；
+        切换 37 次平移后物理尺寸与右下角校准色边角仍完整。
+      </p>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <!-- 控制条 -->
+    <section class="panel controls-panel" aria-label="巡看控制">
+      <div class="control-group">
+        <span class="control-label">平移记录</span>
+        <div class="seg" role="group" aria-label="平移次数">
+          <button id="btnRun24" type="button" class="seg-btn primary">▶ 运行题面 24 次</button>
+          <button id="btnRun37" type="button" class="seg-btn">▶ 切换 37 次</button>
+          <button id="btnReplay" type="button" class="seg-btn">↻ 重播当前</button>
+          <button id="btnReset" type="button" class="seg-btn ghost">重置视图</button>
+        </div>
+        <div class="custom-run">
+          <label for="customTotal">自定义次数（2–500）</label>
+          <input id="customTotal" type="number" min="2" max="500" step="1" value="40" />
+          <button id="btnRunCustom" type="button" class="seg-btn">运行</button>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <span class="control-label">导出倍率</span>
+        <div class="seg" role="group" aria-label="导出倍率">
+          <button type="button" class="seg-btn" data-scale="1.25">1.25×</button>
+          <button type="button" class="seg-btn" data-scale="1.5" data-active="true">1.5×</button>
+          <button type="button" class="seg-btn" data-scale="2">2×</button>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <span class="control-label">舞台显示缩放</span>
+        <div class="seg" role="group" aria-label="显示缩放">
+          <button type="button" class="seg-btn" data-zoom="1">1×</button>
+          <button type="button" class="seg-btn" data-zoom="2">2×</button>
+          <button type="button" class="seg-btn" data-zoom="4">4×</button>
+          <button type="button" class="seg-btn" data-zoom="6" data-active="true">6×</button>
+          <button type="button" class="seg-btn" data-zoom="8">8×</button>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <span class="control-label">播放节奏</span>
+        <select id="speedSelect" class="select">
+          <option value="160">慢（160ms/条）</option>
+          <option value="80" selected>正常（80ms/条）</option>
+          <option value="0">即时（测试用）</option>
+        </select>
+      </div>
+
+      <div class="control-group actions">
+        <button id="btnVerify" type="button" class="seg-btn accent">🔍 运行全部核验</button>
+        <button id="btnExport" type="button" class="seg-btn">⬇ 导出当前 PNG</button>
+      </div>
+    </section>
+
+    <div class="work-grid">
+      <!-- 左：舞台 -->
+      <section class="panel stage-panel" aria-label="巡看舞台">
+        <div class="panel-head">
+          <h2>巡看舞台（只沿水平方向平移）</h2>
+          <span id="runStatus" class="status-pill" data-state="idle">待运行</span>
+        </div>
+        <div class="stage-scroll">
+          <div id="stage" class="stage">
+            <div class="stage-grid"></div>
+            <span class="corner-mark tl"></span>
+            <span class="corner-mark tr"></span>
+            <span class="corner-mark bl"></span>
+            <span class="corner-mark br"></span>
+            <div id="motion" class="motion" aria-label="底片运动层"></div>
+          </div>
+        </div>
+        <p id="stageSizeReadout" class="muted small"></p>
+        <div class="live-readouts">
+          <div><span>当前位移 x</span><strong id="currentX">0.00px</strong></div>
+          <div><span>当前底片尺寸</span><strong id="currentSize">31×17 CSS px</strong></div>
+          <div class="wide"><span>阶段</span><strong id="currentPhase">初次尺寸 31×17</strong></div>
+          <div class="wide"><span>右下角校准角</span><strong id="cornerStatus">—</strong></div>
+        </div>
+        <div class="cal-bar">
+          <span id="calSwatch" class="cal-swatch" aria-hidden="true"></span>
+          <span id="calSampleText" class="small">尚未采样</span>
+        </div>
+      </section>
+
+      <!-- 右：诊断 -->
+      <aside class="panel diag-panel" aria-label="重建与导出诊断">
+        <div class="panel-head"><h2>重建 / 重绘计数</h2><span id="buildBadge" class="badge" data-state="idle">等待</span></div>
+        <div class="counter-row">
+          <div class="counter big">
+            <span class="counter-num" id="buildCount">0</span>
+            <span class="counter-label">底片表面重建重绘次数<br /><em>预算 ≤ 2（初次 + 一次改尺寸）</em></span>
+          </div>
+          <div class="counter">
+            <span class="counter-num" id="translationCount">0</span>
+            <span class="counter-label">平移记录数</span>
+          </div>
+          <div class="counter">
+            <span class="counter-num" id="transformWrites">0</span>
+            <span class="counter-label">transform 写入次数<br /><em>每次平移仅移动合成层</em></span>
+          </div>
+        </div>
+
+        <div class="export-block">
+          <h3>导出物理尺寸与校准角</h3>
+          <p id="exportDimCurrent" class="small mono"></p>
+          <p id="exportCalText" class="small"></p>
+          <div class="export-preview-wrap">
+            <div id="exportPreviewBox" class="export-preview-box"></div>
+            <span class="muted small">导出画布按物理像素 1:1 显示（CSS 放大便于查看）</span>
+          </div>
+          <div class="table-wrap">
+            <table class="mini-table" id="exportTable">
+              <thead>
+                <tr><th>实际 CSS</th><th>倍率</th><th>物理宽高</th><th>校准矩形</th><th>像素核验</th></tr>
+              </thead>
+              <tbody id="exportTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <div class="bottom-grid">
+      <section class="panel" aria-label="平移记录">
+        <div class="panel-head"><h2>平移记录（合成输入）</h2><span class="muted small">Q = 1/4 CSS px；x 为累计水平位移</span></div>
+        <div class="table-wrap record-table-wrap">
+          <table class="mini-table record-table">
+            <thead>
+              <tr><th>#</th><th>步长</th><th>累计 x</th><th>当时尺寸</th><th>右下角校准角</th></tr>
+            </thead>
+            <tbody id="recordTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel log-panel" aria-label="事件日志">
+        <div class="panel-head"><h2>重建 / 事件日志</h2></div>
+        <ul id="eventLog" class="event-log"></ul>
+      </section>
+    </div>
+
+    <!-- 浏览器自测报告 -->
+    <section class="panel selftest-panel" aria-label="浏览器核验报告">
+      <div class="panel-head">
+        <h2>浏览器真实核验报告</h2>
+        <span id="selftestSummary" class="status-pill" data-status="idle">未运行（打开 <code>?selftest=1</code> 或点击“运行全部核验”）</span>
+      </div>
+      <div id="selftestReport" class="selftest-report"></div>
+      <p class="muted small">
+        命令行也可执行：<code>npm test</code>（Node 逻辑/边界测试）与 <code>npm run test:browser</code>（无头浏览器执行本页核验）。
+      </p>
+    </section>
+  </main>
+
+  <footer class="page-footer">
+    <p>仅使用合成输入与 localhost 静态服务 · 无网络安装、无外部目标、无凭据、无上传 · 详见 <a href="./README.md">README.md</a> 与 <a href="./PROBLEM.md">PROBLEM.md 原题面</a></p>
+  </footer>
+
+  <script type="module" src="./src/preview-app.js"></script>
+</body>
+</html>
