@@ -1,0 +1,6 @@
+# Generated Wasm binaries (recreate with: python3 -I build/gen_wasm.py)
+wasm/*.wasm
+
+# OS/editor noise
+.DS_Store
+*.log

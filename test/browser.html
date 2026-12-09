@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>校准仪 · 浏览器测试页</title>
+    <style>
+      body {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        margin: 0;
+        padding: 24px;
+        background: #0f1420;
+        color: #e6ecf8;
+      }
+      h1 { font-size: 18px; }
+      #summary { font-size: 16px; margin: 12px 0; }
+      #summary.ok { color: #34d399; }
+      #summary.fail { color: #f87171; }
+      ol#results { list-style: none; padding: 0; font-size: 13px; }
+      li { padding: 6px 8px; border-bottom: 1px solid #2a3654; }
+      li.pass::before { content: "PASS  "; color: #34d399; font-weight: 700; }
+      li.fail::before { content: "FAIL  "; color: #f87171; font-weight: 700; }
+      li.fail pre { color: #fca5a5; margin: 6px 0 0 44px; white-space: pre-wrap; }
+      .perf { background: #171e2e; border: 1px solid #2a3654; border-radius: 10px; padding: 12px; margin-top: 16px; font-size: 12px; }
+      .back { color: #93a1bd; }
+    </style>
+  </head>
+  <body>
+    <h1>校准仪 WebAssembly 浏览器测试（合成输入 · 仅 localhost）</h1>
+    <p class="back"><a href="../index.html">← 返回机群控制台</a></p>
+    <div id="summary">运行中…</div>
+    <ol id="results"></ol>
+    <div class="perf" id="perf"></div>
+
+    <script type="module">
+      import { runSuite, createAssert } from "./suite.js";
+      import { browserDeps } from "./browser-adapter.js";
+
+      const ol = document.getElementById("results");
+      const summaryEl = document.getElementById("summary");
+
+      // --- DOM-level UI tests run against the real console in an iframe ---
+      async function runUiTests() {
+        const { check, results, eq, truthy } = createAssert();
+        const frame = document.createElement("iframe");
+        frame.style.width = "1200px";
+        frame.style.height = "800px";
+        frame.style.position = "fixed";
+        frame.style.left = "-99999px";
+        frame.src = "../index.html";
+        document.body.appendChild(frame);
+        await new Promise((resolve) => (frame.onload = resolve));
+        const win = frame.contentWindow;
+        // Wait until the app finishes its first boot.
+        for (let i = 0; i < 200; i += 1) {
+          if (win.__calibratorApp?.state?.sessions?.length) break;
+          await new Promise((r) => setTimeout(r, 50));
+        }
+        const doc = frame.contentDocument;
+
+        check("UI: 首屏渲染 24–37 张卡片且每张带版本徽章", () => {
+          const cards = doc.querySelectorAll("#fleet-grid .card");
+          truthy(cards.length >= 24 && cards.length <= 37, `cards=${cards.length}`);
+          const badges = doc.querySelectorAll("#fleet-grid .badge");
+          eq(badges.length, cards.length, "每卡一徽章");
+          const g1 = doc.querySelectorAll("#fleet-grid .badge.gen1").length;
+          const g2 = doc.querySelectorAll("#fleet-grid .badge.gen2").length;
+          truthy(g1 > 0 && g2 > 0, `G1=${g1}, G2=${g2}`);
+        });
+
+        check("UI: 首屏到最后一张卡片都能立即辨认 G1/G2", () => {
+          const cards = [...doc.querySelectorAll("#fleet-grid .card")];
+          for (const card of cards) {
+            const isGen = card.classList.contains("gen1") || card.classList.contains("gen2");
+            truthy(isGen, "卡片带有 gen1/gen2 类名");
+            truthy(card.querySelector(".badge")?.textContent.length > 0, "徽章有文本");
+          }
+          const last = cards[cards.length - 1];
+          truthy(last.querySelector(".badge"), "最后一张同样带徽章");
+        });
+
+        check("UI: 打开面板写入 >=90，切走再切回读数保留", async () => {
+          const app = win.__calibratorApp;
+          const beforeCompiles = app.state.engine.compilationCount;
+          const cards = doc.querySelectorAll("#fleet-grid .card");
+          cards[5].click();
+          await Promise.resolve();
+          const input = doc.getElementById("write-input");
+          input.value = "123";
+          doc.getElementById("btn-write").click();
+          const session = app.state.sessions[5];
+          eq(session.read(), 123);
+          // Switch to another panel and back: no new compilation allowed.
+          cards[11].click();
+          cards[5].click();
+          const valueEl = doc.querySelector('[data-role="detail-value"]');
+          eq(Number(valueEl.textContent), 123, "切回后面板仍显示 123");
+          eq(app.state.engine.compilationCount, beforeCompiles, "切换面板零新增编译");
+          truthy(app.state.switches >= 3, "切换计数已累计");
+        });
+
+        check("UI: 顶部统计显示编译 ≤2、实例化等于机群数量", () => {
+          const app = win.__calibratorApp;
+          const compiles = doc.getElementById("stat-compiles").textContent;
+          eq(compiles, `${app.state.engine.compilationCount}/2`);
+          truthy(app.state.engine.compilationCount <= 2);
+          eq(Number(doc.getElementById("stat-instances").textContent), app.state.sessions.length);
+        });
+
+        check("UI: 24 台与 37 台边界开机均只有两次编译", async () => {
+          const app = win.__calibratorApp;
+          await app.reboot(24);
+          eq(app.state.sessions.length, 24);
+          eq(app.state.engine.compilationCount, 2);
+          await app.reboot(37);
+          eq(app.state.sessions.length, 37);
+          eq(app.state.engine.compilationCount, 2);
+          const cards = doc.querySelectorAll("#fleet-grid .card");
+          eq(cards.length, 37);
+        });
+
+        frame.remove();
+        return { results };
+      }
+
+      const logicSummary = await runSuite(browserDeps);
+      const ui = await runUiTests();
+      const all = [...logicSummary.results, ...ui.results];
+      const passed = all.filter((r) => r.ok).length;
+
+      for (const r of all) {
+        const li = document.createElement("li");
+        li.className = r.ok ? "pass" : "fail";
+        li.textContent = r.name;
+        if (!r.ok) {
+          const pre = document.createElement("pre");
+          pre.textContent = r.error;
+          li.appendChild(pre);
+        }
+        ol.appendChild(li);
+      }
+      summaryEl.textContent = `${passed}/${all.length} passed`;
+      summaryEl.className = passed === all.length ? "ok" : "fail";
+      document.title = `${passed}/${all.length} passed · 浏览器测试`;
+
+      // Performance evidence from the shared adapter.
+      const stats = await browserDeps.measure(37);
+      document.getElementById("perf").innerHTML = `
+        <strong>37 台性能对照</strong><br>
+        缓存路径：${stats.cachedCompilations} 次编译 / ${stats.cachedInstantiations} 次实例化，总耗时 ${stats.cachedTotalMs.toFixed(2)}ms<br>
+        朴素路径：${stats.naiveCompilations} 次编译，编译耗时 ${stats.naiveCompileMs.toFixed(2)}ms，总耗时 ${stats.naiveTotalMs.toFixed(2)}ms
+      `;
+      window.__testResult = { passed, total: all.length };
+    </script>
+  </body>
+</html>

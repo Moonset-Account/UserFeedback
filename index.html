@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>校准仪机群 · WebAssembly 单次编译验证台</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <h1>校准仪机群控制台</h1>
+      </div>
+      <dl class="stats" id="stats">
+        <div><dt>机群数量</dt><dd id="stat-fleet">—</dd></div>
+        <div><dt>实际编译</dt><dd id="stat-compiles">—</dd></div>
+        <div><dt>实例化</dt><dd id="stat-instances">—</dd></div>
+        <div><dt>高位读数 ≥90</dt><dd id="stat-high">—</dd></div>
+        <div><dt>面板切换</dt><dd id="stat-switches">0</dd></div>
+      </dl>
+    </header>
+
+    <section class="toolbar">
+      <div class="toolbar-group">
+        <label for="fleet-size">每页台数（24–37）</label>
+        <input id="fleet-size" type="number" min="24" max="37" step="1" value="30" />
+        <button id="btn-reboot" type="button">重新开机</button>
+      </div>
+      <div class="toolbar-group">
+        <label class="switch">
+          <input id="auto-toggle" type="checkbox" />
+          <span>模拟现场并发读写（1.2s）</span>
+        </label>
+        <a class="btn-link" href="test/browser.html" target="_blank" rel="noopener">打开浏览器测试页 ↗</a>
+      </div>
+      <p class="hint" id="boot-hint">正在加载两代二进制并实例化机群…</p>
+    </section>
+
+    <main class="layout">
+      <section class="fleet-pane" aria-label="校准仪列表">
+        <div class="pane-head">
+          <h2>机群总览（首屏即可辨认版本）</h2>
+          <div class="legend">
+            <span class="badge gen1">G1 · 出厂 3</span>
+            <span class="badge gen2">G2 · 出厂 17</span>
+          </div>
+        </div>
+        <div class="grid" id="fleet-grid" aria-live="polite"></div>
+      </section>
+
+      <aside class="detail-pane" id="detail-pane" aria-label="校准仪详情面板">
+        <div class="pane-head">
+          <h2>详情面板</h2>
+          <button id="btn-back" class="ghost" type="button" hidden>← 返回总览（移动端）</button>
+        </div>
+        <div id="detail-slot"></div>
+      </aside>
+    </main>
+
+    <section class="event-pane" aria-label="编译与实例化事件">
+      <div class="pane-head">
+        <h2>引擎事件流</h2>
+        <button id="btn-clear-log" class="ghost" type="button">清空</button>
+      </div>
+      <ol id="event-log" class="event-log"></ol>
+    </section>
+
+    <script type="module" src="src/app.js"></script>
+  </body>
+</html>
