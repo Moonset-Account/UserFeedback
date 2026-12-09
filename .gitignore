@@ -1,0 +1,8 @@
+# Build output and local-only test artifacts.
+/dist/
+/stale-fixture/
+**/__pycache__/
+*.pyc
+cal-cold-profile-*
+cal-stale-site-*
+.DS_Store

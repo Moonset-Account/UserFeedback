@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Cache-Control" content="no-store">
+  <title>Calibration Page</title>
+  <link rel="icon" href="data:,">
+  <!--
+    The integrity token is computed over the DECODED entity body, therefore
+    one token covers identity and every gzip level for the same bytes.
+    onerror only flips a status flag; it cannot mount any calibration marker.
+  -->
+  <script defer
+          src="/calibration.js"
+          integrity="__INTEGRITY__"
+          onerror="document.documentElement.setAttribute('data-script-status','blocked')"></script>
+</head>
+<body>
+  <main>
+    <p>Calibration host page. The marker below appears only when the current
+    release script passes subresource-integrity verification.</p>
+  </main>
+</body>
+</html>
