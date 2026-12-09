@@ -1,0 +1,28 @@
+{
+  "name": "feishu-ruler-module-cache-verification",
+  "version": "1.0.0",
+  "private": true,
+  "description": "校版页双入口标尺模块：版本化缓存 / 在途去重 / 发行替换不沿用旧版失败结果 —— 合成输入 + localhost 前端验证",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server/static-server.mjs",
+    "serve": "node server/static-server.mjs",
+    "test:unit": "node --test test/loader.test.mjs test/server-smoke.test.mjs",
+    "test:e2e": "node test/e2e-browser.mjs",
+    "test:e2e:runner": "node --test test/e2e.test.mjs",
+    "test": "node --test test/loader.test.mjs test/server-smoke.test.mjs && node test/e2e-browser.mjs",
+    "verify": "node test/run-tests.mjs"
+  },
+  "keywords": [
+    "frontend",
+    "module-cache",
+    "dedup",
+    "release-switch",
+    "cdp",
+    "synthetic"
+  ],
+  "license": "MIT"
+}

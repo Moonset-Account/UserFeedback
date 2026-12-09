@@ -1,0 +1,22 @@
+{
+  "module": "ruler",
+  "schema": "feedback-studio.synthetic-release/v1",
+  "note": "纯静态服务（如 python3 -m http.server）下手工模拟发行替换：用本文件覆盖 ruler-release.json，然后在原页面再次打开标尺。",
+  "current": "v2",
+  "releases": {
+    "v1": {
+      "version": "1.0.0",
+      "url": "/modules/ruler/v1/ruler.js",
+      "expectedExportId": "ruler-module@1.0.0+synth-uid49679",
+      "kind": "evaluation-failure",
+      "note": "资源 HTTP 200 可下载，但模块顶层求值抛错 RULER_V1_EVAL_FAILURE"
+    },
+    "v2": {
+      "version": "2.1.0",
+      "url": "/modules/ruler/v2/ruler.js",
+      "expectedExportId": "ruler-core@2.1.0+synth-uid49679",
+      "kind": "healthy",
+      "note": "修复发行：正常求值并导出 RULER_EXPORT_ID / createRuler"
+    }
+  }
+}
