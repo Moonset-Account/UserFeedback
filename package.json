@@ -1,0 +1,20 @@
+{
+  "name": "feishu-frontend-defensive-location-lab",
+  "version": "1.0.0",
+  "private": true,
+  "description": "合成题面：内部定位包(生成位置+校准原文) vs 公开客户摘要(仅单元名+原始行列, <=2KiB, 构建指纹失效) 的本地前端防御性数据最小化验证",
+  "scripts": {
+    "build": "node tools/build.js",
+    "sample": "node tools/make-leaky-sample.js",
+    "test": "node tests/run-tests.js",
+    "verify": "node tools/verify-deliverable.js",
+    "serve": "node tools/serve.js --port 8123",
+    "capture": "node tools/capture-stack.js",
+    "browser-test": "node tools/browser-test.js",
+    "all": "node tools/run-all.js"
+  },
+  "engines": {
+    "node": ">=16"
+  },
+  "license": "UNLICENSED"
+}

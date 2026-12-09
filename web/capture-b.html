@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>capture-buildB · LocationLab 合成堆栈捕获</title>
+  <style>
+    body { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; margin: 16px; background: #0f172a; color: #e2e8f0; }
+    pre { white-space: pre-wrap; word-break: break-all; font-size: 12px; line-height: 1.5; }
+  </style>
+</head>
+<body>
+  <h1>capture-buildB</h1>
+  <pre id="out">capturing…</pre>
+  <script src="/src/mapping/mapper.js"></script>
+  <script src="/dist/app.buildB.js"></script>
+  <script>
+  (function () {
+    var demo = window.LocationLab.captureStack();
+    var probe = window.LocationLab.captureColumnProbe();
+    var convention = window.StackLocation.detectColumnConvention();
+    var payload = {
+      schema: 'real-browser-stack-fixture/1',
+      generatedBy: 'tools/capture-stack.js + headless Chrome',
+      runtime: 'chrome-headless',
+      channel: 'B',
+      buildId: window.LocationLab.buildId,
+      demo: demo,
+      columnProbeStack: probe.stack,
+      columnConvention: convention
+    };
+    window.__CAPTURE_PAYLOAD__ = payload;
+    var tag = document.createElement('script');
+    tag.id = 'capture-json';
+    tag.type = 'application/json';
+    tag.textContent = JSON.stringify(payload);
+    document.body.appendChild(tag);
+    document.getElementById('out').textContent =
+      'buildId=' + payload.buildId + '\n' +
+      'columnConvention=' + convention.convention + ' printedCol=' + convention.printedCol + '\n\n' +
+      demo.stack + '\n\n-- column probe --\n' + probe.stack;
+    document.title = 'CAPTURE_B_DONE';
+  })();
+  </script>
+</body>
+</html>

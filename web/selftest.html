@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LocationLab 浏览器自测</title>
+  <link rel="stylesheet" href="/web/styles.css">
+</head>
+<body class="selftest-body">
+  <main class="selftest-wrap">
+    <h1>LocationLab 浏览器内自测</h1>
+    <p class="muted">本页由 <code>tools/browser-test.js</code> 用 headless Chrome 打开并解析结果；也可直接在浏览器打开查看。所有请求仅指向 127.0.0.1。</p>
+    <pre id="selftest-results" class="selftest-pre">running…</pre>
+    <script id="selftest-json" type="application/json"></script>
+  </main>
+  <!-- 两个隐藏 iframe 分别加载 A/B 真实捕获页：其中的 bundle 在真实 Chrome 中执行并产生真实堆栈 -->
+  <iframe id="frame-a" src="/web/capture-a.html" style="display:none" title="capture-a"></iframe>
+  <iframe id="frame-b" src="/web/capture-b.html" style="display:none" title="capture-b"></iframe>
+  <script src="/src/mapping/mapper.js"></script>
+  <script src="/web/selftest.js"></script>
+</body>
+</html>

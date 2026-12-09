@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LocationLab · 双包堆栈定位与数据最小化验证</title>
+  <link rel="stylesheet" href="/web/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <h1>LocationLab ｜ 内部定位包 vs 公开客户摘要</h1>
+  <p>合成题面本地实验：内部包同时持有生成位置（Source Map VLQ mappings）与校准原文（sourcesContent）；
+     公开客户包只允许出现单元名称与原始行列，摘要硬上限 2 KiB，并携带构建指纹——切换构建导致行号变化时，旧摘要一律拒绝沿用。
+     全部输入为随题合成样例，仅访问 127.0.0.1。</p>
+</header>
+
+<main class="layout">
+  <section class="card">
+    <h2>① 构建切换与真实浏览器堆栈</h2>
+    <div class="toolbar">
+      <span class="muted">选择构建：</span>
+      <button id="btn-build-a" class="active" data-channel="A">构建 A（旧行号）</button>
+      <button id="btn-build-b" data-channel="B">构建 B（校准单元扩写，行号下移）</button>
+      <button id="btn-recapture" class="primary">重新捕获真实堆栈</button>
+      <span id="lab-status" class="badge info">加载中…</span>
+      <span id="convention-badge" class="badge info">列约定检测中…</span>
+    </div>
+    <div class="meta-grid" id="package-meta" style="margin-top:14px"></div>
+    <h3>浏览器实际抛出的 Error.stack（由所选构建的 bundle 在本页面真实执行产生）</h3>
+    <pre id="raw-stack" class="stack">等待捕获…</pre>
+  </section>
+
+  <section class="card">
+    <h2>② 同一条堆栈，两种包的定位结果</h2>
+    <p class="muted">下表逐帧比较：左为内部 Source Map 包（可显示原始源码行），右为公开摘要（仅单元名称 + 原始行列）。
+       两套映射核心同为 <code>/src/mapping/mapper.js</code>，坐标必须逐帧一致。</p>
+    <div style="overflow-x:auto">
+      <table class="frames">
+        <thead>
+          <tr>
+            <th>#</th><th>浏览器帧（生成位置）</th>
+            <th>内部定位包：单元 / 原始行列 / 原文</th>
+            <th>公开客户摘要：单元 / 原始行列</th>
+            <th>一致性</th>
+          </tr>
+        </thead>
+        <tbody id="frames-tbody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>③ 构建指纹：旧摘要不可沿用演示</h2>
+    <div class="toolbar">
+      <button id="btn-stale" class="primary">用另一个构建的旧摘要映射当前堆栈</button>
+      <button id="btn-cache-demo">演示摘要缓存按 buildId 隔离</button>
+    </div>
+    <div id="stale-verdict"></div>
+    <div id="cache-verdict"></div>
+  </section>
+
+  <section class="card">
+    <h2>④ 防御性数据最小化核验（对真实 HTTP 响应体）</h2>
+    <ul class="check-list" id="security-checks"><li class="muted">核验运行中…</li></ul>
+  </section>
+
+  <section class="card">
+    <h2>⑤ 测试与核验入口</h2>
+    <div class="foot-links">
+      <a href="/web/selftest.html" target="_blank">▶ 浏览器内自测页（headless Chrome 可自动运行）</a>
+      <a href="/web/capture-a.html" target="_blank">捕获页 buildA</a>
+      <a href="/web/capture-b.html" target="_blank">捕获页 buildB</a>
+      <a href="/README.md" target="_blank">README 运行与核验说明</a>
+      <a href="/fixtures/customer-sample-7057.json" target="_blank">7057 字节客户样例（含泄漏原文的阳性证据）</a>
+      <a href="/dist/packages.json" target="_blank">dist/packages.json 包索引</a>
+    </div>
+    <p class="muted" style="margin-top:12px">命令行完整核验：<code>node tools/run-all.js</code>（或分步 <code>npm test</code> / <code>npm run verify</code> / <code>npm run capture</code> / <code>npm run browser-test</code>）。</p>
+  </section>
+</main>
+
+<script src="/src/mapping/mapper.js"></script>
+<script src="/web/app.js"></script>
+</body>
+</html>
