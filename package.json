@@ -1,0 +1,20 @@
+{
+  "name": "jp-ruby-authorization-reader",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "日语读本复词注音：按出现位置授权整词/分读，原生 ruby 排版与数据最小化下载片段（纯本地合成样例）",
+  "scripts": {
+    "serve": "python3 -m http.server 8123 --bind 127.0.0.1",
+    "serve:port": "bash scripts/serve.sh",
+    "test": "node --test tests/core.test.mjs",
+    "test:node": "node --test tests/core.test.mjs",
+    "test:browser": "node scripts/browser-check.mjs",
+    "test:browser:shell": "bash scripts/run-browser-tests.sh",
+    "examples": "node scripts/generate-examples.mjs",
+    "verify": "bash scripts/verify.sh"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>浏览器真实排版核验 · 日语复词注音</title>
+  <link rel="stylesheet" href="../src/styles.css">
+  <style>
+    body { padding: 24px; background: #f7f3e8; }
+    h1 { font-size: 20px; color: #8a2f3b; }
+    #mount { background: #fff; border: 1px solid #e4ddcd; border-radius: 12px; padding: 18px 22px; margin: 16px 0; }
+    #report {
+      background: #1e2430; color: #d7e3d4; padding: 14px 16px; border-radius: 10px;
+      font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12.5px;
+      line-height: 1.7; white-space: pre-wrap; overflow-x: auto;
+    }
+    #test-summary { margin: 10px 0; font-family: ui-monospace, monospace; font-size: 13px; }
+    #app-frame { width: 100%; height: 640px; border: 1px solid #c9bfa6; border-radius: 12px; background: #fff; }
+    .frame-label { font-size: 13px; color: #4a5160; margin: 18px 0 6px; }
+  </style>
+</head>
+<body>
+  <h1>浏览器真实排版核验（Chrome 无头执行本页）</h1>
+  <p style="font-size:13px;color:#4a5160">
+    本页由 tests/browser-runner.js 执行断言：真实 DOM 的原生 ruby 结构、128 元素上限、
+    实际排版尺寸、导出片段解析、下载 Blob 载荷，以及 iframe 中真实入口 index.html 的端到端行为。
+  </p>
+
+  <div id="test-summary" data-status="running" data-pass="0" data-fail="0">running…</div>
+  <pre id="report">正在运行浏览器核验…</pre>
+  <script type="application/json" id="test-results">{"status":"running"}</script>
+
+  <h2 style="font-size:16px">主核验挂载点（直接渲染随题样例）</h2>
+  <div id="mount" class="reader" lang="ja"></div>
+
+  <p class="frame-label">端到端：真实浏览器入口 <code>../index.html</code>（同源 iframe）</p>
+  <iframe id="app-frame" src="../index.html" title="真实应用入口端到端核验"></iframe>
+
+  <script type="module" src="./browser-runner.js"></script>
+</body>
+</html>

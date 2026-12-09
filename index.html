@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>日语读本 · 复词授权注音排版（合成样例）</title>
+  <link rel="stylesheet" href="./src/styles.css">
+</head>
+<body>
+  <div class="page">
+    <header class="site-header">
+      <h1>日语读本 · 复词注音与按位置授权</h1>
+      <p>同一复词可有整词读音与单字读音；公开授权按出现位置生效。本页全部使用随题合成输入，仅访问 localhost。</p>
+    </header>
+
+    <nav class="toolbar" aria-label="排版与导出工具">
+      <button id="btn-proof" class="split-btn" type="button" aria-pressed="false">校对员视图：内部音表</button>
+      <button id="btn-export-html" class="primary" type="button">下载排版片段 (.html)</button>
+      <button id="btn-export-txt" type="button">下载纯文本 (.txt)</button>
+      <button id="btn-copy-txt" type="button">复制纯文本</button>
+      <span id="budget-badge" class="badge" title="浏览器排版后 #reader 内的元素数 / 题面上限">排版元素 – / 128</span>
+    </nav>
+
+    <main>
+      <section class="card reader-card" aria-labelledby="reader-title">
+        <div class="card-head">
+          <h2 id="reader-title">公开读者排版（原生注音）</h2>
+          <span id="render-summary" class="hint">正在排版…</span>
+        </div>
+
+        <div id="reader" class="reader" lang="ja" aria-label="日语读本节选排版结果"></div>
+
+        <div class="legend" aria-hidden="true">
+          <span><i class="swatch whole"></i>整词授权：注音跟随完整词（如 生物→せいぶつ）</span>
+          <span><i class="swatch split"></i>分读授权：注音各跟各字（如 生→せい、物→ぶつ）</span>
+        </div>
+      </section>
+
+      <section class="card check-panel" aria-labelledby="check-title">
+        <h2 id="check-title">本地核验结果（打开页面自动运行）</h2>
+        <pre id="selfcheck-report" aria-live="polite">正在运行核验…</pre>
+      </section>
+
+      <section id="proof-panel" class="card proof-panel" hidden aria-labelledby="proof-title">
+        <h2 id="proof-title">内部音表（仅供校对员查看）</h2>
+        <p class="proof-warning">
+          这是本地静态演示中的“校对员角色”视图：完整音表、内部异读与校对备注仅在此处显示。
+          公开排版与下载片段只使用按出现位置授予的读音；导出逻辑不会读取本面板的任何内部字段。
+        </p>
+        <p id="proof-meta" class="proof-meta"></p>
+        <div id="proof-table-mount" class="table-scroll"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>
+        随题合成样例 · 无联网请求 · 无外部资源　|
+        <a href="./tests/browser.test.html">打开浏览器真实核验页</a>　|
+        运行与核验说明见 <code>README.md</code>
+      </p>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>
