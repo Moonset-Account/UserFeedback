@@ -1,0 +1,14 @@
+{
+  "name": "replay-scrub",
+  "version": "1.0.0",
+  "private": true,
+  "description": "回放页拖动定位：拖动中地址栏实时跟随，松手才落一项历史",
+  "scripts": {
+    "start": "node server.js",
+    "selfcheck": "node --test selfcheck.js",
+    "test": "node --test 'tests/*.test.js'"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

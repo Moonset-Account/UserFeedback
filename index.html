@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>回放拖动定位</title>
+<style>
+  :root { color-scheme: light dark; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", sans-serif;
+    display: flex; align-items: center; justify-content: center;
+    background: #111; color: #eee;
+  }
+  .panel { width: min(760px, 92vw); padding: 28px 28px 20px; }
+  .label { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #888; }
+  .readout {
+    font-variant-numeric: tabular-nums;
+    font-size: clamp(56px, 14vw, 120px);
+    font-weight: 650; line-height: 1; margin: 6px 0 18px;
+  }
+  .readout small { font-size: .32em; font-weight: 400; color: #888; margin-left: .18em; }
+  .track {
+    position: relative; height: 56px; border-radius: 10px;
+    background: #242424; box-shadow: inset 0 0 0 1px #333;
+    touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none;
+  }
+  .track:focus-visible { outline: 2px solid #7aa7ff; outline-offset: 3px; }
+  .track.dragging { cursor: grabbing; }
+  .ticks { position: absolute; inset: 0; }
+  .tick { position: absolute; top: 50%; width: 1px; height: 12px; background: #3a3a3a; transform: translate(-50%, -50%); }
+  .tick.major { height: 20px; background: #555; }
+  .fill { position: absolute; left: 0; top: 0; bottom: 0; background: #2c4a86; border-radius: 10px 0 0 10px; }
+  .thumb {
+    position: absolute; top: 50%; width: 26px; height: 26px; border-radius: 50%;
+    background: #dfe8ff; box-shadow: 0 0 0 4px #7aa7ff66; transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+  .meta { margin-top: 14px; display: flex; gap: 18px; flex-wrap: wrap; color: #999; font-size: 13px; }
+  .meta b { color: #ddd; font-variant-numeric: tabular-nums; font-weight: 600; }
+  .url { word-break: break-all; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; color: #7aa7ff; }
+  .hint { margin-top: 4px; color: #777; font-size: 12px; }
+  button { font: inherit; font-size: 13px; padding: 6px 12px; border-radius: 8px; border: 1px solid #444; background: #1c1c1c; color: #ddd; cursor: pointer; }
+  button:focus-visible { outline: 2px solid #7aa7ff; outline-offset: 2px; }
+  .controls { margin-top: 18px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .controls .hint { margin: 0; }
+  @media (prefers-color-scheme: light) {
+    body { background: #f5f6f8; color: #111; }
+    .track { background: #e5e8ee; box-shadow: inset 0 0 0 1px #d3d8e2; }
+    .tick { background: #c7cdd8; } .tick.major { background: #aab2c0; }
+    .fill { background: #b9cbff; }
+    .thumb { background: #2f6bff; box-shadow: 0 0 0 4px #2f6bff40; }
+    .readout small, .meta, .hint, .label { color: #5a6472; }
+    .meta b { color: #111; }
+    .url { color: #1e5fd0; }
+    button { background: #fff; border-color: #c7cdd8; color: #111; }
+  }
+</style>
+</head>
+<body>
+<div class="panel">
+  <div class="label">回放定位</div>
+  <div class="readout" id="readout" aria-live="polite" aria-atomic="true">0<small>帧</small></div>
+
+  <div class="track" id="track" tabindex="0" role="slider"
+       aria-label="回放位置" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+    <div class="fill" id="fill"></div>
+    <div class="ticks" id="ticks"></div>
+    <div class="thumb" id="thumb"></div>
+  </div>
+
+  <div class="meta">
+    <span>位置 <b id="posMeta">0</b></span>
+    <span>地址栏 <b class="url" id="urlMeta">（加载中）</b></span>
+    <span>历史条数 <b id="histMeta">–</b></span>
+  </div>
+
+  <div class="controls">
+    <button type="button" id="backBtn">后退</button>
+    <button type="button" id="forwardBtn">前进</button>
+    <button type="button" id="resetBtn">回到起点</button>
+    <span class="hint">拖动中地址栏实时跟随，松手才记入历史；键盘 ←/→ 微调。</span>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var MIN = 0;
+  var MAX = 100;
+  var STEP = 1;
+
+  var track = document.getElementById('track');
+  var fill = document.getElementById('fill');
+  var thumb = document.getElementById('thumb');
+  var ticks = document.getElementById('ticks');
+  var readout = document.getElementById('readout');
+  var posMeta = document.getElementById('posMeta');
+  var urlMeta = document.getElementById('urlMeta');
+  var histMeta = document.getElementById('histMeta');
+  var backBtn = document.getElementById('backBtn');
+  var forwardBtn = document.getElementById('forwardBtn');
+  var resetBtn = document.getElementById('resetBtn');
+
+  var current = MIN;          // 当前读数
+  var dragging = false;
+  var pointerId = null;
+  var entryBeforeDrag = null; // 拖动前当前历史项的 URL 与 state，松手时先还原再用 pushState
+
+  function clamp(n) {
+    if (!isFinite(n)) return MIN;
+    if (n < MIN) return MIN;
+    if (n > MAX) return MAX;
+    return Math.round(n);
+  }
+
+  function parsePos(search) {
+    var raw = new URLSearchParams(search).get('pos');
+    if (raw === null || raw === '') return MIN;
+    var n = Number(raw);
+    return clamp(n);
+  }
+
+  function searchFor(pos) {
+    return '?pos=' + pos;
+  }
+
+  // 纯渲染：读数、视觉、地址栏文字（不改历史/URL）。
+  function paint() {
+    readout.firstChild.nodeValue = String(current);
+    posMeta.textContent = String(current);
+    urlMeta.textContent = location.search || '（无查询参数）';
+    var pct = (MAX === MIN) ? 0 : (current - MIN) / (MAX - MIN) * 100;
+    fill.style.width = pct + '%';
+    thumb.style.left = pct + '%';
+    track.setAttribute('aria-valuenow', String(current));
+    track.setAttribute('aria-valuetext', current + ' 帧');
+    histMeta.textContent = String(history.length);
+  }
+
+  // 拖动中的实时更新：改写当前历史项，绝不新增。
+  function preview(pos) {
+    current = pos;
+    if (location.search !== searchFor(pos)) {
+      history.replaceState({ pos: pos, live: true }, '', searchFor(pos));
+    }
+    paint();
+  }
+
+  // 松手：先还原被预览改写的当前项，再落下这次定位的唯一新历史项。
+  // 若最终落点与拖动前位置相同（原地松手/拖回原处），则不算新位置，不新增历史。
+  function finishDrag(pos) {
+    var base = entryBeforeDrag || { url: location.href, state: history.state };
+    entryBeforeDrag = null;
+    var baseSearch = new URL(base.url, location.href).search;
+    if (location.search !== baseSearch) {
+      history.replaceState(base.state, '', base.url);
+    }
+    current = pos;
+    if (searchFor(pos) === baseSearch) {
+      paint();
+      return;
+    }
+    history.pushState({ pos: pos }, '', searchFor(pos));
+    paint();
+  }
+
+  // 键盘等离散操作：一次操作 = 一次落点 = 一条历史。
+  function commit(pos) {
+    current = pos;
+    history.pushState({ pos: pos }, '', searchFor(pos));
+    paint();
+  }
+
+  // 历史导航(popstate)：以地址栏为准同步读数。
+  function adoptFromUrl() {
+    current = parsePos(location.search);
+    paint();
+  }
+
+  function posFromClientX(clientX) {
+    var rect = track.getBoundingClientRect();
+    var width = rect.width > 0 ? rect.width : 1;
+    var ratio = (clientX - rect.left) / width;
+    return clamp(MIN + ratio * (MAX - MIN));
+  }
+
+  function beginDrag(e) {
+    if (dragging) return;
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    dragging = true;
+    pointerId = e.pointerId;
+    entryBeforeDrag = { url: location.href, state: history.state };
+    track.classList.add('dragging');
+    try { track.setPointerCapture(e.pointerId); } catch (err) { /* 忽略：无活动指针时 */ }
+    track.focus({ preventScroll: true });
+    preview(posFromClientX(e.clientX));
+    e.preventDefault();
+  }
+
+  function moveDrag(e) {
+    if (!dragging || e.pointerId !== pointerId) return;
+    preview(posFromClientX(e.clientX));
+    e.preventDefault();
+  }
+
+  function endDrag(e) {
+    if (!dragging || e.pointerId !== pointerId) return;
+    dragging = false;
+    pointerId = null;
+    track.classList.remove('dragging');
+    try { track.releasePointerCapture(e.pointerId); } catch (err) { /* 忽略 */ }
+    finishDrag(posFromClientX(e.clientX));
+    e.preventDefault();
+  }
+
+  function cancelDrag(e) {
+    if (!dragging || e.pointerId !== pointerId) return;
+    dragging = false;
+    pointerId = null;
+    track.classList.remove('dragging');
+    var base = entryBeforeDrag;
+    if (base && location.search !== new URL(base.url, location.href).search) {
+      history.replaceState(base.state, '', base.url);
+    }
+    entryBeforeDrag = null;
+    adoptFromUrl();
+  }
+
+  track.addEventListener('pointerdown', beginDrag);
+  track.addEventListener('pointermove', moveDrag);
+  track.addEventListener('pointerup', endDrag);
+  track.addEventListener('pointercancel', cancelDrag);
+  track.addEventListener('lostpointercapture', function (e) {
+    if (dragging && pointerId === e.pointerId) endDrag(e);
+  });
+
+  track.addEventListener('keydown', function (e) {
+    var delta = 0;
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') delta = -STEP;
+    else if (e.key === 'ArrowRight' || e.key === 'ArrowUp') delta = STEP;
+    if (delta !== 0) {
+      e.preventDefault();
+      var next = clamp(current + delta);
+      if (next !== current) commit(next);
+    } else if (e.key === 'Home') {
+      e.preventDefault();
+      if (current !== MIN) commit(MIN);
+    } else if (e.key === 'End') {
+      e.preventDefault();
+      if (current !== MAX) commit(MAX);
+    }
+  });
+
+  window.addEventListener('popstate', adoptFromUrl);
+
+  backBtn.addEventListener('click', function () { history.back(); });
+  forwardBtn.addEventListener('click', function () { history.forward(); });
+  resetBtn.addEventListener('click', function () {
+    // 回到起点：用 replaceState 覆盖当前项，不额外堆历史。
+    current = MIN;
+    if (location.search !== searchFor(MIN)) {
+      history.replaceState({ pos: MIN }, '', searchFor(MIN));
+    }
+    paint();
+  });
+
+  (function buildTicks() {
+    var frag = document.createDocumentFragment();
+    for (var i = MIN; i <= MAX; i += 5) {
+      var t = document.createElement('div');
+      t.className = 'tick' + (i % 10 === 0 ? ' major' : '');
+      t.style.left = ((i - MIN) / (MAX - MIN) * 100) + '%';
+      frag.appendChild(t);
+    }
+    ticks.appendChild(frag);
+  })();
+
+  // 初始基线：以地址栏 ?pos= 为准，建立当前历史项。
+  current = parsePos(location.search);
+  if (location.search !== searchFor(current)) {
+    history.replaceState({ pos: current }, '', searchFor(current));
+  }
+  paint();
+})();
+</script>
+</body>
+</html>
