@@ -1,0 +1,530 @@
+{
+  "generatedAt": "2026-12-09T14:51:19.448Z",
+  "node": "v24.15.0",
+  "chrome": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+  "unitsBytes": 1412,
+  "budgetBytes": 1536,
+  "baseUrl": "http://127.0.0.1:65503",
+  "total": 86,
+  "passed": 86,
+  "failed": 0,
+  "checks": [
+    {
+      "scenario": "default",
+      "name": "页面无组件加载错误",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "scenario": "default",
+      "name": "页面状态 ready",
+      "ok": true,
+      "detail": "ready"
+    },
+    {
+      "scenario": "default",
+      "name": "共享运行时文件本身 ≤ 1536 字节",
+      "ok": true,
+      "detail": "shared/units.js=1412B"
+    },
+    {
+      "scenario": "default",
+      "name": "进入顺序配置正确",
+      "ok": true,
+      "detail": "active=[\"a\",\"b\"] expected=[\"a\",\"b\"]"
+    },
+    {
+      "scenario": "default",
+      "name": "面板数量正确",
+      "ok": true,
+      "detail": "panels=2"
+    },
+    {
+      "scenario": "default",
+      "name": "DOM 中面板顺序与进入顺序一致",
+      "ok": true,
+      "detail": "order=[\"a\",\"b\"]"
+    },
+    {
+      "scenario": "default",
+      "name": "公共运行时网络请求恰好 1 次（模块去重）",
+      "ok": true,
+      "detail": "count=1 urls=/shared/units.js"
+    },
+    {
+      "scenario": "default",
+      "name": "公共脚本响应正文合计 ≤ 1536 字节",
+      "ok": true,
+      "detail": "commonJs=1 个, content-length 合计=1412B（磁盘文件=1412B）"
+    },
+    {
+      "scenario": "default",
+      "name": "唯一公共脚本 Content-Length 与磁盘正文一致",
+      "ok": true,
+      "detail": "header=1412 file=1412"
+    },
+    {
+      "scenario": "default",
+      "name": "公共脚本以 JavaScript MIME 提供",
+      "ok": true,
+      "detail": "text/javascript"
+    },
+    {
+      "scenario": "default",
+      "name": "页脚审计显示“核验通过”且计数为 1",
+      "ok": true,
+      "detail": "✓ 核验通过公共运行时 shared/units.js v1.0.0：资源计时请求 1 次；响应正文（encodedBodySize 合计）1412 B，预算 ≤ 1536 B。运行时注册上下文 2 个，进入顺序：jia-metric → yi-imperial。已挂载组件：a=jia-metric@v1.4.2，b=yi-imperial@v2.0.7。各组件均按自身配置显示单位制与本版编号，任意进入顺序下后加入者都不会覆盖先到者；停"
+    },
+    {
+      "scenario": "default",
+      "name": "页面 ResourceTiming 记录运行时正文字节",
+      "ok": true,
+      "detail": "[{\"name\":\"http://127.0.0.1:65503/shared/units.js\",\"initiatorType\":\"script\",\"encodedBodySize\":1412,\"transferSize\":1712,\"durationMs\":5}]"
+    },
+    {
+      "scenario": "default",
+      "name": "甲组件显示公制与本版编号 v1.4.2",
+      "ok": true,
+      "detail": "jia-metric/metric/1.4.2 | versionText=本版编号 v1.4.2 | label=公制（SI 国际单位制）"
+    },
+    {
+      "scenario": "default",
+      "name": "甲组件主读数为 25.400 mm（公制）",
+      "ok": true,
+      "detail": "25.400 mm"
+    },
+    {
+      "scenario": "default",
+      "name": "甲组件校准表换算正确（10/25.4/100 mm）",
+      "ok": true,
+      "detail": "[\"10.000 mm\",\"25.400 mm\",\"100.000 mm\"]"
+    },
+    {
+      "scenario": "default",
+      "name": "乙组件显示英制与本版编号 v2.0.7",
+      "ok": true,
+      "detail": "yi-imperial/imperial/2.0.7 | versionText=本版编号 v2.0.7 | label=英制（Imperial，英寸/英尺体系）"
+    },
+    {
+      "scenario": "default",
+      "name": "乙组件主读数为 1.0000 in（英制）",
+      "ok": true,
+      "detail": "1.0000 in"
+    },
+    {
+      "scenario": "default",
+      "name": "乙组件校准表换算正确（0.3937/1/3.9370 in）",
+      "ok": true,
+      "detail": "[\"0.3937 in\",\"1.0000 in\",\"3.9370 in\"]"
+    },
+    {
+      "scenario": "default",
+      "name": "默认场景丙（停用）不发出任何模块请求",
+      "ok": true,
+      "detail": "bing requests=0 urls="
+    },
+    {
+      "scenario": "default",
+      "name": "运行时上下文注册顺序为 甲→乙",
+      "ok": true,
+      "detail": "[\"jia-metric\",\"yi-imperial\"]"
+    },
+    {
+      "scenario": "reverse",
+      "name": "页面无组件加载错误",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "scenario": "reverse",
+      "name": "页面状态 ready",
+      "ok": true,
+      "detail": "ready"
+    },
+    {
+      "scenario": "reverse",
+      "name": "共享运行时文件本身 ≤ 1536 字节",
+      "ok": true,
+      "detail": "shared/units.js=1412B"
+    },
+    {
+      "scenario": "reverse",
+      "name": "进入顺序配置正确",
+      "ok": true,
+      "detail": "active=[\"b\",\"a\"] expected=[\"b\",\"a\"]"
+    },
+    {
+      "scenario": "reverse",
+      "name": "面板数量正确",
+      "ok": true,
+      "detail": "panels=2"
+    },
+    {
+      "scenario": "reverse",
+      "name": "DOM 中面板顺序与进入顺序一致",
+      "ok": true,
+      "detail": "order=[\"b\",\"a\"]"
+    },
+    {
+      "scenario": "reverse",
+      "name": "公共运行时网络请求恰好 1 次（模块去重）",
+      "ok": true,
+      "detail": "count=1 urls=/shared/units.js"
+    },
+    {
+      "scenario": "reverse",
+      "name": "公共脚本响应正文合计 ≤ 1536 字节",
+      "ok": true,
+      "detail": "commonJs=1 个, content-length 合计=1412B（磁盘文件=1412B）"
+    },
+    {
+      "scenario": "reverse",
+      "name": "唯一公共脚本 Content-Length 与磁盘正文一致",
+      "ok": true,
+      "detail": "header=1412 file=1412"
+    },
+    {
+      "scenario": "reverse",
+      "name": "公共脚本以 JavaScript MIME 提供",
+      "ok": true,
+      "detail": "text/javascript"
+    },
+    {
+      "scenario": "reverse",
+      "name": "页脚审计显示“核验通过”且计数为 1",
+      "ok": true,
+      "detail": "✓ 核验通过公共运行时 shared/units.js v1.0.0：资源计时请求 1 次；响应正文（encodedBodySize 合计）1412 B，预算 ≤ 1536 B。运行时注册上下文 2 个，进入顺序：yi-imperial → jia-metric。已挂载组件：b=yi-imperial@v2.0.7，a=jia-metric@v1.4.2。各组件均按自身配置显示单位制与本版编号，任意进入顺序下后加入者都不会覆盖先到者；停"
+    },
+    {
+      "scenario": "reverse",
+      "name": "页面 ResourceTiming 记录运行时正文字节",
+      "ok": true,
+      "detail": "[{\"name\":\"http://127.0.0.1:65503/shared/units.js\",\"initiatorType\":\"script\",\"encodedBodySize\":1412,\"transferSize\":1712,\"durationMs\":2}]"
+    },
+    {
+      "scenario": "reverse",
+      "name": "甲组件显示公制与本版编号 v1.4.2",
+      "ok": true,
+      "detail": "jia-metric/metric/1.4.2 | versionText=本版编号 v1.4.2 | label=公制（SI 国际单位制）"
+    },
+    {
+      "scenario": "reverse",
+      "name": "甲组件主读数为 25.400 mm（公制）",
+      "ok": true,
+      "detail": "25.400 mm"
+    },
+    {
+      "scenario": "reverse",
+      "name": "甲组件校准表换算正确（10/25.4/100 mm）",
+      "ok": true,
+      "detail": "[\"10.000 mm\",\"25.400 mm\",\"100.000 mm\"]"
+    },
+    {
+      "scenario": "reverse",
+      "name": "乙组件显示英制与本版编号 v2.0.7",
+      "ok": true,
+      "detail": "yi-imperial/imperial/2.0.7 | versionText=本版编号 v2.0.7 | label=英制（Imperial，英寸/英尺体系）"
+    },
+    {
+      "scenario": "reverse",
+      "name": "乙组件主读数为 1.0000 in（英制）",
+      "ok": true,
+      "detail": "1.0000 in"
+    },
+    {
+      "scenario": "reverse",
+      "name": "乙组件校准表换算正确（0.3937/1/3.9370 in）",
+      "ok": true,
+      "detail": "[\"0.3937 in\",\"1.0000 in\",\"3.9370 in\"]"
+    },
+    {
+      "scenario": "reverse",
+      "name": "反向进入：先到的乙是英制 v2.0.7，后到的甲是公制 v1.4.2",
+      "ok": true,
+      "detail": "[[\"b\",\"imperial\",\"2.0.7\"],[\"a\",\"metric\",\"1.4.2\"]]"
+    },
+    {
+      "scenario": "reverse",
+      "name": "反向进入后运行时注册顺序为 乙→甲（先进入者先注册）",
+      "ok": true,
+      "detail": "[\"yi-imperial\",\"jia-metric\"]"
+    },
+    {
+      "scenario": "reverse",
+      "name": "反向场景丙仍不发出模块请求",
+      "ok": true,
+      "detail": "bing=0"
+    },
+    {
+      "scenario": "only-b",
+      "name": "页面无组件加载错误",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "scenario": "only-b",
+      "name": "页面状态 ready",
+      "ok": true,
+      "detail": "ready"
+    },
+    {
+      "scenario": "only-b",
+      "name": "共享运行时文件本身 ≤ 1536 字节",
+      "ok": true,
+      "detail": "shared/units.js=1412B"
+    },
+    {
+      "scenario": "only-b",
+      "name": "进入顺序配置正确",
+      "ok": true,
+      "detail": "active=[\"b\"] expected=[\"b\"]"
+    },
+    {
+      "scenario": "only-b",
+      "name": "面板数量正确",
+      "ok": true,
+      "detail": "panels=1"
+    },
+    {
+      "scenario": "only-b",
+      "name": "DOM 中面板顺序与进入顺序一致",
+      "ok": true,
+      "detail": "order=[\"b\"]"
+    },
+    {
+      "scenario": "only-b",
+      "name": "公共运行时网络请求恰好 1 次（模块去重）",
+      "ok": true,
+      "detail": "count=1 urls=/shared/units.js"
+    },
+    {
+      "scenario": "only-b",
+      "name": "公共脚本响应正文合计 ≤ 1536 字节",
+      "ok": true,
+      "detail": "commonJs=1 个, content-length 合计=1412B（磁盘文件=1412B）"
+    },
+    {
+      "scenario": "only-b",
+      "name": "唯一公共脚本 Content-Length 与磁盘正文一致",
+      "ok": true,
+      "detail": "header=1412 file=1412"
+    },
+    {
+      "scenario": "only-b",
+      "name": "公共脚本以 JavaScript MIME 提供",
+      "ok": true,
+      "detail": "text/javascript"
+    },
+    {
+      "scenario": "only-b",
+      "name": "页脚审计显示“核验通过”且计数为 1",
+      "ok": true,
+      "detail": "✓ 核验通过公共运行时 shared/units.js v1.0.0：资源计时请求 1 次；响应正文（encodedBodySize 合计）1412 B，预算 ≤ 1536 B。运行时注册上下文 1 个，进入顺序：yi-imperial。已挂载组件：b=yi-imperial@v2.0.7。各组件均按自身配置显示单位制与本版编号，任意进入顺序下后加入者都不会覆盖先到者；停用的第三组件丙不在本次激活列表中，未发出任何模块请求。"
+    },
+    {
+      "scenario": "only-b",
+      "name": "页面 ResourceTiming 记录运行时正文字节",
+      "ok": true,
+      "detail": "[{\"name\":\"http://127.0.0.1:65503/shared/units.js\",\"initiatorType\":\"script\",\"encodedBodySize\":1412,\"transferSize\":1712,\"durationMs\":2}]"
+    },
+    {
+      "scenario": "only-b",
+      "name": "乙组件显示英制与本版编号 v2.0.7",
+      "ok": true,
+      "detail": "yi-imperial/imperial/2.0.7 | versionText=本版编号 v2.0.7 | label=英制（Imperial，英寸/英尺体系）"
+    },
+    {
+      "scenario": "only-b",
+      "name": "乙组件主读数为 1.0000 in（英制）",
+      "ok": true,
+      "detail": "1.0000 in"
+    },
+    {
+      "scenario": "only-b",
+      "name": "乙组件校准表换算正确（0.3937/1/3.9370 in）",
+      "ok": true,
+      "detail": "[\"0.3937 in\",\"1.0000 in\",\"3.9370 in\"]"
+    },
+    {
+      "scenario": "only-b",
+      "name": "仅乙进入时只有乙面板且单位/版本正确",
+      "ok": true,
+      "detail": "[\"b\"]"
+    },
+    {
+      "scenario": "only-b",
+      "name": "仅乙场景丙不发出模块请求",
+      "ok": true,
+      "detail": "bing=0"
+    },
+    {
+      "scenario": "with-c",
+      "name": "页面无组件加载错误",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "scenario": "with-c",
+      "name": "页面状态 ready",
+      "ok": true,
+      "detail": "ready"
+    },
+    {
+      "scenario": "with-c",
+      "name": "共享运行时文件本身 ≤ 1536 字节",
+      "ok": true,
+      "detail": "shared/units.js=1412B"
+    },
+    {
+      "scenario": "with-c",
+      "name": "进入顺序配置正确",
+      "ok": true,
+      "detail": "active=[\"a\",\"b\",\"c\"] expected=[\"a\",\"b\",\"c\"]"
+    },
+    {
+      "scenario": "with-c",
+      "name": "面板数量正确",
+      "ok": true,
+      "detail": "panels=3"
+    },
+    {
+      "scenario": "with-c",
+      "name": "DOM 中面板顺序与进入顺序一致",
+      "ok": true,
+      "detail": "order=[\"a\",\"b\",\"c\"]"
+    },
+    {
+      "scenario": "with-c",
+      "name": "公共运行时网络请求恰好 1 次（模块去重）",
+      "ok": true,
+      "detail": "count=1 urls=/shared/units.js"
+    },
+    {
+      "scenario": "with-c",
+      "name": "公共脚本响应正文合计 ≤ 1536 字节",
+      "ok": true,
+      "detail": "commonJs=1 个, content-length 合计=1412B（磁盘文件=1412B）"
+    },
+    {
+      "scenario": "with-c",
+      "name": "唯一公共脚本 Content-Length 与磁盘正文一致",
+      "ok": true,
+      "detail": "header=1412 file=1412"
+    },
+    {
+      "scenario": "with-c",
+      "name": "公共脚本以 JavaScript MIME 提供",
+      "ok": true,
+      "detail": "text/javascript"
+    },
+    {
+      "scenario": "with-c",
+      "name": "页脚审计显示“核验通过”且计数为 1",
+      "ok": true,
+      "detail": "✓ 核验通过公共运行时 shared/units.js v1.0.0：资源计时请求 1 次；响应正文（encodedBodySize 合计）1412 B，预算 ≤ 1536 B。运行时注册上下文 3 个，进入顺序：jia-metric → yi-imperial → bing-mixed。已挂载组件：a=jia-metric@v1.4.2，b=yi-imperial@v2.0.7，c=bing-mixed@v0.3.0。各组件均按自身配"
+    },
+    {
+      "scenario": "with-c",
+      "name": "页面 ResourceTiming 记录运行时正文字节",
+      "ok": true,
+      "detail": "[{\"name\":\"http://127.0.0.1:65503/shared/units.js\",\"initiatorType\":\"script\",\"encodedBodySize\":1412,\"transferSize\":1712,\"durationMs\":2}]"
+    },
+    {
+      "scenario": "with-c",
+      "name": "甲组件显示公制与本版编号 v1.4.2",
+      "ok": true,
+      "detail": "jia-metric/metric/1.4.2 | versionText=本版编号 v1.4.2 | label=公制（SI 国际单位制）"
+    },
+    {
+      "scenario": "with-c",
+      "name": "甲组件主读数为 25.400 mm（公制）",
+      "ok": true,
+      "detail": "25.400 mm"
+    },
+    {
+      "scenario": "with-c",
+      "name": "甲组件校准表换算正确（10/25.4/100 mm）",
+      "ok": true,
+      "detail": "[\"10.000 mm\",\"25.400 mm\",\"100.000 mm\"]"
+    },
+    {
+      "scenario": "with-c",
+      "name": "乙组件显示英制与本版编号 v2.0.7",
+      "ok": true,
+      "detail": "yi-imperial/imperial/2.0.7 | versionText=本版编号 v2.0.7 | label=英制（Imperial，英寸/英尺体系）"
+    },
+    {
+      "scenario": "with-c",
+      "name": "乙组件主读数为 1.0000 in（英制）",
+      "ok": true,
+      "detail": "1.0000 in"
+    },
+    {
+      "scenario": "with-c",
+      "name": "乙组件校准表换算正确（0.3937/1/3.9370 in）",
+      "ok": true,
+      "detail": "[\"0.3937 in\",\"1.0000 in\",\"3.9370 in\"]"
+    },
+    {
+      "scenario": "with-c",
+      "name": "显式启用丙后发出 1 个丙模块请求且 200",
+      "ok": true,
+      "detail": "/components/bing-disabled/index.js:200"
+    },
+    {
+      "scenario": "with-c",
+      "name": "丙面板渲染混合对照 2.540 cm / 1.0000 in，版本 v0.3.0",
+      "ok": true,
+      "detail": "0.3.0/2.540 cm/1.0000 in"
+    },
+    {
+      "scenario": "with-c",
+      "name": "启用丙后公共运行时仍只有 1 次请求且预算不超",
+      "ok": true,
+      "detail": "canonical=1 commonBytes=1412"
+    },
+    {
+      "scenario": "legacy",
+      "name": "对照页甲副本渲染 25.400 mm",
+      "ok": true,
+      "detail": "jia=25.400 mm"
+    },
+    {
+      "scenario": "legacy",
+      "name": "对照页乙副本渲染 1.0000 in",
+      "ok": true,
+      "detail": "yi=1.0000 in"
+    },
+    {
+      "scenario": "legacy",
+      "name": "对照页确实产生 2 份同名公共运行时请求（复现原始故障）",
+      "ok": true,
+      "detail": "count=2 urls=/examples/legacy/units-jia.js,/examples/legacy/units-yi.js"
+    },
+    {
+      "scenario": "legacy",
+      "name": "两份运行时 URL 互不相同（未去重）",
+      "ok": true,
+      "detail": "/examples/legacy/units-jia.js | /examples/legacy/units-yi.js"
+    },
+    {
+      "scenario": "legacy",
+      "name": "两份副本均以 200 返回且 Content-Length 等于磁盘正文",
+      "ok": true,
+      "detail": "headers=934/935 files=934/935"
+    },
+    {
+      "scenario": "legacy",
+      "name": "对照页不加载正式的 /shared/units.js（夹具隔离）",
+      "ok": true,
+      "detail": "canonical=0"
+    },
+    {
+      "scenario": "legacy",
+      "name": "对照页网络中公共运行时正文合计超过 1536 预算（证明缺陷可被检出）",
+      "ok": true,
+      "detail": "legacy runtime bytes sum=1869（两份副本）"
+    }
+  ],
+  "fatal": null
+}

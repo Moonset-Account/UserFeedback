@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN" data-ready="false">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>校准组件并排工作台 · 共享单位运行时</title>
+  <link rel="stylesheet" href="./app/styles.css">
+  <!--
+    同名单位模块 "units" 的唯一解析入口：
+    甲、乙两个独立发布组件都 import { ... } from 'units'，
+    经此 import map 解析到同一个 /shared/units.js，
+    浏览器模块映射保证整页只请求、只求值一次公共运行时。
+  -->
+  <script type="importmap">
+  {
+    "imports": {
+      "units": "./shared/units.js"
+    }
+  }
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <h1>校准组件并排工作台</h1>
+      <p class="subtitle">
+        两个独立发布的校准组件引入同名单位模块 <code>units</code>；
+        全页只有一份公共运行时（响应正文 ≤ 1536 字节），
+        每个组件保留自己的单位制与本版编号，进入顺序互不覆盖。
+      </p>
+      <nav class="scenario-nav" aria-label="进入顺序与停用组件场景">
+        <a class="pill" href="./index.html" data-scenario="default">默认 · 甲先（公制）→ 乙后（英制）</a>
+        <a class="pill" href="./index.html?order=b,a" data-scenario="reverse">反向进入 · 乙先（英制）→ 甲后（公制）</a>
+        <a class="pill" href="./index.html?components=b" data-scenario="only-b">仅乙进入（边界）</a>
+        <a class="pill" href="./index.html?include=c" data-scenario="with-c">显式启用停用的丙（边界）</a>
+        <a class="pill pill-muted" href="./examples/legacy/index.html" data-scenario="legacy">缺陷对照页：两份公共运行时</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page">
+    <section id="stage" class="stage" aria-label="并排的校准组件"></section>
+    <footer id="audit" class="audit" aria-live="polite" aria-label="共享运行时核验信息">
+      <span class="audit-hint">正在加载组件与共享运行时…</span>
+    </footer>
+    <p class="doc-link">
+      运行与核验说明见 <code>README.md</code>；自动化核验：<code>npm test</code>（Node 内置单测 + 系统 Chrome/CDP 浏览器核验，零联网依赖）。
+    </p>
+  </main>
+
+  <noscript>本页面需要启用 JavaScript，并通过本地 HTTP 静态服务访问（例如 <code>npm run serve</code> 后打开 http://127.0.0.1:8123/ ）。</noscript>
+  <script type="module" src="./app/demo.js"></script>
+</body>
+</html>

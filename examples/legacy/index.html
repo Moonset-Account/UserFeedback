@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>缺陷对照 · 两份公共运行时（旧拓扑复现）</title>
+  <link rel="stylesheet" href="../../app/styles.css">
+  <style>
+    .legacy-banner { background: #7f1d1d; color: #fee2e2; padding: 12px 18px; border-radius: 12px; font-size: 14px; margin-bottom: 18px; }
+    .legacy-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    @media (max-width: 980px) { .legacy-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <h1>缺陷对照页：同名单位模块被打包成两份</h1>
+      <p class="subtitle">
+        这是<b>复现题面原始故障</b>的夹具，不是交付入口。甲、乙各自携带一份内容近似、URL 不同的
+        <code>units</code> 运行时副本（<code>units-jia.js</code> / <code>units-yi.js</code>），网络中因此出现两份公共运行时响应，
+        无法满足“只加载一份、公共脚本正文合计 ≤ 1536 字节”的要求。
+        正式修复入口是 <a href="../../index.html" style="color:#ffe9b8">../../index.html</a>。
+      </p>
+    </div>
+  </header>
+  <main class="page">
+    <div class="legacy-banner" role="note">
+      本页仅用于自动化核验对照：<code>scripts/verify.mjs</code> 会断言此处确实产生 2 个公共运行时请求，
+      从而证明网络计数断言对原始缺陷具有检出能力。
+    </div>
+    <div class="legacy-grid">
+      <div id="legacy-jia" class="slot"></div>
+      <div id="legacy-yi" class="slot"></div>
+    </div>
+    <footer id="legacy-audit" class="audit">正在统计重复运行时请求…</footer>
+    <p class="doc-link"><a href="../../index.html">← 返回正式修复入口 index.html</a></p>
+  </main>
+
+  <script type="module" src="./jia.js"></script>
+  <script type="module" src="./yi.js"></script>
+  <script type="module">
+    // 仅用于页面内人工观察；权威计数由 scripts/verify.mjs 通过 CDP 网络事件完成。
+    const pattern = /examples\/legacy\/units-(jia|yi)\.js/;
+    let ticks = 0;
+    const timer = setInterval(() => {
+      ticks += 1;
+      const entries = performance.getEntriesByType('resource').filter((e) => pattern.test(e.name));
+      const jiaOk = document.querySelector('[data-legacy="jia-reading"]');
+      const yiOk = document.querySelector('[data-legacy="yi-reading"]');
+      if ((entries.length >= 2 && jiaOk && yiOk) || ticks > 50) {
+        clearInterval(timer);
+        const bytes = entries.reduce((s, e) => s + (e.encodedBodySize || 0), 0);
+        document.getElementById('legacy-audit').textContent =
+          '重复公共运行时请求 ' + entries.length + ' 份：'
+          + entries.map((e) => e.name.split('/').pop()).join('、')
+          + '；ResourceTiming 正文合计 ' + bytes + ' B（两份独立副本，浏览器未去重）。';
+        document.documentElement.dataset.legacyReady = 'true';
+      }
+    }, 100);
+  </script>
+</body>
+</html>
