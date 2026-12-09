@@ -1,0 +1,16 @@
+{
+  "name": "workorder-console-local",
+  "version": "1.0.0",
+  "private": true,
+  "description": "工单台三入口懒加载与本地凭据核对样例（纯本地、合成数据、零第三方依赖）",
+  "type": "module",
+  "scripts": {
+    "start": "node server/static-server.mjs",
+    "test": "node tests/run-tests.mjs",
+    "budget": "sh tests/budget.sh"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "UNLICENSED"
+}

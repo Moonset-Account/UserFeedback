@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>工单台 · 本地样例</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.5 system-ui,sans-serif;background:#f6f7f9;color:#1f2329}
+header{display:flex;gap:8px;align-items:center;padding:10px 16px;background:#fff;border-bottom:1px solid #e5e6eb;flex-wrap:wrap}
+header b{margin-right:8px}
+button{padding:6px 14px;border:1px solid #c9cdd4;border-radius:6px;background:#fff;cursor:pointer}
+button.active{background:#3370ff;color:#fff;border-color:#3370ff}
+#console{padding:16px;max-width:860px;margin:0 auto}
+.panel{background:#fff;border:1px solid #e5e6eb;border-radius:8px;padding:16px}
+section{margin:14px 0;padding-top:12px;border-top:1px dashed #e5e6eb}
+.row{display:flex;gap:8px;margin:8px 0;flex-wrap:wrap}
+input,textarea{width:100%;max-width:520px;padding:6px 8px;border:1px solid #c9cdd4;border-radius:6px;font:inherit}
+textarea{min-height:64px}
+code{display:block;white-space:pre-wrap;word-break:break-all;background:#f2f3f5;padding:8px;border-radius:6px;font:12px/1.5 ui-monospace,monospace}
+.muted{color:#646a73;margin:6px 0;font-size:13px}
+[data-tone="ok"]{color:#0a7d2f}
+[data-tone="warn"]{color:#b71d1d}
+ul{margin:6px 0;padding-left:20px}
+</style>
+</head>
+<body>
+<header>
+<b>工单台</b>
+<button type="button" data-open="ticket-a">入口 A · 工单面板</button>
+<button type="button" data-open="ticket-b">入口 B · 工单面板</button>
+<button type="button" data-open="audit">入口 C · 审计</button>
+</header>
+<main id="console"><p id="empty" class="muted">控制台尚未开启任何面板（首屏零面板）。</p></main>
+<div id="audit-note" hidden class="muted" style="padding:16px;max-width:860px;margin:0 auto">入口 C 为无脚本占位：本样例不引用其专属脚本，传输为零。</div>
+<script>
+/* 壳层引导：只负责懒加载与面板切换，不含业务逻辑 */
+(function () {
+  'use strict';
+  var cache = Object.create(null), boxes = {}, registry = {}, current = null;
+  var ROOT = 'app/';
+  var SRC = {
+    core: ROOT + 'core/cred.js',
+    'ticket-a': ROOT + 'panels/ticket-a.js',
+    'ticket-b': ROOT + 'panels/ticket-b.js'
+  };
+  var consoleEl = document.getElementById('console');
+  var emptyEl = document.getElementById('empty');
+  var noteEl = document.getElementById('audit-note');
+  var app = {
+    hits: [], loaded: cache,
+    whenSettled: function () { return Promise.all(this._pending || []); },
+    _pending: []
+  };
+  window.TicketPanelRegistry = {
+    register: function (id, factory) { registry[id] = factory; }
+  };
+  window.TicketApp = app;
+
+  function loadScript(src) {
+    if (cache[src]) return cache[src];
+    app.hits.push(src);
+    var p = new Promise(function (resolve, reject) {
+      var s = document.createElement('script');
+      s.src = src;
+      s.onload = function () { resolve(src); };
+      s.onerror = function () { reject(new Error('load-failed:' + src)); };
+      document.head.appendChild(s);
+    });
+    cache[src] = p;
+    app._pending.push(p);
+    return p;
+  }
+
+  function openPanel(id) {
+    if (id === 'audit') { noteEl.hidden = false; return; }
+    noteEl.hidden = true;
+    emptyEl.hidden = true;
+    if (current) boxes[current].hidden = true;
+    var job = loadScript(SRC.core).then(function () {
+      return loadScript(SRC[id]);
+    }).then(function () {
+      var box = boxes[id];
+      if (!box) {
+        box = document.createElement('div');
+        box.className = 'panel';
+        consoleEl.appendChild(box);
+        boxes[id] = box;
+        app.views = app.views || {};
+        app.views[id] = registry[id](box);
+      }
+      box.hidden = false;
+      current = id;
+    });
+    app._pending.push(job);
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('[data-open]'), function (btn) {
+    btn.addEventListener('click', function () { openPanel(btn.getAttribute('data-open')); });
+  });
+})();
+</script>
+</body>
+</html>

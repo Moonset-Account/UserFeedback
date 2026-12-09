@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>本地核验台 · 工单台样例</title>
+<style>
+body{margin:0;font:13px/1.6 system-ui,sans-serif;background:#16181d;color:#e6e8eb}
+header{padding:14px 20px;background:#1f232b;border-bottom:1px solid #2d3340}
+h1{margin:0 0 6px;font-size:17px}
+main{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:14px 20px}
+.card{background:#1f232b;border:1px solid #2d3340;border-radius:10px;padding:14px;min-height:260px}
+.card h2{margin:0 0 10px;font-size:14px;color:#9ec1ff}
+iframe{width:100%;height:520px;border:1px solid #2d3340;border-radius:8px;background:#fff}
+pre{margin:0;white-space:pre-wrap;word-break:break-word;font:12px/1.7 ui-monospace,monospace}
+.pass{color:#57d985}.fail{color:#ff7a7a}.info{color:#9aa4b2}
+#summary{padding:10px 20px;font-weight:600}
+#summary.ok{color:#57d985}#summary.bad{color:#ff7a7a}
+button{padding:6px 14px;border-radius:6px;border:1px solid #4a5568;background:#2d3748;color:#e6e8eb;cursor:pointer}
+</style>
+</head>
+<body>
+<header>
+  <h1>本地核验台（纯静态 · 仅 127.0.0.1 合成数据 · 无外部请求）</h1>
+  <div>
+    <button type="button" id="run">重新运行核验</button>
+    <span class="info" id="env"></span>
+  </div>
+</header>
+<div id="summary">准备中…</div>
+<main>
+  <div class="card">
+    <h2>被测应用（真实 iframe，懒加载行为与生产一致）</h2>
+    <iframe id="app" title="workorder-console" src="/index.html"></iframe>
+  </div>
+  <div class="card">
+    <h2>核验报告</h2>
+    <pre id="report"></pre>
+  </div>
+</main>
+<script>
+'use strict';
+var LIMIT_SHELL = 4096;
+var LIMIT_PANELS = 15360;
+var results = [];
+function record(ok, name, detail) {
+  results.push({ ok: ok, name: name, detail: detail || '' });
+}
+function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+
+// 用同源 fetch 统计真实响应字节（与 iframe 内浏览器缓存共享，回访自然为 304/内存缓存语义由本测试另用加载计数核验）
+async function fetchBytes(path) {
+  var res = await fetch(path, { cache: 'no-store' });
+  if (!res.ok) throw new Error(path + ' -> ' + res.status);
+  var buf = await res.arrayBuffer();
+  return { bytes: buf.byteLength, status: res.status, type: res.headers.get('content-type') || '' };
+}
+
+async function waitFor(win, pred, timeout) {
+  var t0 = Date.now();
+  while (Date.now() - t0 < timeout) {
+    try { if (pred(win)) return true; } catch (e) {}
+    await sleep(50);
+  }
+  return false;
+}
+
+async function run() {
+  results = [];
+  var report = document.getElementById('report');
+  report.textContent = '运行中…';
+  document.getElementById('env').textContent = location.origin;
+
+  // 重新挂载 iframe，保证“冷启动”语义
+  var frame = document.getElementById('app');
+  await new Promise(function (resolve) {
+    frame.onload = resolve;
+    frame.src = '/index.html?cold=' + Date.now();
+  });
+  var win = frame.contentWindow;
+  var doc = win.document;
+  await waitFor(win, function (w) { return !!w.TicketApp; }, 4000);
+
+  /* ---- 1. 壳层冷启动预算 ---- */
+  var shell = await fetchBytes('/index.html');
+  record(shell.bytes <= LIMIT_SHELL, '壳响应 ' + shell.bytes + 'B ≤ 4096B（4KiB）');
+  record(shell.type.indexOf('text/html') === 0, '壳响应 Content-Type 为 text/html');
+  record(win.TicketApp.hits.length === 0, '首屏零面板：壳启动后脚本下载数 = 0（实际 ' + win.TicketApp.hits.length + '）');
+  record(doc.getElementById('empty').hidden === false, '首屏展示空控制台提示');
+
+  /* ---- 2. 首次开启 A/B 的懒加载与预算 ---- */
+  doc.querySelector('[data-open="ticket-a"]').click();
+  await waitFor(win, function (w) { return !!(w.TicketApp.views && w.TicketApp.views['ticket-a']); }, 4000);
+  await win.TicketApp.whenSettled();
+  var hitsA = win.TicketApp.hits.slice();
+  record(hitsA.length === 2 && hitsA.indexOf('app/core/cred.js') >= 0 && hitsA.indexOf('app/panels/ticket-a.js') >= 0,
+    '首次开启 A：仅下载共享核 + A 专属脚本（实际 ' + JSON.stringify(hitsA) + '）');
+
+  doc.querySelector('[data-open="ticket-b"]').click();
+  await waitFor(win, function (w) { return !!(w.TicketApp.views && w.TicketApp.views['ticket-b']); }, 4000);
+  await win.TicketApp.whenSettled();
+  var hitsB = win.TicketApp.hits.slice();
+  record(hitsB.length === 3 && hitsB[2] === 'app/panels/ticket-b.js',
+    '首次开启 B：共享核命中缓存，只新增 B 专属脚本（实际 ' + JSON.stringify(hitsB) + '）');
+
+  var core = await fetchBytes('/app/core/cred.js');
+  var pa = await fetchBytes('/app/panels/ticket-a.js');
+  var pb = await fetchBytes('/app/panels/ticket-b.js');
+  var total = core.bytes + pa.bytes + pb.bytes;
+  record(total <= LIMIT_PANELS,
+    '两面板首次开启新增脚本响应体合计 ' + total + 'B ≤ 15360B（15KiB）' +
+    ' [核 ' + core.bytes + 'B + A ' + pa.bytes + 'B + B ' + pb.bytes + 'B]');
+
+  /* ---- 3. 第三面板专属脚本零传输 ---- */
+  var beforeAudit = win.TicketApp.hits.length;
+  doc.querySelector('[data-open="audit"]').click();
+  await sleep(150);
+  record(win.TicketApp.hits.length === beforeAudit, '开启入口 C：零脚本下载（无脚本占位）');
+  record(doc.getElementById('audit-note').hidden === false, '入口 C 仅显示占位说明');
+  record(win.TicketApp.hits.indexOf('app/panels/audit.js') < 0, '壳层从未引用 app/panels/audit.js');
+  var auditDisk = await fetchBytes('/app/panels/audit.js');
+  record(auditDisk.bytes > 0, 'audit.js 仅存在于磁盘（' + auditDisk.bytes + 'B），壳层不传输它');
+
+  /* ---- 4. 双向原身份核对 ---- */
+  var va = win.TicketApp.views['ticket-a'].els;
+  var vb = win.TicketApp.views['ticket-b'].els;
+  va.identity.value = 'SYN-1001';
+  va.issue.click();
+  await waitFor(win, function () { return va.tokenOut.textContent.length > 40; }, 4000);
+  var tokenA = va.tokenOut.textContent;
+  record(/^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/.test(tokenA), '面板 A 签发令牌，形状为 payload.signature');
+
+  vb.token.value = tokenA;
+  vb.verify.click();
+  await waitFor(win, function () { return vb.result.dataset.tone === 'ok'; }, 4000);
+  record(vb.result.textContent.indexOf('subject=SYN-1001') >= 0 &&
+    vb.result.textContent.indexOf('issuer=ticket-a') >= 0,
+    'B 核对 A 的凭据：原身份 SYN-1001 / 签发者 ticket-a 原样还原');
+
+  vb.identity.value = 'SYN-2002';
+  vb.issue.click();
+  await waitFor(win, function () { return vb.tokenOut.textContent.length > 40; }, 4000);
+  var tokenB = vb.tokenOut.textContent;
+  va.token.value = tokenB;
+  va.verify.click();
+  await waitFor(win, function () { return va.result.dataset.tone === 'ok'; }, 4000);
+  record(va.result.textContent.indexOf('subject=SYN-2002') >= 0 &&
+    va.result.textContent.indexOf('issuer=ticket-b') >= 0,
+    '反向 A 核对 B 的凭据：原身份 SYN-2002 / 签发者 ticket-b 原样还原');
+
+  /* ---- 5. 32 与 45 次切换：零新增下载 + 旧凭据有效 ---- */
+  async function toggle(times) {
+    var before = win.TicketApp.hits.length;
+    for (var i = 0; i < times; i++) {
+      doc.querySelector('[data-open="' + (i % 2 === 0 ? 'ticket-b' : 'ticket-a') + '"]').click();
+      await sleep(8);
+    }
+    var noDownload = win.TicketApp.hits.length === before;
+    vb.token.value = tokenA;
+    vb.verify.click();
+    await waitFor(win, function () { return vb.result.dataset.tone === 'ok'; }, 4000);
+    var stillGood = vb.result.textContent.indexOf('subject=SYN-1001') >= 0;
+    return { noDownload: noDownload, stillGood: stillGood };
+  }
+  var r32 = await toggle(32);
+  record(r32.noDownload, '来回切换 32 次：脚本下载增量 = 0');
+  record(r32.stillGood, '来回切换 32 次后：旧凭据仍按原身份核对通过');
+  var r45 = await toggle(45);
+  record(r45.noDownload, '来回切换 45 次：脚本下载增量 = 0');
+  record(r45.stillGood, '来回切换 45 次后：旧凭据仍按原身份核对通过');
+
+  /* ---- 6. 边界条件（真实核 API，合成输入） ---- */
+  var Cred = win.TicketCred;
+  var now = 1700000000000;
+  var goodTok = await Cred.issue('ticket-a', 'SYN-EDGE', now);
+  var goodRes = await Cred.verify(goodTok, { now: now });
+  record(goodRes.ok && goodRes.identity.subject === 'SYN-EDGE', '边界：正常令牌核对通过并回传最小身份对象');
+
+  var boundary = [
+    [null, 'not-a-string'], ['', 'bad-shape'], ['nodot', 'bad-shape'],
+    ['a.b.c', 'bad-shape'], ['@@.!!', 'bad-payload']
+  ];
+  var boundaryOk = true;
+  for (var i = 0; i < boundary.length; i++) {
+    var r = await Cred.verify(boundary[i][0], { now: now });
+    if (r.ok || r.reason !== boundary[i][1]) boundaryOk = false;
+  }
+  record(boundaryOk, '边界：非法输入（null/空串/无点/多点/坏编码）全部被拒并给出原因码');
+
+  var tampered = goodTok.slice(0, -2) + (goodTok.endsWith('A') ? 'B' : 'A');
+  record((await Cred.verify(tampered, { now: now })).reason === 'bad-signature', '边界：签名篡改 → bad-signature');
+
+  var parts = goodTok.split('.');
+  var forged = win.btoa(JSON.stringify({ v: 1, iss: 'ticket-a', sub: 'ROOT', jti: 'x', iat: now, exp: now + 1 }))
+    .replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  record((await Cred.verify(forged + '.' + parts[1], { now: now })).reason === 'bad-signature',
+    '边界：载荷替换但签名不匹配 → bad-signature');
+
+  var nonObjOk = true;
+  function b64uText(text) {
+    return win.btoa(text).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+  var nonObjCases = [JSON.stringify([1, 2]), JSON.stringify('str'), '42'].map(b64uText);
+  for (var k = 0; k < nonObjCases.length; k++) {
+    var rr = await Cred.verify(nonObjCases[k] + '.' + parts[1], { now: now });
+    if (rr.reason !== 'claims-not-object') nonObjOk = false;
+  }
+  record(nonObjOk, '边界：非对象声明（数组/字符串/数字）→ claims-not-object');
+
+  var claimBad = [
+    [{ v: 1, iss: 'ticket-a', sub: 'S', jti: 'j', iat: now, exp: now + 1, extra: 1 }, 'unknown-claim'],
+    [{ v: 1, iss: 'ticket-a', sub: 'S', jti: 'j', iat: now }, 'missing-claim'],
+    [{ v: 2, iss: 'ticket-a', sub: 'S', jti: 'j', iat: now, exp: now + 1 }, 'bad-version'],
+    [{ v: 1, iss: 'evil', sub: 'S', jti: 'j', iat: now, exp: now + 1 }, 'bad-issuer']
+  ];
+  var claimOk = true;
+  for (var c = 0; c < claimBad.length; c++) {
+    var p2 = win.btoa(JSON.stringify(claimBad[c][0])).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    var rc = await Cred.verify(p2 + '.' + parts[1], { now: now });
+    if (rc.reason !== claimBad[c][1]) claimOk = false;
+  }
+  record(claimOk, '边界：未知声明/缺失声明/错误版本/非法签发者全部被拒');
+
+  var expired = await Cred.issue('ticket-a', 'OLD', now - 10000);
+  record((await Cred.verify(expired, { now: now })).reason === 'expired', '边界：过期令牌 → expired');
+  record((await Cred.verify(expired, { now: now - 10001 })).ok, '边界：同一令牌在 exp 之前核对通过（时钟边界）');
+
+  /* ---- 7. 数据最小化与防御 ---- */
+  var idCases = [['', 'identity-empty'], ['   ', 'identity-empty'],
+    [new Array(66).join('x'), 'identity-too-long'], ['bad\nname', 'identity-control-char']];
+  var idOk = true;
+  for (var d = 0; d < idCases.length; d++) {
+    try { await Cred.issue('ticket-a', idCases[d][0], now); idOk = false; }
+    catch (e) { if (e.message !== idCases[d][1]) idOk = false; }
+  }
+  record(idOk, '防御：空/超长(65)/控制字符身份全部被拒');
+  var padded = await Cred.issue('ticket-a', '  PAD-9  ', now);
+  var pr = await Cred.verify(padded, { now: now });
+  record(pr.ok && pr.identity.subject === 'PAD-9', '防御：身份空白被规整，核对得到最小化原标识');
+  var view = Cred.redact({ issuer: 'a', subject: 'b', issuedAt: 1, expiresAt: 2, secret: 'X', jti: 'j' });
+  var keys = Object.keys(view).sort().join(',');
+  record(keys === 'expiresAt,issuedAt,issuer,subject', '防御：redact 白名单剥离 secret/jti 等字段（实际 ' + keys + '）');
+
+  /* ---- 8. 无持久化、无外部来源 ---- */
+  var shellText = await fetch('/index.html').then(function (r) { return r.text(); });
+  record(!/<script[^>]+src=/i.test(shellText), '壳 HTML 原始响应不预置外链脚本（懒加载由内联引导负责）');
+  var extRe = /(https?:)?\/\/(?!127\.0\.0\.1|localhost)[a-z0-9.-]+\.[a-z]{2,}/i;
+  var sources = await Promise.all(['/index.html', '/app/core/cred.js',
+    '/app/panels/ticket-a.js', '/app/panels/ticket-b.js'].map(function (p) {
+    return fetch(p).then(function (r) { return r.text(); });
+  }));
+  record(sources.every(function (t) { return !extRe.test(t); }), '产品源码不引用任何外部主机');
+
+  /* ---- 渲染报告 ---- */
+  var passed = results.filter(function (r) { return r.ok; }).length;
+  report.innerHTML = '';
+  results.forEach(function (r) {
+    var line = document.createElement('div');
+    line.className = r.ok ? 'pass' : 'fail';
+    line.textContent = (r.ok ? 'PASS ' : 'FAIL ') + r.name + (r.detail ? ' — ' + r.detail : '');
+    report.appendChild(line);
+  });
+  var sum = document.getElementById('summary');
+  sum.textContent = passed + ' / ' + results.length + ' 通过';
+  sum.className = passed === results.length ? 'ok' : 'bad';
+  window.__TEST_RESULT__ = { passed: passed, total: results.length, results: results };
+}
+
+document.getElementById('run').addEventListener('click', run);
+window.addEventListener('load', function () { setTimeout(run, 300); });
+</script>
+</body>
+</html>
