@@ -1,0 +1,19 @@
+{
+  "name": "png-credit-public-minimizer",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Local-only PNG last-Credit minimization for the 8x8 indexed proof sample (synthetic reconstruction of the Feishu task).",
+  "scripts": {
+    "samples": "python3 tools/generate-samples.py",
+    "test": "python3 tools/generate-samples.py && node --test tests/core.test.mjs",
+    "test:node": "node --test tests/core.test.mjs",
+    "verify": "python3 tools/generate-samples.py && node tools/verify-contract.mjs",
+    "browser-tests": "node tools/run-browser-tests.mjs",
+    "checks": "bash tools/run-checks.sh",
+    "serve": "python3 -m http.server 8123 --bind 127.0.0.1"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

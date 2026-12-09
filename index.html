@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PNG Credit 公开稿最小化 · 本地核验工具</title>
+  <meta name="description" content="8×8 索引色校样 PNG：保留最后生效 Credit（含中文 iTXt），删除历史署名与 Review 批注，浏览器 RGBA 逐点核验。纯本地处理。" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M9 21V9"/></svg>
+        </span>
+        <div>
+          <h1>PNG Credit 公开稿最小化工具</h1>
+          <p class="tagline">8×8 索引色校样 · 最后生效 Credit 保留 · 历史署名 / Review 批注零下载增量</p>
+        </div>
+      </div>
+      <div class="badges">
+        <span class="badge badge-local">● 纯本地内存处理</span>
+        <span class="badge badge-offline">无网络请求</span>
+        <span class="badge badge-check">RGBA 逐点核验</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 1. 输入 -->
+    <section class="card" aria-labelledby="input-title">
+      <div class="card-head">
+        <h2 id="input-title"><span class="step">1</span> 选择待公开的校样 PNG</h2>
+        <span class="hint">可载入随题合成样例，或选择/拖入你自己的 PNG（不会上传）</span>
+      </div>
+
+      <div class="sample-row" id="sample-row" role="group" aria-label="合成样例">
+        <span class="sample-label">合成样例：</span>
+        <!-- 样例按钮由 app.js 根据 samples/manifest.json 生成 -->
+      </div>
+
+      <div id="dropzone" class="dropzone" tabindex="0" role="button"
+           aria-label="拖入 PNG 文件，或按回车选择文件">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 16V4m0 0L7 9m5-5l5 5"/><path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
+        </svg>
+        <p><strong>拖放 PNG 到此处</strong>，或 <span class="file-link" id="pick-link">点击选择文件</span></p>
+        <p class="dz-sub">仅在浏览器本地解析与重组；文件内容不会离开本机</p>
+        <input id="file-input" type="file" accept="image/png,.png" hidden />
+      </div>
+
+      <div id="load-banner" class="banner" hidden></div>
+    </section>
+
+    <!-- 2. 解析与时间线 -->
+    <section class="card" id="report-card" aria-labelledby="report-title" hidden>
+      <div class="card-head">
+        <h2 id="report-title"><span class="step">2</span> 块解析与归档时间线</h2>
+        <span class="hint" id="file-meta-hint"></span>
+      </div>
+      <div class="file-meta" id="file-meta"></div>
+      <div class="chunk-strip" id="chunk-strip" aria-label="PNG 块序列"></div>
+      <div class="timeline" id="timeline"></div>
+    </section>
+
+    <!-- 3. 核验与输出 -->
+    <section class="card" id="result-card" aria-labelledby="result-title" hidden>
+      <div class="card-head">
+        <h2 id="result-title"><span class="step">3</span> 公开稿核验与下载</h2>
+        <span class="hint" id="verify-status">等待核验…</span>
+      </div>
+
+      <div class="formula" id="formula"></div>
+
+      <ul class="checklist" id="checklist"></ul>
+
+      <div class="preview-grid">
+        <figure class="preview-figure">
+          <figcaption>原稿浏览器解码（Canvas）<span id="orig-dims"></span></figcaption>
+          <div class="checker"><canvas id="canvas-orig" width="160" height="160"></canvas></div>
+          <p class="preview-meta" id="orig-alpha"></p>
+        </figure>
+        <figure class="preview-figure">
+          <figcaption>公开稿浏览器解码（Canvas）</figcaption>
+          <div class="checker"><canvas id="canvas-public" width="160" height="160"></canvas></div>
+          <p class="preview-meta" id="pub-alpha"></p>
+        </figure>
+        <figure class="preview-figure">
+          <figcaption>逐点差异图（品红=不一致；透明底=无差异）</figcaption>
+          <div class="checker"><canvas id="canvas-diff" width="160" height="160"></canvas></div>
+          <p class="preview-meta" id="diff-meta"></p>
+        </figure>
+      </div>
+
+      <div class="actions">
+        <button id="download-btn" class="btn btn-primary" type="button" disabled>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12m0 0l-4-4m4 4l4-4"/><path d="M4 20h16"/></svg>
+          下载公开稿 PNG
+        </button>
+        <button id="reload-hero-btn" class="btn btn-ghost" type="button">重新载入 927 字节样本</button>
+        <span class="action-note" id="download-note"></span>
+      </div>
+      <p class="reuse-hint">提示：把下载得到的公开稿再次通过“点击选择文件”载入，应得到<strong>完全相同</strong>的字节（幂等），且仅剩最后一条 Credit。</p>
+    </section>
+
+    <!-- 4. 说明 -->
+    <section class="card" aria-labelledby="how-title">
+      <div class="card-head">
+        <h2 id="how-title"><span class="step">?</span> 规则、测试与运行方式</h2>
+      </div>
+      <div class="how-grid">
+        <div>
+          <h3>本工具做了什么</h3>
+          <ol class="how-list">
+            <li>逐块解析 PNG：签名、IHDR、PLTE、tRNS、两段 IDAT、IEND 与全部文字块，并校验 CRC32。</li>
+            <li>按写入顺序识别关键字为 <code>Credit</code> 的 <code>tEXt</code> / <code>iTXt</code>（含压缩中文），取<strong>最后一条</strong>作为生效署名，整块字节原样保留。</li>
+            <li>删除其余所有文字块：历史 Credit、关键字 <code>Review</code> 的内部批注、未知文字块；图像关键块逐字节不动。</li>
+            <li>用浏览器 Canvas 分别解码原稿与公开稿，对 8×8×4 个 RGBA 通道逐点比对，并核对长度公式。</li>
+          </ol>
+        </div>
+        <div>
+          <h3>本地运行与核验</h3>
+          <pre class="code-block"># 1) 生成随题合成样例（确定性，仅标准库）
+python3 tools/generate-samples.py
+
+# 2) Node 真实测试（结构/边界/篡改/性能）
+node --test tests/core.test.mjs
+
+# 3) 端到端契约报告
+node tools/verify-contract.mjs
+
+# 4) 一键全量核验（含 headless Chrome 浏览器测试）
+bash tools/run-checks.sh
+
+# 5) 启动静态服务后打开本页面
+python3 -m http.server 8123 --bind 127.0.0.1
+# 浏览器入口：http://127.0.0.1:8123/
+# 浏览器测试页：http://127.0.0.1:8123/tests/browser-tests.html</pre>
+          <p class="links-line">浏览器内测试：<a href="tests/browser-tests.html" target="_blank" rel="noopener">tests/browser-tests.html</a>
+            ｜题面原文：<a href="PROBLEM.md" target="_blank" rel="noopener">PROBLEM.md</a>｜说明：<a href="README.md" target="_blank" rel="noopener">README.md</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>仅使用合成输入与 localhost · 不联网安装、不访问外部目标、不读取凭据、不上传 · 所有核验均在本机完成</p>
+  </footer>
+
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>

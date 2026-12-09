@@ -1,0 +1,1094 @@
+{
+  "schemaVersion": 1,
+  "description": "随题合成 PNG 样例清单；全部由 tools/generate-samples.py 确定性生成。",
+  "generator": "tools/generate-samples.py",
+  "heroTargetBytes": 927,
+  "heroSizePadBytes": 46,
+  "image": {
+    "width": 8,
+    "height": 8,
+    "bitDepth": 8,
+    "colorType": 3,
+    "colorTypeLabel": "indexed",
+    "interlace": 0,
+    "idatSegments": 2,
+    "paletteRgb": [
+      [
+        220,
+        30,
+        60
+      ],
+      [
+        20,
+        160,
+        90
+      ],
+      [
+        30,
+        80,
+        220
+      ]
+    ],
+    "trnsAlpha": [
+      0,
+      128,
+      255
+    ],
+    "alphaTiersPresent": [
+      0,
+      128,
+      255
+    ],
+    "grid": [
+      "00112200",
+      "01112210",
+      "11222211",
+      "12222221",
+      "12222221",
+      "11222211",
+      "01112210",
+      "00112200"
+    ],
+    "expectedRgba": [
+      [
+        220,
+        30,
+        60,
+        0
+      ],
+      [
+        220,
+        30,
+        60,
+        0
+      ],
+      [
+        20,
+        160,
+        90,
+        128
+      ],
+      [
+        20,
+        160,
+        90,
+        128
+      ],
+      [
+        30,
+        80,
+        220,
+        255
+      ],
+      [
+        30,
+        80,
+        220,
+        255
+      ],
+      [
+        220,
+        30,
+        60,
+        0
+      ],
+      [
+        220,
+        30,
+        60,
+        0
+      ],
+      [
+        220,
+        30,
+        60,
+        0
+      ],
+      [
+        20,
+        160,
+        90,
+        128
+      ],
+      [
+        20,
+        160,
+        90,
+        128
+      ],
+      [
+        20,
+        160,
+        90,
+        128
+      ],
+      [
+        30,
+        80,
+        220,
+        255
+      ],
+      [
+        30,
+        80,
+        220,
+        255
+      ],
+      [
+        20,
+        160,
+        90,
+        128
+      ],
+      [
+        220,
+        30,
+        60,
+        0
+      ],
+      [
+        20,
+        160,
+        90,
+        128
+      ],
+      [
+        20,
+        160,
+        90,
+        128
+      ],
+      [
+        30,
+        80,
+        220,
+        255
+      ],
+      [
+        30,
+        80,
+        220,
+        255
+      ],
+      [
+        30,
+        80,
+        220,
+        255
+      ],
+      [
+        30,
+        80,
+        220,
+        255
+      ],
+      [
+        20,
+        160,
+        90,
+        128
+      ],
+      [
+        20,
+        160,
+        90,
+        128
+      ],
+      [
+        20,
+        160,
+        90,
+        128
+      ],
+      [
+        30,
+        80,
+        220,
+        255
+      ],
+      [
+        30,
+        80,
+        220,
+        255
+      ],
+      [
+        30,
+        80,
+        220,
+        255
+      ],
+      [
+        30,
+        80,
+        220,
+        255
+      ],
+      [
+        30,
+        80,
+        220,
+        255
+      ],
+      [
+        30,
+        80,
+        220,
+        255
+      ],
+      [
+        20,
+        160,
+        90,
+        128
+      ],
+      [
+        20,
+        160,
+        90,
+        128
+      ],
+      [
+        30,
+        80,
+        220,
+        255
+      ],
+      [
+        30,
+        80,
+        220,
+        255
+      ],
+      [
+        30,
+        80,
+        220,
+        255
+      ],
+      [
+        30,
+        80,
+        220,
+        255
+      ],
+      [
+        30,
+        80,
+        220,
+        255
+      ],
+      [
+        30,
+        80,
+        220,
+        255
+      ],
+      [
+        20,
+        160,
+        90,
+        128
+      ],
+      [
+        20,
+        160,
+        90,
+        128
+      ],
+      [
+        20,
+        160,
+        90,
+        128
+      ],
+      [
+        30,
+        80,
+        220,
+        255
+      ],
+      [
+        30,
+        80,
+        220,
+        255
+      ],
+      [
+        30,
+        80,
+        220,
+        255
+      ],
+      [
+        30,
+        80,
+        220,
+        255
+      ],
+      [
+        20,
+        160,
+        90,
+        128
+      ],
+      [
+        20,
+        160,
+        90,
+        128
+      ],
+      [
+        220,
+        30,
+        60,
+        0
+      ],
+      [
+        20,
+        160,
+        90,
+        128
+      ],
+      [
+        20,
+        160,
+        90,
+        128
+      ],
+      [
+        20,
+        160,
+        90,
+        128
+      ],
+      [
+        30,
+        80,
+        220,
+        255
+      ],
+      [
+        30,
+        80,
+        220,
+        255
+      ],
+      [
+        20,
+        160,
+        90,
+        128
+      ],
+      [
+        220,
+        30,
+        60,
+        0
+      ],
+      [
+        220,
+        30,
+        60,
+        0
+      ],
+      [
+        220,
+        30,
+        60,
+        0
+      ],
+      [
+        20,
+        160,
+        90,
+        128
+      ],
+      [
+        20,
+        160,
+        90,
+        128
+      ],
+      [
+        30,
+        80,
+        220,
+        255
+      ],
+      [
+        30,
+        80,
+        220,
+        255
+      ],
+      [
+        220,
+        30,
+        60,
+        0
+      ],
+      [
+        220,
+        30,
+        60,
+        0
+      ]
+    ]
+  },
+  "contract": {
+    "rule": "publicLength === baseWithoutTextLength + lastCreditSerializedLength",
+    "baseFile": "samples/sample-no-text.png",
+    "baseLength": 143,
+    "lastCreditChunk": {
+      "index": 31,
+      "type": "iTXt",
+      "dataLength": 82,
+      "serializedLength": 94,
+      "start": 821,
+      "end": 915
+    },
+    "lastCreditText": "Credit：最终署名｜视觉组 林安（第24次生效）",
+    "expectedHeroPublicLength": 237
+  },
+  "samples": [
+    {
+      "file": "samples/proof-24rev-927.png",
+      "bytes": 927,
+      "sha256": "23a949a4fe062d45294869291b2250d9cb9f16362bfc41d12eb5b07d45490d4d",
+      "role": "hero-24-revisions-with-reviews",
+      "creditRevisions": 24,
+      "reviewChunks": 3,
+      "idatSegments": 2,
+      "expectedPublicLength": 237,
+      "lastCreditText": "Credit：最终署名｜视觉组 林安（第24次生效）",
+      "mustContainInPublic": [
+        "Credit：最终署名｜视觉组 林安（第24次生效）"
+      ],
+      "forbiddenInPublic": [
+        "RV-note-1",
+        "RV-note-2",
+        "RV-note-3",
+        "r23-history-pad-marker",
+        "校样署名r12·林安"
+      ]
+    },
+    {
+      "file": "samples/sample-no-text.png",
+      "bytes": 143,
+      "sha256": "b303b33dbe18d68bcde535fdbf2d8983ed05b7c3f78a3928cdd63e50e1d1e1ff",
+      "role": "base-image-without-text-chunks",
+      "creditRevisions": 0,
+      "reviewChunks": 0,
+      "expectedPublicLength": 143
+    },
+    {
+      "file": "samples/sample-single-credit.png",
+      "bytes": 182,
+      "sha256": "d926cdc198c287e1ce0c22c8e132e5a33c37962d50c36c3b2cc292c04e05e5ad",
+      "role": "single-plain-credit",
+      "creditRevisions": 1,
+      "reviewChunks": 0,
+      "expectedPublicLength": 182,
+      "expectByteIdenticalAfterMinimize": true,
+      "lastCreditText": "r-only-single-credit"
+    },
+    {
+      "file": "samples/sample-review-after-credit.png",
+      "bytes": 217,
+      "sha256": "58020a2da4da3137f34978b8bce2d9b93dde2fe48216b0bf6b55482bd52d3651",
+      "role": "credit-followed-by-review",
+      "creditRevisions": 1,
+      "reviewChunks": 1,
+      "expectedPublicLength": 183,
+      "lastCreditText": "r-final-before-review",
+      "forbiddenInPublic": [
+        "RV-after-credit"
+      ]
+    },
+    {
+      "file": "samples/sample-itxt-uncompressed.png",
+      "bytes": 235,
+      "sha256": "835314ca62cf0a11323fdb4edb5747f2de711e1dbb5fa207142109b406d4c4ef",
+      "role": "single-uncompressed-itxt-chinese",
+      "creditRevisions": 1,
+      "reviewChunks": 0,
+      "expectedPublicLength": 235,
+      "expectByteIdenticalAfterMinimize": true,
+      "lastCreditText": "Credit：未压缩国际文字署名｜边界样例（中文 UTF-8）"
+    },
+    {
+      "file": "samples/sample-lowercase-credit.png",
+      "bytes": 181,
+      "sha256": "84fad402714358728e310a17c20320cca44894c277b78c2059a98e89f8a140bb",
+      "role": "lowercase-credit-keyword",
+      "creditRevisions": 1,
+      "reviewChunks": 0,
+      "expectedPublicLength": 181,
+      "expectByteIdenticalAfterMinimize": true
+    }
+  ],
+  "heroChunks": [
+    {
+      "index": 0,
+      "type": "IHDR",
+      "dataLength": 13,
+      "serializedLength": 25,
+      "start": 8,
+      "end": 33
+    },
+    {
+      "index": 1,
+      "type": "PLTE",
+      "dataLength": 9,
+      "serializedLength": 21,
+      "start": 33,
+      "end": 54
+    },
+    {
+      "index": 2,
+      "type": "tRNS",
+      "dataLength": 3,
+      "serializedLength": 15,
+      "start": 54,
+      "end": 69
+    },
+    {
+      "index": 3,
+      "type": "IDAT",
+      "dataLength": 19,
+      "serializedLength": 31,
+      "start": 69,
+      "end": 100
+    },
+    {
+      "index": 4,
+      "type": "IDAT",
+      "dataLength": 19,
+      "serializedLength": 31,
+      "start": 100,
+      "end": 131
+    },
+    {
+      "index": 5,
+      "type": "tEXt",
+      "dataLength": 10,
+      "serializedLength": 22,
+      "start": 131,
+      "end": 153
+    },
+    {
+      "index": 6,
+      "type": "tEXt",
+      "dataLength": 10,
+      "serializedLength": 22,
+      "start": 153,
+      "end": 175
+    },
+    {
+      "index": 7,
+      "type": "tEXt",
+      "dataLength": 10,
+      "serializedLength": 22,
+      "start": 175,
+      "end": 197
+    },
+    {
+      "index": 8,
+      "type": "tEXt",
+      "dataLength": 16,
+      "serializedLength": 28,
+      "start": 197,
+      "end": 225
+    },
+    {
+      "index": 9,
+      "type": "tEXt",
+      "dataLength": 10,
+      "serializedLength": 22,
+      "start": 225,
+      "end": 247
+    },
+    {
+      "index": 10,
+      "type": "tEXt",
+      "dataLength": 10,
+      "serializedLength": 22,
+      "start": 247,
+      "end": 269
+    },
+    {
+      "index": 11,
+      "type": "tEXt",
+      "dataLength": 10,
+      "serializedLength": 22,
+      "start": 269,
+      "end": 291
+    },
+    {
+      "index": 12,
+      "type": "tEXt",
+      "dataLength": 10,
+      "serializedLength": 22,
+      "start": 291,
+      "end": 313
+    },
+    {
+      "index": 13,
+      "type": "tEXt",
+      "dataLength": 10,
+      "serializedLength": 22,
+      "start": 313,
+      "end": 335
+    },
+    {
+      "index": 14,
+      "type": "tEXt",
+      "dataLength": 10,
+      "serializedLength": 22,
+      "start": 335,
+      "end": 357
+    },
+    {
+      "index": 15,
+      "type": "tEXt",
+      "dataLength": 10,
+      "serializedLength": 22,
+      "start": 357,
+      "end": 379
+    },
+    {
+      "index": 16,
+      "type": "tEXt",
+      "dataLength": 10,
+      "serializedLength": 22,
+      "start": 379,
+      "end": 401
+    },
+    {
+      "index": 17,
+      "type": "iTXt",
+      "dataLength": 45,
+      "serializedLength": 57,
+      "start": 401,
+      "end": 458
+    },
+    {
+      "index": 18,
+      "type": "tEXt",
+      "dataLength": 16,
+      "serializedLength": 28,
+      "start": 458,
+      "end": 486
+    },
+    {
+      "index": 19,
+      "type": "tEXt",
+      "dataLength": 10,
+      "serializedLength": 22,
+      "start": 486,
+      "end": 508
+    },
+    {
+      "index": 20,
+      "type": "tEXt",
+      "dataLength": 10,
+      "serializedLength": 22,
+      "start": 508,
+      "end": 530
+    },
+    {
+      "index": 21,
+      "type": "tEXt",
+      "dataLength": 10,
+      "serializedLength": 22,
+      "start": 530,
+      "end": 552
+    },
+    {
+      "index": 22,
+      "type": "tEXt",
+      "dataLength": 10,
+      "serializedLength": 22,
+      "start": 552,
+      "end": 574
+    },
+    {
+      "index": 23,
+      "type": "tEXt",
+      "dataLength": 10,
+      "serializedLength": 22,
+      "start": 574,
+      "end": 596
+    },
+    {
+      "index": 24,
+      "type": "tEXt",
+      "dataLength": 10,
+      "serializedLength": 22,
+      "start": 596,
+      "end": 618
+    },
+    {
+      "index": 25,
+      "type": "tEXt",
+      "dataLength": 16,
+      "serializedLength": 28,
+      "start": 618,
+      "end": 646
+    },
+    {
+      "index": 26,
+      "type": "tEXt",
+      "dataLength": 10,
+      "serializedLength": 22,
+      "start": 646,
+      "end": 668
+    },
+    {
+      "index": 27,
+      "type": "tEXt",
+      "dataLength": 10,
+      "serializedLength": 22,
+      "start": 668,
+      "end": 690
+    },
+    {
+      "index": 28,
+      "type": "tEXt",
+      "dataLength": 10,
+      "serializedLength": 22,
+      "start": 690,
+      "end": 712
+    },
+    {
+      "index": 29,
+      "type": "tEXt",
+      "dataLength": 10,
+      "serializedLength": 22,
+      "start": 712,
+      "end": 734
+    },
+    {
+      "index": 30,
+      "type": "tEXt",
+      "dataLength": 75,
+      "serializedLength": 87,
+      "start": 734,
+      "end": 821
+    },
+    {
+      "index": 31,
+      "type": "iTXt",
+      "dataLength": 82,
+      "serializedLength": 94,
+      "start": 821,
+      "end": 915
+    },
+    {
+      "index": 32,
+      "type": "IEND",
+      "dataLength": 0,
+      "serializedLength": 12,
+      "start": 915,
+      "end": 927
+    }
+  ],
+  "baseChunks": [
+    {
+      "index": 0,
+      "type": "IHDR",
+      "dataLength": 13,
+      "serializedLength": 25,
+      "start": 8,
+      "end": 33
+    },
+    {
+      "index": 1,
+      "type": "PLTE",
+      "dataLength": 9,
+      "serializedLength": 21,
+      "start": 33,
+      "end": 54
+    },
+    {
+      "index": 2,
+      "type": "tRNS",
+      "dataLength": 3,
+      "serializedLength": 15,
+      "start": 54,
+      "end": 69
+    },
+    {
+      "index": 3,
+      "type": "IDAT",
+      "dataLength": 19,
+      "serializedLength": 31,
+      "start": 69,
+      "end": 100
+    },
+    {
+      "index": 4,
+      "type": "IDAT",
+      "dataLength": 19,
+      "serializedLength": 31,
+      "start": 100,
+      "end": 131
+    },
+    {
+      "index": 5,
+      "type": "IEND",
+      "dataLength": 0,
+      "serializedLength": 12,
+      "start": 131,
+      "end": 143
+    }
+  ],
+  "timeline": [
+    {
+      "order": 1,
+      "role": "credit",
+      "revision": 1,
+      "kind": "tEXt",
+      "keyword": "Credit",
+      "text": "r01",
+      "note": "首次普通文字署名（初始稿）"
+    },
+    {
+      "order": 2,
+      "role": "credit",
+      "revision": 2,
+      "kind": "tEXt",
+      "keyword": "Credit",
+      "text": "r02",
+      "note": "第 2 次普通署名"
+    },
+    {
+      "order": 3,
+      "role": "credit",
+      "revision": 3,
+      "kind": "tEXt",
+      "keyword": "Credit",
+      "text": "r03",
+      "note": "第 3 次普通署名"
+    },
+    {
+      "order": 4,
+      "role": "review",
+      "review": 1,
+      "kind": "tEXt",
+      "keyword": "Review",
+      "text": "RV-note-1",
+      "note": "内部 Review 批注 1：裁切与出血检查（不公开）"
+    },
+    {
+      "order": 5,
+      "role": "credit",
+      "revision": 4,
+      "kind": "tEXt",
+      "keyword": "Credit",
+      "text": "r04",
+      "note": "第 4 次：字体子集更新"
+    },
+    {
+      "order": 6,
+      "role": "credit",
+      "revision": 5,
+      "kind": "tEXt",
+      "keyword": "Credit",
+      "text": "r05",
+      "note": "第 5 次：色彩配置检查"
+    },
+    {
+      "order": 7,
+      "role": "credit",
+      "revision": 6,
+      "kind": "tEXt",
+      "keyword": "Credit",
+      "text": "r06",
+      "note": "第 6 次：8×8 索引校样导出"
+    },
+    {
+      "order": 8,
+      "role": "credit",
+      "revision": 7,
+      "kind": "tEXt",
+      "keyword": "Credit",
+      "text": "r07",
+      "note": "第 7 次：三档 alpha 核验"
+    },
+    {
+      "order": 9,
+      "role": "credit",
+      "revision": 8,
+      "kind": "tEXt",
+      "keyword": "Credit",
+      "text": "r08",
+      "note": "第 8 次：修复后重新导出"
+    },
+    {
+      "order": 10,
+      "role": "credit",
+      "revision": 9,
+      "kind": "tEXt",
+      "keyword": "Credit",
+      "text": "r09",
+      "note": "第 9 次：归档元数据追加"
+    },
+    {
+      "order": 11,
+      "role": "credit",
+      "revision": 10,
+      "kind": "tEXt",
+      "keyword": "Credit",
+      "text": "r10",
+      "note": "第 10 次：等待批注"
+    },
+    {
+      "order": 12,
+      "role": "credit",
+      "revision": 11,
+      "kind": "tEXt",
+      "keyword": "Credit",
+      "text": "r11",
+      "note": "第 11 次：国际署名之前"
+    },
+    {
+      "order": 13,
+      "role": "credit",
+      "revision": 12,
+      "kind": "iTXt",
+      "keyword": "Credit",
+      "text": "校样署名r12·林安",
+      "note": "第 12 次：首条压缩国际文字署名（中文）",
+      "compressed": true
+    },
+    {
+      "order": 14,
+      "role": "review",
+      "review": 2,
+      "kind": "tEXt",
+      "keyword": "Review",
+      "text": "RV-note-2",
+      "note": "内部 Review 批注 2：中文署名措辞待最终确认（不公开）"
+    },
+    {
+      "order": 15,
+      "role": "credit",
+      "revision": 13,
+      "kind": "tEXt",
+      "keyword": "Credit",
+      "text": "r13",
+      "note": "第 13 次：国际署名草稿"
+    },
+    {
+      "order": 16,
+      "role": "credit",
+      "revision": 14,
+      "kind": "tEXt",
+      "keyword": "Credit",
+      "text": "r14",
+      "note": "第 14 次：UTF-8 措辞核验"
+    },
+    {
+      "order": 17,
+      "role": "credit",
+      "revision": 15,
+      "kind": "tEXt",
+      "keyword": "Credit",
+      "text": "r15",
+      "note": "第 15 次：启用 iTXt 压缩"
+    },
+    {
+      "order": 18,
+      "role": "credit",
+      "revision": 16,
+      "kind": "tEXt",
+      "keyword": "Credit",
+      "text": "r16",
+      "note": "第 16 次：块顺序检查"
+    },
+    {
+      "order": 19,
+      "role": "credit",
+      "revision": 17,
+      "kind": "tEXt",
+      "keyword": "Credit",
+      "text": "r17",
+      "note": "第 17 次：关注下载体积"
+    },
+    {
+      "order": 20,
+      "role": "credit",
+      "revision": 18,
+      "kind": "tEXt",
+      "keyword": "Credit",
+      "text": "r18",
+      "note": "第 18 次：历史保留在归档"
+    },
+    {
+      "order": 21,
+      "role": "review",
+      "review": 3,
+      "kind": "tEXt",
+      "keyword": "Review",
+      "text": "RV-note-3",
+      "note": "内部 Review 批注 3：批注不得进入公开 PNG（不公开）"
+    },
+    {
+      "order": 22,
+      "role": "credit",
+      "revision": 19,
+      "kind": "tEXt",
+      "keyword": "Credit",
+      "text": "r19",
+      "note": "第 19 次：最终措辞待定"
+    },
+    {
+      "order": 23,
+      "role": "credit",
+      "revision": 20,
+      "kind": "tEXt",
+      "keyword": "Credit",
+      "text": "r20",
+      "note": "第 20 次：负责人签批"
+    },
+    {
+      "order": 24,
+      "role": "credit",
+      "revision": 21,
+      "kind": "tEXt",
+      "keyword": "Credit",
+      "text": "r21",
+      "note": "第 21 次：准备公开渠道"
+    },
+    {
+      "order": 25,
+      "role": "credit",
+      "revision": 22,
+      "kind": "tEXt",
+      "keyword": "Credit",
+      "text": "r22",
+      "note": "第 22 次：稍后清除旧署名"
+    },
+    {
+      "order": 26,
+      "role": "credit",
+      "revision": 23,
+      "kind": "tEXt",
+      "keyword": "Credit",
+      "text": "r23-history-pad-marker                                              ",
+      "note": "第 23 次：最后一条普通署名（合成样例长度校准填充 46 字节，随历史块删除）"
+    },
+    {
+      "order": 27,
+      "role": "credit",
+      "revision": 24,
+      "kind": "iTXt",
+      "keyword": "Credit",
+      "text": "Credit：最终署名｜视觉组 林安（第24次生效）",
+      "note": "第 24 次：最终生效 Credit（含中文，压缩 iTXt）",
+      "compressed": true
+    }
+  ]
+}

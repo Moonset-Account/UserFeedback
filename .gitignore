@@ -1,0 +1,8 @@
+# macOS / Python / Node 本地杂物
+.DS_Store
+__pycache__/
+*.pyc
+node_modules/
+*.log
+# 浏览器 CDP 临时目录
+png-credit-cdp-*/
