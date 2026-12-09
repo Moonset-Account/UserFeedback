@@ -1,0 +1,19 @@
+{
+  "name": "local-receipt-studio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "本地浏览器录入回执：数据最小化、幂等与断连恢复（纯合成数据，仅 localhost）",
+  "scripts": {
+    "start": "python3 -I server.py",
+    "test:core": "node --test tests/core.test.mjs",
+    "test:http": "node --test tests/http.test.mjs",
+    "test": "node --test tests/core.test.mjs tests/http.test.mjs",
+    "test:py": "python3 -I tests/http_tests.py"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "comments": {
+    "moduleType": "不设置 type:module：js/*.js 为浏览器 <script> 与 createRequire 共用的 UMD；Node 测试使用显式 .mjs ESM。"
+  }
+}

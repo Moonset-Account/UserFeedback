@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>本地录入回执（合成数据 · 仅 localhost）</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <h1>浏览器录入回执</h1>
+    <p class="hint">纯合成样例，仅与 <code>http://127.0.0.1:8123</code> 通信；内部字段、禁用字段与未勾选项不得外发。</p>
+  </header>
+
+  <section class="toolbar" aria-label="操作区">
+    <label>输入组数
+      <select id="group-count">
+        <option value="32" selected>32 组</option>
+        <option value="45">45 组</option>
+      </select>
+    </label>
+    <button id="rebuild" type="button">重建表单</button>
+    <button id="toggle-mode" type="button">切换录入状态</button>
+    <span>当前状态：<strong id="entry-mode">录入中</strong></span>
+  </section>
+
+  <section class="toolbar">
+    <button id="arm-fault" type="button">武装“确认前断连”故障</button>
+    <button id="send" type="button">发送回执</button>
+    <button id="resend" type="button" disabled>主动再次发送相同内容</button>
+    <a class="buttonlike" href="/tests/browser-tests.html">打开浏览器自测页</a>
+  </section>
+
+  <section>
+    <h2>表单（含禁用字段组、多选重复值、未勾选与内部字段）</h2>
+    <div id="form-host"></div>
+  </section>
+
+  <section>
+    <h2>最近回执</h2>
+    <div id="result" class="result">尚未发送。</div>
+  </section>
+
+  <section>
+    <h2>操作日志</h2>
+    <ul id="log" class="log"></ul>
+  </section>
+
+  <script src="/js/core.js"></script>
+  <script src="/js/fixtures.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>浏览器自测 · 录入回执（合成数据 · 仅 localhost）</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <h1>浏览器自测页</h1>
+    <p class="hint">全部使用合成输入，仅访问 <code>http://127.0.0.1:8123</code>。打开本页即自动运行；也可手动重跑。</p>
+    <button id="run" type="button">重新运行全部断言</button>
+    <span id="summary"></span>
+  </header>
+
+  <section>
+    <h2>断言结果</h2>
+    <table>
+      <thead><tr><th>#</th><th>用例</th><th>结果</th><th>说明</th></tr></thead>
+      <tbody id="results"></tbody>
+    </table>
+  </section>
+
+  <script src="/js/core.js"></script>
+  <script src="/js/fixtures.js"></script>
+  <script>
+  (function () {
+    'use strict';
+    const { collectReceipt, makeClientToken, buildSubmission } = window.ReceiptCore;
+    const tbody = document.getElementById('results');
+    const summary = document.getElementById('summary');
+    let pass = 0, fail = 0, index = 0;
+
+    function record(name, ok, detail) {
+      index++;
+      const tr = document.createElement('tr');
+      tr.innerHTML = '<td>' + index + '</td><td>' + name + '</td><td class="' + (ok ? 'pass' : 'fail') + '">' +
+        (ok ? '通过 ✔' : '失败 ✖') + '</td><td>' + (detail || '') + '</td>';
+      tbody.appendChild(tr);
+      ok ? pass++ : fail++;
+    }
+
+    function assert(name, cond, detail) { record(name, !!cond, detail || ''); }
+
+    /* 模拟真实 DOM 上的断连恢复：故障武装后 fetch 会 reject，随后一次 GET 取回 */
+    async function postJson(path, body) {
+      const resp = await fetch(path, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body),
+      });
+      return { status: resp.status, json: await resp.json() };
+    }
+    async function getJson(path) {
+      const resp = await fetch(path);
+      return { status: resp.status, json: await resp.json() };
+    }
+
+    async function runFor(n) {
+      await postJson('/api/reset', {});
+
+      // —— 数据最小化（真实 DOM） ——
+      const form = window.Fixtures.buildForm(document, n);
+      const entries = collectReceipt(form);
+      const want = window.Fixtures.expectedPairs(n);
+      assert(`[${n}组] 真实DOM收集结果与独立推导完全一致（原顺序）`, JSON.stringify(entries) === JSON.stringify(want),
+        '得到 ' + entries.length + ' 对，期望 ' + want.length + ' 对');
+
+      const secrets = window.Fixtures.secretValues(n);
+      const serialized = JSON.stringify(entries);
+      const leaked = secrets.filter((s) => serialized.includes(s));
+      assert(`[${n}组] ${n} 个内部字段值无一出现在公开回执`, leaked.length === 0,
+        leaked.length ? '泄漏: ' + leaked.slice(0, 2).join(',') : '');
+      assert(`[${n}组] 内部项计数为 0`, entries.filter((p) => p.name.startsWith('internal.')).length === 0);
+
+      const betaCount = entries.filter((p) => p.value === 'beta').length;
+      assert(`[${n}组] 多选重复值个数正确（beta × ${2 * n}）`, betaCount === 2 * n, '实际 ' + betaCount);
+
+      // legend 获准输入在、禁用字段不在
+      const names = new Set(entries.map((p) => p.name));
+      assert(`[${n}组] 禁用字段组第一段 legend 的获准输入已外发`, names.has('g0.legend_note'));
+      assert(`[${n}组] 禁用 fieldset 主体输入未外发`, !names.has('g0.locked_note'));
+      assert(`[${n}组] 直接 disabled 输入未外发`, !names.has('g0.frozen'));
+
+      // 切换录入状态后篡改表单，已收集快照不变
+      const snapshot = entries;
+      const publicInput = form.querySelector('input[name="g0.note"]');
+      publicInput.value = 'TAMPERED-AFTER-SNAPSHOT';
+      assert(`[${n}组] 切换录入状态后回执快照不被后续篡改影响`,
+        snapshot[0].name === 'g0.note' && snapshot[0].value === 'note-0');
+
+      // —— 正常提交与服务端读回 ——
+      const token = makeClientToken();
+      const r1 = await postJson('/api/receipts', buildSubmission(snapshot, token));
+      assert(`[${n}组] 首次提交成功`, r1.status === 200 && r1.json.created === true);
+      assert(`[${n}组] 服务端按原顺序读回`, JSON.stringify(r1.json.receipt.entries) === JSON.stringify(want));
+      assert(`[${n}组] 服务端内部项计数为 0（含越权也剔除）`,
+        r1.json.receipt.entries.filter((p) => p.name.startsWith('internal.')).length === 0);
+
+      // —— 幂等 ——
+      const before = (await getJson('/api/receipts')).json.receipts.length;
+      const r2 = await postJson('/api/receipts', buildSubmission(snapshot, token));
+      const after = (await getJson('/api/receipts')).json.receipts.length;
+      assert(`[${n}组] 同 token 重试返回同一编号且不新增`,
+        r2.json.created === false && r2.json.receipt.receiptId === r1.json.receipt.receiptId && before === after);
+
+      // —— 断连：已保存、确认前断开；恢复最多一次额外请求 ——
+      const faultToken = makeClientToken();
+      await postJson('/api/fault/next', {});
+      let disconnected = false;
+      let recovered;
+      try {
+        await postJson('/api/receipts', buildSubmission(snapshot, faultToken));
+      } catch (err) {
+        disconnected = true; // 预期：确认前连接断开
+        const stats0 = (await getJson('/api/stats')).json;
+        recovered = await getJson('/api/receipts/' + encodeURIComponent(faultToken));
+        const stats1 = (await getJson('/api/stats')).json;
+        const extra = (stats1.tokenRequests[faultToken] || 0) - (stats0.tokenRequests[faultToken] || 0);
+        assert(`[${n}组] 恢复仅用 1 次额外请求`, extra === 1, '实际 ' + extra);
+      }
+      assert(`[${n}组] 确认前连接确实断开`, disconnected);
+      assert(`[${n}组] 恢复取回原回执编号且内容一致`,
+        recovered && recovered.status === 200 &&
+        JSON.stringify(recovered.json.receipt.entries) === JSON.stringify(want));
+      const faultCopies = (await getJson('/api/receipts')).json.receipts
+        .filter((r) => r.clientToken === faultToken);
+      assert(`[${n}组] 服务端只新增一份故障回执`, faultCopies.length === 1);
+
+      // —— 主动再发送相同内容 → 第二个独立编号 ——
+      const totalBefore = (await getJson('/api/receipts')).json.receipts.length;
+      const r3 = await postJson('/api/receipts', buildSubmission(snapshot, makeClientToken()));
+      const totalAfter = (await getJson('/api/receipts')).json.receipts.length;
+      assert(`[${n}组] 主动再发送生成独立新编号且内容相同`,
+        r3.json.created === true &&
+        r3.json.receipt.receiptId !== r1.json.receipt.receiptId &&
+        r3.json.receipt.receiptId !== recovered.json.receipt.receiptId &&
+        JSON.stringify(r3.json.receipt.entries) === JSON.stringify(want));
+      assert(`[${n}组] 主动再发送恰好新增一份`, totalAfter === totalBefore + 1);
+    }
+
+    async function main() {
+      tbody.innerHTML = '';
+      pass = 0; fail = 0; index = 0;
+      try {
+        await runFor(32);
+        await runFor(45);
+      } catch (err) {
+        record('测试运行异常', false, err.message);
+      }
+      summary.textContent = `  ${pass} 通过 / ${fail} 失败`;
+      summary.className = fail ? 'fail' : 'pass';
+    }
+
+    document.getElementById('run').addEventListener('click', main);
+    main();
+  })();
+  </script>
+</body>
+</html>

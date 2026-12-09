@@ -1,0 +1,26 @@
+:root { color-scheme: light dark; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  margin: 0; padding: 1.25rem; line-height: 1.5;
+}
+h1 { margin: 0 0 .25rem; font-size: 1.35rem; }
+h2 { font-size: 1.05rem; margin-top: 1.5rem; }
+.hint { color: #666; margin-top: 0; }
+.toolbar { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; margin: .75rem 0; }
+button, .buttonlike {
+  font: inherit; padding: .35rem .8rem; border: 1px solid #888; border-radius: .4rem;
+  background: #f4f4f6; color: inherit; cursor: pointer; text-decoration: none;
+}
+button:disabled { opacity: .45; cursor: not-allowed; }
+fieldset { margin: .5rem 0; padding: .5rem .75rem; border: 1px dashed #aaa; }
+fieldset[disabled] { opacity: .85; }
+legend { font-weight: 600; }
+#form-host { max-height: 40vh; overflow: auto; border: 1px solid #ccc; border-radius: .5rem; padding: .75rem; }
+.result { border: 1px solid #ccc; border-radius: .5rem; padding: .75rem; }
+.entries { columns: 2; }
+code { background: rgba(127,127,127,.15); padding: 0 .25rem; border-radius: .25rem; }
+.log { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .8rem; max-height: 24vh; overflow: auto; }
+.pass { color: #0a7d28; font-weight: 600; }
+.fail { color: #b00020; font-weight: 700; }
+table { border-collapse: collapse; width: 100%; font-size: .85rem; }
+th, td { border: 1px solid #aaa; padding: .25rem .5rem; text-align: left; }
