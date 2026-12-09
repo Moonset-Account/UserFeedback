@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>多语言节选导出与逐词核验台 · 合成样例</title>
+  <meta name="description" content="从 32 段中英阿交错的合成多语言页面导出局部节选，逐词核验有效语言与书写方向，清除私人编辑者编号。仅本地 localhost 运行。">
+  <link rel="stylesheet" href="./src/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div>
+        <h1>多语言节选导出 · 语言/方向/读音逐词核验台</h1>
+        <p class="sub">
+          题面场景：从多语言页面导出局部节选后，同一段里的读音与方向必须与原位置一致；
+          阿拉伯语段落不得因丢失外层祖先的 <code style="background:rgba(255,255,255,.18);padding:0 5px;border-radius:4px">lang/dir</code>
+          语境而出现从左至右的词；私人编辑者标签与编号不得随祖先被复制，导出后零残留。
+        </p>
+      </div>
+      <div class="badges">
+        <span class="pill"><span class="dot"></span>32 段 · 中/英/阿交错</span>
+        <span class="pill">纯合成输入</span>
+        <span class="pill">仅 localhost · 无外部请求</span>
+        <a class="pill" href="./tests.html" style="text-decoration:none">打开浏览器测试页 →</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+    <!-- 工具条 -->
+    <section class="card" aria-label="导出操作">
+      <div class="card-body">
+        <div class="toolbar">
+          <button id="btn-run-fixed" class="btn btn-primary" type="button">① 导出修复版并逐词核验</button>
+          <button id="btn-run-naive" class="btn btn-danger-ghost" type="button"
+            title="只清除编辑标记、不把原位置 lang/dir 盖写到段落上，用于复现题面中的阿拉伯语方向缺陷">
+            复现朴素导出（丢语境）
+          </button>
+          <span class="sep" aria-hidden="true"></span>
+          <button id="btn-copy" class="btn btn-ghost" type="button">复制片段 HTML</button>
+          <button id="btn-download-html" class="btn btn-ghost" type="button">下载导出 .html</button>
+          <button id="btn-download-json" class="btn btn-ghost" type="button">下载核验报告 .json</button>
+          <span class="sep" aria-hidden="true"></span>
+          <button id="btn-select-all" class="btn btn-ghost" type="button">全选 32 段</button>
+          <button id="btn-select-none" class="btn btn-ghost" type="button">清空选择</button>
+          <label class="switch"><input id="toggle-editors" type="checkbox" checked>高亮私人编辑标记</label>
+          <span class="selection-info" id="selection-info">已选 <b>32</b> / 32 段（点击原页段落可切换选择）</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 汇总指标 -->
+    <section class="stats" aria-label="核验汇总">
+      <div class="stat"><div class="k">导出段落</div><div class="v" id="stat-paragraphs">–</div><div class="sub" id="stat-paragraphs-sub">等待运行</div></div>
+      <div class="stat"><div class="k">逐词词元</div><div class="v" id="stat-tokens">–</div><div class="sub" id="stat-tokens-sub">含语言/方向/读音比对</div></div>
+      <div class="stat"><div class="k">语言一致</div><div class="v good" id="stat-lang">–</div><div class="sub" id="stat-lang-sub">有效 lang 逐词比对</div></div>
+      <div class="stat"><div class="k">方向一致</div><div class="v good" id="stat-dir">–</div><div class="sub" id="stat-dir-sub">ltr / rtl 逐词比对</div></div>
+      <div class="stat"><div class="k">读音一致</div><div class="v good" id="stat-reading">–</div><div class="sub" id="stat-reading-sub">合成读音表对照</div></div>
+      <div class="stat"><div class="k">编辑编号残留</div><div class="v good" id="stat-residue">–</div><div class="sub" id="stat-residue-sub">HTML 序列化扫描</div></div>
+      <div class="stat"><div class="k">导出+核验耗时</div><div class="v" id="stat-time">–</div><div class="sub" id="stat-time-sub">本地 performance 计时</div></div>
+    </section>
+
+    <div class="grid-2">
+      <!-- 原页 -->
+      <section class="card" aria-label="合成原页">
+        <div class="card-head">
+          <h2>📄 原页（随题合成，32 段交错）</h2>
+          <span class="hint" id="editor-inventory">正在清点编辑标记…</span>
+        </div>
+        <div class="card-body">
+          <div id="source-stage" class="source-stage" aria-label="合成多语言原页渲染区"></div>
+          <div class="editor-legend">
+            <span class="legend-item"><span class="legend-swatch sw-tag"></span>私人编辑标签元素（整删）</span>
+            <span class="legend-item"><span class="legend-swatch sw-attr"></span>编辑者属性（剥属性留元素）</span>
+            <span class="legend-item"><span class="legend-swatch sw-comment"></span>编辑者注释（删除）</span>
+            <span class="legend-item">点击段落选择/取消导出范围</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 导出结果 -->
+      <section class="card" aria-label="导出结果">
+        <div class="card-head">
+          <h2>📦 导出节选</h2>
+          <div class="tabs" role="tablist">
+            <button class="tab active" id="tab-preview" type="button" role="tab" aria-selected="true">渲染预览</button>
+            <button class="tab" id="tab-code" type="button" role="tab" aria-selected="false">导出源码</button>
+          </div>
+        </div>
+        <div class="card-body">
+          <div id="mode-banner" class="mode-banner"></div>
+          <iframe id="preview-frame" class="preview-frame" title="导出节选渲染预览（隔离文档）" sandbox="allow-same-origin"></iframe>
+          <pre id="export-code" class="code-box" hidden></pre>
+          <p class="hint" style="margin:10px 2px 0;color:var(--muted);font-size:12.5px">
+            预览在隔离 iframe 中渲染（不继承本应用的 <code>lang</code>），与“导出文件被单独打开”的环境一致；
+            修复版每段都显式携带原位置解析出的 <code>lang</code> 与 <code>dir</code>。
+          </p>
+        </div>
+      </section>
+    </div>
+
+    <!-- 逐词核验报告 -->
+    <section class="card" aria-label="逐词核验报告">
+      <div class="card-head">
+        <h2>🔎 逐词核验报告（源位置期望 vs 导出实际）</h2>
+        <span class="hint" id="audit-head-hint">运行导出后生成</span>
+      </div>
+      <div class="card-body">
+        <div class="audit-toolbar">
+          <button class="filter-btn active" id="filter-all" type="button">全部词元</button>
+          <button class="filter-btn" id="filter-bad" type="button">仅看不一致</button>
+          <button class="filter-btn" id="btn-expand-all" type="button">展开全部段</button>
+          <button class="filter-btn" id="btn-collapse-all" type="button">折叠全部段</button>
+          <select class="select" id="paragraph-filter" aria-label="按段落筛选">
+            <option value="all">全部 32 段</option>
+          </select>
+          <span class="hint" id="table-count" style="color:var(--muted);font-size:12.5px"></span>
+        </div>
+        <div id="paragraph-reports"></div>
+      </div>
+    </section>
+
+    <!-- 残留扫描 -->
+    <section class="card" aria-label="编辑者残留扫描">
+      <div class="card-head">
+        <h2>🛡️ 导出后编辑者编号残留扫描</h2>
+        <span class="hint">规则：编辑标签 / data-editor* 属性 / 注释 / ED-NN / editor-id-N / 编辑者编号 N / 【…编辑者…N…】</span>
+      </div>
+      <div class="card-body">
+        <div class="residue-grid" id="residue-list"></div>
+      </div>
+    </section>
+
+    <!-- 规则说明 -->
+    <section class="card" aria-label="核验规则说明">
+      <div class="card-head"><h2>📐 判定规则与数据边界</h2></div>
+      <div class="card-body" style="font-size:13.5px;color:var(--ink-soft)">
+        <ul style="margin:0;padding-left:20px;display:grid;gap:6px">
+          <li><b>有效语言</b>：词所在文本节点的父元素起沿祖先链取第一个非空 <code>lang</code>；空 <code>lang=""</code> 穿透；缺失为 <code>und</code>。行内 <code>&lt;span lang&gt;</code> 覆盖段落语境。</li>
+          <li><b>书写方向</b>：链上最近的显式 <code>dir="ltr|rtl"</code> 优先；否则按有效语言脚本推导（ar/he/fa/ur 等 → rtl，zh/en 等 → ltr）。</li>
+          <li><b>读音</b>：使用随题合成的本地读音表（汉字拼音、阿拉伯语转写、英语 IPA），按“有效语言 + 词形”解析，源与导出必须一致；不联网查询。</li>
+          <li><b>导出策略</b>：只克隆选中的 <code>&lt;p&gt;</code>，清除编辑标记后把原位置语境物化到段落自身，不复制任何祖先容器——祖先上的私人标签无从被复制。</li>
+          <li><b>数据最小化</b>：编辑标签整删、编辑属性剥除、注释全删、正文编号模式擦洗；导出 HTML 再经 8 条残留规则扫描，命中即判失败。</li>
+          <li><b>边界与性能</b>：空选择、跨语境非连续段落、空属性穿透、编辑标签嵌套在行内语言 span 内、编辑属性挂在保留段落上、32 段全量数百词元一次流水线，均有自动化测试。</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    本地前端功能验证 · 所有输入均为随题合成样例 · 静态服务：<code>python3 -m http.server 8123 --bind 127.0.0.1</code>
+    后访问 <code>http://127.0.0.1:8123/index.html</code>；测试页 <code>tests.html</code>；Node 测试 <code>node tests/node/run.js</code>。
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>

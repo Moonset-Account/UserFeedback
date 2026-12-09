@@ -1,0 +1,17 @@
+{
+  "name": "multilang-excerpt-verifier",
+  "version": "1.0.0",
+  "private": true,
+  "description": "多语言页面局部节选导出：有效语言/书写方向/读音逐词核验与私人编辑者编号清除（仅合成输入、仅 localhost）",
+  "type": "module",
+  "scripts": {
+    "serve": "python3 -m http.server 8123 --bind 127.0.0.1",
+    "test:node": "node tests/node/run.js",
+    "test:browser": "node tests/node/headless-browser.js",
+    "test:all": "node tests/node/run.js && node tests/node/headless-browser.js",
+    "test": "node tests/node/run.js"
+  },
+  "engines": {
+    "node": ">=16"
+  }
+}

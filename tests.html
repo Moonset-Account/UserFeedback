@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>浏览器自动化测试 · 多语言节选核验台</title>
+  <link rel="stylesheet" href="./src/styles.css">
+</head>
+<body>
+  <div class="test-wrap">
+    <h1 style="font-size:22px;margin:0 0 4px">🧪 浏览器端真实 DOM 测试</h1>
+    <p style="color:var(--ink-soft);margin:0 0 8px">
+      测试在当前页面真实解析 <code>src/core/sample-data.js</code> 生成的 32 段合成页面，
+      调用生产代码 <code>exporter.js</code> 完成导出、重新解析与逐词核验。
+      全部用例同步执行，结果写入本页并暴露到 <code>window.__BROWSER_TEST_RESULTS__</code>。
+    </p>
+    <p style="margin:0 0 16px"><a href="./index.html">← 返回核验台入口</a></p>
+    <div id="test-summary" class="test-summary">正在运行测试…</div>
+    <div id="test-output"></div>
+  </div>
+  <script type="module" src="./tests/browser/browser-tests.js"></script>
+</body>
+</html>
