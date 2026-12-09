@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>浏览器端真实测试 · 纸样脱敏节选</title>
+<style>
+  body { font-family: ui-monospace, "SF Mono", Menlo, monospace; margin: 24px; background: #f7f7f5; color: #1f1d19; }
+  h1 { font-size: 18px; }
+  #summary { font-size: 15px; margin: 12px 0; padding: 10px 14px; border-radius: 6px; }
+  #summary.pass { background: #e3f4e6; border: 1px solid #74b881; }
+  #summary.fail { background: #fbe4e2; border: 1px solid #d17c72; }
+  .suite { margin: 18px 0; }
+  .suite h2 { font-size: 14px; margin: 0 0 6px; }
+  .case { padding: 4px 10px; border-left: 4px solid #c9c5bb; font-size: 13px; }
+  .case.pass { border-left-color: #3d8b4f; background: #f1f8f2; }
+  .case.fail { border-left-color: #c0392b; background: #fdf0ef; }
+  .err { color: #a33; white-space: pre-wrap; margin: 4px 0 0; }
+  table { border-collapse: collapse; font-size: 12px; margin-top: 6px; }
+  td, th { border: 1px solid #bbb; padding: 3px 8px; text-align: left; }
+</style>
+</head>
+<body>
+<h1>浏览器端真实测试（全部使用合成输入与 localhost，无外部请求）</h1>
+<div id="summary" class="fail">运行中…</div>
+<div id="results"></div>
+
+<iframe id="renderFrame" title="脱敏成品渲染框" hidden></iframe>
+<iframe id="distFrame" title="dist 成品渲染框" hidden></iframe>
+<iframe id="controlFrame" title="阳性对照框" hidden></iframe>
+
+<script type="module">
+import {
+  transform, parseStyleSheet, resolveVariables, normalizeColor,
+  extractUrls, scanForInternalReferences, DEFAULT_CONFIG,
+} from '../../src/engine.js';
+
+const resultsEl = document.getElementById('results');
+const summaryEl = document.getElementById('summary');
+let total = 0, failed = 0;
+
+function assert(cond, message) {
+  if (!cond) throw new Error(message);
+}
+function assertEqual(actual, expected, label) {
+  if (actual !== expected) {
+    throw new Error(`${label || '相等断言失败'}\n  期望: ${JSON.stringify(expected)}\n  实际: ${JSON.stringify(actual)}`);
+  }
+}
+function suite(name) {
+  const box = document.createElement('section');
+  box.className = 'suite';
+  box.innerHTML = `<h2>${name}</h2>`;
+  resultsEl.appendChild(box);
+  return box;
+}
+async function runCase(box, name, fn) {
+  total++;
+  const row = document.createElement('div');
+  row.className = 'case';
+  try {
+    await fn();
+    row.classList.add('pass');
+    row.textContent = '✓ ' + name;
+  } catch (e) {
+    failed++;
+    row.classList.add('fail');
+    row.textContent = '✗ ' + name;
+    const pre = document.createElement('p');
+    pre.className = 'err';
+    pre.textContent = e && e.stack ? e.stack : String(e);
+    row.appendChild(pre);
+  }
+  box.appendChild(row);
+}
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+function loadFrame(frame, url, srcDoc) {
+  return new Promise((resolve, reject) => {
+    const timer = setTimeout(() => reject(new Error('iframe 加载超时')), 8000);
+    frame.addEventListener('load', () => { clearTimeout(timer); resolve(); }, { once: true });
+    if (srcDoc !== undefined) frame.srcdoc = srcDoc;
+    else frame.src = url;
+  });
+}
+function entriesContaining(entries, needle) {
+  return entries.filter((e) => e.name.includes(needle));
+}
+
+/* ---------------- 准备输入 ---------------- */
+
+const sourceHtml = await (await fetch('../../source/manuscript.html')).text();
+const distHtml = await (await fetch('../../dist/paper-public-excerpt.html')).text();
+const { html: productHtml, report } = transform(sourceHtml);
+
+/* ================= 套件 A：引擎纯函数（正常 + 边界） ================= */
+
+const a = suite('A. 引擎单元：CSS 解析 / 变量 / 颜色 / 数据最小化');
+
+await runCase(a, 'A1 var() 递归解析与 fallback', () => {
+  const vars = new Map([['--a', 'var(--b)'], ['--b', '#f4ead5'], ['--c', 'url("/x.png")']]);
+  assertEqual(resolveVariables('var(--a)', vars), '#f4ead5', '嵌套变量');
+  assertEqual(resolveVariables('var(--missing, #fff)', vars), '#fff', 'fallback');
+  assertEqual(resolveVariables('var(--c)', vars), 'url("/x.png")', '变量内 url');
+});
+
+await runCase(a, 'A2 颜色归一化（hex 缩写 / rgb）', () => {
+  assertEqual(normalizeColor('#FFF'), '#ffffff', '3 位 hex');
+  assertEqual(normalizeColor('#f4ead5'), '#f4ead5', '6 位 hex');
+  assertEqual(normalizeColor('rgb(234, 217, 189)'), '#ead9bd', 'rgb');
+  assertEqual(normalizeColor('serif'), null, '非颜色返回 null');
+});
+
+await runCase(a, 'A3 @media 内规则被解析，纹理 URL 可提取', () => {
+  const rules = parseStyleSheet(
+    '@media print { .g { background-image: var(--t); } } :root { --t: url("//intra.sample/gamma.jpg"); }');
+  const g = rules.find((r) => r.selector === '.g');
+  assert(g && g.media === 'print', '@media 规则应带 media 标记');
+  const vars = new Map();
+  for (const r of rules) if (r.selector === ':root')
+    for (const [k, v] of r.declarations) vars.set(k, v);
+  const urls = extractUrls(resolveVariables(g.declarations.get('background-image'), vars));
+  assert(urls.includes('//intra.sample/gamma.jpg'), '应解析出 protocol-relative 内部地址');
+});
+
+await runCase(a, 'A4 转换报告：37 个段落顺序保留且文字与源稿一致', () => {
+  const srcDoc = new DOMParser().parseFromString(sourceHtml, 'text/html');
+  const outDoc = new DOMParser().parseFromString(productHtml, 'text/html');
+  const srcParas = [...srcDoc.querySelectorAll('#manuscript p')].map((p) => p.textContent.trim());
+  const outParas = [...outDoc.querySelectorAll('p')].map((p) => p.textContent.trim());
+  assertEqual(outParas.length, srcParas.length, '段落数量');
+  srcParas.forEach((t, i) => assertEqual(outParas[i], t, `第 ${i + 1} 段文字/顺序`));
+});
+
+await runCase(a, 'A5 第 24–37 段交错三色，surface 类按米白/沙/雾青循环', () => {
+  const expected = ['surface-1', 'surface-2', 'surface-3'];
+  for (let n = 24; n <= 37; n++) {
+    const info = report.paragraph(n);
+    assert(info, `第 ${n} 段应存在`);
+    assertEqual(info.surface, expected[(n - 24) % 3], `第 ${n} 段 surface`);
+  }
+});
+
+await runCase(a, 'A6 实际匹配的公开底色规则合计 ≤ 3，且恰好为 3', () => {
+  assert(report.matchedPaperRuleCount <= 3, '上限 3 条');
+  assertEqual(report.matchedPaperRuleCount, 3, '三种底色均被使用');
+  const ruleCount = (productHtml.match(/\.surface-\d\s*\{[^}]*background-color/g) || []).length;
+  assertEqual(ruleCount, 3, '样式表中底色规则总数固定为 3');
+});
+
+await runCase(a, 'A7 三种公开底色逐值与源稿计算色一致', () => {
+  const expected = { 'surface-1': '#f4ead5', 'surface-2': '#ead9bd', 'surface-3': '#dfe7e2' };
+  for (const [cls, hex] of Object.entries(expected)) {
+    const re = new RegExp(`\\.${cls}\\s*\\{\\s*background-color:\\s*(${hex})\\s*;\\s*\\}`);
+    assert(re.test(productHtml), `${cls} 规则应为 ${hex}`);
+  }
+});
+
+await runCase(a, 'A8 内部纹理地址全部进入移除清单，覆盖 4 类引用形态', () => {
+  const removed = report.removedUrls.map((r) => r.url);
+  for (const needle of [
+    '/internal/alpha.png',
+    'http://internal.example/test/grain-beta.png',
+    '//intra.sample/gamma.jpg',
+    '/internal/delta.svg',
+  ]) assert(removed.includes(needle), `移除清单应含 ${needle}`);
+  const dataUriRemoved = report.removedUrls.some((r) => r.url.startsWith('data:image/gif'));
+  assert(dataUriRemoved, '内联 data URI 背景图也必须被移除');
+});
+
+await runCase(a, 'A9 静态扫描：成品文本中无任何内部地址特征', () => {
+  assertEqual(scanForInternalReferences(productHtml).length, 0, '内部特征扫描');
+  for (const token of ['internal.example', 'intra.sample', '/internal/', 'texture-', '--texture']) {
+    assert(!productHtml.includes(token), `成品不得包含令牌: ${token}`);
+  }
+  assert(!/class="[^"]*proof/.test(productHtml), '元素上不得残留 proof-* 类');
+});
+
+await runCase(a, 'A10 静态扫描：成品中无 url()、无 background-image、无注释残留', () => {
+  assert(!/url\s*\(/i.test(productHtml), '不得出现 url()');
+  assert(!/background-image/i.test(productHtml), '不得出现 background-image');
+  assert(!productHtml.includes('<!--'), '不得残留 HTML 注释');
+  assert(!productHtml.includes('figure-proof'), '审样插图地址片段不得残留');
+});
+
+await runCase(a, 'A11 img 的内部 src 被移除但 alt 等无害属性保留', () => {
+  const doc = new DOMParser().parseFromString(productHtml, 'text/html');
+  const img = doc.querySelector('img');
+  assert(img, 'img 元素仍应存在（最小化处理而非删节点）');
+  assert(!img.hasAttribute('src'), 'src 必须移除');
+  assertEqual(img.getAttribute('alt'), '审样纹理插图', 'alt 保留');
+});
+
+await runCase(a, 'A12 违例报告为空', () => {
+  assertEqual(report.violations.length, 0, 'violations');
+});
+
+/* ================= 套件 B：真实渲染（iframe + getComputedStyle） ================= */
+
+const b = suite('B. 真实浏览器渲染：计算底色 / 背景图为空 / 顺序');
+
+await runCase(b, 'B1 成品在 iframe 中真实渲染成功', async () => {
+  await loadFrame(document.getElementById('renderFrame'), undefined, productHtml);
+});
+
+await runCase(b, 'B2 getComputedStyle：24–37 段实际背景色 = 三种公开底色', () => {
+  const win = document.getElementById('renderFrame').contentWindow;
+  const paras = win.document.querySelectorAll('p');
+  assertEqual(paras.length, 37, '渲染出 37 段');
+  const expected = ['rgb(244, 234, 213)', 'rgb(234, 217, 189)', 'rgb(223, 231, 226)'];
+  for (let n = 24; n <= 37; n++) {
+    const cs = win.getComputedStyle(paras[n - 1]);
+    assertEqual(cs.backgroundColor, expected[(n - 24) % 3], `第 ${n} 段计算底色`);
+  }
+});
+
+await runCase(b, 'B3 所有块级元素 backgroundImage 严格为 none（背景图为空）', () => {
+  const win = document.getElementById('renderFrame').contentWindow;
+  const blocks = win.document.querySelectorAll('p, header, figure, main, body');
+  assert(blocks.length >= 39, '应覆盖正文全部块级元素');
+  blocks.forEach((el, i) => {
+    const cs = win.getComputedStyle(el);
+    assertEqual(cs.backgroundImage, 'none', `元素 #${i} <${el.tagName}> 背景图`);
+  });
+});
+
+await runCase(b, 'B4 渲染后逐段文字顺序与源稿一致（含原内联底图的第 37 段）', () => {
+  const win = document.getElementById('renderFrame').contentWindow;
+  const srcDoc = new DOMParser().parseFromString(sourceHtml, 'text/html');
+  const srcParas = [...srcDoc.querySelectorAll('#manuscript p')].map((p) => p.textContent.trim());
+  const outParas = [...win.document.querySelectorAll('p')].map((p) => p.textContent.trim());
+  assertEqual(outParas[36], srcParas[36], '第 37 段文字完整');
+  srcParas.forEach((t, i) => assertEqual(outParas[i], t, `渲染顺序第 ${i + 1} 段`));
+});
+
+await runCase(b, 'B5 渲染文档样式表中公开底色规则只有 3 条且全部带背景色', () => {
+  const win = document.getElementById('renderFrame').contentWindow;
+  let bgRules = 0;
+  for (const sheet of win.document.styleSheets) {
+    for (const rule of sheet.cssRules) {
+      if (rule.style && rule.style.backgroundColor) bgRules++;
+    }
+  }
+  assertEqual(bgRules, 3, '带 background-color 的 CSS 规则数');
+});
+
+/* ================= 套件 C：真实网络行为（Resource Timing + 阳性对照） ================= */
+
+const c = suite('C. 真实网络：内部纹理请求为零（含阳性对照证明检测有效）');
+
+await runCase(c, 'C1 阳性对照组：对照页确实发出 probe.js 请求（证明检测机制有效）', async () => {
+  performance.clearResourceTimings();
+  await loadFrame(document.getElementById('controlFrame'), 'fixtures/positive-control.html');
+  await wait(300);
+  const hits = entriesContaining(performance.getEntriesByType('resource'), 'probe.js');
+  assertEqual(hits.length, 1, '阳性对照应恰好记录 1 次 probe.js 请求');
+  assert(hits[0].name.includes('127.0.0.1') || hits[0].name.includes('localhost'),
+    '请求应来自本地静态服务');
+});
+
+await runCase(c, 'C2 阴性组：srcdoc 渲染的新鲜转换成品零 /internal 与零内部主机请求', async () => {
+  performance.clearResourceTimings();
+  const frame = document.getElementById('renderFrame');
+  await loadFrame(frame, undefined, productHtml);
+  await wait(300);
+  const all = [
+    ...performance.getEntriesByType('resource'),
+    ...frame.contentWindow.performance.getEntriesByType('resource'),
+  ];
+  const internal = all.filter((e) =>
+    e.name.includes('/internal/') || e.name.includes('internal.example') || e.name.includes('intra.sample'));
+  assertEqual(internal.length, 0, '内部纹理请求数必须为 0');
+  assertEqual(all.length, 0, `独立成品不应发起任何子资源请求，实际 ${all.length}`);
+});
+
+await runCase(c, 'C3 阴性组：dist 静态成品文件渲染同样零内部请求', async () => {
+  performance.clearResourceTimings();
+  const frame = document.getElementById('distFrame');
+  await loadFrame(frame, '../../dist/paper-public-excerpt.html');
+  await wait(300);
+  const all = [
+    ...performance.getEntriesByType('resource'),
+    ...frame.contentWindow.performance.getEntriesByType('resource'),
+  ];
+  const internal = all.filter((e) =>
+    e.name.includes('/internal/') || e.name.includes('internal.example') || e.name.includes('intra.sample'));
+  assertEqual(internal.length, 0, 'dist 成品内部请求数');
+  assertEqual(all.length, 0, `dist 成品子资源请求总数，实际 ${all.length}`);
+});
+
+await runCase(c, 'C4 dist 文件静态内容与引擎实时输出逐字节一致', () => {
+  assertEqual(distHtml, productHtml, 'dist 必须由同一引擎构建');
+});
+
+/* ================= 套件 D：边界条件与性能 ================= */
+
+const d = suite('D. 边界条件 / 防御性数据最小化 / 性能');
+
+await runCase(d, 'D1 空输入与无样式输入不崩溃', () => {
+  const r1 = transform('');
+  assert(r1.html.includes('<!doctype html>'), '空输入仍产出合法文档');
+  const r2 = transform('<html><body><p>无样式段落</p></body></html>');
+  assert(r2.html.includes('无样式段落'), '无样式段落保留');
+  assertEqual(r2.report.matchedPaperRuleCount, 0, '无底色则不匹配公开规则');
+});
+
+await runCase(d, 'D2 非公开底色不伪装成公开规则（防御性最小化）', () => {
+  const src = '<!doctype html><html><head><style>.x{background-color:#123456;}</style></head>'
+    + '<body><p class="x">异色段</p></body></html>';
+  const r = transform(src);
+  assert(!/class="[^"]*surface-/.test(r.html), '元素不得套用公开 surface 类');
+  assert(r.html.includes('background-color: #123456'), '非公开颜色以内联形式显式保留');
+  assertEqual(r.report.blockSeq[0].unapproved, true, '报告标记为非公开');
+});
+
+await runCase(d, 'D2b 无样式文档：报告零匹配，元素无 surface 类', () => {
+  const r = transform('<html><body><p>素段</p></body></html>');
+  assertEqual(r.report.matchedPaperRuleCount, 0, '无底色则不匹配公开规则');
+  assert(!/class="[^"]*surface-/.test(r.html), '元素无 surface 类');
+});
+
+await runCase(d, 'D3 未支持的选择器保守不匹配，不产生误标', () => {
+  const src = '<!doctype html><html><head><style>ul li a{background-color:#f4ead5;}</style></head>'
+    + '<body><a>链接</a></body></html>';
+  const r = transform(src);
+  assert(!/class="[^"]*surface-1/.test(r.html), '复杂选择器不应误匹配到 a 元素');
+});
+
+await runCase(d, 'D4 注释中的内部地址随注释整体删除', () => {
+  const src = '<!-- http://internal.example/test/secret.png --><html><body><p>x</p></body></html>';
+  const r = transform(src);
+  assert(!r.html.includes('secret.png'), '注释内地址不得存活');
+  assert(!r.html.includes('<!--'), '注释本身删除');
+});
+
+await runCase(d, 'D5 protocol-relative 与 http 形态内部地址均被识别', () => {
+  assert(DEFAULT_CONFIG.internalPatterns.some((re) => re.test('//intra.sample/gamma.jpg')), '// 形态');
+  assert(DEFAULT_CONFIG.internalPatterns.some((re) => re.test('http://internal.example/test/x.png')), 'http 形态');
+  assert(DEFAULT_CONFIG.internalPatterns.some((re) => re.test('/internal/alpha.png')), '根相对形态');
+});
+
+await runCase(d, 'D6 性能：2000 个交错底色块的大文档转换 < 200ms', () => {
+  const classes = ['paper-cream', 'paper-sand', 'paper-mist'];
+  const paras = Array.from({ length: 2000 }, (_, i) =>
+    `<p class="${classes[i % 3]} proof-grain">性能段 ${i + 1}</p>`).join('\n');
+  const big = `<!doctype html><html><head><style>
+    :root{--paper-cream:#f4ead5;--paper-sand:#ead9bd;--paper-mist:#dfe7e2;--t:url("/internal/big.png");}
+    .paper-cream{background-color:var(--paper-cream);}
+    .paper-sand{background-color:var(--paper-sand);}
+    .paper-mist{background-color:var(--paper-mist);}
+    .proof-grain{background-image:var(--t);}
+  </style></head><body><main>${paras}</main></body></html>`;
+  const t0 = performance.now();
+  const r = transform(big);
+  const ms = performance.now() - t0;
+  assert(ms < 200, `实际耗时 ${ms.toFixed(1)}ms`);
+  assertEqual(r.report.matchedPaperRuleCount, 3, '大文档仍只匹配 3 条规则');
+  const bigHits = r.report.removedUrls.filter((x) => x.url === '/internal/big.png' && x.element === 'p');
+  assertEqual(bigHits.length, 2000, '2000 处段落纹理引用全部移除');
+  assert(!r.html.includes('/internal/'), '大文档成品无内部地址');
+  assertEqual((r.html.match(/class="surface-\d"/g) || []).length, 2000, '2000 个元素类名');
+});
+
+await runCase(d, 'D7 成品无脚本、无外部链接、无表单（最小化面）', () => {
+  const doc = new DOMParser().parseFromString(productHtml, 'text/html');
+  assertEqual(doc.querySelectorAll('script, link[rel="stylesheet"], form, iframe, object, embed').length,
+    0, '高风险标签为零');
+});
+
+/* ---------------- 汇总 ---------------- */
+
+await wait(100);
+summaryEl.className = failed ? 'fail' : 'pass';
+summaryEl.textContent = failed
+  ? `失败：${failed} / ${total} 个用例未通过`
+  : `全部通过：${total} 个用例，0 失败（真实渲染 + 真实网络计时 + 静态扫描）`;
+
+// 输出供人工核验的 24–37 段对照表
+const tableBox = suite('附：第 24–37 段真实计算底色对照');
+const win = document.getElementById('renderFrame').contentWindow;
+const paras = win.document.querySelectorAll('p');
+const table = document.createElement('table');
+table.innerHTML = '<tr><th>段</th><th>surface 类</th><th>getComputedStyle 底色</th></tr>';
+for (let n = 24; n <= 37; n++) {
+  const tr = document.createElement('tr');
+  tr.innerHTML = `<td>${n}</td><td>${report.paragraph(n).surface}</td><td>${win.getComputedStyle(paras[n - 1]).backgroundColor}</td>`;
+  table.appendChild(tr);
+}
+tableBox.appendChild(table);
+</script>
+</body>
+</html>

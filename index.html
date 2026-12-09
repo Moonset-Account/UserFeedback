@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>纸样脱敏节选 · 本地工作台</title>
+<style>
+  :root { --cream: #f4ead5; --sand: #ead9bd; --mist: #dfe7e2; --ink: #2a2620; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Songti SC", "Noto Serif CJK SC", serif; color: var(--ink); background: #f3f1ec; }
+  header { padding: 20px 28px 14px; background: #fff; border-bottom: 1px solid #ddd; }
+  h1 { margin: 0 0 6px; font-size: 22px; }
+  .sub { color: #6b6257; font-size: 13px; font-family: ui-monospace, Menlo, monospace; }
+  .toolbar { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 12px; }
+  button, a.btn {
+    font: 13px ui-monospace, Menlo, monospace; padding: 8px 16px; border-radius: 6px;
+    border: 1px solid #8a8175; background: #fff; color: var(--ink); cursor: pointer; text-decoration: none;
+  }
+  button:hover, a.btn:hover { background: #ece7dd; }
+  main { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; padding: 18px 28px; }
+  .pane { background: #fff; border: 1px solid #d8d4cb; border-radius: 8px; overflow: hidden; display: flex; flex-direction: column; }
+  .pane h2 { margin: 0; padding: 10px 16px; font-size: 14px; background: #faf8f3; border-bottom: 1px solid #e4e0d6; }
+  iframe { flex: 1; min-height: 560px; border: 0; width: 100%; background: #fff; }
+  pre { margin: 0; padding: 14px 16px; font-size: 12px; line-height: 1.6; white-space: pre-wrap; word-break: break-all; max-height: 260px; overflow: auto; }
+  section.report { margin: 0 28px 28px; background: #fff; border: 1px solid #d8d4cb; border-radius: 8px; padding: 16px 20px; }
+  section.report h2 { margin: 0 0 10px; font-size: 15px; }
+  table { border-collapse: collapse; font-size: 12px; font-family: ui-monospace, Menlo, monospace; }
+  td, th { border: 1px solid #cfc9bd; padding: 5px 10px; text-align: left; }
+  .ok { color: #2e7d3f; font-weight: 600; }
+  .bad { color: #c0392b; font-weight: 600; }
+  .swatch { display: inline-block; width: 14px; height: 14px; border-radius: 3px; border: 1px solid #999; vertical-align: -2px; margin-right: 6px; }
+  footer { padding: 12px 28px 24px; font-size: 12px; color: #777; font-family: ui-monospace, Menlo, monospace; }
+</style>
+</head>
+<body>
+<header>
+  <h1>排印纸样 · 公开节选本地工作台</h1>
+  <div class="sub">合成源稿 → 独立公开 HTML · 仅 localhost 本地处理 · 不联网、不上传、不访问凭据</div>
+  <div class="toolbar">
+    <button id="run">重新执行脱敏转换</button>
+    <button id="download">下载独立成品 HTML</button>
+    <a class="btn" href="tests/browser/runner.html">打开真实测试运行器（新页）</a>
+    <a class="btn" href="dist/paper-public-excerpt.html">直接查看 dist 成品</a>
+  </div>
+</header>
+
+<main>
+  <div class="pane">
+    <h2>① 合成源稿（含内部纹理变量，仅本地）</h2>
+    <iframe id="sourceFrame" title="源稿预览"></iframe>
+  </div>
+  <div class="pane">
+    <h2>② 脱敏成品（同底色、同顺序；背景图为空；零内部地址）</h2>
+    <iframe id="outFrame" title="成品预览"></iframe>
+  </div>
+</main>
+
+<section class="report">
+  <h2>转换核验摘要</h2>
+  <div id="reportBody"><em>运行中…</em></div>
+</section>
+
+<section class="report">
+  <h2>序列化成品源码（可直接检查无内部地址、无 url()、仅 3 条底色规则）</h2>
+  <pre id="sourceDump"></pre>
+</section>
+
+<footer>
+  运行方式：node tools/serve.mjs 8123 后访问 http://127.0.0.1:8123/ ；命令行构建：node tools/build.mjs ；Node 测试：node --test "tests/node/*.test.mjs"
+</footer>
+
+<script type="module">
+import { transform, scanForInternalReferences } from './src/engine.js';
+
+const sourceHtml = await (await fetch('./source/manuscript.html')).text();
+let current = transform(sourceHtml);
+
+function render() {
+  current = transform(sourceHtml);
+  document.getElementById('sourceFrame').srcdoc = sourceHtml;
+  document.getElementById('outFrame').srcdoc = current.html;
+  document.getElementById('sourceDump').textContent = current.html;
+
+  const r = current.report;
+  const rows = [];
+  rows.push(['块级元素总数', r.totalBlocks]);
+  rows.push(['实际匹配的公开底色规则数',
+    `<span class="${r.matchedPaperRuleCount <= 3 ? 'ok' : 'bad'}">${r.matchedPaperRuleCount} / 上限 3</span>`]);
+  rows.push(['样式表内底色规则总数（固定）', r.totalPaperRules]);
+  rows.push(['移除的地址引用总数', r.removedUrls.length]);
+  rows.push(['序列化违例', r.violations.length ? `<span class="bad">${r.violations.join('；')}</span>`
+    : '<span class="ok">无</span>']);
+  rows.push(['成品内部特征扫描',
+    scanForInternalReferences(current.html).length ? '<span class="bad">发现残留</span>'
+      : '<span class="ok">零命中</span>']);
+  rows.push(['成品 url() / background-image 扫描',
+    /url\s*\(/i.test(current.html) || /background-image/i.test(current.html)
+      ? '<span class="bad">发现残留</span>' : '<span class="ok">零命中</span>']);
+
+  const swatches = r.usedSurfaces.map((s, i) => {
+    const hex = ['#f4ead5', '#ead9bd', '#dfe7e2'][i];
+    return `<span class="swatch" style="background:${hex}"></span>${s} → ${hex}`;
+  }).join('&nbsp;&nbsp;');
+
+  const urlRows = r.removedUrls.map((u) =>
+    `<tr><td>${u.element}</td><td>${u.where}</td><td>${u.url}</td></tr>`).join('');
+
+  document.getElementById('reportBody').innerHTML = `
+    <table>
+      ${rows.map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`).join('')}
+      <tr><th>实际使用的 surface 规则</th><td>${swatches}</td></tr>
+    </table>
+    <h3 style="font-size:13px;margin:14px 0 6px">被移除的地址引用（数据最小化清单）</h3>
+    <table><tr><th>元素</th><th>位置</th><th>地址</th></tr>${urlRows}</table>`;
+}
+
+document.getElementById('run').addEventListener('click', render);
+document.getElementById('download').addEventListener('click', () => {
+  const blob = new Blob([current.html], { type: 'text/html;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'paper-public-excerpt.html';
+  a.click();
+  URL.revokeObjectURL(a.href);
+});
+
+render();
+</script>
+</body>
+</html>

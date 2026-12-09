@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>纸的博物志（排印源稿）</title>
+<style>
+  /* 审样内部变量：三个地址只允许出现在源稿，独立成品中必须彻底消失 */
+  :root {
+    --paper-cream: #f4ead5;
+    --paper-sand:  #ead9bd;
+    --paper-mist:  #dfe7e2;
+    --texture-alpha: url("/internal/alpha.png");
+    --texture-beta:  url("http://internal.example/test/grain-beta.png");
+    --texture-gamma: url("//intra.sample/gamma.jpg");
+    --ink: #2a2620;
+  }
+  body {
+    margin: 0;
+    padding: 32px;
+    color: var(--ink);
+    background-color: var(--paper-cream);
+    font-family: "Songti SC", serif;
+    line-height: 1.9;
+  }
+  h1 { font-size: 28px; margin: 0 0 8px; }
+  .meta { color: #6b6257; font-size: 13px; margin-bottom: 24px; }
+  .paper-cream { background-color: var(--paper-cream); }
+  .paper-sand  { background-color: var(--paper-sand); }
+  .paper-mist  { background-color: var(--paper-mist); }
+  .proof-cover {
+    /* 封面审样：公开底色 + 内部纹理叠加，成品只保留底色 */
+    background: var(--paper-sand) var(--texture-alpha) repeat;
+    padding: 28px;
+  }
+  .proof-grain {
+    background-image: var(--texture-beta);
+    background-repeat: repeat;
+  }
+  .proof-web {
+    background: url("/internal/delta.svg") center / 200px no-repeat;
+  }
+  p { margin: 0 0 14px; padding: 8px 12px; border-radius: 4px; }
+  figure { margin: 18px 0; }
+  @media print {
+    .proof-grain { background-image: var(--texture-gamma); }
+  }
+</style>
+</head>
+<body>
+<header class="proof-cover">
+  <h1>纸的博物志</h1>
+  <div class="meta">排印节选 · 第 1–37 段 · 审样源稿（含内部纹理，仅供内部）</div>
+</header>
+
+<main id="manuscript">
+  <p>一、纸最初是草与麻的余烬，被工匠摊在竹帘上，滤去水，留下一层可以承载字迹的纤维。</p>
+  <p>二、最早的纸并不白。它带着稻秆的黄、藤皮的褐，以及漂洗次数决定的深浅。</p>
+  <p>三、抄纸的竹帘决定纸的纹理，水从帘缝里退去，纤维便顺着帘子的方向伏下。</p>
+  <p>四、晒纸的墙要朝南，纸贴上去，午后揭下来时，边角会微微翘起，像风干的鱼。</p>
+  <p>五、印刷工人用指节叩纸，凭声音判断含水量：声闷则潮，声脆则燥。</p>
+  <p>六、一本书在装订之前，先要经历折页。对折、再对折，页码的顺序藏在折痕里。</p>
+  <p>七、铅字排到一行将满时，需要填入空铅。空铅不印字，却决定了字与字之间的呼吸。</p>
+  <p>八、校样上的红笔有两种：波浪线质疑用字，直线质疑版式，二者从不混用。</p>
+  <p>九、油墨透过纸背的程度叫透印。透印轻，是好纸；透印重，便要换更厚的纸令。</p>
+  <p class="paper-cream proof-grain">十、这一段同时挂着公开米白纸样与内部 β 纹理类，成品应保留米白底色，纹理请求降为零。</p>
+  <p>十一、水印是抄纸时用铜丝编在帘上的记号，对光才看得见，灯下反而模糊。</p>
+  <p>十二、活字版上，标点与文字同号。后来排字房学会给标点减半，版面立刻松快下来。</p>
+  <p>十三、纸令以五百张为一令，这是十六世纪安特卫普商人定下的规矩，沿用至今。</p>
+  <p>十四、扉页通常用更重的克重。读者翻开封面时手指遇到的第一份阻力，来自它。</p>
+  <p>十五、毛边本不切三边，纸页须用裁纸刀逐一挑开，读书因此有了仪式般的停顿。</p>
+  <p>十六、衬纸夹在插图与正文之间，防止未干的油墨把两面粘成一张。</p>
+  <p>十七、字典用极薄的圣经纸，一千页仍可单手持握，代价是透印几乎无法避免。</p>
+  <p>十八、烫金不是金，是电化铝箔在热压下的转移，温度高一度，箔边就糊一圈。</p>
+  <p class="paper-sand">十九、沙色纸样第一次被用于博物志，是为了配合矿石插图的土色调。</p>
+  <p>二十、排版师把孤行称为 widow，把寡行称为 orphan，两种残缺都要在付印前消灭。</p>
+  <p>二十一、连字符号出现在行尾时，下一行的第一个词必须保持完整的音节。</p>
+  <p>二十二、书脊的弧度由帖数决定，帖越多，弧越圆，胶装却会让它变得僵硬。</p>
+  <p class="paper-mist proof-web">二十三、雾青纸样与 δ 纹样叠加的审样段，成品中雾青保留、δ 纹样地址不得留下。</p>
+  <p class="paper-cream">二十四、纸的克重用天平称取，取一平方米的纸，读数即为克重，与纸张大小无关。</p>
+  <p class="paper-sand">二十五、耐折度用仪器反复对折同一条纸，记录断裂前的次数，纸币纸可达万次以上。</p>
+  <p class="paper-mist">二十六、白度并非越高越好。高白度纸反射蓝光，久读之后，眼睛会先于头脑疲倦。</p>
+  <p class="paper-cream">二十七、松厚度是厚度与克重之比，数值高的纸轻而蓬，适合诗集，不适合辞典。</p>
+  <p class="paper-sand">二十八、施胶是给纸面加上一层抗水的膜，墨滴上去会凝成珠，而不是晕成雾。</p>
+  <p class="paper-mist">二十九、再生纸的纤维短而卷曲，抄出的纸面有细小的杂色点，那是上一世的字迹。</p>
+  <p class="paper-cream">三十、棉麻纸不掺木浆，酸值低，妥善保存可以跨越数个世纪而不发脆。</p>
+  <p class="paper-sand">三十一、新闻纸含有大量木质素，日照之后会迅速泛黄，这是化学而非时间的作用。</p>
+  <p class="paper-mist">三十二、模切刀沿着钢版的轮廓压下，封面于是开出窗口，露出内衬的第二种颜色。</p>
+  <p class="paper-cream">三十三、压凹不用油墨，只靠阴阳两块钢模把纸压实，图案依靠阴影被看见。</p>
+  <p class="paper-sand">三十四、骑马钉只适用于薄册。超过八十页，铁丝就要被书脊的张力顶开。</p>
+  <p class="paper-mist">三十五、锁线装订把每一帖用线缝住，书可以完全摊平，代价是更高的工价。</p>
+  <p class="paper-cream">三十六、版权页上的开本数字，例如 787×1092，记录的是全开纸的毫米尺寸。</p>
+  <p class="paper-sand" style="background-image: url(data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7);">三十七、末段以内联样式挂着一张数据 URI 底图，按“背景图为空”的要求同样必须清除，底色仍按沙色保留。</p>
+</main>
+
+<figure id="proof-figure">
+  <!-- 审样插图地址 http://internal.example/test/figure-proof.png 仅供内部核对，成品须移除 -->
+  <img src="/internal/figure-proof.png" alt="审样纹理插图" width="120" height="80">
+  <figcaption>图一：审样纹理对照（内部）</figcaption>
+</figure>
+</body>
+</html>

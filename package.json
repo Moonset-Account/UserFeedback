@@ -1,0 +1,12 @@
+{
+  "name": "paper-sample-excerpt",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "排印纸样脱敏节选：合成源稿 → 独立公开 HTML（仅 localhost 本地验证）",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "serve": "node tools/serve.mjs 8123",
+    "test": "node --test \"tests/node/*.test.mjs\""
+  }
+}
