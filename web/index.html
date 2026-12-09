@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>校样投屏 · 双端口图块重组演示</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header>
+    <h1>校样投屏：双端口图块重组 + 16KiB 信用流控
+      <span class="nav-links">
+        <a href="./tests.html">浏览器测试页</a>
+        <a href="./child.html" target="_blank">子页单独打开</a>
+      </span>
+    </h1>
+    <p>奇数块走 A 口、偶数块走 B 口；B 口收据晚 5ms，偶有重传。同源子页收齐 24–37 块后按原序号呈现，重复只留一次。全程仅合成数据与 localhost。</p>
+  </header>
+
+  <main class="layout">
+    <div class="panel" id="control-panel">
+      <h2>发送端（父页）</h2>
+      <label class="field">本批块数（24–37）
+        <input type="number" id="total" min="24" max="37" value="24" />
+      </label>
+      <label class="field">随机种子（可复现）
+        <input type="number" id="seed" value="20261209" />
+      </label>
+      <label class="field">重传概率（0–1）
+        <input type="number" id="retransmit" min="0" max="1" step="0.05" value="0.4" />
+      </label>
+      <label class="field">流控模式
+        <select id="mode">
+          <option value="credit">信用流控（每口 2 信用，合计 16KiB）</option>
+          <option value="naive">无流控对照（每口 12 信用，24 块堆 ~96KiB）</option>
+        </select>
+      </label>
+      <button type="button" id="run">开始这一批</button>
+
+      <div class="progress-bar"><div id="progress-fill"></div></div>
+      <div id="progress-text" style="font-size:12px;color:var(--muted)">等待开始…</div>
+
+      <div class="stat-grid">
+        <div class="stat"><span class="k">在途（当前）</span><span class="v" id="s-inflight">0</span></div>
+        <div class="stat"><span class="k">在途峰值</span><span class="v" id="s-peak">0</span></div>
+        <div class="stat"><span class="k">峰值预算 16KiB</span><span class="v ok" id="s-budget">—</span></div>
+        <div class="stat"><span class="k">重传副本</span><span class="v warn" id="s-retrans">0</span></div>
+        <div class="stat"><span class="k">已首次发送</span><span class="v" id="s-sent">0</span></div>
+        <div class="stat"><span class="k">子页去重丢弃</span><span class="v warn" id="s-dup">0</span></div>
+      </div>
+
+      <div class="log" id="log"></div>
+    </div>
+
+    <div class="panel">
+      <h2>接收端（同源子页 iframe · child.html）</h2>
+      <iframe class="child-frame" id="child" src="./child.html" title="同源接收子页"></iframe>
+    </div>
+  </main>
+
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

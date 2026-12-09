@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>浏览器测试 · 真实 MessagePort</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header>
+    <h1>浏览器测试页（真实 MessageChannel 端口）
+      <span class="nav-links"><a href="./index.html">返回演示主页</a></span>
+    </h1>
+    <p>与 Node 端完全相同的用例（浏览器与 Node 共用同一套断言），端口换为浏览器原生 MessagePort；覆盖正常、边界（24/25/26/37 块）、重传去重、16KiB 峰值与性能。</p>
+  </header>
+  <main style="padding:20px 28px">
+    <div class="panel">
+      <h2>测试运行</h2>
+      <button type="button" id="run-tests">在浏览器中运行全部用例</button>
+      <div id="test-summary">尚未运行</div>
+      <div id="test-results"></div>
+    </div>
+  </main>
+  <script type="module" src="./browser-tests.js"></script>
+</body>
+</html>

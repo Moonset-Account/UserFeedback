@@ -1,0 +1,14 @@
+{
+  "name": "proof-screen-reassembly",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "双端口校样投屏图块重组与信用流控（纯前端，本地合成数据）",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "serve": "node scripts/serve.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

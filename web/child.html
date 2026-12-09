@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>同源接收子页 · 重组视图</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header>
+    <h1>同源子页（iframe）：双端口接收与重组
+      <span class="nav-links"><a href="./index.html">返回演示主页</a></span>
+    </h1>
+    <p>本页通过转移来的两个 MessagePort 接收图块，按序号去重，到齐后按原编号分组呈现完整内容。</p>
+  </header>
+  <main style="padding:20px 28px">
+    <div class="panel">
+      <h2>接收状态</h2>
+      <div class="stat-grid">
+        <div class="stat"><span class="k">唯一块</span><span class="v" id="c-unique">0</span></div>
+        <div class="stat"><span class="k">重复丢弃</span><span class="v warn" id="c-dup">0</span></div>
+        <div class="stat"><span class="k">A 口 grant 数</span><span class="v" id="c-grant-a">0</span></div>
+        <div class="stat"><span class="k">B 口 grant 数</span><span class="v" id="c-grant-b">0</span></div>
+      </div>
+      <div class="progress-bar"><div id="c-progress"></div></div>
+      <div id="c-status" class="empty-hint">等待父页发起批次…</div>
+    </div>
+
+    <div class="panel" style="margin-top:18px">
+      <h2>按原序号分组呈现（每组 4 块，末组可不足 4 块）</h2>
+      <div id="chunks-view"><div class="empty-hint">尚未到齐</div></div>
+    </div>
+
+    <div class="panel" style="margin-top:18px">
+      <div id="assembled-view"></div>
+    </div>
+  </main>
+  <script type="module" src="./child.js"></script>
+</body>
+</html>
