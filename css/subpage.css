@@ -1,0 +1,200 @@
+/* 同源子页样式：一张可在缩略尺寸下直接编辑的纸质校样。
+   布局使用 100% 宽高 + 弹性文本框，父台卡片放大/缩小时本页自动重排（不导航）。 */
+
+:root {
+  --paper: #fffdf8;
+  --paper-edge: #efe8d6;
+  --ink: #262a31;
+  --ink-soft: #4d5562;
+  --muted: #837c6b;
+  --line: #e4ddc9;
+  --accent: #b4452f;
+  --accent-dark: #93351f;
+  --ok: #1c7a48;
+  --ok-soft: #eaf6ef;
+  --pending: #8a6d1f;
+  --pending-soft: #fbf3dd;
+  --bad: #c0392b;
+  --bad-soft: #fdecea;
+  --serif: "Songti SC", "STSong", "Noto Serif CJK SC", "Source Han Serif SC",
+    "SimSun", Georgia, serif;
+  --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
+    "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+}
+
+body {
+  font-family: var(--sans);
+  color: var(--ink);
+  background:
+    linear-gradient(180deg, var(--paper), #fbf7ec 100%);
+  overflow: hidden;
+}
+
+.sheet {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 14px 16px 12px;
+  gap: 10px;
+}
+
+.sheet-head {
+  flex: none;
+  border-bottom: 2px solid var(--ink);
+  padding-bottom: 8px;
+}
+
+.sheet-kicker {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: var(--accent-dark);
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.kicker-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 3px rgba(180, 69, 47, 0.15);
+  flex: none;
+}
+
+.sheet-head h2 {
+  margin: 5px 0 6px;
+  font-family: var(--serif);
+  font-size: 19px;
+  line-height: 1.35;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.sheet-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11.5px;
+}
+
+.draft-state {
+  padding: 2px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.draft-state[data-kind="ok"] { color: var(--ok); border-color: #bfe2cd; background: var(--ok-soft); }
+.draft-state[data-kind="editing"] { color: var(--pending); border-color: #ecd9a8; background: var(--pending-soft); }
+.draft-state[data-kind="bad"] { color: var(--bad); border-color: #f2c3bd; background: var(--bad-soft); }
+
+.saved-at {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  flex: none;
+}
+
+.draft-box {
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  margin: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background:
+    repeating-linear-gradient(
+      180deg,
+      transparent 0,
+      transparent 30px,
+      rgba(120, 108, 80, 0.10) 30px,
+      rgba(120, 108, 80, 0.10) 31px
+    ),
+    #fffef9;
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 15px;
+  line-height: 31px;
+  letter-spacing: 0.015em;
+  resize: none;
+  outline: none;
+  box-shadow: inset 0 1px 3px rgba(37, 42, 49, 0.05);
+}
+
+.draft-box:focus {
+  border-color: var(--accent);
+  box-shadow: inset 0 1px 3px rgba(37, 42, 49, 0.05), 0 0 0 3px rgba(180, 69, 47, 0.14);
+}
+
+.draft-box::placeholder { color: #b3ab97; }
+
+.sheet-foot {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.foot-hint {
+  font-size: 11px;
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.save-btn {
+  flex: none;
+  font-family: var(--sans);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #fff;
+  background: var(--accent);
+  border: 1px solid var(--accent-dark);
+  border-radius: 8px;
+  padding: 6px 14px;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+.save-btn:hover { background: var(--accent-dark); }
+.save-btn:focus-visible { outline: 3px solid rgba(180, 69, 47, 0.35); outline-offset: 2px; }
+.save-btn:active { transform: translateY(1px); }
+
+/* 窄卡片（缩略尺寸）下收紧排版，保证文本框仍可用。 */
+@media (max-width: 420px) {
+  .sheet { padding: 10px 10px 9px; gap: 8px; }
+  .sheet-head h2 { font-size: 16px; }
+  .draft-box { font-size: 13.5px; line-height: 27px; padding: 8px 10px;
+    background-size: auto; }
+  .draft-box {
+    background-image: repeating-linear-gradient(
+      180deg,
+      transparent 0,
+      transparent 26px,
+      rgba(120, 108, 80, 0.10) 26px,
+      rgba(120, 108, 80, 0.10) 27px
+    );
+  }
+  .foot-hint { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}

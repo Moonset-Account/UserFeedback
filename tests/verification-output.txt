@@ -1,0 +1,91 @@
+校样台 · 真实测试运行输出存档
+================================
+
+运行日期：2026-12-09（本机 macOS Darwin 27.0.0，zsh）
+运行环境：Node v24.15.0（内置 node:test / 全局 WebSocket）、Python 3.11.6、
+          Google Chrome（/Applications/Google Chrome.app，headless=new，CDP）
+网络范围：仅 127.0.0.1 随机端口静态服务 + 本机 Chrome；无任何外部访问、无依赖安装。
+
+复现命令：
+  node --test tests/order.test.js
+  node --test tests/cdp-browser.test.js     # 等价于 node tests/cdp-run.cjs
+  # 或一键：bash tests/run.sh
+
+------------------------------------------------------------
+[1] node --test tests/order.test.js   （完整输出见 tests/core-run.log）
+------------------------------------------------------------
+✔ UMD 核心在 Node 下导出完整 API 且七页元数据齐备 (0.9115ms)
+✔ clampCount 把任意输入夹在 4..7 (0.958584ms)
+✔ count=4 初始次序恰为 p1..p4 (0.109333ms)
+✔ count=5 初始次序恰为 p1..p5 (0.061833ms)
+✔ count=6 初始次序恰为 p1..p6 (0.058ms)
+✔ count=7 初始次序恰为 p1..p7 (0.067791ms)
+✔ 核心题面动作：count=6 时把页尾 p6 提到最前 (0.081ms)
+✔ count=4 边界：页尾 p4 提到最前，其余相对次序不变 (0.058042ms)
+✔ count=7 边界：页尾 p7 提到最前 (0.058292ms)
+✔ moveToBack 把任意页移到最后 (0.110708ms)
+✔ moveBy 逐位移动且在首尾夹取（边界空操作） (0.092417ms)
+✔ moveToIndex 基于移除后的序列插入并夹取 (0.095125ms)
+✔ applyAction 分派四种动作，未知动作返回同序副本 (0.072209ms)
+✔ 不存在的 id 被安全忽略，顺序长度不变 (0.054667ms)
+✔ 随机反复调整 4 张页 300 步：始终是同一组 id 的排列且操作可逆 (1.477708ms)
+✔ 随机反复调整 5 张页 300 步：始终是同一组 id 的排列且操作可逆 (0.535667ms)
+✔ 随机反复调整 6 张页 300 步：始终是同一组 id 的排列且操作可逆 (0.615917ms)
+✔ 随机反复调整 7 张页 300 步：始终是同一组 id 的排列且操作可逆 (0.968708ms)
+✔ 草稿键按 id 隔离：不同子页永不共用键 (0.157958ms)
+ℹ tests 19
+ℹ pass 19
+ℹ fail 0
+ℹ duration_ms 61.63
+
+------------------------------------------------------------
+[2] node --test tests/cdp-browser.test.js
+    （CDP 驱动本机 headless Chrome；完整原始日志见 tests/cdp-run.log）
+------------------------------------------------------------
+使用浏览器：/Applications/Google Chrome.app/Contents/MacOS/Google Chrome
+本地静态服务：http://127.0.0.1:59861（根目录为本工作区）
+
+----- A. 浏览器内全套核验（tests/browser-check.html） -----
+用例结果：7/7 通过；断言 8427 项；总耗时 10822ms
+  PASS 边界 min=4：尾页提前 + 45 步随机 + 压测 + 放大 [2458ms, 1250 断言]
+  PASS 正常 count=5：全链路 + 反复调整 [1934ms, 1498 断言]
+  PASS 正常 count=6：全链路 + 90 步随机 + 100 次压测 + 拖拽 [1151ms, 1768 断言]
+  PASS 边界 max=7：尾页提前 + 90 步随机 + 压测 [1388ms, 3794 断言]
+  PASS 子页数切换 4→7→6→4→7：次序保留与草稿隔离 [747ms, 69 断言]
+  PASS 主台重载：草稿恢复到原子页 + 新会话零额外导航 [506ms, 33 断言]
+  PASS URL 边界：count=99 夹到 7、count=1 夹到 4 后提页仍正确 [2052ms, 15 断言]
+
+----- B. CDP 层独立帧导航核验（index.html?count=6，真实鼠标点击） -----
+应用就绪：{"total":6,"ready":6,"extraNavs":0,"extraLoads":0}
+真实鼠标点击目标：页尾 p6 的[提到最前] 按钮，坐标 (445.5,708.0)
+真实点击后首位：p6（期望 p6）→ OK
+已保存最终看板截图：.verify/board-after-reorder.png
+60 次调整耗时 38ms；几何顺序一致=true；草稿串页=[]；iframe 身份=true
+CDP Page.frameNavigated（基线后）：subpage 帧 0 次，全部帧 0 次
+B 阶段结论：PASS ✅（基线后 subpage 帧导航 0 次）
+
+========================================
+全部浏览器核验通过 ✅
+========================================
+✔ Chrome 端到端核验：browser-check 全套用例 + CDP 帧导航零事件 (20758.7ms)
+ℹ tests 1
+ℹ pass 1
+ℹ fail 0
+ℹ duration_ms 20809.98
+
+结论：题面三项硬指标在真实浏览器中均被验证——
+  可见顺序（含 getBoundingClientRect 几何）始终跟随提页结果；
+  每份草稿始终留在原 id 子页（含反复调整、计数切换、主台重载）；
+  首次载入完成后的额外子文档导航数，应用双口径与 CDP Page.frameNavigated
+  独立监听均为 0。
+
+------------------------------------------------------------
+[3] 终验：node --test tests/order.test.js tests/cdp-browser.test.js
+    （即 package.json 中 `npm test` 的命令形态，同一进程运行两个文件）
+------------------------------------------------------------
+  ✔ Chrome 端到端核验：browser-check 全套用例 + CDP 帧导航零事件 (约 22.1s)
+  ✔ UMD 核心 …（共 19 个 order.test.js 用例全部 ✔）
+  ℹ tests 20
+  ℹ pass 20
+  ℹ fail 0
+  ℹ duration_ms 22181

@@ -1,0 +1,35 @@
+使用浏览器：/Applications/Google Chrome.app/Contents/MacOS/Google Chrome
+本地静态服务：http://127.0.0.1:59861（根目录 /Users/xingyaolei/Desktop/feedback-studio/runs/feedback-20261209-evening-44-original/UID-49662/round-1/attempt-1/workspace）
+
+----- A. 浏览器内全套核验（tests/browser-check.html） -----
+用例结果：7/7 通过；断言 8427 项；总耗时 10822ms
+  PASS 边界 min=4：尾页提前 + 45 步随机 + 压测 + 放大 [2458ms, 1250 断言]
+  PASS 正常 count=5：全链路 + 反复调整 [1934ms, 1498 断言]
+  PASS 正常 count=6：全链路 + 90 步随机 + 100 次压测 + 拖拽 [1151ms, 1768 断言]
+  PASS 边界 max=7：尾页提前 + 90 步随机 + 压测 [1388ms, 3794 断言]
+  PASS 子页数切换 4→7→6→4→7：次序保留与草稿隔离 [747ms, 69 断言]
+  PASS 主台重载：草稿恢复到原子页 + 新会话零额外导航 [506ms, 33 断言]
+  PASS URL 边界：count=99 夹到 7、count=1 夹到 4 后提页仍正确 [2052ms, 15 断言]
+
+----- B. CDP 层独立帧导航核验（index.html?count=6，真实鼠标点击） -----
+应用就绪：{"total":6,"ready":6,"extraNavs":0,"extraLoads":0}
+真实鼠标点击目标：页尾 p6 的[提到最前] 按钮，坐标 (445.5,708.0)
+真实点击后首位：p6（期望 p6）→ OK
+已保存最终看板截图：.verify/board-after-reorder.png
+60 次调整耗时 38ms；几何顺序一致=true；草稿串页=[]；iframe 身份=true
+CDP Page.frameNavigated（基线后）：subpage 帧 0 次，全部帧 0 次
+
+B 阶段结论：PASS ✅（基线后 subpage 帧导航 0 次）
+
+========================================
+全部浏览器核验通过 ✅
+========================================
+✔ Chrome 端到端核验：browser-check 全套用例 + CDP 帧导航零事件 (20758.721041ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 20809.982625

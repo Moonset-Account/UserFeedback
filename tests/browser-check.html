@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>校样台 · 浏览器真实核验</title>
+  <style>
+    :root {
+      --bg: #101418; --panel: #171d23; --panel2: #1d252d; --line: #2c3742;
+      --ink: #e6edf3; --muted: #93a1af; --ok: #3fb950; --bad: #f85149;
+      --warn: #d29922; --accent: #e0704f; --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; }
+    header { padding: 18px 24px 12px; border-bottom: 1px solid var(--line); }
+    h1 { margin: 0 0 6px; font-size: 19px; letter-spacing: .06em; }
+    .desc { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.7; }
+    .toolbar-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 12px; }
+    button.run-btn { background: var(--accent); color: #fff; border: 0; border-radius: 8px;
+      padding: 9px 18px; font-size: 14px; font-weight: 700; cursor: pointer; }
+    button.run-btn:disabled { opacity: .5; cursor: wait; }
+    #summary { font-family: var(--mono); font-size: 14px; font-weight: 700; }
+    #summary.pass { color: var(--ok); } #summary.fail { color: var(--bad); } #summary.running { color: var(--warn); }
+    .layout { display: grid; grid-template-columns: minmax(0, 1fr) 460px; gap: 14px; padding: 14px 24px 24px; }
+    @media (max-width: 1200px) { .layout { grid-template-columns: 1fr; } }
+    .stage { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+    .stage-head { padding: 8px 12px; font-size: 12px; color: var(--muted); border-bottom: 1px solid var(--line);
+      display: flex; justify-content: space-between; gap: 8px; }
+    #app-frame { width: 100%; height: 860px; border: 0; background: #f3efe6; display: block; }
+    .report { background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+      padding: 12px 14px; max-height: 940px; overflow: auto; }
+    .case { border: 1px solid var(--line); border-radius: 10px; padding: 9px 11px; margin-bottom: 9px; background: var(--panel2); }
+    .case-head { display: flex; gap: 8px; align-items: baseline; font-size: 13px; }
+    .case-badge { flex: none; font-family: var(--mono); font-size: 11px; font-weight: 700; padding: 1px 7px; border-radius: 999px; }
+    .case.ok .case-badge { background: rgba(63,185,80,.16); color: var(--ok); }
+    .case.fail .case-badge { background: rgba(248,81,73,.16); color: var(--bad); }
+    .case.run .case-badge { background: rgba(210,153,34,.16); color: var(--warn); }
+    .case-name { font-weight: 600; }
+    .case-meta { margin-left: auto; color: var(--muted); font-family: var(--mono); font-size: 11px; }
+    .case-detail { margin: 6px 0 0; font-size: 12px; color: var(--muted); white-space: pre-wrap; word-break: break-word; }
+    .case.fail .case-detail { color: #ffb3ae; }
+    #log { margin: 0; padding: 0; list-style: none; font-family: var(--mono); font-size: 11.5px; line-height: 1.7; }
+    #log li { color: var(--muted); }
+    #log li.ok { color: var(--ok); } #log li.bad { color: var(--bad); } #log li.info { color: #79c0ff; }
+    .hint { font-size: 12px; color: var(--muted); margin: 10px 0 0; line-height: 1.7; }
+    code { font-family: var(--mono); background: var(--panel2); border: 1px solid var(--line); border-radius: 4px; padding: 0 5px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>校样台 · 浏览器真实核验（正常 / 边界 / 性能 / 导航计数）</h1>
+    <p class="desc">
+      本页在同源 iframe 中加载真实的 <code>../index.html</code>，通过其公开 API 与真实按钮执行全部用例；
+      所有输入均为合成文本，只访问本机 localhost。结果对象写入
+      <code>window.__BROWSER_TEST_RESULT__</code>，供 <code>tests/cdp-run.cjs</code> 无头驱动读取。
+    </p>
+    <div class="toolbar-row">
+      <button type="button" class="run-btn" id="rerun-btn">重新运行全部核验</button>
+      <span id="summary" class="running">准备中…</span>
+    </div>
+  </header>
+
+  <div class="layout">
+    <section class="stage">
+      <div class="stage-head">
+        <span>被测应用：../index.html（内嵌实时运行，可手动操作）</span>
+        <span id="frame-state">加载中…</span>
+      </div>
+      <iframe id="app-frame" title="被测校样台" src="../index.html?count=6"></iframe>
+    </section>
+
+    <aside class="report">
+      <ul id="log"></ul>
+      <div id="cases"></div>
+      <p class="hint">
+        核验口径：① 几何可见顺序 == 提页结果；② 每个 textarea 草稿始终属于原 id 子页；
+        ③ 首次载入完成后 ready 口径与 load 口径的额外子文档导航均为 0；④ 4/5/6/7 张边界与 100 次连续提页性能。
+      </p>
+    </aside>
+  </div>
+
+  <script src="browser-check.js"></script>
+</body>
+</html>

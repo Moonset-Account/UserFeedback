@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>校样子页</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="css/subpage.css">
+</head>
+<body>
+  <article class="sheet" data-testid="subpage-sheet">
+    <header class="sheet-head">
+      <div class="sheet-kicker">
+        <span class="kicker-dot" aria-hidden="true"></span>
+        同源子文档 · <span id="page-id" data-testid="subpage-id-label">?</span>
+      </div>
+      <h2 id="page-title" data-testid="subpage-title">校样</h2>
+      <div class="sheet-meta">
+        <span id="draft-state" class="draft-state" data-kind="idle" data-testid="subpage-draft-state">准备草稿…</span>
+        <span id="saved-at" class="saved-at" data-testid="subpage-saved-at">—</span>
+      </div>
+    </header>
+
+    <textarea
+      id="draft-box"
+      class="draft-box"
+      data-testid="draft-textbox"
+      spellcheck="false"
+      autocomplete="off"
+      aria-label="本页草稿文本框（草稿按子页编号独立保存）"
+      placeholder="在此编辑本页校样草稿；内容自动保存到本子页的本地草稿…"></textarea>
+
+    <footer class="sheet-foot">
+      <span class="foot-hint">文本框即本页原稿 · 提页不会重载本页</span>
+      <button type="button" id="save-now" class="save-btn" data-testid="save-draft-now">保存草稿</button>
+    </footer>
+  </article>
+
+  <script src="js/proof-core.js"></script>
+  <script src="js/subpage.js"></script>
+</body>
+</html>

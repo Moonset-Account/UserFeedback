@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>校样台 · 同源子页优先次序</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">校</span>
+      <div class="brand-text">
+        <h1>校样台</h1>
+        <p class="subtitle">同源子页既是缩略页，也是正在编辑的原稿</p>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <div class="count-control" id="count-control" role="group" aria-label="子页数量，范围 4 至 7 张" data-testid="count-control">
+        <span class="count-label">子页数</span>
+        <button type="button" class="count-btn" data-count="4" data-testid="count-4" aria-pressed="false">4</button>
+        <button type="button" class="count-btn" data-count="5" data-testid="count-5" aria-pressed="false">5</button>
+        <button type="button" class="count-btn" data-count="6" data-testid="count-6" aria-pressed="false">6</button>
+        <button type="button" class="count-btn" data-count="7" data-testid="count-7" aria-pressed="false">7</button>
+      </div>
+      <button type="button" id="reset-order" class="btn btn-ghost" data-testid="reset-order">恢复初始次序</button>
+      <a class="btn btn-link" href="tests/browser-check.html" target="_blank" rel="noopener" data-testid="open-checks">打开自动核验页</a>
+    </div>
+  </header>
+
+  <section class="status-bar" aria-label="核验状态" data-testid="status-bar">
+    <span class="status-pill" id="load-status" data-testid="load-status" data-kind="pending">子文档首次载入完成：0/0</span>
+    <span class="status-pill" id="nav-status" data-testid="nav-counter" data-kind="pending">首次载入后额外子文档导航：0</span>
+    <span class="status-pill status-text" id="panel-meta">提页操作累计 0 次 · 全部仅改可见次序</span>
+    <span class="order-readout" id="order-readout" data-testid="order-readout" aria-live="polite">当前可见顺序：—</span>
+  </section>
+
+  <main>
+    <div id="board" class="board" data-testid="proof-board"
+         aria-label="校样子页看板：卡片可见顺序即优先次序；每张卡片内是独立同源子文档与文本框"></div>
+  </main>
+
+  <footer class="site-footer">
+    <p>
+      提页只调整卡片的可见次序（CSS <code>order</code>），不搬运、不重建 iframe，
+      因此首次载入完成后<strong>额外子文档导航数为零</strong>；每张文本框的草稿按子页编号独立保存在本机。
+    </p>
+    <p class="footer-links">
+      <a href="tests/browser-check.html" target="_blank" rel="noopener">浏览器正常/边界核验页</a>
+      <span aria-hidden="true">·</span>
+      <a href="README.md">运行与核验说明 README</a>
+      <span aria-hidden="true">·</span>
+      <span>仅使用合成输入与 localhost，不联网、不访问外部目标</span>
+    </p>
+  </footer>
+
+  <script src="js/proof-core.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
