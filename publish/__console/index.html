@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>发布预检控制台（本地）</title>
+<meta name="robots" content="noindex">
+<style>
+  body { font-family: system-ui, sans-serif; margin: 2rem; max-width: 980px; }
+  button { padding: .5rem 1rem; margin-right: .75rem; cursor: pointer; }
+  table { border-collapse: collapse; width: 100%; margin-top: 1rem; font-size: .85rem; }
+  th, td { border: 1px solid #bbb; padding: .3rem .5rem; text-align: left; }
+  .ok { color: #0a7d28; font-weight: 600; }
+  .bad { color: #b00020; font-weight: 600; }
+  pre { background: #f4f4f4; padding: .75rem; overflow: auto; }
+</style>
+</head>
+<body>
+<h1>发布预检控制台</h1>
+<p>关闭浏览器缓存（DevTools → Network → Disable cache）后运行。全部请求均发往 localhost。</p>
+<p>
+  <button id="run-ab">预检：site-a → site-b</button>
+  <button id="run-ba">预检：site-b → site-a（交换顺序）</button>
+  <button id="reset">重置服务端统计</button>
+</p>
+<div id="summary"></div>
+<table id="report" hidden>
+  <thead><tr><th>子站</th><th>引用总数</th><th>通过</th><th>失败</th><th>唯一地址</th><th>回源(资源正文)</th><th>缺席资源探测</th></tr></thead>
+  <tbody></tbody>
+</table>
+<pre id="detail"></pre>
+<script type="module">
+  const { runPrecheck, resetStats, getStats } = await import('/precheck-engine.mjs');
+
+  function render(perSite, order) {
+    const tbody = document.querySelector('#report tbody');
+    tbody.innerHTML = '';
+    let totalRefs = 0, totalPass = 0, totalFail = 0, totalOrigin = 0;
+    for (const r of perSite) {
+      totalRefs += r.totalReferences;
+      totalPass += r.passed;
+      totalFail += r.failed;
+      totalOrigin += r.originBodyResponses;
+      tbody.insertAdjacentHTML('beforeend',
+        '<tr><td>' + r.site + '</td><td>' + r.totalReferences + '</td>' +
+        '<td class="ok">' + r.passed + '</td><td class="' + (r.failed ? 'bad' : 'ok') + '">' + r.failed + '</td>' +
+        '<td>' + r.uniqueAddresses + '</td><td>' + r.originBodyResponses + '</td>' +
+        '<td>' + r.forbiddenChecks.map(c => c.urlPath + '=' + c.status).join(', ') + '</td></tr>');
+    }
+    document.getElementById('report').hidden = false;
+    const withinLimit = totalOrigin <= 8;
+    document.getElementById('summary').innerHTML =
+      '<h2>顺序：' + order.join(' → ') + '</h2>' +
+      '<p>64 个引用核对：通过 <span class="ok">' + totalPass + '</span> / 失败 <span class="' + (totalFail ? 'bad' : 'ok') + '">' + totalFail + '</span></p>' +
+      '<p>源站实际返回资源正文的请求合计：<b>' + totalOrigin + '</b> 次（上限 8，' +
+      (withinLimit ? '<span class="ok">达标</span>' : '<span class="bad">超限</span>') + '）</p>';
+    document.getElementById('detail').textContent = JSON.stringify(perSite, null, 2);
+  }
+
+  async function run(order) {
+    await resetStats();
+    const result = await runPrecheck({ baseUrl: location.origin, siteOrder: order, cache: 'no-store' });
+    render(result.perSite, order);
+  }
+  document.getElementById('run-ab').addEventListener('click', () => run(['site-a', 'site-b']));
+  document.getElementById('run-ba').addEventListener('click', () => run(['site-b', 'site-a']));
+  document.getElementById('reset').addEventListener('click', async () => {
+    await resetStats();
+    document.getElementById('summary').textContent = '统计已重置';
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,106 @@
+{
+  "sites": {
+    "site-a": {
+      "entry": "site-a/index.html",
+      "addresses": [
+        {
+          "path": "assets/widget.js",
+          "version": "v1",
+          "query": {
+            "v": "v1"
+          },
+          "diskFile": "assets/widget.v1.js",
+          "contentType": "text/javascript; charset=utf-8"
+        },
+        {
+          "path": "assets/widget.js",
+          "version": "v2",
+          "query": {
+            "v": "v2"
+          },
+          "diskFile": "assets/widget.v2.js",
+          "contentType": "text/javascript; charset=utf-8"
+        },
+        {
+          "path": "assets/theme.css",
+          "version": "v1",
+          "query": {
+            "v": "v1"
+          },
+          "diskFile": "assets/theme.v1.css",
+          "contentType": "text/css; charset=utf-8"
+        },
+        {
+          "path": "assets/theme.css",
+          "version": "v2",
+          "query": {
+            "v": "v2"
+          },
+          "diskFile": "assets/theme.v2.css",
+          "contentType": "text/css; charset=utf-8"
+        }
+      ],
+      "forbidden": [
+        {
+          "urlPath": "internal/widget.js",
+          "kind": "internal-locator"
+        },
+        {
+          "urlPath": "experiments/widget.experimental.js",
+          "kind": "disabled-experiment"
+        }
+      ]
+    },
+    "site-b": {
+      "entry": "site-b/index.html",
+      "addresses": [
+        {
+          "path": "assets/widget.js",
+          "version": "v1",
+          "query": {
+            "v": "v1"
+          },
+          "diskFile": "assets/widget.v1.js",
+          "contentType": "text/javascript; charset=utf-8"
+        },
+        {
+          "path": "assets/widget.js",
+          "version": "v2",
+          "query": {
+            "v": "v2"
+          },
+          "diskFile": "assets/widget.v2.js",
+          "contentType": "text/javascript; charset=utf-8"
+        },
+        {
+          "path": "assets/theme.css",
+          "version": "v1",
+          "query": {
+            "v": "v1"
+          },
+          "diskFile": "assets/theme.v1.css",
+          "contentType": "text/css; charset=utf-8"
+        },
+        {
+          "path": "assets/theme.css",
+          "version": "v2",
+          "query": {
+            "v": "v2"
+          },
+          "diskFile": "assets/theme.v2.css",
+          "contentType": "text/css; charset=utf-8"
+        }
+      ],
+      "forbidden": [
+        {
+          "urlPath": "internal/widget.js",
+          "kind": "internal-locator"
+        },
+        {
+          "urlPath": "experiments/widget.experimental.js",
+          "kind": "disabled-experiment"
+        }
+      ]
+    }
+  }
+}

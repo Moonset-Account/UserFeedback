@@ -1,0 +1,8 @@
+# 生成的夹具（可由 node src/build-fixtures.mjs 重新生成）
+publish/
+publish-before-clean/
+
+# Node
+node_modules/
+*.log
+.DS_Store

@@ -1,0 +1,14 @@
+{
+  "name": "publish-precheck-fixture",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "本地发布预检合成样例：相对目录入口、查询串版本、页内标记去重与缺席资源核对（仅 localhost，零依赖）",
+  "scripts": {
+    "build": "node src/build-fixtures.mjs",
+    "serve": "node src/server.mjs",
+    "precheck": "node src/run-precheck.mjs",
+    "verify": "node src/verify-cli.mjs",
+    "test": "node --test src/tests/engine.test.mjs src/tests/e2e.test.mjs src/tests/verify.test.mjs"
+  }
+}
