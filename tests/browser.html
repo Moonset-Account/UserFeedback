@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>浏览器自检 · 合并读取测试</title>
+  <style>
+    :root { --pass:#128a5b; --fail:#c23535; --ink:#1c2433; --soft:#51607a; --line:#dfe5f0; --bg:#f4f6fb; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; background:var(--bg); color:var(--ink); padding:28px 20px 60px; }
+    .wrap { max-width: 980px; margin: 0 auto; }
+    h1 { font-size: 22px; margin: 0 0 6px; }
+    .sub { color: var(--soft); font-size: 14px; margin: 0 0 18px; }
+    #browser-test-summary { font-size: 18px; font-weight: 800; padding: 14px 18px; border-radius: 12px; margin-bottom: 18px; border: 1px solid var(--line); background:#fff; }
+    #browser-test-summary.passed { background:#e6f6ef; color:var(--pass); border-color:#bfe6d4; }
+    #browser-test-summary.failed { background:#fdecec; color:var(--fail); border-color:#f3c4c4; }
+    #browser-test-summary.running { background:#eef1f7; color:var(--soft); }
+    ul#check-list { list-style: none; margin:0; padding:0; background:#fff; border:1px solid var(--line); border-radius:12px; overflow:hidden; }
+    li.check { padding:10px 16px; border-bottom:1px solid var(--line); font-size:14px; display:flex; gap:10px; align-items:flex-start; }
+    li.check:last-child { border-bottom:none; }
+    .mark { font-weight: 800; width: 22px; flex:none; }
+    .check.pass .mark { color: var(--pass); }
+    .check.fail .mark { color: var(--fail); }
+    .check .detail { color: var(--soft); font-family: ui-monospace, Menlo, Consolas, monospace; font-size:12.5px; white-space: pre-wrap; word-break: break-all; }
+    .check .name { font-weight: 600; }
+    a { color:#2f5fe0; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>浏览器自检：相邻试听点合并读取</h1>
+    <p class="sub">
+      本页在真实浏览器中运行与 <code>tests/audition.test.mjs</code> 对应的正常 / 边界 / 性能 / localhost HTTP Range 断言。
+      仅访问当前静态服务（localhost）与合成输入。
+    </p>
+    <div id="browser-test-summary" class="running" data-status="running">浏览器测试运行中…</div>
+    <ul id="check-list"></ul>
+    <p class="sub" style="margin-top:16px">
+      返回<a href="../index.html">应用入口 index.html</a> ·
+      自动化无头运行：<code>node scripts/run-browser-tests.mjs</code>
+    </p>
+  </div>
+  <script type="module" src="./browser-tests.js"></script>
+</body>
+</html>

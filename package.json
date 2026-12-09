@@ -1,0 +1,19 @@
+{
+  "name": "audition-range-coalescing",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "相邻试听点重叠 384 字节采样窗口的合并读取：32 点分四簇、整轮最多四次读取、流量不超过四簇实际覆盖的 4224 字节，倒序结果一致。",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "generate": "node scripts/generate-sample.mjs",
+    "serve": "node scripts/serve.mjs",
+    "test": "node --test tests/audition.test.mjs tests/serve-cli.test.mjs",
+    "test:browser": "node scripts/run-browser-tests.mjs",
+    "bench": "node scripts/bench.mjs",
+    "verify": "bash scripts/verify.sh"
+  },
+  "license": "MIT"
+}

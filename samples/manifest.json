@@ -1,0 +1,321 @@
+{
+  "description": "合成原始采样（S16LE 单声道 8kHz）：32 个试听点分 4 个不齐簇，簇间为 8192 字节不供试听长间隔。",
+  "format": "raw-pcm-s16le-mono",
+  "sampleRate": 8000,
+  "bytesPerSample": 2,
+  "windowBytes": 384,
+  "stepBytes": 96,
+  "gapBytes": 8192,
+  "clusterSizes": [
+    4,
+    6,
+    8,
+    14
+  ],
+  "clusterCount": 4,
+  "pointCount": 32,
+  "totalBytes": 28800,
+  "coveredBytes": 4224,
+  "naiveBytes": 12288,
+  "pcmFile": "raw-audio.pcm",
+  "clusters": [
+    {
+      "id": "c0",
+      "index": 0,
+      "size": 4,
+      "start": 0,
+      "end": 672,
+      "spanBytes": 672,
+      "firstSeq": 0,
+      "lastSeq": 3
+    },
+    {
+      "id": "c1",
+      "index": 1,
+      "size": 6,
+      "start": 8864,
+      "end": 9728,
+      "spanBytes": 864,
+      "firstSeq": 4,
+      "lastSeq": 9
+    },
+    {
+      "id": "c2",
+      "index": 2,
+      "size": 8,
+      "start": 17920,
+      "end": 18976,
+      "spanBytes": 1056,
+      "firstSeq": 10,
+      "lastSeq": 17
+    },
+    {
+      "id": "c3",
+      "index": 3,
+      "size": 14,
+      "start": 27168,
+      "end": 28800,
+      "spanBytes": 1632,
+      "firstSeq": 18,
+      "lastSeq": 31
+    }
+  ],
+  "points": [
+    {
+      "seq": 0,
+      "id": "p00",
+      "cluster": 0,
+      "indexInCluster": 0,
+      "start": 0,
+      "end": 384
+    },
+    {
+      "seq": 1,
+      "id": "p01",
+      "cluster": 0,
+      "indexInCluster": 1,
+      "start": 96,
+      "end": 480
+    },
+    {
+      "seq": 2,
+      "id": "p02",
+      "cluster": 0,
+      "indexInCluster": 2,
+      "start": 192,
+      "end": 576
+    },
+    {
+      "seq": 3,
+      "id": "p03",
+      "cluster": 0,
+      "indexInCluster": 3,
+      "start": 288,
+      "end": 672
+    },
+    {
+      "seq": 4,
+      "id": "p04",
+      "cluster": 1,
+      "indexInCluster": 0,
+      "start": 8864,
+      "end": 9248
+    },
+    {
+      "seq": 5,
+      "id": "p05",
+      "cluster": 1,
+      "indexInCluster": 1,
+      "start": 8960,
+      "end": 9344
+    },
+    {
+      "seq": 6,
+      "id": "p06",
+      "cluster": 1,
+      "indexInCluster": 2,
+      "start": 9056,
+      "end": 9440
+    },
+    {
+      "seq": 7,
+      "id": "p07",
+      "cluster": 1,
+      "indexInCluster": 3,
+      "start": 9152,
+      "end": 9536
+    },
+    {
+      "seq": 8,
+      "id": "p08",
+      "cluster": 1,
+      "indexInCluster": 4,
+      "start": 9248,
+      "end": 9632
+    },
+    {
+      "seq": 9,
+      "id": "p09",
+      "cluster": 1,
+      "indexInCluster": 5,
+      "start": 9344,
+      "end": 9728
+    },
+    {
+      "seq": 10,
+      "id": "p10",
+      "cluster": 2,
+      "indexInCluster": 0,
+      "start": 17920,
+      "end": 18304
+    },
+    {
+      "seq": 11,
+      "id": "p11",
+      "cluster": 2,
+      "indexInCluster": 1,
+      "start": 18016,
+      "end": 18400
+    },
+    {
+      "seq": 12,
+      "id": "p12",
+      "cluster": 2,
+      "indexInCluster": 2,
+      "start": 18112,
+      "end": 18496
+    },
+    {
+      "seq": 13,
+      "id": "p13",
+      "cluster": 2,
+      "indexInCluster": 3,
+      "start": 18208,
+      "end": 18592
+    },
+    {
+      "seq": 14,
+      "id": "p14",
+      "cluster": 2,
+      "indexInCluster": 4,
+      "start": 18304,
+      "end": 18688
+    },
+    {
+      "seq": 15,
+      "id": "p15",
+      "cluster": 2,
+      "indexInCluster": 5,
+      "start": 18400,
+      "end": 18784
+    },
+    {
+      "seq": 16,
+      "id": "p16",
+      "cluster": 2,
+      "indexInCluster": 6,
+      "start": 18496,
+      "end": 18880
+    },
+    {
+      "seq": 17,
+      "id": "p17",
+      "cluster": 2,
+      "indexInCluster": 7,
+      "start": 18592,
+      "end": 18976
+    },
+    {
+      "seq": 18,
+      "id": "p18",
+      "cluster": 3,
+      "indexInCluster": 0,
+      "start": 27168,
+      "end": 27552
+    },
+    {
+      "seq": 19,
+      "id": "p19",
+      "cluster": 3,
+      "indexInCluster": 1,
+      "start": 27264,
+      "end": 27648
+    },
+    {
+      "seq": 20,
+      "id": "p20",
+      "cluster": 3,
+      "indexInCluster": 2,
+      "start": 27360,
+      "end": 27744
+    },
+    {
+      "seq": 21,
+      "id": "p21",
+      "cluster": 3,
+      "indexInCluster": 3,
+      "start": 27456,
+      "end": 27840
+    },
+    {
+      "seq": 22,
+      "id": "p22",
+      "cluster": 3,
+      "indexInCluster": 4,
+      "start": 27552,
+      "end": 27936
+    },
+    {
+      "seq": 23,
+      "id": "p23",
+      "cluster": 3,
+      "indexInCluster": 5,
+      "start": 27648,
+      "end": 28032
+    },
+    {
+      "seq": 24,
+      "id": "p24",
+      "cluster": 3,
+      "indexInCluster": 6,
+      "start": 27744,
+      "end": 28128
+    },
+    {
+      "seq": 25,
+      "id": "p25",
+      "cluster": 3,
+      "indexInCluster": 7,
+      "start": 27840,
+      "end": 28224
+    },
+    {
+      "seq": 26,
+      "id": "p26",
+      "cluster": 3,
+      "indexInCluster": 8,
+      "start": 27936,
+      "end": 28320
+    },
+    {
+      "seq": 27,
+      "id": "p27",
+      "cluster": 3,
+      "indexInCluster": 9,
+      "start": 28032,
+      "end": 28416
+    },
+    {
+      "seq": 28,
+      "id": "p28",
+      "cluster": 3,
+      "indexInCluster": 10,
+      "start": 28128,
+      "end": 28512
+    },
+    {
+      "seq": 29,
+      "id": "p29",
+      "cluster": 3,
+      "indexInCluster": 11,
+      "start": 28224,
+      "end": 28608
+    },
+    {
+      "seq": 30,
+      "id": "p30",
+      "cluster": 3,
+      "indexInCluster": 12,
+      "start": 28320,
+      "end": 28704
+    },
+    {
+      "seq": 31,
+      "id": "p31",
+      "cluster": 3,
+      "indexInCluster": 13,
+      "start": 28416,
+      "end": 28800
+    }
+  ]
+}

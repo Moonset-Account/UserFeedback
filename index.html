@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>相邻试听点合并读取核验 · 32 点四簇 · 4 次读取 / 4224 字节</title>
+  <link rel="stylesheet" href="./assets/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <h1>相邻试听点 · 重叠采样合并读取核验</h1>
+      <p class="subtitle">
+        每个试听点需要 <strong>384</strong> 字节原始采样，同簇相邻起点仅隔 <strong>96</strong> 字节；
+        合并重叠区间后，32 个点分四簇整轮最多 <strong>4</strong> 次读取，
+        流量恰为四簇实际覆盖的 <strong data-testid="covered-inline">4224</strong> 字节，
+        而不是逐点读取的 <strong>12288</strong> 字节。
+      </p>
+      <div class="header-tags">
+        <span class="tag">合成 PCM · S16LE 8kHz</span>
+        <span class="tag">localhost 静态服务 + HTTP Range</span>
+        <span class="tag">正序 / 倒序 / 打乱结果一致</span>
+        <a class="tag tag-link" href="./tests/browser.html" target="_blank" rel="noopener">浏览器自检页 →</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="problem-card" aria-label="飞书原始题面">
+      <details open>
+        <summary>飞书原始题面（原文照录，未改写）</summary>
+        <blockquote id="problem-text">
+          相邻试听点各需要384字节原始采样，相邻起点只隔96字节，叠在一起的片段仍要分别按原顺序返回。
+          四簇试听点实际只覆盖4224字节，试听完却传输了12288字节。32个试听点分成四簇，簇间有不供试听的长间隔；
+          浏览器在这一轮最多发四次读取，流量不得超过四簇实际覆盖的字节总数。簇的长度不齐、试听顺序倒过来时结果也要一致。
+        </blockquote>
+      </details>
+    </section>
+
+    <div id="mode-banner" class="banner banner-info" role="status">正在初始化合成布局…</div>
+
+    <section class="panel controls" aria-label="运行控制">
+      <div class="control-group">
+        <label for="reader-mode">读取通道</label>
+        <select id="reader-mode" data-testid="reader-mode">
+          <option value="http">HTTP Range（/samples/raw-audio.pcm）</option>
+          <option value="memory">内存合成缓冲（MemoryRangeReader）</option>
+        </select>
+      </div>
+      <div class="control-group">
+        <label for="order-select">本轮试听顺序</label>
+        <select id="order-select" data-testid="order-select">
+          <option value="forward">正序（簇 0→3，簇内 0→n）</option>
+          <option value="reverse">倒序（从最后一个点到第一个）</option>
+          <option value="shuffle">确定性打乱（seed=20261209）</option>
+        </select>
+      </div>
+      <button id="btn-run" class="btn btn-primary" data-testid="btn-run">开始本轮读取</button>
+      <button id="btn-consistency" class="btn" data-testid="btn-consistency">顺序一致性核验（正序+倒序+打乱）</button>
+      <button id="btn-bench" class="btn" data-testid="btn-bench">性能基准（1 万 / 5 万点）</button>
+      <span class="spacer"></span>
+      <button id="btn-play-all" class="btn btn-audio" data-testid="btn-play-all">▶ 按原顺序播放 32 个片段</button>
+      <button id="btn-stop-audio" class="btn" data-testid="btn-stop-audio">■ 停止</button>
+    </section>
+
+    <section class="metrics" aria-label="本轮计量">
+      <div class="metric metric-reads">
+        <div class="metric-label">本轮读取次数</div>
+        <div class="metric-value"><span id="metric-reads" data-testid="reads">–</span><small>次</small></div>
+        <div class="metric-hint">预算上限 4 次（每簇合并为 1 次）</div>
+      </div>
+      <div class="metric metric-bytes">
+        <div class="metric-label">实际传输字节</div>
+        <div class="metric-value"><span id="metric-bytes" data-testid="bytes-transferred">–</span><small>B</small></div>
+        <div class="metric-hint">预算上限 <span id="metric-covered" data-testid="covered-bytes">4224</span> B</div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">朴素逐点传输</div>
+        <div class="metric-value metric-naive"><span id="metric-naive" data-testid="naive-bytes">12288</span><small>B</small></div>
+        <div class="metric-hint">32 × 384，未合并</div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">节省流量</div>
+        <div class="metric-value metric-saved"><span id="metric-saved" data-testid="bytes-saved">–</span><small>B</small></div>
+        <div class="metric-hint" id="metric-saved-pct">–</div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">规划 + 抽取耗时</div>
+        <div class="metric-value"><span id="metric-elapsed" data-testid="elapsed">–</span><small>ms</small></div>
+        <div class="metric-hint" id="metric-order">尚未运行</div>
+      </div>
+      <div class="metric metric-budget">
+        <div class="metric-label">预算判定</div>
+        <div id="budget-badge" class="badge badge-pending" data-testid="budget-badge">待运行</div>
+        <div class="metric-hint" id="budget-detail">reads ≤ 4 且 bytes ≤ 4224</div>
+      </div>
+    </section>
+
+    <section class="panel" aria-label="整文件时间线">
+      <h2>整份合成缓冲区时间线（共 <span id="timeline-total">28800</span> 字节）</h2>
+      <p class="panel-note">
+        彩色块是四簇试听点窗口的并集，合计 <strong>4224 B（14.7%）</strong>；
+        块间空白是三条 <strong>8192 B</strong> 不供试听的长间隔（合计 24576 B），合并读取不会触碰它们。
+      </p>
+      <div id="timeline-full" class="track track-full" data-testid="timeline-full"></div>
+      <div class="legend">
+        <span><i class="swatch swatch-c0"></i>簇 c0（4 点 · 672 B）</span>
+        <span><i class="swatch swatch-c1"></i>簇 c1（6 点 · 864 B）</span>
+        <span><i class="swatch swatch-c2"></i>簇 c2（8 点 · 1056 B）</span>
+        <span><i class="swatch swatch-c3"></i>簇 c3（14 点 · 1632 B）</span>
+        <span><i class="swatch swatch-gap"></i>簇间长间隔（不读取）</span>
+      </div>
+    </section>
+
+    <section class="panel" aria-label="簇内窗口合并示意">
+      <h2>簇内重叠窗口 → 单个合并读取区间</h2>
+      <p class="panel-note">
+        每行按该簇自身跨度缩放：半透明条是每个试听点的 384 B 窗口（起点步进 96 B），
+        底部实心条是合并后的读取区间——一簇一次读取，取回后再为每个点切出独立的 384 B 片段。
+      </p>
+      <div id="cluster-rows" data-testid="cluster-rows"></div>
+    </section>
+
+    <section class="panel" aria-label="顺序一致性">
+      <h2>顺序无关性核验</h2>
+      <div id="consistency-summary" class="consistency-summary badge-pending" data-testid="consistency-summary" data-status="pending">
+        尚未执行：点击“顺序一致性核验”，将分别以正序、倒序、确定性打乱运行并逐字节比对 32 个片段。
+      </div>
+      <table class="mini-table" id="order-stats-table">
+        <thead>
+          <tr><th>试听顺序</th><th>读取次数</th><th>传输字节</th><th>与正序片段逐字节一致</th><th>耗时</th></tr>
+        </thead>
+        <tbody id="order-stats-body"></tbody>
+      </table>
+    </section>
+
+    <section class="panel" aria-label="读取请求日志">
+      <h2>本轮读取请求日志（浏览器真实读取记录）</h2>
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>#</th><th>合并区间 [start, end)</th><th>Range / 读取描述</th>
+              <th>HTTP 状态</th><th>Content-Range</th><th>响应字节</th>
+            </tr>
+          </thead>
+          <tbody id="request-log-body" data-testid="request-log-body">
+            <tr class="empty-row"><td colspan="6">尚未运行读取。</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel" aria-label="32 个试听点片段">
+      <h2>32 个试听点的返回片段（按标准原顺序 seq 0–31）</h2>
+      <p class="panel-note">即使本轮以倒序/打乱发起，下表始终按题面原顺序排列；指纹为片段内容的 FNV-1a 校验和。点击“试听”可播放该 24 ms 原始 PCM 片段。</p>
+      <div class="table-scroll clip-scroll">
+        <table class="data-table clip-table">
+          <thead>
+            <tr><th>原顺序 seq</th><th>簇</th><th>起点 offset</th><th>片段长度</th><th>内容指纹 FNV-1a</th><th>校验</th><th>播放</th></tr>
+          </thead>
+          <tbody id="clip-table-body" data-testid="clip-table-body">
+            <tr class="empty-row"><td colspan="7">尚未运行读取。</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel" aria-label="性能基准">
+      <h2>性能基准</h2>
+      <div id="perf-summary" class="consistency-summary badge-pending" data-testid="perf-summary" data-status="pending">
+        点击“性能基准”运行 32 / 10000 / 50000 点规模的规划与抽取计时。
+      </div>
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th>规模</th><th>簇数（=读取数）</th><th>覆盖字节</th><th>规划耗时</th><th>读取+抽取耗时</th><th>全量逐字节校验</th></tr></thead>
+          <tbody id="perf-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel docs">
+      <h2>运行与核验说明（摘要）</h2>
+      <ol>
+        <li>在工作区根目录启动本地静态服务：<code>node scripts/serve.mjs --port 8123</code>（或 <code>python3 -m http.server 8123</code>）。</li>
+        <li>浏览器打开 <a href="http://127.0.0.1:8123/">http://127.0.0.1:8123/</a> 进入本入口；浏览器自检页：<a href="./tests/browser.html">/tests/browser.html</a>。</li>
+        <li>自动化测试：<code>npm test</code>（Node 内置测试运行器，含真实 HTTP Range 端到端用例）；一键核验：<code>bash scripts/verify.sh</code>。</li>
+        <li>性能基准：<code>node scripts/bench.mjs</code>；浏览器无头核验：<code>npm run test:browser</code>（需本机 Chrome，仅访问 localhost）。</li>
+        <li>所有输入均为程序合成（<code>scripts/generate-sample.mjs</code> 生成），不联网、不访问外部目标、不读取凭据。</li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>飞书题面实现 · 重叠采样合并读取 · 纯前端功能与性能验证 · 仅合成输入与 localhost</span>
+    </div>
+  </footer>
+
+  <script type="module" src="./assets/app.js"></script>
+</body>
+</html>
