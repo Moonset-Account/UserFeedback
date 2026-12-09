@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <title>浏览器测试 · 复核节选数据最小化（合成数据）</title>
+  <link rel="stylesheet" href="../src/styles.css" />
+  <style>
+    .case-pass { color: var(--ok); }
+    .case-fail { color: var(--bad); }
+    pre.detail { white-space: pre-wrap; background: #0d1322; padding: 10px; border-radius: 8px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>浏览器测试结果</h1>
+    <p class="sub">与 Node 端共用同一份 tests/core.test.js；数据全部为本地合成。</p>
+    <p><a href="../index.html">← 返回演示页</a></p>
+  </header>
+  <main>
+    <section id="summary" class="panel">运行中…</section>
+    <section id="cases" class="panel"></section>
+  </main>
+
+  <script type="module">
+    // 直接复用 Node 测试文件，浏览器仅额外渲染可视化结果。
+    globalThis.__testReport = null;
+    const summary = await import('../tests/core.test.js');
+    const report = summary.default;
+
+    const sum = document.getElementById('summary');
+    sum.className = `panel ${report.failed === 0 ? 'audit-ok' : 'audit-bad'}`;
+    sum.innerHTML = report.failed === 0
+      ? `<span class="badge ok">全部通过</span> ${report.passed} / ${report.passed + report.failed}`
+      : `<span class="badge bad">存在失败</span> ${report.passed} 通过 / ${report.failed} 失败`;
+
+    document.getElementById('cases').innerHTML =
+      report.failures.length
+        ? report.failures.map((f) =>
+            `<p class="case-fail">✗ ${f.name}</p><pre class="detail">${f.message}</pre>`).join('')
+        : '<p class="case-pass">所有用例通过，无失败明细。</p>';
+  </script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>客服复核节选 · 数据最小化本地演示（合成数据）</title>
+  <link rel="stylesheet" href="src/styles.css" />
+</head>
+<body>
+  <header>
+    <h1>客服复核节选 · 数据最小化</h1>
+    <p class="sub">
+      策略：客服复核只获准查看命中行及其前后一行（窗口距离 = 1）。
+      本页全部使用本地合成数据，不联网、不含真实源码或凭据。
+    </p>
+  </header>
+
+  <main>
+    <section class="controls">
+      <label>
+        工单
+        <select id="ticket-select"></select>
+      </label>
+      <label>
+        窗口距离（命中行前后各 N 行）
+        <input id="radius" type="number" min="0" max="5" value="1" />
+      </label>
+      <button id="run">生成复核节选</button>
+      <label class="switch">
+        <input id="legacy-toggle" type="checkbox" />
+        对照：启用旧版“填满跨度”缺陷实现（仅演示，审计应拦截）
+      </label>
+    </section>
+
+    <section id="audit-panel" class="panel"></section>
+    <section id="stats-panel" class="panel"></section>
+
+    <section class="panel">
+      <h2>公开摘要：每个命中的单元与原始行列（坐标不重编号）</h2>
+      <div id="hits-panel"></div>
+    </section>
+
+    <section class="panel">
+      <h2>复核节选原文（仅窗口并集行；间隙行不出现）</h2>
+      <div id="excerpt-panel"></div>
+    </section>
+
+    <section class="panel">
+      <h2>核验</h2>
+      <p>
+        <a href="tests/test.html">在浏览器中运行全部测试</a>
+        （正常 / 边界 / 性能 / 防御守卫，共 18 项）
+      </p>
+    </section>
+  </main>
+
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>

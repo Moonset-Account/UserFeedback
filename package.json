@@ -1,0 +1,11 @@
+{
+  "name": "review-window-minimization",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "客服复核节选的数据最小化本地演示（全部为合成数据，仅 localhost 使用）",
+  "scripts": {
+    "test": "node tests/core.test.js",
+    "serve": "python3 -m http.server 8080"
+  }
+}
