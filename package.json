@@ -1,0 +1,11 @@
+{
+  "name": "dual-level-meter",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Two-column level meter that forwards per-frame min/max/last summaries over a 64-byte packet budget.",
+  "scripts": {
+    "start": "node tools/server.js",
+    "test": "node --test tests/*.test.js"
+  }
+}

@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <title>浏览器自检 · 双列电平仪</title>
+  <style>
+    body { font: 14px/1.6 ui-monospace, monospace; background: #0d1117; color: #dbe3f0; margin: 24px; }
+    h1 { font-size: 16px; }
+    li.pass { color: #3ddc84; }
+    li.fail { color: #f87171; }
+    #summary { font-weight: 700; }
+    a { color: #5aaaff; }
+  </style>
+</head>
+<body>
+  <h1>浏览器自检</h1>
+  <p id="summary">running…</p>
+  <ul id="results"></ul>
+  <p><a href="../index.html">← 返回演示页</a></p>
+
+  <script type="module">
+    import { MeterStore } from '../src/store.js';
+    import { encodeFrame, decodePacket, utf8ByteLength, MAX_PACKET_BYTES } from '../src/protocol.js';
+    import { summarizeFrame, isCompleteFrame } from '../src/frames.js';
+    import { makeFrame, createRng } from '../src/generator.js';
+
+    const results = [];
+    const list = document.getElementById('results');
+    function check(name, fn) {
+      try {
+        fn();
+        results.push({ name, ok: true });
+      } catch (err) {
+        results.push({ name, ok: false, err: err && err.message ? err.message : String(err) });
+      }
+    }
+    const eq = (a, b, msg) => {
+      if (JSON.stringify(a) !== JSON.stringify(b)) throw new Error(`${msg}: ${JSON.stringify(a)} != ${JSON.stringify(b)}`);
+    };
+    const ok = (cond, msg) => { if (!cond) throw new Error(msg); };
+
+    check('TextEncoder 字节数在本浏览器一致', () => {
+      const p = encodeFrame({ min: -9999999, max: 9999999, last: -9999999 }, { min: -9999999, max: 9999999, last: -9999999 });
+      eq(utf8ByteLength(p), 58, 'worst-case bytes');
+      ok(utf8ByteLength(p) <= MAX_PACKET_BYTES, 'over budget');
+    });
+
+    check('报文编解码往返', () => {
+      const packet = encodeFrame({ min: -3, max: 9, last: 0 }, { min: -7, max: 4, last: 0 });
+      const d = decodePacket(packet);
+      eq(d.left, { min: -3, max: 9, last: 0 }, 'left round trip');
+      eq(d.right, { min: -7, max: 4, last: 0 }, 'right round trip');
+    });
+
+    check('帧内尖峰不被末值掩盖', () => {
+      const left = new Array(20).fill(0); left[4] = 777;
+      const right = new Array(33).fill(0); right[30] = -12;
+      const s = summarizeFrame({ seq: 1, left, right });
+      eq(s.left, { min: 0, max: 777, last: 0 }, 'left summary');
+      eq(s.right, { min: -12, max: 0, last: 0 }, 'right summary');
+    });
+
+    check('17..37 采样边界', () => {
+      ok(isCompleteFrame({ seq: 0, left: new Array(17).fill(1), right: new Array(37).fill(1) }), '17/37 should pass');
+      ok(!isCompleteFrame({ seq: 0, left: new Array(16).fill(1), right: new Array(17).fill(1) }), '16 should fail');
+      ok(!isCompleteFrame({ seq: 0, left: new Array(17).fill(1), right: new Array(38).fill(1) }), '38 should fail');
+    });
+
+    check('后台积压三帧，恢复只画最新完整帧', () => {
+      const store = new MeterStore();
+      const rng = createRng(99);
+      store.suspend();
+      for (let seq = 1; seq <= 3; seq += 1) store.receive(makeFrame({ seq, rng, spike: seq === 1 }));
+      const snap = store.snapshot();
+      eq(snap.pendingCount, 3, 'backlog count');
+      const painted = store.resume();
+      eq(painted.seq, 3, 'painted seq');
+      eq(store.snapshot().visible.seq, 3, 'visible seq');
+      eq(store.droppedBacklog, 2, 'dropped older backlog');
+    });
+
+    check('折叠后重开仍显示最后一帧峰值', () => {
+      const store = new MeterStore();
+      const rng = createRng(5);
+      store.receive(makeFrame({ seq: 1, rng, spike: true }));
+      store.receive(makeFrame({ seq: 2, rng, spike: false }));
+      const collapsed = store.snapshot().collapsed;
+      eq(collapsed.seq, 2, 'collapsed seq');
+      eq(collapsed.left.max, store.snapshot().newest.left.max, 'collapsed left peak');
+      eq(collapsed.right.max, store.snapshot().newest.right.max, 'collapsed right peak');
+    });
+
+    check('不完整帧不会进入可见或积压', () => {
+      const store = new MeterStore();
+      store.suspend();
+      ok(store.receive({ seq: 1, left: new Array(8).fill(0), right: new Array(17).fill(0) }) === null, 'short frame accepted');
+      eq(store.snapshot().pendingCount, 0, 'pending after reject');
+      store.resume();
+      eq(store.snapshot().visible, null, 'visible after reject');
+    });
+
+    check('三帧更新，两列各有反向尖峰，末值同为 0', () => {
+      const store = new MeterStore();
+      const rng = createRng(1);
+      for (let seq = 1; seq <= 3; seq += 1) {
+        const frame = makeFrame({ seq, rng, spike: true });
+        const accepted = store.receive(frame);
+        ok(accepted !== null, `seq ${seq} accepted`);
+        eq(accepted.left.last, 0, `seq ${seq} left last`);
+        eq(accepted.right.last, 0, `seq ${seq} right last`);
+        ok(accepted.left.max >= 60, `seq ${seq} left spike`);
+        ok(accepted.right.min <= -60, `seq ${seq} right spike`);
+        const p = encodeFrame(accepted.left, accepted.right);
+        ok(utf8ByteLength(p) <= MAX_PACKET_BYTES, `seq ${seq} packet ${utf8ByteLength(p)} B`);
+      }
+      eq(store.snapshot().history.length, 3, 'three painted frames');
+      eq(store.snapshot().collapsed.seq, 3, 'collapsed tracks newest');
+    });
+
+    let passed = 0;
+    for (const r of results) {
+      const li = document.createElement('li');
+      li.className = r.ok ? 'pass' : 'fail';
+      li.textContent = r.ok ? `PASS · ${r.name}` : `FAIL · ${r.name} — ${r.err}`;
+      list.appendChild(li);
+      if (r.ok) passed += 1;
+    }
+    const summary = document.getElementById('summary');
+    summary.textContent = `${passed}/${results.length} passed`;
+    summary.style.color = passed === results.length ? '#3ddc84' : '#f87171';
+    window.__selftest = { total: results.length, passed, results };
+  </script>
+</body>
+</html>

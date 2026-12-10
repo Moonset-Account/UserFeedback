@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>双列电平仪 · 帧摘要演示</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="dot" aria-hidden="true"></span>
+      <h1>双列电平仪</h1>
+      <span class="sub">每帧摘要 · min / max / last · 报文 ≤ 64 B</span>
+    </div>
+    <div class="status">
+      <span id="status" class="pill">live</span>
+      <span class="pill"><span id="bytes">—</span></span>
+      <span class="pill"><span id="seq">—</span></span>
+    </div>
+  </header>
+
+  <main>
+    <section class="panel meter-panel">
+      <div class="panel-head">
+        <button id="collapse" class="ghost" aria-expanded="true">Collapse meter</button>
+        <div class="collapse-strip">
+          <span id="collapse-left" class="chip left">L peak —</span>
+          <span id="collapse-right" class="chip right">R peak —</span>
+          <span id="collapse-seq" class="muted"></span>
+        </div>
+      </div>
+
+      <div id="collapse-body">
+        <canvas id="level-canvas" width="760" height="300" aria-label="两列电平"></canvas>
+
+        <div class="stats">
+          <div class="stat-col left">
+            <h2>左列 · L</h2>
+            <p id="left-stat" class="mono">min — · max — · last —</p>
+            <p class="muted">最近完整帧峰值 <span id="left-peak" class="mono">—</span></p>
+          </div>
+          <div class="stat-col right">
+            <h2>右列 · R</h2>
+            <p id="right-stat" class="mono">min — · max — · last —</p>
+            <p class="muted">最近完整帧峰值 <span id="right-peak" class="mono">—</span></p>
+          </div>
+        </div>
+
+        <div class="packet-row">
+          <label>公开绘图报文</label>
+          <code id="last-packet" class="mono">—</code>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel side-panel">
+      <h2>控制</h2>
+      <div class="controls">
+        <button id="step">送一帧</button>
+        <button id="spike">送一帧带尖峰</button>
+        <button id="auto">Auto: off</button>
+        <button id="pause" class="warn">暂停显示</button>
+        <button id="resume" class="good">恢复显示</button>
+      </div>
+      <div class="counters">
+        <span>积压 <b id="pending">0</b> 帧</span>
+        <span>丢弃旧积压 <b id="dropped">0</b> 帧</span>
+      </div>
+      <h2>帧日志</h2>
+      <ul id="frame-log" class="log mono"></ul>
+    </section>
+  </main>
+
+  <footer class="foot muted">
+    合成输入 · localhost only · 无网络请求
+  </footer>
+
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>
