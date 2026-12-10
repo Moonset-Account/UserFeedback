@@ -1,0 +1,10 @@
+{
+  "name": "calibration-grid",
+  "version": "1.0.0",
+  "private": true,
+  "description": "两组校线方格：一次通知移动一根横线和一根竖线，交叉点标签原子化同步显示两条线的新坐标",
+  "scripts": {
+    "test": "node --test \"tests/node/*.test.js\"",
+    "serve": "python3 -m http.server 8080"
+  }
+}

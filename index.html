@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>校线方格 · 交叉点标签同步</title>
+  <link rel="stylesheet" href="src/styles.css" />
+</head>
+<body>
+  <header>
+    <h1>两组校线方格 —— 交叉点标签同步显示</h1>
+    <p>一次通知只移动一根横线和一根竖线；交叉点标签由两条线的当前坐标成对生成，在同一个同步刷新内整批替换。</p>
+    <p>停在原位的通知照常记录，但交叉点文本改写为零。边长范围 17–37（另提供 3×3 随附样例）。</p>
+    <p>
+      其它页面：
+      <a href="tests/browser/test.html">浏览器真实 DOM 测试页</a>
+    </p>
+  </header>
+
+  <main>
+    <section class="panel">
+      <h2>网格（可直接在交叉点上按住拖动：纵向移动横线，横向移动竖线，松手即发一次通知）</h2>
+      <div id="grid-host"></div>
+      <div id="drag-hint"></div>
+    </section>
+
+    <aside>
+      <section class="panel" style="margin-bottom:16px">
+        <h2>发送一次通知</h2>
+        <div class="controls">
+          <div class="row">
+            <label>横线序号（0 起）<input id="h-index" type="number" value="1" min="0" max="2" /></label>
+            <label>横线目标坐标<input id="h-target" type="number" value="10" /></label>
+            <label>竖线序号（0 起）<input id="v-index" type="number" value="2" min="0" max="2" /></label>
+            <label>竖线目标坐标<input id="v-target" type="number" value="20" /></label>
+          </div>
+          <div class="preset-row">
+            <button id="btn-send">发送通知</button>
+            <button id="btn-repeat" class="secondary">重发同样通知（停在原位）</button>
+          </div>
+          <div id="error-line"></div>
+        </div>
+      </section>
+
+      <section class="panel" style="margin-bottom:16px">
+        <h2>网格边长与预设</h2>
+        <div class="preset-row">
+          <button class="secondary" data-size="3">3×3 题面样例</button>
+          <button class="secondary" data-size="17">17×17 下边界</button>
+          <button class="secondary" data-size="37">37×37 上边界</button>
+        </div>
+      </section>
+
+      <section class="panel" style="margin-bottom:16px">
+        <h2>计数</h2>
+        <div class="stats">
+          <div class="stat"><div class="num" id="stat-notifications">0</div><div class="label">收到通知（含原位）</div></div>
+          <div class="stat"><div class="num" id="stat-moves">0</div><div class="label">确有位移</div></div>
+          <div class="stat"><div class="num" id="stat-noops">0</div><div class="label">停在原位</div></div>
+          <div class="stat"><div class="num" id="stat-writes">0</div><div class="label">本轮标签改写</div></div>
+          <div class="stat"><div class="num" id="stat-total">0</div><div class="label">累计标签写入</div></div>
+          <div class="stat"><div class="num" id="stat-limit">—</div><div class="label">本轮上限 2n−1</div></div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>通知日志</h2>
+        <div id="log"><div id="log-empty">暂无通知</div></div>
+      </section>
+    </aside>
+  </main>
+
+  <script src="src/model.js"></script>
+  <script src="src/view.js"></script>
+  <script src="src/controller.js"></script>
+  <script src="src/main.js"></script>
+</body>
+</html>

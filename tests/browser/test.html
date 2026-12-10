@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>浏览器真实 DOM 测试 · 校线方格</title>
+  <link rel="stylesheet" href="../../src/styles.css" />
+  <style>
+    .case-pass { color: var(--ok); font-weight: 600; }
+    .case-fail { color: var(--warn); font-weight: 600; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { border: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: top; }
+    pre { white-space: pre-wrap; margin: 0; font-size: 12px; }
+    #summary { font-size: 16px; font-weight: 600; margin-bottom: 12px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>浏览器真实 DOM 测试</h1>
+    <p>所有用例只在本页 localhost 内运行，使用合成输入。通过拦截交叉点元素的 <code>textContent</code> setter，
+       逐次核验写入是否为完整新/旧标签（无新旧拼合）、写入次数是否满足 2n−1 上界，并计时。</p>
+    <p><a href="../../index.html">← 返回演示页</a></p>
+  </header>
+  <main style="grid-template-columns:1fr">
+    <section class="panel">
+      <div id="summary">运行中…</div>
+      <table>
+        <thead><tr><th style="width:40px">#</th><th>用例</th><th style="width:70px">结果</th><th>证据（写入次数 / 耗时 / 详情）</th></tr></thead>
+        <tbody id="results"></tbody>
+      </table>
+    </section>
+    <section class="panel">
+      <h2>被测网格实例（真实 DOM，测试结束后保留）</h2>
+      <div id="grid-host"></div>
+    </section>
+  </main>
+
+  <script src="../../src/model.js"></script>
+  <script src="../../src/view.js"></script>
+  <script src="../../src/controller.js"></script>
+  <script src="browser-tests.js"></script>
+</body>
+</html>
