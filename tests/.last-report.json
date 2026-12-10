@@ -1,0 +1,365 @@
+{
+  "schema": "stamp-alpha-crop-browser-report/1",
+  "generatedAt": "2026-12-10T18:38:10.303Z",
+  "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+  "viewport": {
+    "width": 1280,
+    "height": 813
+  },
+  "summary": {
+    "total": 33,
+    "passed": 33,
+    "failed": 0
+  },
+  "readbackBudget": {
+    "synthesisCalls": 0,
+    "synthesisBytes": 0,
+    "downstreamCalls": 66,
+    "downstreamBytes": 44332364,
+    "budgetBytes": 0
+  },
+  "performance": [
+    {
+      "kind": "verify",
+      "width": 37,
+      "height": 17,
+      "pixels": 629,
+      "verifyMs": 202.5,
+      "sampledBytes": 2516,
+      "alphaMin": 128,
+      "alphaMax": 128
+    },
+    {
+      "kind": "verify",
+      "width": 38,
+      "height": 17,
+      "pixels": 646,
+      "verifyMs": 2.1,
+      "sampledBytes": 2584,
+      "alphaMin": 128,
+      "alphaMax": 128
+    },
+    {
+      "kind": "verify",
+      "width": 37,
+      "height": 18,
+      "pixels": 666,
+      "verifyMs": 3.9,
+      "sampledBytes": 2664,
+      "alphaMin": 128,
+      "alphaMax": 128
+    },
+    {
+      "kind": "verify",
+      "width": 64,
+      "height": 32,
+      "pixels": 2048,
+      "verifyMs": 96.3,
+      "sampledBytes": 8192,
+      "alphaMin": 128,
+      "alphaMax": 128
+    },
+    {
+      "kind": "verify",
+      "width": 128,
+      "height": 64,
+      "pixels": 8192,
+      "verifyMs": 250,
+      "sampledBytes": 32768,
+      "alphaMin": 128,
+      "alphaMax": 128
+    },
+    {
+      "kind": "verify",
+      "width": 256,
+      "height": 128,
+      "pixels": 32768,
+      "verifyMs": 90.7,
+      "sampledBytes": 131072,
+      "alphaMin": 128,
+      "alphaMax": 128
+    },
+    {
+      "kind": "verify",
+      "width": 512,
+      "height": 224,
+      "pixels": 114688,
+      "verifyMs": 527.1,
+      "sampledBytes": 458752,
+      "alphaMin": 128,
+      "alphaMax": 128
+    },
+    {
+      "kind": "verify",
+      "width": 1024,
+      "height": 448,
+      "pixels": 458752,
+      "verifyMs": 1966.6,
+      "sampledBytes": 1835008,
+      "alphaMin": 128,
+      "alphaMax": 128
+    },
+    {
+      "kind": "verify",
+      "width": 1920,
+      "height": 882,
+      "pixels": 1693440,
+      "verifyMs": 350.6,
+      "sampledBytes": 6773760,
+      "alphaMin": 128,
+      "alphaMax": 128
+    },
+    {
+      "kind": "render",
+      "width": 37,
+      "height": 17,
+      "rounds": 120,
+      "batchMs": 6.4,
+      "avgRenderMs": 0.053,
+      "medianMs": 0,
+      "p95Ms": 0.1,
+      "maxMs": 5.6,
+      "downstreamSampleMs": 0.2,
+      "sampledBytes": 2516
+    },
+    {
+      "kind": "render",
+      "width": 128,
+      "height": 64,
+      "rounds": 80,
+      "batchMs": 42.7,
+      "avgRenderMs": 0.534,
+      "medianMs": 0,
+      "p95Ms": 0.1,
+      "maxMs": 12.1,
+      "downstreamSampleMs": 19.1,
+      "sampledBytes": 32768
+    },
+    {
+      "kind": "render",
+      "width": 1920,
+      "height": 882,
+      "rounds": 40,
+      "batchMs": 23.8,
+      "avgRenderMs": 0.595,
+      "medianMs": 0,
+      "p95Ms": 0.1,
+      "maxMs": 11.8,
+      "downstreamSampleMs": 33.4,
+      "sampledBytes": 6773760
+    },
+    {
+      "kind": "render",
+      "width": 3840,
+      "height": 1764,
+      "rounds": 20,
+      "batchMs": 555.2,
+      "avgRenderMs": 27.76,
+      "medianMs": 26.6,
+      "p95Ms": 27.4,
+      "maxMs": 41.3,
+      "downstreamSampleMs": 114.4,
+      "sampledBytes": 27095040
+    }
+  ],
+  "tests": [
+    {
+      "name": "公开样例 37×17：两端 RGBA 全零",
+      "ok": true,
+      "ms": 115.1,
+      "detail": "x=0列17行全零；x=1列17行全零；x=35列17行全零；x=36列17行全零；下游读回 2516 B"
+    },
+    {
+      "name": "公开样例 37×17：内部保留原红/原蓝且 alpha 与 128 相差≤1",
+      "ok": true,
+      "ms": 395.1,
+      "detail": "实测探针 红(10,8)=[255,0,0,128] 红(17,16)=[255,0,0,128] 蓝(18,0)=[0,0,255,128] 蓝(30,12)=[0,0,255,128]；覆盖区 alpha 分布 {\"128\":561}"
+    },
+    {
+      "name": "画幅族 37×17：同一轮合成逐像素符合规格",
+      "ok": true,
+      "ms": 221.3,
+      "detail": "checked=629 mismatches=0 covered=561 zero=68 alpha=[128,128] sample=2516B"
+    },
+    {
+      "name": "画幅族 38×17：同一轮合成逐像素符合规格",
+      "ok": true,
+      "ms": 5.7,
+      "detail": "checked=646 mismatches=0 covered=578 zero=68 alpha=[128,128] sample=2584B"
+    },
+    {
+      "name": "画幅族 37×18：同一轮合成逐像素符合规格",
+      "ok": true,
+      "ms": 13,
+      "detail": "checked=666 mismatches=0 covered=594 zero=72 alpha=[128,128] sample=2664B"
+    },
+    {
+      "name": "画幅族 64×32：同一轮合成逐像素符合规格",
+      "ok": true,
+      "ms": 169.2,
+      "detail": "checked=2048 mismatches=0 covered=1920 zero=128 alpha=[128,128] sample=8192B"
+    },
+    {
+      "name": "画幅族 128×64：同一轮合成逐像素符合规格",
+      "ok": true,
+      "ms": 318.5,
+      "detail": "checked=8192 mismatches=0 covered=7936 zero=256 alpha=[128,128] sample=32768B"
+    },
+    {
+      "name": "画幅族 256×128：同一轮合成逐像素符合规格",
+      "ok": true,
+      "ms": 154,
+      "detail": "checked=32768 mismatches=0 covered=32256 zero=512 alpha=[128,128] sample=131072B"
+    },
+    {
+      "name": "画幅族 512×224：同一轮合成逐像素符合规格",
+      "ok": true,
+      "ms": 543.8,
+      "detail": "checked=114688 mismatches=0 covered=113792 zero=896 alpha=[128,128] sample=458752B"
+    },
+    {
+      "name": "画幅族 1024×448：同一轮合成逐像素符合规格",
+      "ok": true,
+      "ms": 2663.3,
+      "detail": "checked=458752 mismatches=0 covered=456960 zero=1792 alpha=[128,128] sample=1835008B"
+    },
+    {
+      "name": "画幅族 1920×882：同一轮合成逐像素符合规格",
+      "ok": true,
+      "ms": 500.4,
+      "detail": "checked=1693440 mismatches=0 covered=1689912 zero=3528 alpha=[128,128] sample=6773760B"
+    },
+    {
+      "name": "边界：印章 alpha=0 时整幅 RGBA 全零（即使底纹不透明）",
+      "ok": true,
+      "ms": 336,
+      "detail": "64×32 全部 2048 像素为 (0,0,0,0)"
+    },
+    {
+      "name": "边界：alpha=255 且印章全覆盖时输出等于原图",
+      "ok": true,
+      "ms": 97.7,
+      "detail": "48×24 与原色完全一致，mismatch=0，alpha 全部 255"
+    },
+    {
+      "name": "边界：印章完全移出画幅（右侧）时输出全零",
+      "ok": true,
+      "ms": 32,
+      "detail": "covered=0 zero=629"
+    },
+    {
+      "name": "边界：印章部分超出左缘时只裁切交集",
+      "ok": true,
+      "ms": 8,
+      "detail": "交集 x=0..3 保留裁切，x>=4 全零"
+    },
+    {
+      "name": "边界：印章部分超出上缘（Y 方向交集）",
+      "ok": true,
+      "ms": 11.3,
+      "detail": "Y 交集 y=0..3 正确，y>=4 全零"
+    },
+    {
+      "name": "边界：alpha 字节扫掠 1..255，RGB 恒为原色且 alpha 偏差≤1",
+      "ok": true,
+      "ms": 348.9,
+      "detail": "实测 alpha 映射 {\"1\":{\"redAlpha\":1,\"blueAlpha\":1,\"range\":[1,1]},\"2\":{\"redAlpha\":2,\"blueAlpha\":2,\"range\":[2,2]},\"3\":{\"redAlpha\":3,\"blueAlpha\":3,\"range\":[3,3]},\"64\":{\"redAlpha\":64,\"blueAlpha\":64,\"range\":[64,64]},\"127\":{\"redAlpha\":127,\"blueAlpha\":127,\"range\":[127,127]},\"128\":{\"redAlpha\":128,\"blueAlpha\":128,\"range\":[128,128]},\"129\":{\"redAlpha\":129,\"blueAlpha\":129,\"range\":[129,129]},\"200\":{\"redAlpha\":200,\"blueAlpha\":200,\"range\":[200,200]},\"254\":{\"redAlpha\":254,\"blueAlpha\":254,\"range\":[254,254]},\"255\":{\"redAlpha\":255,\"blueAlpha\":255,\"range\":[255,255]}}"
+    },
+    {
+      "name": "边界：极小画幅 1×1 / 2×17 / 37×1 不崩溃且语义自洽",
+      "ok": true,
+      "ms": 42.9,
+      "detail": "1×1、2×17、37×1 全部通过规格核对"
+    },
+    {
+      "name": "拖动位置序列：每一处都逐像素符合模型，重复渲染字节一致",
+      "ok": true,
+      "ms": 1054.6,
+      "detail": "遍历 8 个位置（含负值与远移出框），最大 mismatch=0，重复帧字节一致"
+    },
+    {
+      "name": "移动确实改变输出：同一探针在不同印章位置下结果不同",
+      "ok": true,
+      "ms": 70,
+      "detail": "探针 (20,32) 移动前 [255,0,0,128] → 移动后 [0,0,0,0]"
+    },
+    {
+      "name": "还原原图：renderOriginal 输出与不可变底纹画布逐字节相同",
+      "ok": true,
+      "ms": 27.7,
+      "detail": "拖动/改 alpha 后 renderOriginal 与底纹源字节相同；重新裁切仍通过样例"
+    },
+    {
+      "name": "读回预算：37×17 及更大画幅的多轮拖动合成，合成阶段读回 0 次 0 字节",
+      "ok": true,
+      "ms": 242.9,
+      "detail": "160 轮合成（含建引擎/拖动/重设画幅）合成读回 calls=0 bytes=0；累计下游采样 calls=62 bytes=10428280"
+    },
+    {
+      "name": "静态源码审计（浏览器内复跑）：compositor.js 无读回调用",
+      "ok": true,
+      "ms": 329.7,
+      "detail": "compositor.js 仅含绘制调用，读回只存在于 downstream-sampler.js"
+    },
+    {
+      "name": "性能 37×17：120 轮拖动重绘 + 下游全帧采样计时",
+      "ok": true,
+      "ms": 172.6,
+      "detail": "合成平均 0.053ms/轮（120 轮批 6.4ms；中位 0.000 p95 0.10 max 5.60）；下游全帧读回 0.2ms / 2516 B"
+    },
+    {
+      "name": "性能 128×64：80 轮拖动重绘 + 下游全帧采样计时",
+      "ok": true,
+      "ms": 282.2,
+      "detail": "合成平均 0.534ms/轮（80 轮批 42.7ms；中位 0.000 p95 0.10 max 12.10）；下游全帧读回 19.1ms / 32768 B"
+    },
+    {
+      "name": "性能 1920×882：40 轮拖动重绘 + 下游全帧采样计时",
+      "ok": true,
+      "ms": 690.3,
+      "detail": "合成平均 0.595ms/轮（40 轮批 23.8ms；中位 0.000 p95 0.10 max 11.80）；下游全帧读回 33.4ms / 6773760 B"
+    },
+    {
+      "name": "性能 3840×1764：20 轮拖动重绘 + 下游全帧采样计时",
+      "ok": true,
+      "ms": 1496,
+      "detail": "合成平均 27.760ms/轮（20 轮批 555.2ms；中位 26.600 p95 27.40 max 41.30）；下游全帧读回 114.4ms / 27095040 B"
+    },
+    {
+      "name": "真实应用启动：默认即为 37×17 公开样例场景",
+      "ok": true,
+      "ms": 416.8,
+      "detail": "app.verifyNow ok=true checked=629 alpha=[128,128]"
+    },
+    {
+      "name": "真实应用：合成路径读回统计为 0 调用 0 字节",
+      "ok": true,
+      "ms": 7.8,
+      "detail": "app 合成 0 calls / 0 B；下游 1 calls / 2516 B"
+    },
+    {
+      "name": "真实应用：派发指针事件拖动印章到 (10,1) 并重合成核对",
+      "ok": true,
+      "ms": 296.8,
+      "detail": "拖动后印章 {\"x\":10,\"y\":1,\"w\":33,\"h\":17,\"alphaByte\":128}；app 逐像素核对通过"
+    },
+    {
+      "name": "真实应用：方向键微调印章位置",
+      "ok": true,
+      "ms": 29.8,
+      "detail": "X 10 -> 11"
+    },
+    {
+      "name": "真实应用：还原原图 -> 下游核对原图 -> 复位样例恢复裁切",
+      "ok": true,
+      "ms": 128.3,
+      "detail": "restoreOriginal 逐像素等于左红右蓝原图；resetFixture 回到公开样例并通过核对"
+    },
+    {
+      "name": "真实应用：切换 74×34 画幅后同一引擎路径正确",
+      "ok": true,
+      "ms": 248.3,
+      "detail": "app.setSize(74,34) 输出逐像素通过，随后复位 37×17"
+    }
+  ]
+}

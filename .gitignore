@@ -1,0 +1,7 @@
+.chrome-profile-test/
+.chrome-profile-shot/
+tests/.last-report.json
+tests/.app-preview.png
+node_modules/
+.DS_Store
+*.log

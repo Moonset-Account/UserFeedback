@@ -1,0 +1,20 @@
+{
+  "name": "stamp-alpha-crop",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Browser stamp-alpha cropping of a left-red/right-blue stripe; synthesis has zero canvas-to-CPU readback bytes; an independent downstream sampler verifies output.",
+  "scripts": {
+    "serve": "node tools/serve.mjs 8123",
+    "test": "node --test tests/model.test.mjs tests/static-audit.test.mjs tests/screenshot.test.mjs tests/browser.e2e.test.mjs",
+    "test:model": "node --test tests/model.test.mjs",
+    "test:audit": "node --test tests/static-audit.test.mjs",
+    "audit": "node tools/static-audit.mjs",
+    "test:browser": "node tools/run-browser-tests.mjs",
+    "verify": "bash tools/verify.sh"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "license": "MIT"
+}
