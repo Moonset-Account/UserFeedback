@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>折页编辑器 · 浏览器内自测</title>
+<style>
+  body { font-family: -apple-system, "PingFang SC", sans-serif; margin: 24px; color: #1f2933; }
+  h1 { font-size: 18px; }
+  #summary { font-weight: 600; margin: 12px 0; }
+  .case { padding: 4px 0; font-size: 13px; font-family: ui-monospace, Menlo, monospace; }
+  .pass { color: #15803d; }
+  .fail { color: #b91c1c; }
+  .fail b { color: #b91c1c; }
+  iframe { width: 1px; height: 1px; border: 0; position: absolute; left: -9999px; }
+  #harness { margin-top: 16px; }
+</style>
+</head>
+<body>
+<h1>折页编辑器 · 真实浏览器自测（合成输入，仅 localhost）</h1>
+<div id="summary">运行中…</div>
+<div id="cases"></div>
+<iframe id="frame" src="../index.html"></iframe>
+
+<script type="module">
+const K = 1024;
+const out = document.getElementById('cases');
+const results = [];
+function check(name, cond, detail = '') {
+  results.push({ name, pass: !!cond, detail: String(detail) });
+  const div = document.createElement('div');
+  div.className = 'case ' + (cond ? 'pass' : 'fail');
+  div.textContent = (cond ? 'PASS' : 'FAIL') + '  ' + name + (detail ? ' — ' + detail : '');
+  out.append(div);
+}
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+async function until(fn, timeout = 4000) {
+  const t0 = Date.now();
+  let last;
+  while (Date.now() - t0 < timeout) { last = fn(); if (last) return last; await sleep(30); }
+  throw new Error('等待超时，最后值: ' + JSON.stringify(last));
+}
+
+// ---------- 1. fetch 实测模块传输字节 ----------
+const sizes = {};
+for (const f of ['ruler.js', 'front.js', 'back.js']) {
+  const res = await fetch('../js/' + f, { cache: 'no-store' });
+  sizes[f] = (await res.arrayBuffer()).byteLength;
+}
+check('ruler.js 实测 4 KiB', sizes['ruler.js'] === 4 * K, sizes['ruler.js'] + ' B');
+check('front.js 实测 12 KiB', sizes['front.js'] === 12 * K, sizes['front.js'] + ' B');
+check('back.js 实测 12 KiB', sizes['back.js'] === 12 * K, sizes['back.js'] + ' B');
+check('冷开背面预算 16 KiB', sizes['ruler.js'] + sizes['back.js'] === 16 * K);
+check('三视图往返预算 28 KiB', sizes['ruler.js'] + sizes['front.js'] + sizes['back.js'] === 28 * K);
+
+// ---------- 2. 在真实 iframe 中驱动应用 ----------
+const frame = document.getElementById('frame');
+await until(() => frame.contentWindow && frame.contentWindow.__app);
+const w = frame.contentWindow;
+const app = w.__app;
+await app.whenReady();
+
+// 公开样例：背面开关7 → 套印 → 返回背面
+await app.go('back');
+await app.whenReady();
+app.setSwitch('back', 7);
+check('样例前置：背面开关设为 7', app.snapshot().pressed('back') === 7);
+await app.go('overlay');
+await app.whenReady();
+check('进入套印：两面并排、两条标尺',
+  app.snapshot().domView === 'overlay' && app.snapshot().rulerCount === 2 &&
+  app.snapshot().frontSurfaceInDom && app.snapshot().backSurfaceInDom);
+await app.back();
+await until(() => app.snapshot().domView === 'back');
+const snapBack = app.snapshot();
+check('返回历史位置后仍是背面', snapBack.domView === 'back' && snapBack.hash === '#/back');
+check('公开样例期望：返回后背面开关仍为 7', snapBack.pressed('back') === 7,
+  'pressed=' + snapBack.pressed('back'));
+
+// 不闪正面标尺：事件序列全程没有 rendered:front
+const logs = app.log();
+check('back→overlay→back 全程未渲染正面版式', !logs.some((e) => e.type === 'rendered:front'));
+check('返回背面后 DOM 无正面表面残留', !app.snapshot().frontSurfaceInDom && app.snapshot().backSurfaceInDom);
+
+// 历史位置各自保存开关值
+await app.go('front');
+await app.whenReady();
+app.setSwitch('front', 3);
+await app.go('back');
+await app.whenReady();
+app.setSwitch('back', 8);
+await app.back();
+await until(() => app.snapshot().domView === 'front');
+const atFront = app.snapshot();
+check('后退到正面位置：正面版式 + 正面开关 3',
+  atFront.domView === 'front' && atFront.pressed('front') === 3);
+await app.forward();
+await until(() => app.snapshot().domView === 'back');
+const atBack = app.snapshot();
+check('前进到背面位置：背面版式 + 背面开关 8',
+  atBack.domView === 'back' && atBack.pressed('back') === 8);
+
+// 边界：未知片段
+w.location.hash = '#/no-such-view';
+await until(() => app.snapshot().domView === 'front');
+check('未知片段回退为正面', app.snapshot().hash === '#/front');
+
+// 边界：手工改写片段被采纳
+w.location.hash = '#/back';
+await until(() => app.snapshot().domView === 'back');
+check('手工改写地址片段采纳为背面位置', app.snapshot().hash === '#/back' && app.snapshot().domView === 'back');
+
+// 边界：快速连切竞态
+await Promise.all([app.go('back'), app.go('overlay'), app.go('back')]);
+await app.whenReady();
+const raced = app.snapshot();
+check('快速连切后稳定停在最后请求的背面', raced.domView === 'back' && raced.hash === '#/back');
+check('稳定后无正面残留且恰一条标尺', !raced.frontSurfaceInDom && raced.rulerCount === 1);
+
+// 套印只读
+await app.go('overlay');
+await app.whenReady();
+const allDisabled = [...w.document.querySelectorAll('.switch-btn')].every((b) => b.disabled);
+check('套印开关全部只读禁用', allDisabled);
+
+const passed = results.filter((r) => r.pass).length;
+const sum = document.getElementById('summary');
+sum.textContent = `${passed}/${results.length} 项通过`;
+sum.className = passed === results.length ? 'pass' : 'fail';
+if (passed !== results.length) {
+  const pre = document.createElement('pre');
+  pre.textContent = JSON.stringify(results.filter((r) => !r.pass), null, 2);
+  document.body.append(pre);
+}
+window.__testResult = { passed, total: results.length, results };
+</script>
+</body>
+</html>

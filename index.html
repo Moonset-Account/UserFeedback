@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>折页编辑器</title>
+<link rel="stylesheet" href="./css/app.css">
+</head>
+<body>
+<header class="topbar">
+  <h1>折页编辑器</h1>
+  <nav id="nav" class="nav" aria-label="视图切换">
+    <a href="#/front" data-view="front">正面</a>
+    <a href="#/back" data-view="back">背面</a>
+    <a href="#/overlay" data-view="overlay">套印对照</a>
+  </nav>
+</header>
+
+<!-- 中性外壳：不含任何正面/背面专用标记，模块就绪前只显示通用占位 -->
+<main id="app" class="app loading" data-view="">
+  <p class="loading-hint">正在载入版式…</p>
+</main>
+
+<script type="module">
+const app = document.getElementById('app');
+const VIEWS = ['front', 'back', 'overlay'];
+const DEFAULTS = { front: 1, back: 1 };
+
+let seq = 0;
+let ready = Promise.resolve();
+const log = [];
+const listeners = new Set();
+function emit(type, detail = {}) {
+  const ev = { type, detail: structuredClone(detail), t: Math.round(performance.now() * 100) / 100 };
+  log.push(ev);
+  listeners.forEach((fn) => { try { fn(ev); } catch { /* 测试监听异常不影响应用 */ } });
+}
+function onceRendered() {
+  return new Promise((resolve) => {
+    const off = (ev) => {
+      if (ev.type.startsWith('rendered:')) { listeners.delete(off); resolve(ev); }
+    };
+    listeners.add(off);
+  });
+}
+
+function viewFromHash() {
+  const v = decodeURIComponent(location.hash || '').replace(/^#\//, '');
+  return VIEWS.includes(v) ? v : 'front';
+}
+function freshState(view) {
+  return { view: view || viewFromHash(), switches: { ...DEFAULTS } };
+}
+function ensureState() {
+  if (!history.state) history.replaceState(freshState(), '');
+  let st = history.state;
+  const v = viewFromHash();
+  if (st.view !== v) {
+    st = { ...structuredClone(st), view: v };
+    history.replaceState(st, '');
+  }
+  return st;
+}
+
+async function render() {
+  const my = ++seq;
+  const st = ensureState();
+  // 先清空为中性占位，任何路由都不会短暂露出上一个视图的标尺
+  app.className = 'app loading';
+  app.dataset.view = '';
+  app.textContent = '';
+  const hint = document.createElement('p');
+  hint.className = 'loading-hint';
+  hint.textContent = '正在载入版式…';
+  app.append(hint);
+  emit('route:' + st.view, { switches: st.switches });
+
+  const job = st.view === 'overlay'
+    ? Promise.all([import('./js/front.js'), import('./js/back.js')])
+    : import(st.view === 'front' ? './js/front.js' : './js/back.js').then((m) => [m]);
+
+  ready = job.then((mods) => {
+    if (my !== seq) return; // 期间又发生导航，丢弃过期渲染
+    app.textContent = '';
+    app.classList.remove('loading');
+    app.dataset.view = st.view;
+    if (st.view === 'overlay') {
+      const wrap = document.createElement('div');
+      wrap.className = 'overlay';
+      const left = document.createElement('div');
+      const right = document.createElement('div');
+      mods[0].mount(left, st.switches, null, { readonly: true });
+      mods[1].mount(right, st.switches, null, { readonly: true });
+      wrap.append(left, right);
+      app.append(wrap);
+    } else {
+      mods[0].mount(app, st.switches, (key, val) => {
+        const next = { ...history.state, switches: { ...history.state.switches, [key]: val } };
+        history.replaceState(next, '');
+        emit('switch:' + key, { val });
+      }, { readonly: false });
+    }
+    emit('rendered:' + st.view, { switches: st.switches });
+  }).catch((err) => {
+    app.textContent = '版式载入失败';
+    emit('error', { message: String(err) });
+    throw err;
+  });
+  return ready;
+}
+
+function go(view) {
+  if (!VIEWS.includes(view)) view = 'front';
+  const base = history.state ? structuredClone(history.state) : freshState();
+  base.view = view;
+  history.pushState(base, '', '#/' + view);
+  emit('nav:' + view, {});
+  return render();
+}
+
+// 供自动化测试驱动的只读/操作接口
+window.__app = {
+  go,
+  render,
+  setSwitch(key, val) {
+    const btn = app.querySelector(`button[data-switch="${key}"][data-value="${val}"]`);
+    if (!btn) throw new Error('switch button not found: ' + key + '=' + val);
+    btn.click();
+  },
+  back: () => { history.back(); return onceRendered(); },
+  forward: () => { history.forward(); return onceRendered(); },
+  whenReady: () => ready,
+  snapshot() {
+    return {
+      view: history.state ? history.state.view : null,
+      hash: location.hash,
+      switches: history.state ? { ...history.state.switches } : null,
+      domView: app.dataset.view || null,
+      loading: app.classList.contains('loading'),
+      rulerCount: app.querySelectorAll('.ruler').length,
+      frontSurfaceInDom: !!app.querySelector('.front-surface'),
+      backSurfaceInDom: !!app.querySelector('.back-surface'),
+      pressed(key) {
+        const cur = app.querySelector(`.switch-group[aria-label] button[data-switch="${key}"][aria-pressed="true"]`);
+        return cur ? Number(cur.dataset.value) : null;
+      },
+    };
+  },
+  log: () => structuredClone(log),
+};
+
+addEventListener('popstate', render);
+addEventListener('hashchange', () => {
+  // 手动改写地址片段等没有 state 的入口：按该片段建立新位置状态
+  const v = viewFromHash();
+  if (!history.state || history.state.view !== v) {
+    history.replaceState(freshState(v), '');
+    emit('hash-adopt:' + v, {});
+    render();
+  }
+});
+document.getElementById('nav').addEventListener('click', (e) => {
+  const a = e.target.closest('a[data-view]');
+  if (!a) return;
+  e.preventDefault();
+  go(a.dataset.view);
+});
+
+// 冷开未知片段时规范化为正面
+if (!VIEWS.includes((location.hash || '').replace(/^#\//, ''))) {
+  history.replaceState(null, '', '#/front');
+}
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "name": "fold-leaflet-editor",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "折页编辑器：按地址片段分包的正/背/套印视图与历史位置状态还原",
+  "scripts": {
+    "pad": "node scripts/size-pad.mjs",
+    "size": "node scripts/check-sizes.mjs",
+    "serve": "node scripts/serve.mjs",
+    "test": "node scripts/size-pad.mjs && node scripts/check-sizes.mjs && node scripts/e2e.mjs"
+  }
+}
