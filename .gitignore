@@ -1,0 +1,8 @@
+# 本地运行产物
+.tmp/
+chrome-profile-*/
+*.log
+node_modules/
+
+# 注：public/thumbs/*.svg 为随仓库附带的 4096 字节合成缩略图，
+# 也可用 `npm run gen:thumbs` 重新生成（幂等）。

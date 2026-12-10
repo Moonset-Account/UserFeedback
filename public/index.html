@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>色票检索页 · 索引分页与缩略图按需加载核验台</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-phase="idle" data-mode="correct">
+  <div class="page">
+    <header class="site-header">
+      <div>
+        <h1>色票检索页</h1>
+        <p class="subtitle">
+          索引每页 <strong>7</strong> 张 · 缩略图各 <strong>4 KiB</strong> ·
+          结果窗口只含<strong>首个命中项</strong>与它在<strong>同页的直接后继</strong>；
+          命中落在页末时仅一张；无命中明确结束。
+        </p>
+      </div>
+      <div class="header-badges" aria-hidden="true">
+        <span class="badge">合成数据</span>
+        <span class="badge">localhost</span>
+        <span class="badge" id="server-badge">服务检测中…</span>
+      </div>
+    </header>
+
+    <section class="search-panel" aria-label="检索">
+      <form id="search-form" class="search-row" autocomplete="off">
+        <label class="visually-hidden" for="query-input">检索输入（卡号 / 色号 / 色名 / 色值）</label>
+        <input
+          id="query-input"
+          name="q"
+          type="text"
+          inputmode="text"
+          placeholder="输入卡号，例如 35（公开样例：0基第3页页内2号 → 35、36）"
+          data-testid="query-input"
+        />
+        <button type="submit" id="search-btn" class="btn btn-primary" data-testid="search-btn">检索</button>
+      </form>
+
+      <div class="mode-row">
+        <label for="mode-select" class="mode-label">实现模式：</label>
+        <select id="mode-select" data-testid="mode-select">
+          <option value="correct">修正版（默认）：仅为可见窗口请求缩略图</option>
+          <option value="buggy">对照版：边翻索引边下载整页落选缩略图（复现题述问题）</option>
+        </select>
+        <span class="mode-hint" id="mode-hint"></span>
+      </div>
+
+      <div class="scenario-bar" id="scenario-bar" aria-label="正常与边界条件场景"></div>
+
+      <div class="status-line" aria-live="polite">
+        <span class="status-dot" id="status-dot" aria-hidden="true"></span>
+        <span id="status" data-testid="status">就绪：输入卡号或点击下方场景开始检索。</span>
+      </div>
+
+      <div class="trace-row">
+        <span class="trace-label">索引轨迹（实际读取的索引页，0 基）：</span>
+        <div class="trace-chips" id="index-trace" data-testid="index-trace"></div>
+      </div>
+    </section>
+
+    <main class="layout">
+      <section class="result-panel" aria-label="检索结果窗口">
+        <h2 class="panel-title">结果窗口（命中项 + 同页直接后继）</h2>
+
+        <div id="result-window" class="result-window" data-testid="result-window" aria-live="polite">
+          <p class="placeholder" id="result-placeholder">尚未检索。窗口不会预先渲染任何索引缩略图。</p>
+        </div>
+
+        <div id="end-panel" class="end-panel" data-testid="end-panel" hidden>
+          <div class="end-icon" aria-hidden="true">■</div>
+          <h3 id="end-title">检索结束</h3>
+          <p id="end-message"></p>
+          <p class="end-meta" id="end-meta"></p>
+        </div>
+
+        <div id="eager-panel" class="eager-panel" data-testid="eager-panel" hidden>
+          <details open>
+            <summary>对照版提前下载的索引行（这些缩略图不属于可见窗口，是题述浪费的来源）</summary>
+            <div id="eager-list" class="eager-list" data-testid="eager-list"></div>
+          </details>
+        </div>
+      </section>
+
+      <aside class="verify-panel" aria-label="本次核验">
+        <h2 class="panel-title">本次运行核验</h2>
+        <ul class="verify-list" id="verify-rows" data-testid="verify-rows"></ul>
+        <div class="verdict" id="verify-verdict" data-testid="verify-verdict">尚未运行</div>
+        <details class="report-details">
+          <summary>机器可读报告 window.__swatch.getReport()</summary>
+          <pre id="report-json" class="report-json">{}</pre>
+        </details>
+        <p class="verify-note">
+          计数同时来自：页面 Resource Timing / 图片加载事件、CDP 网络事件与服务端
+          <code>/__stats</code> 地面真值；三者在浏览器测试中交叉核对。
+        </p>
+      </aside>
+    </main>
+
+    <footer class="site-footer">
+      <p>
+        仅使用本地合成色票与 <code>127.0.0.1</code>，不联网、不访问外部目标。
+        启动：<code>node server.js</code> 后打开 <code>http://127.0.0.1:8123/</code>；
+        测试：<code>node --test test/</code>（浏览器端到端需本机 Chrome）。详见 <code>README.md</code>。
+      </p>
+    </footer>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>色票检索页 · 入口跳转</title>
+  <!--
+    仅当从“工作区根目录”启动纯静态服务（如 python3 -m http.server）并打开本文件时使用：
+    把入口转发到 public/index.html，并保留 query（?scenario=sample / ?q=35 / ?mode=buggy）。
+    推荐入口仍是 `node server.js` -> http://127.0.0.1:8123/ （直接由 public 提供）。
+  -->
+  <meta http-equiv="refresh" content="0; url=public/index.html" />
+  <link rel="canonical" href="public/index.html" />
+  <style>
+    body { font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; background: #f4f6fa; color: #1c2433; display: grid; place-items: center; min-height: 100vh; margin: 0; }
+    .box { text-align: center; padding: 28px 34px; background: #fff; border: 1px solid #dce2ee; border-radius: 14px; box-shadow: 0 10px 30px rgba(28,36,51,.08); }
+    a { color: #2456d6; }
+  </style>
+  <script>
+    // 保留查询参数与哈希后跳转。
+    window.location.replace('public/index.html' + window.location.search + window.location.hash);
+  </script>
+</head>
+<body>
+  <div class="box">
+    <p>正在进入色票检索页…</p>
+    <p>若未自动跳转，请点击 <a href="public/index.html">public/index.html</a></p>
+  </div>
+</body>
+</html>

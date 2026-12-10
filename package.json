@@ -1,0 +1,22 @@
+{
+  "name": "swatch-index-retrieval",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "色票检索页：索引每页7张、仅加载命中项与同页直接后继缩略图的前端修复与核验套件（纯合成数据 / localhost）",
+  "scripts": {
+    "start": "node server.js",
+    "serve": "node server.js",
+    "gen:thumbs": "node tools/make-thumbnails.mjs",
+    "test": "node --test test/core.test.js test/http.test.js test/browser.test.js test/static-browser.test.js",
+    "test:core": "node --test test/core.test.js",
+    "test:http": "node --test test/http.test.js",
+    "test:browser": "node --test test/browser.test.js",
+    "test:static": "node --test test/static-browser.test.js",
+    "browser:check": "node tools/browser-check.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "license": "MIT"
+}
