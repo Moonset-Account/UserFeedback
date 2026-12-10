@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>浏览器自动测试 · 3×2 六色版辊核验台</title>
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body class="test-page">
+  <h1>浏览器真实画布核验</h1>
+  <p class="hint">
+    本页在同源 iframe 中打开真实入口 <code>../index.html</code>，通过 <code>getImageData</code>
+    直接读取输出画布，并对输出上下文的绘制方法做独立计数。所有断言均为合成输入，不访问网络。
+  </p>
+
+  <div class="test-summary">
+    <span id="test-verdict" class="test-verdict">运行中…</span>
+    <span id="test-counts" class="badge badge-muted mono">0 / 0</span>
+    <a class="btn" href="../index.html" target="_blank" rel="noopener">在新标签打开被测页面</a>
+  </div>
+
+  <div class="test-iframe-wrap">
+    <iframe id="app-frame" src="../index.html" title="被测应用 index.html"></iframe>
+  </div>
+
+  <h2>断言结果</h2>
+  <ul id="test-results" class="test-results"></ul>
+
+  <script src="./verify.js"></script>
+</body>
+</html>

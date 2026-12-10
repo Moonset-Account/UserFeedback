@@ -1,0 +1,21 @@
+{
+  "name": "tile-roller-3x2-rgba-check",
+  "version": "1.0.0",
+  "private": true,
+  "description": "3×2 六色版辊相位平铺与整行 RGBA 画布核验台（纯静态、零运行时依赖、仅 localhost 合成输入）",
+  "scripts": {
+    "test": "node --test",
+    "test:core": "node --test tests/core.test.js",
+    "test:http": "node --test tests/http.test.cjs",
+    "test:browser": "node --test tests/browser.test.mjs",
+    "test:browser:py": "node --test tests/browser-py.test.cjs",
+    "serve": "node tests/serve.mjs",
+    "serve:py": "python3 -m http.server 8000 --bind 127.0.0.1",
+    "browser": "node tests/browser-check.mjs",
+    "browser:py": "python3 tests/browser_check.py"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "UNLICENSED"
+}

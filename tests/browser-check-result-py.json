@@ -1,0 +1,159 @@
+{
+  "at": "2026-12-11T02:24:13",
+  "base": "http://127.0.0.1:8142/",
+  "launchErrors": [],
+  "sample": {
+    "width": 12,
+    "height": 4,
+    "first3Reds": [
+      160,
+      100,
+      130
+    ],
+    "alphaOk": true
+  },
+  "outputCallsAfterOriginChange": [
+    {
+      "method": "putImageData",
+      "canvasId": "output-canvas",
+      "at": 104.90000003576279
+    }
+  ],
+  "budget": {
+    "lastOriginChangeCalls": 1,
+    "lastRenderPaintCalls": 1,
+    "totalOutputPaintCalls": 2,
+    "methodCounts": {
+      "putImageData": 2
+    }
+  },
+  "eventCheck": {
+    "ox": 4,
+    "reds": [
+      160,
+      100,
+      130
+    ]
+  },
+  "perf": {
+    "iterations": 200,
+    "totalMs": 4.699999988079071,
+    "avgMs": 0.023499999940395356,
+    "width": 12,
+    "height": 4
+  },
+  "verify": {
+    "passed": 21,
+    "failed": 0,
+    "total": 21,
+    "results": [
+      {
+        "name": "默认状态为样例参数 ox=-2, oy=1, W=12, H=4, row=0",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "样例：API 从画布读回首行前三红度 [160,100,130]（完整 RGBA）",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "样例：测试代码直接对 #output-canvas 调 getImageData 复核",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "样例：页面 JSON 读数与首三红度 DOM 文本已更新",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "核心：(-3,0) 为整周期负平移，首行回到 [10,40,70]",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "核心：(0,-2) 为纵向整周期负平移",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "边界：宽度可设为 111，画布后备尺寸与整行长度均为 111",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "边界：宽度 999 被夹到 111，宽度 0 被夹到 1",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "全像素：6 组原点（含负坐标）× 111 宽整帧读回与模型完全一致",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "约束：每次换原点后输出画布绘制调用恰好 1 次（且为 putImageData）",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "约束：仅切换核验行（getImageData 读回）不产生任何输出绘制",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "约束：同一新原点连续 input+change 只提交 1 次绘制；同值重复事件 0 次",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "交互：在 #origin-x 输入 3 并派发 input 事件后画布立即更新",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "交互：拖动 #origin-y-range 到 -2 后状态与画布同步",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "复核表：所选行渲染 W 张像素卡片，data-rgba 与画布读回一致",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "检查器：点击第 0 张卡片后显示的读回值与期望一致",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "素材编辑：把第 0 格红度改为 200 后素材画布与输出同步",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "恢复：resetSample 后公开样例完全还原",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "性能：111×4 下 100 次“提交+读回”平均 < 5ms",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "性能：50 次完整换原点（含 DOM 复核表重建，W=111）总耗时 < 2000ms",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "页面无初始化错误横幅",
+        "ok": true,
+        "detail": ""
+      }
+    ]
+  },
+  "consoleErrors": [],
+  "failures": []
+}

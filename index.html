@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3×2 六色版辊 · 相位平铺与整行 RGBA 核验台</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Crect width='4' height='4' fill='%230a0000'/%3E%3Crect x='4' width='4' height='4' fill='%23280000'/%3E%3Crect x='8' width='4' height='4' fill='%23460000'/%3E%3Crect y='4' width='4' height='4' fill='%23640000'/%3E%3Crect x='4' y='4' width='4' height='4' fill='%23820000'/%3E%3Crect x='8' y='4' width='4' height='4' fill='%23a00000'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主内容</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 12 8" width="34" height="23" role="img" aria-label="3×2 六色版辊缩略图">
+            <rect width="4" height="4" fill="#0a0000"/><rect x="4" width="4" height="4" fill="#280000"/><rect x="8" width="4" height="4" fill="#460000"/>
+            <rect y="4" width="4" height="4" fill="#640000"/><rect x="4" y="4" width="4" height="4" fill="#820000"/><rect x="8" y="4" width="4" height="4" fill="#a00000"/>
+          </svg>
+        </span>
+        <div>
+          <h1>3×2 六色版辊 · 相位平铺核验台</h1>
+          <p class="subtitle">负坐标原点 · 跨接缝相位连续 · 从输出画布读回整行最终 RGBA · 每次换原点仅一次输出画布提交</p>
+        </div>
+      </div>
+      <nav class="top-links" aria-label="测试与说明">
+        <a href="./tests/verify.html" target="_blank" rel="noopener">浏览器自动测试</a>
+        <a href="./README.md" target="_blank" rel="noopener">运行与核验说明</a>
+      </nav>
+    </div>
+  </header>
+
+  <div id="error-banner" class="error-banner" role="alert" hidden></div>
+
+  <main id="main" class="layout">
+    <!-- 左：题面与控制台 -->
+    <aside class="panel controls-panel" aria-label="题面与控制台">
+      <section class="card problem-card" aria-labelledby="problem-title">
+        <h2 id="problem-title">原始题面（原样呈现）</h2>
+        <p class="problem-text">页面重复铺一块3×2的六色版辊，原点可平移到负坐标。需从画布取得整行的最终RGBA，保持跨接缝的相位，读者改变原点后仍能复核每一像素。输出区宽可达111像素，每次换原点后向输出画布提交的绘制操作最多一次，生成原始六色素材不计。</p>
+        <div class="sample-box">
+          <p><strong>公开输入样例：</strong>3×2图案的两行依次为红度[10,40,70]与[100,130,160]，原点平移(-2,1)。</p>
+          <p><strong>可观察结果：</strong>输出首行前三像素红度<span id="sample-expected" class="mono">[160,100,130]</span>，继续沿该相位重复。</p>
+        </div>
+        <p class="formula mono">P(x,y) = M[ ((x−ox) mod 3), ((y−oy) mod 2) ]</p>
+        <p class="hint">mod 为欧几里得取模（余数非负）。默认状态即样例：ox=-2、oy=1，因此首行 x=0..2 取素材第 1 行第 2、0、1 列。</p>
+      </section>
+
+      <section class="card" aria-labelledby="origin-title">
+        <h2 id="origin-title">原点平移（可为负坐标）</h2>
+        <div class="control-grid">
+          <label class="field">
+            <span class="field-label">原点 X（px）</span>
+            <div class="input-row">
+              <input id="origin-x" type="number" step="1" min="-100000" max="100000" value="-2" inputmode="numeric" aria-describedby="origin-help" />
+              <input id="origin-x-range" class="range" type="range" min="-24" max="24" step="1" value="-2" aria-label="原点 X 滑块" />
+            </div>
+          </label>
+          <label class="field">
+            <span class="field-label">原点 Y（px）</span>
+            <div class="input-row">
+              <input id="origin-y" type="number" step="1" min="-100000" max="100000" value="1" inputmode="numeric" aria-describedby="origin-help" />
+              <input id="origin-y-range" class="range" type="range" min="-24" max="24" step="1" value="1" aria-label="原点 Y 滑块" />
+            </div>
+          </label>
+        </div>
+        <p id="origin-help" class="hint">整数像素偏移；修改后立即重绘输出画布（同步、单次提交）。</p>
+        <div class="preset-row" role="group" aria-label="原点预设">
+          <button type="button" class="btn preset-btn" data-ox="-2" data-oy="1">样例 (-2, 1)</button>
+          <button type="button" class="btn preset-btn" data-ox="0" data-oy="0">对齐 (0, 0)</button>
+          <button type="button" class="btn preset-btn" data-ox="-3" data-oy="-2">整周期 (-3, -2)</button>
+          <button type="button" class="btn preset-btn" data-ox="2" data-oy="3">正相位 (2, 3)</button>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="size-title">
+        <h2 id="size-title">输出区尺寸（宽上限 111 px）</h2>
+        <div class="control-grid">
+          <label class="field">
+            <span class="field-label">输出宽度 W</span>
+            <div class="input-row">
+              <input id="width" type="number" step="1" min="1" max="111" value="12" inputmode="numeric" />
+              <input id="width-range" class="range" type="range" min="1" max="111" step="1" value="12" aria-label="输出宽度滑块" />
+            </div>
+          </label>
+          <label class="field">
+            <span class="field-label">输出高度 H</span>
+            <div class="input-row">
+              <input id="height" type="number" step="1" min="1" max="24" value="4" inputmode="numeric" />
+              <input id="height-range" class="range" type="range" min="1" max="24" step="1" value="4" aria-label="输出高度滑块" />
+            </div>
+          </label>
+        </div>
+        <div class="preset-row">
+          <button type="button" class="btn" id="width-max-btn">宽度拉满 111</button>
+          <button type="button" class="btn" id="reset-sample">恢复公开样例</button>
+        </div>
+        <label class="field row-select-field">
+          <span class="field-label">读回并核验的整行 y</span>
+          <select id="row-select" aria-label="选择要从画布读回的输出行"></select>
+        </label>
+      </section>
+
+      <section class="card" aria-labelledby="material-title">
+        <h2 id="material-title">原始六色素材（3×2，红度合成输入）</h2>
+        <div id="material-editor" class="material-editor" aria-label="六个素材格的红度编辑">
+          <!-- 由 app.js 依据六个红度输入渲染 -->
+        </div>
+        <div class="material-preview-row">
+          <canvas id="material-canvas" width="3" height="2" aria-label="原始 3 乘 2 六色素材画布（3×2 后备像素）"></canvas>
+          <p class="hint">素材画布为 3×2 后备像素，CSS 放大显示（像素化）。生成素材的提交不计入输出画布次数。红度模型：RGBA = (红度, 0, 0, 255)，与题面仅给出红度一致。</p>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="view-title">
+        <h2 id="view-title">显示与导出</h2>
+        <div class="preset-row">
+          <button type="button" class="btn zoom-btn" data-zoom="1">1×</button>
+          <button type="button" class="btn zoom-btn" data-zoom="2">2×</button>
+          <button type="button" class="btn zoom-btn" data-zoom="4">4×</button>
+          <button type="button" class="btn zoom-btn" data-zoom="8">8×</button>
+          <button type="button" class="btn" id="zoom-fit">自适应</button>
+        </div>
+        <div class="preset-row">
+          <label class="check"><input type="checkbox" id="toggle-grid" checked /> 像素网格</label>
+          <label class="check"><input type="checkbox" id="toggle-seams" checked /> 接缝相位线</label>
+        </div>
+        <div class="preset-row">
+          <button type="button" class="btn" id="download-row">下载所选行 RGBA JSON</button>
+        </div>
+      </section>
+    </aside>
+
+    <!-- 右：舞台与核验 -->
+    <section class="panel stage-panel" aria-label="画布舞台与核验结果">
+      <div class="status-bar" aria-live="polite">
+        <span id="badge-readback" class="badge badge-ok">画布读回一致</span>
+        <span id="badge-draw" class="badge badge-ok" title="对输出画布上下文的全部绘制方法（putImageData/drawImage/fillRect 等）独立计数">输出绘制 1 次 / 上限 1</span>
+        <span id="badge-phase" class="badge badge-ok">全帧相位校验通过</span>
+        <span id="perf-line" class="badge badge-muted mono">render — ms</span>
+      </div>
+
+      <div class="stage-card card">
+        <div class="stage-head">
+          <h2>输出画布 <span class="mono" id="canvas-size-label">12 × 4</span></h2>
+          <p class="hint">后备像素即输出像素；下方放大仅为观察，不改变 getImageData 结果。点击任意像素可查看复核详情。</p>
+        </div>
+        <div class="stage-scroll" id="stage-scroll">
+          <div class="canvas-wrap" id="output-wrap">
+            <canvas id="output-canvas" width="12" height="4" role="img"
+              aria-label="按原点相位重复平铺的输出画布"></canvas>
+            <div id="overlay-layer" class="overlay-layer" aria-hidden="true"></div>
+          </div>
+        </div>
+        <div class="legend" id="seam-legend"></div>
+      </div>
+
+      <section class="card readout-card" aria-labelledby="row-readout-title">
+        <div class="readout-head">
+          <h2 id="row-readout-title">整行最终 RGBA（<span id="row-readout-y">y=0</span>，直接来自输出画布 getImageData）</h2>
+          <span class="first-three">首行前三红度：<code id="first-three-reds" class="mono">[…]</code>（样例期望 <code class="mono">[160,100,130]</code>）</span>
+        </div>
+        <pre id="row-rgba-json" class="rgba-json mono" tabindex="0" aria-label="所选整行的 RGBA JSON">[]</pre>
+      </section>
+
+      <section class="card" aria-labelledby="pixels-title">
+        <div class="readout-head">
+          <h2 id="pixels-title">逐像素复核表（所选整行，共 <span id="pixel-count">0</span> 像素）</h2>
+          <p class="hint">每张卡片的 RGBA 均读自输出画布；括号内为该像素在 3×2 素材中的相位格坐标。点击可在下方检查器定位。</p>
+        </div>
+        <div id="row-pixels" class="pixel-cards"></div>
+      </section>
+
+      <section class="card" aria-labelledby="frame-title">
+        <div class="readout-head">
+          <h2 id="frame-title">整帧像素矩阵（画布读回，点击检查）</h2>
+          <p class="hint">颜色块即画布真实像素；悬停查看坐标、相位与 RGBA。</p>
+        </div>
+        <div id="frame-grid" class="frame-grid"></div>
+      </section>
+
+      <section class="card inspector-card" aria-labelledby="inspector-title">
+        <h2 id="inspector-title">像素检查器</h2>
+        <div id="inspector" class="inspector">
+          <p class="hint">点击输出画布、逐像素卡片或整帧矩阵中的任一像素。</p>
+        </div>
+      </section>
+
+      <section class="card test-entry-card">
+        <h2>自动化测试与核验</h2>
+        <p class="hint">
+          本仓库附带：<code>tests/core.test.js</code>（Node 内置测试运行器，覆盖样例、负坐标、接缝周期、111 宽边界与性能）、
+          <code>tests/verify.html</code>（在真实浏览器中对本页面画布做断言，并独立统计输出画布绘制调用）、
+          <code>tests/browser-check.mjs</code>（可选 Playwright 端到端核验）。
+        </p>
+        <p><a class="btn btn-primary" href="./tests/verify.html" target="_blank" rel="noopener">打开浏览器测试页 tests/verify.html</a></p>
+      </section>
+
+      <footer class="page-footer">
+        <p>合成输入 · 仅 localhost · 无外部网络依赖。运行方式见 <a href="./README.md" target="_blank" rel="noopener">README.md</a>。</p>
+        <p id="app-status" class="mono" role="status">初始化中…</p>
+      </footer>
+    </section>
+  </main>
+
+  <script src="./tile-core.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
