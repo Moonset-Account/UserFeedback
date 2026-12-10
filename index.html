@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>签收册线上版</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 2em auto; max-width: 46em; color: #222; }
+  nav button { margin-right: .5em; }
+  #receipt, #check-host { border: 1px solid #ccc; border-radius: 6px; padding: 1em; margin-top: 1em; }
+  .check-grid { display: flex; gap: 1em; }
+  .check-col { flex: 1; border: 1px solid #ddd; border-radius: 4px; padding: .5em; }
+  .diff { background: #fff3cd; }
+  [hidden] { display: none; }
+</style>
+</head>
+<body>
+<header><h1>签收册线上版</h1></header>
+<nav>
+  打开回执:
+  <button data-open="R1">R1</button>
+  <button data-open="R2">R2</button>
+  <button data-open="R7">R7</button>
+</nav>
+<main>
+  <section id="receipt">
+    <h2>普通回执</h2>
+    <p>编号: <span id="num"></span> &nbsp; 版别: <span id="ver"></span></p>
+    <p>签收人: <span id="signer"></span></p>
+    <p>条目: <span id="items"></span></p>
+    <p>
+      <button id="switch-ver">切换版别(甲/乙)</button>
+      <button id="open-check">打开核对页</button>
+      <button id="close-check">返回普通回执</button>
+    </p>
+  </section>
+  <section id="check-host" hidden></section>
+</main>
+<!-- 冷首屏只加载普通视图脚本(4 KiB); 核对视图脚本(18 KiB)按需加载, 每会话至多一次 -->
+<script src="assets/receipt-view.js"></script>
+</body>
+</html>
