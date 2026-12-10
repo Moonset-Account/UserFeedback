@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>同一地址 · 双语校样</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <h1>同一地址 · 双语校样</h1>
+      <p class="sub">
+        同一地址按阅读语言返回中文或日文校样；每次访问都向服务端重验，未变的回合只回 304。
+      </p>
+    </header>
+
+    <main class="layout">
+      <section class="panel" aria-labelledby="address-title">
+        <h2 id="address-title">地址</h2>
+        <div class="address-row">
+          <code id="address" class="address">/proof</code>
+          <span class="badge" id="address-note">两种语言共用此地址</span>
+        </div>
+
+        <h2>阅读语言</h2>
+        <div class="lang-switch" role="radiogroup" aria-label="阅读语言">
+          <label class="lang-option">
+            <input type="radio" name="lang" value="zh" checked />
+            <span>中文</span>
+          </label>
+          <label class="lang-option">
+            <input type="radio" name="lang" value="ja" />
+            <span>日本語</span>
+          </label>
+        </div>
+        <p class="hint">
+          浏览器语言：<code id="browser-lang">—</code>。切换阅读语言不会改变地址。
+        </p>
+
+        <h2>操作</h2>
+        <div class="actions">
+          <button id="read" type="button" class="primary">阅读一次</button>
+          <button id="reopen" type="button">重开空缓存窗口</button>
+          <button id="bump" type="button">服务端更新本语言版本</button>
+          <button id="demo" type="button" class="ghost">播放验收样例</button>
+        </div>
+        <p id="notice" class="notice" role="status" aria-live="polite"></p>
+
+        <h2>服务端</h2>
+        <dl class="stats" id="server-stats"></dl>
+      </section>
+
+      <section class="panel" aria-labelledby="viewer-title">
+        <h2 id="viewer-title">当前正文</h2>
+        <div class="meta-row">
+          <span class="pill" id="view-lang">—</span>
+          <span class="pill" id="view-version">—</span>
+          <span class="pill" id="view-status">—</span>
+          <span class="pill" id="view-etag">—</span>
+        </div>
+        <pre id="body" class="body" aria-live="polite"></pre>
+        <dl class="stats" id="window-stats"></dl>
+      </section>
+
+      <section class="panel wide" aria-labelledby="timeline-title">
+        <h2 id="timeline-title">请求时间线</h2>
+        <p class="hint">
+          一个“起始空缓存窗口”从空缓存开始，最多传三份正文；304 不计入正文预算。
+          “重开空缓存窗口”会清空全部按语言分槽的缓存并重新起算。
+        </p>
+        <ol id="timeline" class="timeline"></ol>
+      </section>
+    </main>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

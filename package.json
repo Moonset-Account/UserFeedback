@@ -1,0 +1,12 @@
+{
+  "name": "one-url-localized-proof",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "同一地址按阅读语言返回中文/日文校样的前端与传输模型",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test \"test/**/*.test.js\"",
+    "test:watch": "node --test --watch \"test/**/*.test.js\""
+  }
+}
