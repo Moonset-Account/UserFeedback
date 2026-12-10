@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NDJSON 流式渲染验证（本地合成数据）</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header>
+    <h1>远程索引逐行流式渲染验证</h1>
+    <p class="sub">
+      服务端按 UTF-8 逐行下发带编号 <code>id</code>、题名 <code>title</code>、命中标记
+      <code>yes</code> 的 JSON 行；页面通过 <code>response.body.getReader()</code>
+      增量解析，换行终止的行立即可见，无需等待连接结束。全部数据为本地合成。
+    </p>
+  </header>
+
+  <section class="controls">
+    <label for="scenario">场景：</label>
+    <select id="scenario">
+      <option value="sample">sample — 题面样例（暂停/恢复，尾行无换行）</option>
+      <option value="multibyte">multibyte — 中文多字节跨块切断</option>
+      <option value="escapes">escapes — 转义换行 / CRLF / 空行</option>
+      <option value="unterminated">unterminated — 单行无换行直接结束</option>
+      <option value="empty">empty — 空响应体</option>
+      <option value="multi">multi — 多行延迟下发顺序校验</option>
+    </select>
+    <button id="startBtn" type="button">开始流式读取</button>
+    <button id="resumeBtn" type="button" disabled>恢复服务端尾段</button>
+    <button id="clearBtn" type="button">清空</button>
+    <button id="selftestBtn" type="button">运行浏览器自测</button>
+  </section>
+
+  <section class="status">
+    <span id="connState" class="badge idle">连接：未开始</span>
+    <span id="counter" class="badge">已接收记录：0</span>
+    <span id="hitCounter" class="badge hit">命中序列：[]</span>
+    <span id="latency" class="badge">首条命中可见耗时：—</span>
+  </section>
+
+  <section class="panels">
+    <div class="panel">
+      <h2>实时记录（按到达顺序）</h2>
+      <ol id="recordList" class="record-list"></ol>
+    </div>
+    <div class="panel">
+      <h2>浏览器自测结果</h2>
+      <ul id="testResults" class="test-results"></ul>
+    </div>
+  </section>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

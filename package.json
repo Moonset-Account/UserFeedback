@@ -1,0 +1,14 @@
+{
+  "name": "ndjson-streaming-verification",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "UTF-8 逐行流式 JSON（NDJSON）前端增量渲染验证，仅使用本地合成数据",
+  "scripts": {
+    "start": "node server/server.js",
+    "test": "node --test \"tests/*.test.js\""
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
