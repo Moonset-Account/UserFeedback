@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>fsync/1 浏览器核验套件</title>
+  <link rel="stylesheet" href="../css/app.css" />
+</head>
+<body>
+  <main class="test-page">
+    <header class="topbar" style="border-radius:14px; padding:0; overflow:hidden">
+      <div class="topbar-inner" style="padding:20px 24px">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">✔</span>
+          <div>
+            <h1>fsync/1 浏览器真实断言套件</h1>
+            <p class="subtitle">与 <code style="background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.3);color:#fff">node --test tests/node.test.mjs</code>、<code style="background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.3);color:#fff">node scripts/verify.mjs</code> 共用 tests/suite.js（ESM，type=module）；全部为合成输入，无网络请求。</p>
+          </div>
+        </div>
+        <div class="topbar-links">
+          <a class="link-btn" href="../index.html">← 返回演练入口</a>
+        </div>
+      </div>
+    </header>
+
+    <p class="test-summary" id="summary">正在执行断言…</p>
+    <ul class="test-list" id="checks"></ul>
+
+    <section class="card" style="margin-top:22px">
+      <div class="section-head"><h2>核验方式</h2></div>
+      <p style="margin:0;color:var(--ink-soft);font-size:13.5px;line-height:1.8">
+        1. 本页通过本地静态服务打开（<code>bash scripts/serve.sh</code> 后访问
+        <code>http://127.0.0.1:8123/tests/browser.html</code>），ES 模块与同源资源均正常加载；<br />
+        2. 每条断言直接调用 <code>js/core.js</code> 的真实实现：报文编码、UTF-8 字节计量、Receiver 版本门控、基线净差重建、墓碑与脚本化轮次；<br />
+        3. 页面标题会写成 <code>FSYNC 16/16 PASS</code>，并暴露 <code>window.__FSYNC_RESULT__</code> 供无头浏览器/外部核验读取；<br />
+        4. 命令行等价核验：<code>node --test tests/node.test.mjs</code> 或 <code>node scripts/verify.mjs</code>（报告写入 <code>reports/verify-report.json</code>）。
+      </p>
+    </section>
+  </main>
+  <script type="module" src="./browser-run.js"></script>
+</body>
+</html>

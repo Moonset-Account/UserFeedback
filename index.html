@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>校屏副页版本汇合演练 · fsync/1（合成输入 / localhost）</title>
+  <link rel="stylesheet" href="./css/app.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">⇄</span>
+        <div>
+          <h1>校屏双页标记汇合演练 <span class="proto-tag">fsync/1 · UTF-8 JSON</span></h1>
+          <p class="subtitle">题面：副页停在 v7，主窗合并到 v9（仅 0/1/2 号最终差异），旧 v8 迟到；画面不倒退、删除标记不复活、追赶正文 ≤ 120 字节。</p>
+        </div>
+      </div>
+      <div class="topbar-links">
+        <a class="link-btn" href="./tests/browser.html" target="_blank" rel="noopener">浏览器自检页</a>
+        <a class="link-btn" href="./secondary.html" target="_blank" rel="noopener">打开真实副页窗口</a>
+        <a class="link-btn" href="./README.md" target="_blank" rel="noopener">运行说明</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+    <!-- 控制条 -->
+    <section class="card control-card" aria-label="演练控制">
+      <div class="control-group">
+        <label for="n-select" class="control-label">标记枚数 N（题面 17–37）</label>
+        <select id="n-select" class="select" aria-label="选择标记枚数"></select>
+      </div>
+      <div class="control-group buttons">
+        <button id="btn-play" class="btn btn-primary" type="button">▶ 播放题面样例（9 先 8 后）</button>
+        <button id="btn-ordered" class="btn" type="button">正常按帧汇合 7→8→9</button>
+        <button id="btn-dup" class="btn btn-warn" type="button">边界：重发相同 v9（计费）</button>
+        <button id="btn-delete" class="btn btn-danger" type="button">边界：删除墓碑 + 旧 8 迟到</button>
+        <button id="btn-reset" class="btn btn-ghost" type="button">重置到 v7</button>
+        <button id="btn-secondary" class="btn btn-ghost" type="button">在新窗口打开副页</button>
+      </div>
+      <div class="status-line" id="status-line" role="status" aria-live="polite">
+        <span class="status-dot" id="status-dot"></span>
+        <span id="status-text">已加载合成夹具：主窗与校屏副页均持有版本 7。页面将自动播放题面样例。</span>
+        <span class="scenario-tag" id="scenario-tag">就绪</span>
+      </div>
+    </section>
+
+    <!-- 指标卡 -->
+    <section class="metric-grid" aria-label="实时核验指标">
+      <article class="metric-card">
+        <h2>副页显示版本</h2>
+        <div class="metric-value"><span id="sec-version">7</span><span class="metric-unit">v</span></div>
+        <p class="metric-sub">主窗 <b id="main-version">7</b> v · 高水位单调门控</p>
+      </article>
+      <article class="metric-card">
+        <h2>相对 v7 最终差异</h2>
+        <div class="metric-value"><span id="diff-count">0</span><span class="metric-unit">处</span></div>
+        <p class="metric-sub">差异序号 <code id="diff-ids">[]</code></p>
+      </article>
+      <article class="metric-card metric-budget" id="budget-card">
+        <h2>追赶轮正文累计 <span class="budget-limit">/ 120 B</span></h2>
+        <div class="metric-value"><span id="catchup-bytes">0</span><span class="metric-unit">B</span></div>
+        <div class="budget-bar"><span id="catchup-bar" class="budget-fill" style="width:0%"></span></div>
+        <p class="metric-sub" id="catchup-detail">请求 + 合并净差 + 重发（同版本重发也计费）</p>
+      </article>
+      <article class="metric-card">
+        <h2>本轮全部链路正文</h2>
+        <div class="metric-value"><span id="total-bytes">0</span><span class="metric-unit">B</span></div>
+        <p class="metric-sub" id="phase-breakdown">尚无发送</p>
+      </article>
+      <article class="metric-card">
+        <h2>两屏一致性</h2>
+        <div class="metric-value match-value" id="match-badge"><span class="match-icon">●</span> 一致</div>
+        <p class="metric-sub">序号 / 文字 / 存活 / 版本戳逐项比对</p>
+      </article>
+      <article class="metric-card">
+        <h2>旧帧拦截 / 重复忽略</h2>
+        <div class="metric-value"><span id="stale-count">0</span><span class="metric-unit">/ </span><span id="dup-count">0</span></div>
+        <p class="metric-sub">迟到 v8 等旧帧被水位门控丢弃</p>
+      </article>
+    </section>
+
+    <!-- 双屏 -->
+    <section class="screens-grid">
+      <article class="screen-panel" aria-label="主窗发送方">
+        <header class="screen-head sender">
+          <div class="screen-title"><span class="screen-dot sender-dot"></span>主窗（发送方 · 合并状态）</div>
+          <div class="screen-version">版本 <b id="main-version-head">7</b></div>
+        </header>
+        <div class="table-wrap">
+          <table class="marker-table" id="main-table">
+            <thead>
+              <tr><th class="col-no">序号</th><th class="col-text">文字</th><th class="col-rev">版本戳</th><th class="col-state">状态 / 标记</th></tr>
+            </thead>
+            <tbody id="main-rows"></tbody>
+          </table>
+        </div>
+      </article>
+
+      <article class="screen-panel" aria-label="校屏副页接收方">
+        <header class="screen-head receiver">
+          <div class="screen-title"><span class="screen-dot receiver-dot"></span>校屏副页（接收方 · 模拟慢页）</div>
+          <div class="screen-version">版本 <b id="sec-version-head">7</b></div>
+        </header>
+        <div class="table-wrap">
+          <table class="marker-table" id="sec-table">
+            <thead>
+              <tr><th class="col-no">序号</th><th class="col-text">文字</th><th class="col-rev">版本戳</th><th class="col-state">状态 / 标记</th></tr>
+            </thead>
+            <tbody id="sec-rows"></tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
+    <!-- 帧台账 -->
+    <section class="card ledger-card" aria-label="报文台账">
+      <div class="section-head">
+        <h2>链路报文台账（JSON 正文与 UTF-8 字节计费）</h2>
+        <p class="section-hint">每次发送都按 <code>TextEncoder</code> 计字节；重送相同版本同样入账。</p>
+      </div>
+      <div class="ledger-wrap">
+        <table class="ledger-table">
+          <thead>
+            <tr>
+              <th class="col-seq">#</th>
+              <th class="col-time">时间</th>
+              <th class="col-phase">阶段</th>
+              <th class="col-label">说明</th>
+              <th class="col-body">UTF-8 JSON 正文</th>
+              <th class="col-bytes">字节</th>
+              <th class="col-result">接收结果</th>
+            </tr>
+          </thead>
+          <tbody id="ledger-body">
+            <tr class="ledger-empty"><td colspan="7">尚无报文——点击上方按钮播放脚本。</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 协议约定 -->
+    <section class="card protocol-card" aria-label="协议约定">
+      <div class="section-head">
+        <h2>双方约定的 fsync/1 报文（本轮实际字节数由测试锁定）</h2>
+      </div>
+      <div class="protocol-grid">
+        <div class="protocol-item">
+          <h3>追赶请求（副页 → 主窗） · 7 B</h3>
+          <pre class="json-block">{"r":7}</pre>
+          <p>接收方上报自己持有的最高版本。</p>
+        </div>
+        <div class="protocol-item">
+          <h3>合并净差 v9（主窗 → 副页） · 58 B</h3>
+          <pre class="json-block">{"v":9,"b":7,"u":[[0,9,"新0"],[1,9,"新1"],[2,9,"新2"]]}</pre>
+          <p>相对基线 b=7 的全部净变化，恰为 0/1/2 三处；<code>text=null</code> 表示删除墓碑。</p>
+        </div>
+        <div class="protocol-item">
+          <h3>迟到旧帧 v8（慢链路） · 52 B</h3>
+          <pre class="json-block">{"v":8,"b":7,"u":[[3,8,"t3"],[4,8,"t4"],[5,8,"t5"]]}</pre>
+          <p>“改了又改回”的中间帧；在 v9 之后到达时被水位门控丢弃。</p>
+        </div>
+      </div>
+      <div class="invariant-list">
+        <div><b>不变量 ① 版本单调：</b>任何 <code>v ≤ 高水位</code> 的帧判为 stale/duplicate，画面版本只前进。</div>
+        <div><b>不变量 ② 净差收敛：</b>v9 是相对 v7 的合并净差；应用时从保留的 v7 基线重建再套用，有序 7→8→9 也能收敛到同一终态。</div>
+        <div><b>不变量 ③ 墓碑不复活：</b>新版 <code>text:null</code> 删除的标记，旧帧中的存活记录不得重新显示。</div>
+        <div><b>不变量 ④ 字节预算：</b>样例追赶轮累计 65 B（请求 7 + 净差 58）≤ 120 B；含迟到 v8 的整轮合计 117 B。</div>
+      </div>
+    </section>
+
+    <!-- 页面内自检 -->
+    <section class="card selfcheck-card" aria-label="内置自检">
+      <div class="section-head">
+        <h2>内置真实断言（与 <code>tests/browser.html</code>、<code>node --test</code> 同一套件）</h2>
+        <div class="selfcheck-actions">
+          <span id="selfcheck-summary" class="selfcheck-summary">运行中…</span>
+          <button id="btn-rerun-checks" class="btn btn-ghost btn-sm" type="button">重新运行自检</button>
+          <a class="link-btn" href="./tests/browser.html" target="_blank" rel="noopener">完整浏览器测试页 →</a>
+        </div>
+      </div>
+      <ul id="selfcheck-list" class="selfcheck-list"></ul>
+      <p class="perf-line" id="perf-line">性能采样：等待渲染…</p>
+    </section>
+
+    <footer class="footer">
+      <p>仅使用确定性合成输入与 <code>http://127.0.0.1</code> 本地静态服务；不联网安装、不访问外部目标、不读取凭据、不上传数据。</p>
+      <p>核验命令：<code>node --test tests/node.test.mjs</code> ｜ <code>node scripts/verify.mjs</code> ｜ 启动服务：<code>bash scripts/serve.sh</code>（默认 http://127.0.0.1:8123/index.html）</p>
+    </footer>
+  </main>
+
+  <div id="toast" class="toast" role="alert" hidden></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

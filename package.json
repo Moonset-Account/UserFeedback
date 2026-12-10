@@ -1,0 +1,21 @@
+{
+  "name": "fsync-calibration-round",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "校屏副页版本汇合演练：紧凑 UTF-8 JSON 追赶、乱序旧帧门控与删除墓碑防护（纯合成输入 / localhost）",
+  "scripts": {
+    "test": "node --test tests/node.test.mjs tests/http-smoke.test.mjs tests/browser-headless.test.mjs",
+    "test:core": "node --test tests/node.test.mjs",
+    "test:http": "node --test tests/http-smoke.test.mjs",
+    "test:browser": "node --test tests/browser-headless.test.mjs",
+    "verify": "node scripts/verify.mjs",
+    "serve": "node scripts/serve.mjs",
+    "serve:sh": "bash scripts/serve.sh",
+    "serve:py": "python3 -m http.server 8123 --bind 127.0.0.1"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "UNLICENSED"
+}

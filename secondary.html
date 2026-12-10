@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>校屏副页（真实第二窗口）· fsync/1</title>
+  <link rel="stylesheet" href="./css/app.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">▣</span>
+        <div>
+          <h1>校屏副页 <span class="proto-tag">真实浏览器标签页 · BroadcastChannel / localhost</span></h1>
+          <p class="subtitle">本页是独立窗口中的接收方：打开主入口 <code>/index.html</code> 并播放题面脚本后，这里会经同源通道收到同样的 UTF-8 JSON 帧，并执行同一套版本门控与墓碑合并。</p>
+        </div>
+      </div>
+      <div class="topbar-links">
+        <a class="link-btn" href="./index.html">← 返回主入口</a>
+        <a class="link-btn" href="./tests/browser.html" target="_blank" rel="noopener">浏览器自检页</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="secondary-layout">
+    <section class="sec-banner">
+      <h1 id="sec-title">校屏副页 · 等待主窗播放</h1>
+      <p id="sec-status">当前持有版本 7（合成夹具 N=37）。若主页未自动播放，可在主页点击“▶ 播放题面样例”。</p>
+    </section>
+
+    <section class="sec-stats">
+      <article class="metric-card"><h2>高水位版本</h2><div class="metric-value"><span id="s-version">7</span><span class="metric-unit">v</span></div></article>
+      <article class="metric-card"><h2>最终差异</h2><div class="metric-value"><span id="s-diff">0</span><span class="metric-unit">处</span></div><p class="metric-sub" id="s-diff-ids">[]</p></article>
+      <article class="metric-card"><h2>实收正文累计</h2><div class="metric-value"><span id="s-bytes">0</span><span class="metric-unit">B</span></div><p class="metric-sub">按 UTF-8 字节计（只统计到达本页的帧）</p></article>
+      <article class="metric-card"><h2>旧帧拦截</h2><div class="metric-value"><span id="s-stale">0</span><span class="metric-unit">帧</span></div><p class="metric-sub" id="s-match">状态：v7 基线</p></article>
+    </section>
+
+    <section class="card">
+      <div class="section-head"><h2>本副页标记表（与主窗同一内核渲染）</h2><p class="section-hint" id="s-note">N=37</p></div>
+      <div class="table-wrap" style="max-height:520px;border:1px solid var(--line);border-radius:10px">
+        <table class="marker-table">
+          <thead><tr><th class="col-no">序号</th><th class="col-text">文字</th><th class="col-rev">版本戳</th><th class="col-state">状态 / 标记</th></tr></thead>
+          <tbody id="s-rows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-head"><h2>本页接收日志</h2><p class="section-hint">乱序到达的 v8 会显示 stale 并被丢弃</p></div>
+      <div class="ledger-wrap sec-log">
+        <table class="ledger-table">
+          <thead><tr><th class="col-time">时间</th><th class="col-body">帧正文</th><th class="col-bytes">字节</th><th class="col-result">结果</th></tr></thead>
+          <tbody id="s-log"><tr class="ledger-empty"><td colspan="4">等待报文…</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="./js/secondary.js"></script>
+</body>
+</html>

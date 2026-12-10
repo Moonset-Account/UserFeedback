@@ -1,0 +1,171 @@
+{
+  "generatedAt": "2026-12-10T18:30:17.004Z",
+  "sample": {
+    "pass": true,
+    "highV": 9,
+    "diffIds": [
+      0,
+      1,
+      2
+    ],
+    "finalMatch": true,
+    "catchupBytes": 65,
+    "catchupBudget": 120,
+    "totalWireBytes": 117,
+    "v9FrameBytes": 58,
+    "v8FrameBytes": 52,
+    "requestBytes": 7,
+    "meterRecords": [
+      {
+        "seq": 1,
+        "phase": "frame",
+        "label": "旧帧 v8 进入慢链路（延迟投递）",
+        "v": 8,
+        "bytes": 52
+      },
+      {
+        "seq": 2,
+        "phase": "request",
+        "label": "副页追赶请求 {\"r\":7}",
+        "v": 7,
+        "bytes": 7
+      },
+      {
+        "seq": 3,
+        "phase": "catchup-delta",
+        "label": "合并净差 v9（仅 0/1/2）",
+        "v": 9,
+        "bytes": 58
+      }
+    ]
+  },
+  "suite": {
+    "total": 16,
+    "passed": 16,
+    "failed": 0,
+    "ok": true,
+    "durationMs": 12.15,
+    "results": [
+      {
+        "index": 0,
+        "name": "协议编码：追赶 v9 净差帧是合法紧凑 UTF-8 JSON",
+        "ok": true,
+        "detail": "帧正文 {\"v\":9,\"b\":7,\"u\":[[0,9,\"新0\"],[1,9,\"新1\"],[2,9,\"新2\"]]}；UTF-8 字节 58",
+        "ms": 0.058
+      },
+      {
+        "index": 1,
+        "name": "字节预算（公开样例）：追赶报文 ≤ 120 字节，且整轮在途正文合计也 ≤ 120",
+        "ok": true,
+        "detail": "v9=58B，请求=7B，旧v8=52B；追赶轮累计=65B ≤120；整轮合计=117B ≤120",
+        "ms": 0.154
+      },
+      {
+        "index": 2,
+        "name": "UTF-8 按字节计费：中文文本字节数大于字符数",
+        "ok": true,
+        "detail": "“新0” 字符 2 / UTF-8 字节 4；整帧 58B",
+        "ms": 0.033
+      },
+      {
+        "index": 3,
+        "name": "题面样例顺序：7 → 直接收到 9 → 旧 8 迟到，高水位停在 9（画面不倒退）",
+        "ok": true,
+        "detail": "v9=applied；迟到 v8=stale（older-frame-8-after-high-water-9）；高水位=9",
+        "ms": 0.116
+      },
+      {
+        "index": 4,
+        "name": "题面样例结果：恰好 0、1、2 三处取新值，3/4/5 不被旧 v8 带回",
+        "ok": true,
+        "detail": "差异序号=0,1,2；0/1/2 文字=新0/新1/新2；3/4/5 保持底值",
+        "ms": 0.124
+      },
+      {
+        "index": 5,
+        "name": "恢复一致性：37 枚标记两屏序号/文字/状态全部一致",
+        "ok": true,
+        "detail": "N=37，37 枚标记逐项 deep-equal，finalMatch=true",
+        "ms": 0.093
+      },
+      {
+        "index": 6,
+        "name": "枚数边界全覆盖：N=17..37 每档都只有 3 个最终差异且双屏一致、预算不破",
+        "ok": true,
+        "detail": "21 档全部通过（17:65B … 37:65B）；追赶轮字节与 N 无关，恒为 65B",
+        "ms": 1.304
+      },
+      {
+        "index": 7,
+        "name": "正常链路按帧汇合：7→8→9 有序送达，临时改动被合并净差清除",
+        "ok": true,
+        "detail": "有序序列终态 == 合并 v9；v8 的临时码 t3/t4/t5 未残留",
+        "ms": 0.116
+      },
+      {
+        "index": 8,
+        "name": "乱序防护：v9 之后迟到的 v8 被丢弃且不产生任何状态变更",
+        "ok": true,
+        "detail": "迟到 v8 与重复迟到 v8 均 outcome=stale，标记表快照不变",
+        "ms": 0.055
+      },
+      {
+        "index": 9,
+        "name": "重送同版本计费：相同 v9 再发一次产生独立字节账，接收方幂等忽略",
+        "ok": true,
+        "detail": "重发计费 58B；追赶口径累计 123B（样例本身只发一次，为 65B）；duplicate 幂等",
+        "ms": 0.099
+      },
+      {
+        "index": 10,
+        "name": "删除防复活（题面顺序）：v9 墓碑先到、旧 v8 后到，被清标记不复活",
+        "ok": true,
+        "detail": "marker#10 alive=false rev=9；迟到 v8=stale",
+        "ms": 0.111
+      },
+      {
+        "index": 11,
+        "name": "删除防复活（正常顺序）：v8 旧存活先到、v9 墓碑后到，最终仍清除",
+        "ok": true,
+        "detail": "先旧后新两种顺序都收敛到墓碑终态（已核验 v8 后中间态存活）",
+        "ms": 0.07
+      },
+      {
+        "index": 12,
+        "name": "边界校验：非法帧/越界序号/缺失基线被拒绝且状态不变",
+        "ok": true,
+        "detail": "6 类坏帧全部安全拒绝，状态与高水位不变",
+        "ms": 0.062
+      },
+      {
+        "index": 13,
+        "name": "预算边界函数：120B 恰好通过、121B 失败",
+        "ok": true,
+        "detail": "checkBudget(120)=pass，checkBudget(121)=fail",
+        "ms": 0.012
+      },
+      {
+        "index": 14,
+        "name": "性能：500 轮样例重放（编码+计量+双规则应用+全量比对）吞吐充足",
+        "ok": true,
+        "detail": "500 轮总耗时 9.448ms，平均 0.0189ms/轮，约 52924 轮/秒",
+        "ms": 9.574
+      },
+      {
+        "index": 15,
+        "name": "主窗期望态自检：expectedFinalMarkers 对任意 N 恰改 0/1/2",
+        "ok": true,
+        "detail": "N=17/24/37 的主窗终态均为确定性的 3 处差异",
+        "ms": 0.087
+      }
+    ],
+    "generatedAt": "2026-12-10T18:30:16.996Z"
+  },
+  "performance": {
+    "rounds": 500,
+    "matchedRounds": 500,
+    "totalMs": 6.507,
+    "avgMs": 0.013,
+    "roundsPerSecond": 76835
+  }
+}
