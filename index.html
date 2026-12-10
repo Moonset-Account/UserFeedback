@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>直播字幕台</title>
+<style>
+:root{--bg:#0e1116;--panel:#161b22;--line:#2a313c;--fg:#e6edf3;--dim:#9aa7b4;--accent:#3b82f6;--ok:#22c55e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.5 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+header{display:flex;align-items:center;gap:12px;padding:10px 16px;border-bottom:1px solid var(--line)}
+h1{font-size:15px;margin:0}
+.badge{font-size:12px;padding:2px 8px;border-radius:999px;background:#21262d;color:var(--dim)}
+.badge.studio{background:#3b2f12;color:#f0b429}
+main{max-width:960px;margin:18px auto;padding:0 16px;display:grid;gap:14px}
+.stage{aspect-ratio:16/7;background:linear-gradient(135deg,#101826,#0b0f15);border:1px solid var(--line);border-radius:10px;position:relative;display:grid;place-items:center;color:var(--dim)}
+.live{position:absolute;top:10px;left:12px;font-size:12px;color:#f87171;letter-spacing:2px}
+.controls{display:flex;align-items:center;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+button{background:var(--accent);color:#fff;border:0;border-radius:8px;padding:7px 14px;font:inherit;cursor:pointer}
+button:disabled{opacity:.5;cursor:default}
+.secondary{background:#21262d;color:var(--fg);border:1px solid var(--line)}
+.track{flex:1;height:6px;background:#21262d;border-radius:999px;overflow:hidden}
+#playhead{height:100%;width:0;background:var(--ok)}
+#clock{font-variant-numeric:tabular-nums;color:var(--dim);font-size:12px;white-space:nowrap}
+.subtitle{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;font-size:18px;min-height:64px}
+#proofSlot{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px}
+.proof-head{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:8px}
+#proofStatus{color:var(--dim);font-size:13px;flex-basis:100%}
+#proofList{margin:0;max-height:260px;overflow:auto;padding-left:20px;font-variant-numeric:tabular-nums;font-size:12.5px}
+#proofList li{padding:1px 0}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header>
+  <h1>直播字幕台</h1>
+  <span id="roleBadge" class="badge">…</span>
+</header>
+<main>
+  <section class="stage"><span class="live">● LIVE</span><span>合成画面（本地测试信号）</span></section>
+  <section class="controls">
+    <button id="pauseBtn" type="button">暂停</button>
+    <div class="track"><div id="playhead"></div></div>
+    <span id="clock">--</span>
+    <button id="openProofBtn" class="secondary" type="button" hidden>展开校对</button>
+  </section>
+  <section class="subtitle" id="subtitleLine">字幕加载中…</section>
+  <section id="proofSlot" hidden></section>
+</main>
+<script type="module" src="src/player.mjs"></script>
+</body>
+</html>

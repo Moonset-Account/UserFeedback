@@ -1,0 +1,16 @@
+{
+  "name": "live-subtitle-studio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "直播字幕台：只读观众冷开 ≤4KiB 脚本，制作席校对按需加载、Worker 离主线程匹配",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test 'tests/unit/**/*.test.mjs'",
+    "test:browser": "node tests/browser/run-browser-tests.mjs",
+    "test:all": "node --test 'tests/unit/**/*.test.mjs' && node tests/browser/run-browser-tests.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
