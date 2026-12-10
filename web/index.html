@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>断线续看 · 4096 字节修订验证台（本地）</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <h1>断线续看的固定长度修订（4096 字节）</h1>
+    <p class="subtitle">
+      纯本地合成数据 · Range / ETag / If-Range 真实验证 · 无外部网络请求
+    </p>
+  </header>
+
+  <main>
+    <section class="card" id="rule-card">
+      <h2>题面规则与合成字节</h2>
+      <ul>
+        <li>修订固定长度：<code>4096</code> 字节。</li>
+        <li>旧版第 i 个字节：<code>(i + 1) mod 251</code>；新版第 i 个字节：<code>(i + 2) mod 251</code>。</li>
+        <li>读者已有旧版前 <code>3072</code> 字节。</li>
+        <li>同版重连：只取末尾 <code>1024</code> 字节（206）。</li>
+        <li>重连时修订已换：本次预算 <code>4096</code>，整份必须全部来自新版（200）。</li>
+        <li>同一会话两次正文合计上限：<code>5120</code> 字节（1024 + 4096）。</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>操作</h2>
+      <div class="controls">
+        <button id="run-btn" type="button">运行完整会话验证</button>
+        <button id="perf-btn" type="button">连续 10 次性能与预算核验</button>
+        <button id="reset-btn" type="button">重置为旧版</button>
+        <span id="rev-indicator" class="pill">当前修订：<strong>未知</strong></span>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>验证结果</h2>
+      <div id="summary" class="summary muted">尚未运行。</div>
+      <div id="results"></div>
+    </section>
+
+    <section class="card">
+      <h2>最近一次响应头（浏览器可观察面）</h2>
+      <pre id="headers" class="headers">（运行后展示）</pre>
+    </section>
+  </main>
+
+  <footer>
+    仅监听 127.0.0.1；所有输入均为本页/脚本合成，不读取凭据、不访问外部目标。
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
