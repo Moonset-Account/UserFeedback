@@ -1,0 +1,31 @@
+修订 r12 · 黛版 · 第 12 次改版
+合成正文 · 2048 字节定长 · 印位顺序与文件名不得串位
+001 修订·修订 address=c9a0b1c2-1207 rev=r12 file=body-r12.txt
+002 封面·顺序 address=c9a0b1c2-1207 rev=r12 file=body-r12.txt
+003 台账·拼版 address=c9a0b1c2-1207 rev=r12 file=body-r12.txt
+004 顺序·封面 address=c9a0b1c2-1207 rev=r12 file=body-r12.txt
+005 显示名·显示名 address=c9a0b1c2-1207 rev=r12 file=body-r12.txt
+006 地址·印位 address=c9a0b1c2-1207 rev=r12 file=body-r12.txt
+007 拼版·台账 address=c9a0b1c2-1207 rev=r12 file=body-r12.txt
+008 印位·地址 address=c9a0b1c2-1207 rev=r12 file=body-r12.txt
+009 修订·修订 address=c9a0b1c2-1207 rev=r12 file=body-r12.txt
+010 封面·顺序 address=c9a0b1c2-1207 rev=r12 file=body-r12.txt
+011 台账·拼版 address=c9a0b1c2-1207 rev=r12 file=body-r12.txt
+012 顺序·封面 address=c9a0b1c2-1207 rev=r12 file=body-r12.txt
+013 显示名·显示名 address=c9a0b1c2-1207 rev=r12 file=body-r12.txt
+014 地址·印位 address=c9a0b1c2-1207 rev=r12 file=body-r12.txt
+015 拼版·台账 address=c9a0b1c2-1207 rev=r12 file=body-r12.txt
+016 印位·地址 address=c9a0b1c2-1207 rev=r12 file=body-r12.txt
+017 修订·修订 address=c9a0b1c2-1207 rev=r12 file=body-r12.txt
+018 封面·顺序 address=c9a0b1c2-1207 rev=r12 file=body-r12.txt
+019 台账·拼版 address=c9a0b1c2-1207 rev=r12 file=body-r12.txt
+020 顺序·封面 address=c9a0b1c2-1207 rev=r12 file=body-r12.txt
+021 显示名·显示名 address=c9a0b1c2-1207 rev=r12 file=body-r12.txt
+022 地址·印位 address=c9a0b1c2-1207 rev=r12 file=body-r12.txt
+023 拼版·台账 address=c9a0b1c2-1207 rev=r12 file=body-r12.txt
+024 印位·地址 address=c9a0b1c2-1207 rev=r12 file=body-r12.txt
+025 修订·修订 address=c9a0b1c2-1207 rev=r12 file=body-r12.txt
+026 封面·顺序 address=c9a0b1c2-1207 rev=r12 file=body-r12.txt
+027 台账·拼版 address=c9a0b1c2-1207 rev=r12 file=body-r12.txt
+028 顺序·封面 address=c9a0b1c2-1207 rev=r12 file=body-r12.txt
+                                       

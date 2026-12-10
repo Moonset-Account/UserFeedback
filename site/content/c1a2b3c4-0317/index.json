@@ -1,0 +1,10 @@
+{
+  "rev": "r3",
+  "label": "青版 · 第 3 次改版",
+  "cover": "cover-r03.svg",
+  "body": "body-r03.txt",
+  "bytes": {
+    "cover": 2048,
+    "body": 2048
+  }
+}

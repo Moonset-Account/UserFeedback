@@ -1,0 +1,31 @@
+修订 r3 · 青版 · 第 3 次改版
+合成正文 · 2048 字节定长 · 印位顺序与文件名不得串位
+001 拼版·拼版 address=c1a2b3c4-0317 rev=r3 file=body-r03.txt
+002 印位·封面 address=c1a2b3c4-0317 rev=r3 file=body-r03.txt
+003 修订·显示名 address=c1a2b3c4-0317 rev=r3 file=body-r03.txt
+004 封面·印位 address=c1a2b3c4-0317 rev=r3 file=body-r03.txt
+005 台账·台账 address=c1a2b3c4-0317 rev=r3 file=body-r03.txt
+006 顺序·地址 address=c1a2b3c4-0317 rev=r3 file=body-r03.txt
+007 显示名·修订 address=c1a2b3c4-0317 rev=r3 file=body-r03.txt
+008 地址·顺序 address=c1a2b3c4-0317 rev=r3 file=body-r03.txt
+009 拼版·拼版 address=c1a2b3c4-0317 rev=r3 file=body-r03.txt
+010 印位·封面 address=c1a2b3c4-0317 rev=r3 file=body-r03.txt
+011 修订·显示名 address=c1a2b3c4-0317 rev=r3 file=body-r03.txt
+012 封面·印位 address=c1a2b3c4-0317 rev=r3 file=body-r03.txt
+013 台账·台账 address=c1a2b3c4-0317 rev=r3 file=body-r03.txt
+014 顺序·地址 address=c1a2b3c4-0317 rev=r3 file=body-r03.txt
+015 显示名·修订 address=c1a2b3c4-0317 rev=r3 file=body-r03.txt
+016 地址·顺序 address=c1a2b3c4-0317 rev=r3 file=body-r03.txt
+017 拼版·拼版 address=c1a2b3c4-0317 rev=r3 file=body-r03.txt
+018 印位·封面 address=c1a2b3c4-0317 rev=r3 file=body-r03.txt
+019 修订·显示名 address=c1a2b3c4-0317 rev=r3 file=body-r03.txt
+020 封面·印位 address=c1a2b3c4-0317 rev=r3 file=body-r03.txt
+021 台账·台账 address=c1a2b3c4-0317 rev=r3 file=body-r03.txt
+022 顺序·地址 address=c1a2b3c4-0317 rev=r3 file=body-r03.txt
+023 显示名·修订 address=c1a2b3c4-0317 rev=r3 file=body-r03.txt
+024 地址·顺序 address=c1a2b3c4-0317 rev=r3 file=body-r03.txt
+025 拼版·拼版 address=c1a2b3c4-0317 rev=r3 file=body-r03.txt
+026 印位·封面 address=c1a2b3c4-0317 rev=r3 file=body-r03.txt
+027 修订·显示名 address=c1a2b3c4-0317 rev=r3 file=body-r03.txt
+028 封面·印位 address=c1a2b3c4-0317 rev=r3 file=body-r03.txt
+029 台账·台账 address=c1a2b3c4-0317 rev=r3 file=body-r03.txt

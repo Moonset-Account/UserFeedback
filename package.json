@@ -1,0 +1,13 @@
+{
+  "name": "paste-jacket-demo",
+  "private": true,
+  "description": "拼版夹：37 印位冷开、三份内容地址交错引用、换版时丢弃陈旧响应的前端演示",
+  "scripts": {
+    "build": "node tools/make-content.mjs",
+    "serve": "node tools/serve.mjs --port 8787",
+    "test": "node --test --test-timeout=90000 tests/content.test.mjs tests/core.test.mjs tests/http.test.mjs tests/browser.test.mjs tests/ui-button.test.mjs tests/reorder.test.mjs tests/plain-static.test.mjs tests/perf.test.mjs",
+    "test:unit": "node --test --test-timeout=20000 tests/content.test.mjs tests/core.test.mjs tests/http.test.mjs",
+    "test:browser": "node --test --test-timeout=90000 tests/browser.test.mjs tests/ui-button.test.mjs tests/reorder.test.mjs tests/plain-static.test.mjs tests/perf.test.mjs",
+    "test:shot": "node --test --test-timeout=90000 tests/screenshot.test.mjs"
+  }
+}

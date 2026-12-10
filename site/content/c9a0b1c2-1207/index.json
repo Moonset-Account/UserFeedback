@@ -1,0 +1,10 @@
+{
+  "rev": "r12",
+  "label": "黛版 · 第 12 次改版",
+  "cover": "cover-r12.svg",
+  "body": "body-r12.txt",
+  "bytes": {
+    "cover": 2048,
+    "body": 2048
+  }
+}

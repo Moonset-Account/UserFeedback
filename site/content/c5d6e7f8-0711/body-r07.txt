@@ -1,0 +1,32 @@
+修订 r7 · 赭版 · 第 7 次改版
+合成正文 · 2048 字节定长 · 印位顺序与文件名不得串位
+001 印位·印位 address=c5d6e7f8-0711 rev=r7 file=body-r07.txt
+002 修订·台账 address=c5d6e7f8-0711 rev=r7 file=body-r07.txt
+003 封面·地址 address=c5d6e7f8-0711 rev=r7 file=body-r07.txt
+004 台账·修订 address=c5d6e7f8-0711 rev=r7 file=body-r07.txt
+005 顺序·顺序 address=c5d6e7f8-0711 rev=r7 file=body-r07.txt
+006 显示名·拼版 address=c5d6e7f8-0711 rev=r7 file=body-r07.txt
+007 地址·封面 address=c5d6e7f8-0711 rev=r7 file=body-r07.txt
+008 拼版·显示名 address=c5d6e7f8-0711 rev=r7 file=body-r07.txt
+009 印位·印位 address=c5d6e7f8-0711 rev=r7 file=body-r07.txt
+010 修订·台账 address=c5d6e7f8-0711 rev=r7 file=body-r07.txt
+011 封面·地址 address=c5d6e7f8-0711 rev=r7 file=body-r07.txt
+012 台账·修订 address=c5d6e7f8-0711 rev=r7 file=body-r07.txt
+013 顺序·顺序 address=c5d6e7f8-0711 rev=r7 file=body-r07.txt
+014 显示名·拼版 address=c5d6e7f8-0711 rev=r7 file=body-r07.txt
+015 地址·封面 address=c5d6e7f8-0711 rev=r7 file=body-r07.txt
+016 拼版·显示名 address=c5d6e7f8-0711 rev=r7 file=body-r07.txt
+017 印位·印位 address=c5d6e7f8-0711 rev=r7 file=body-r07.txt
+018 修订·台账 address=c5d6e7f8-0711 rev=r7 file=body-r07.txt
+019 封面·地址 address=c5d6e7f8-0711 rev=r7 file=body-r07.txt
+020 台账·修订 address=c5d6e7f8-0711 rev=r7 file=body-r07.txt
+021 顺序·顺序 address=c5d6e7f8-0711 rev=r7 file=body-r07.txt
+022 显示名·拼版 address=c5d6e7f8-0711 rev=r7 file=body-r07.txt
+023 地址·封面 address=c5d6e7f8-0711 rev=r7 file=body-r07.txt
+024 拼版·显示名 address=c5d6e7f8-0711 rev=r7 file=body-r07.txt
+025 印位·印位 address=c5d6e7f8-0711 rev=r7 file=body-r07.txt
+026 修订·台账 address=c5d6e7f8-0711 rev=r7 file=body-r07.txt
+027 封面·地址 address=c5d6e7f8-0711 rev=r7 file=body-r07.txt
+028 台账·修订 address=c5d6e7f8-0711 rev=r7 file=body-r07.txt
+029 顺序·顺序 address=c5d6e7f8-0711 rev=r7 file=body-r07.txt
+   

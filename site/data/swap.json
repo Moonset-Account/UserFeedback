@@ -1,0 +1,216 @@
+{
+  "manifestRev": "pub-2026-12-11-b",
+  "note": "一处改版：第 18 位从旧地址（r7，慢速仍在服务）切到另一已在使用的地址（r3）。",
+  "switched": {
+    "slotId": "slot-18",
+    "name": "卷陆·折页",
+    "fromAddr": "c5d6e7f8-0711",
+    "fromRev": "r7",
+    "toAddr": "c1a2b3c4-0317",
+    "toRev": "r3"
+  },
+  "revisions": [
+    {
+      "rev": "r3",
+      "addr": "c1a2b3c4-0317",
+      "label": "青版 · 第 3 次改版"
+    },
+    {
+      "rev": "r7",
+      "addr": "c5d6e7f8-0711",
+      "label": "赭版 · 第 7 次改版"
+    },
+    {
+      "rev": "r12",
+      "addr": "c9a0b1c2-1207",
+      "label": "黛版 · 第 12 次改版"
+    }
+  ],
+  "slots": [
+    {
+      "id": "slot-01",
+      "name": "卷壹·扉页",
+      "addr": "c1a2b3c4-0317"
+    },
+    {
+      "id": "slot-02",
+      "name": "卷壹·内页",
+      "addr": "c9a0b1c2-1207"
+    },
+    {
+      "id": "slot-03",
+      "name": "卷壹·折页",
+      "addr": "c5d6e7f8-0711"
+    },
+    {
+      "id": "slot-04",
+      "name": "卷贰·扉页",
+      "addr": "c1a2b3c4-0317"
+    },
+    {
+      "id": "slot-05",
+      "name": "卷贰·内页",
+      "addr": "c9a0b1c2-1207"
+    },
+    {
+      "id": "slot-06",
+      "name": "卷贰·折页",
+      "addr": "c5d6e7f8-0711"
+    },
+    {
+      "id": "slot-07",
+      "name": "卷叁·扉页",
+      "addr": "c1a2b3c4-0317"
+    },
+    {
+      "id": "slot-08",
+      "name": "卷叁·内页",
+      "addr": "c9a0b1c2-1207"
+    },
+    {
+      "id": "slot-09",
+      "name": "卷叁·折页",
+      "addr": "c5d6e7f8-0711"
+    },
+    {
+      "id": "slot-10",
+      "name": "卷肆·扉页",
+      "addr": "c1a2b3c4-0317"
+    },
+    {
+      "id": "slot-11",
+      "name": "卷肆·内页",
+      "addr": "c9a0b1c2-1207"
+    },
+    {
+      "id": "slot-12",
+      "name": "卷肆·折页",
+      "addr": "c5d6e7f8-0711"
+    },
+    {
+      "id": "slot-13",
+      "name": "卷伍·扉页",
+      "addr": "c1a2b3c4-0317"
+    },
+    {
+      "id": "slot-14",
+      "name": "卷伍·内页",
+      "addr": "c9a0b1c2-1207"
+    },
+    {
+      "id": "slot-15",
+      "name": "卷伍·折页",
+      "addr": "c5d6e7f8-0711"
+    },
+    {
+      "id": "slot-16",
+      "name": "卷陆·扉页",
+      "addr": "c1a2b3c4-0317"
+    },
+    {
+      "id": "slot-17",
+      "name": "卷陆·内页",
+      "addr": "c9a0b1c2-1207"
+    },
+    {
+      "id": "slot-18",
+      "name": "卷陆·折页",
+      "addr": "c1a2b3c4-0317"
+    },
+    {
+      "id": "slot-19",
+      "name": "卷柒·扉页",
+      "addr": "c1a2b3c4-0317"
+    },
+    {
+      "id": "slot-20",
+      "name": "卷柒·内页",
+      "addr": "c9a0b1c2-1207"
+    },
+    {
+      "id": "slot-21",
+      "name": "卷柒·折页",
+      "addr": "c5d6e7f8-0711"
+    },
+    {
+      "id": "slot-22",
+      "name": "卷捌·扉页",
+      "addr": "c1a2b3c4-0317"
+    },
+    {
+      "id": "slot-23",
+      "name": "卷捌·内页",
+      "addr": "c9a0b1c2-1207"
+    },
+    {
+      "id": "slot-24",
+      "name": "卷捌·折页",
+      "addr": "c5d6e7f8-0711"
+    },
+    {
+      "id": "slot-25",
+      "name": "卷壹·扉页",
+      "addr": "c5d6e7f8-0711"
+    },
+    {
+      "id": "slot-26",
+      "name": "卷玖·内页",
+      "addr": "c9a0b1c2-1207"
+    },
+    {
+      "id": "slot-27",
+      "name": "卷玖·折页",
+      "addr": "c5d6e7f8-0711"
+    },
+    {
+      "id": "slot-28",
+      "name": "卷拾·扉页",
+      "addr": "c1a2b3c4-0317"
+    },
+    {
+      "id": "slot-29",
+      "name": "卷拾·内页",
+      "addr": "c9a0b1c2-1207"
+    },
+    {
+      "id": "slot-30",
+      "name": "卷叁·折页",
+      "addr": "c1a2b3c4-0317"
+    },
+    {
+      "id": "slot-31",
+      "name": "卷拾壹·扉页",
+      "addr": "c1a2b3c4-0317"
+    },
+    {
+      "id": "slot-32",
+      "name": "卷拾壹·内页",
+      "addr": "c9a0b1c2-1207"
+    },
+    {
+      "id": "slot-33",
+      "name": "卷拾壹·折页",
+      "addr": "c5d6e7f8-0711"
+    },
+    {
+      "id": "slot-34",
+      "name": "卷拾贰·扉页",
+      "addr": "c1a2b3c4-0317"
+    },
+    {
+      "id": "slot-35",
+      "name": "卷拾贰·内页",
+      "addr": "c9a0b1c2-1207"
+    },
+    {
+      "id": "slot-36",
+      "name": "卷壹·扉页",
+      "addr": "c9a0b1c2-1207"
+    },
+    {
+      "id": "slot-37",
+      "name": "附·版权页",
+      "addr": "c1a2b3c4-0317"
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>拼版夹 · 37 印位冷开</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead__title">
+    <h1>拼版夹</h1>
+    <p>37 个印位 · 三份内容地址交错引用 · 每次稳定预览必须匹配印位当前修订</p>
+  </div>
+  <div class="masthead__actions">
+    <button id="btn-cold" type="button" class="btn btn--primary">冷开 37 印位</button>
+    <button id="btn-swap" type="button" class="btn">冷开 → 中途换版</button>
+    <button id="btn-slow-swap" type="button" class="btn" title="旧地址在服务端被延迟 1200 ms，再执行换版">慢速旧址换版</button>
+    <button id="btn-retry" type="button" class="btn">重试失败印位</button>
+    <button id="btn-reset" type="button" class="btn btn--ghost">重置会话</button>
+  </div>
+</header>
+
+<section class="dash" aria-label="会话指标">
+  <div class="metric">
+    <span class="metric__label">封面请求次数</span>
+    <strong class="metric__value" id="m-cover-req">0</strong>
+    <span class="metric__hint" id="m-cover-dedup">去重命中 0</span>
+  </div>
+  <div class="metric">
+    <span class="metric__label">封面响应字节合计</span>
+    <strong class="metric__value" id="m-cover-bytes">0 B</strong>
+    <span class="metric__hint">上限 6144 B（3 × 2048）</span>
+    <div class="bar"><i id="m-cover-bar"></i></div>
+  </div>
+  <div class="metric">
+    <span class="metric__label">正文响应字节合计</span>
+    <strong class="metric__value" id="m-body-bytes">0 B</strong>
+    <span class="metric__hint">上限 6144 B（3 × 2048）</span>
+    <div class="bar"><i id="m-body-bar"></i></div>
+  </div>
+  <div class="metric">
+    <span class="metric__label">印位状态</span>
+    <strong class="metric__value" id="m-slots">0 / 0</strong>
+    <span class="metric__hint" id="m-phases">待命</span>
+  </div>
+  <div class="metric">
+    <span class="metric__label">陈旧响应已丢弃</span>
+    <strong class="metric__value" id="m-stale">0</strong>
+    <span class="metric__hint" id="m-manifest">清单：—</span>
+  </div>
+</section>
+
+<main class="layout">
+  <section class="pane pane--sheets" aria-label="印位">
+    <div class="pane__head">
+      <h2>印位清单</h2>
+      <span class="pane__note" id="slots-note">按清单顺序排列，显示名与修订各自独立</span>
+    </div>
+    <ol class="slots" id="slots" start="1"></ol>
+  </section>
+
+  <aside class="pane pane--side">
+    <section class="side-block" aria-label="会话日志">
+      <div class="pane__head">
+        <h2>会话日志</h2>
+        <span class="pane__note">按发生顺序</span>
+      </div>
+      <ol class="log" id="log"></ol>
+    </section>
+    <section class="side-block" aria-label="服务端请求台账">
+      <div class="pane__head">
+        <h2>服务端台账</h2>
+        <button id="btn-ledger" type="button" class="btn btn--small">刷新</button>
+      </div>
+      <div class="ledger" id="ledger">尚未读取。本地演示服务提供 /__control/log。</div>
+    </section>
+  </aside>
+</main>
+
+<template id="slot-template">
+  <li class="slot">
+    <div class="slot__order"></div>
+    <div class="slot__thumb"><img alt="" loading="eager"></div>
+    <div class="slot__body">
+      <div class="slot__line">
+        <span class="slot__name"></span>
+        <span class="slot__rev"></span>
+        <span class="slot__phase"></span>
+      </div>
+      <div class="slot__meta"></div>
+      <div class="slot__text"></div>
+      <div class="slot__error"></div>
+    </div>
+  </li>
+</template>
+
+<script src="js/core.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

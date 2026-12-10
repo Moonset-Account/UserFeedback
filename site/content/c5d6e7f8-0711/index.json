@@ -1,0 +1,10 @@
+{
+  "rev": "r7",
+  "label": "赭版 · 第 7 次改版",
+  "cover": "cover-r07.svg",
+  "body": "body-r07.txt",
+  "bytes": {
+    "cover": 2048,
+    "body": 2048
+  }
+}
