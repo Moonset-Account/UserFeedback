@@ -1,0 +1,13 @@
+{
+  "name": "print-window-badge-revision",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "打印窗校签改版事件：活签应答、旧签摘监听、每事件恰好一次",
+  "scripts": {
+    "serve": "node server.mjs",
+    "test": "node --test test/badge-hub.test.mjs test/server.test.mjs",
+    "test:browser": "node --test test/browser.test.mjs",
+    "test:all": "node --test \"test/*.test.mjs\""
+  }
+}

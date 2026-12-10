@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>校签改版事件 · 浏览器自检</title>
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<style>
+  :root { color-scheme: dark; }
+  body {
+    margin: 0; padding: 28px clamp(16px, 4vw, 48px) 48px;
+    background: #10141c; color: #e6ebf4;
+    font: 15px/1.55 -apple-system, "PingFang SC", "Segoe UI", Roboto, sans-serif;
+  }
+  h1 { font-size: 20px; margin: 0 0 6px; }
+  p.sub { color: #93a0b5; margin: 0 0 20px; font-size: 13.5px; }
+  .summary {
+    display: flex; gap: 18px; align-items: center; flex-wrap: wrap;
+    padding: 14px 18px; border: 1px solid #2b3444; border-radius: 12px;
+    background: #171d28; margin-bottom: 18px;
+    position: sticky; top: 0; z-index: 5;
+  }
+  .big { font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .pass { color: #7ee0b8; }
+  .fail { color: #ef7c8b; }
+  .summary .detail { color: #93a0b5; font-size: 13px; }
+  ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+  li {
+    display: grid; grid-template-columns: 26px 1fr; gap: 10px;
+    padding: 9px 12px; border-radius: 9px; background: #171d28;
+    border-left: 3px solid #2b3444; font-size: 13.5px;
+  }
+  li.ok { border-left-color: #7ee0b8; }
+  li.no { border-left-color: #ef7c8b; background: #221a1e; }
+  li .mark { font-weight: 700; }
+  li.ok .mark { color: #7ee0b8; }
+  li.no .mark { color: #ef7c8b; }
+  li .why { color: #f2b55c; font-family: ui-monospace, Menlo, monospace; font-size: 12.5px; white-space: pre-wrap; margin-top: 4px; }
+  .group { color: #93a0b5; font-size: 12.5px; text-transform: none; margin: 22px 0 8px; letter-spacing: .4px; }
+  iframe { position: absolute; width: 1100px; height: 800px; left: -2000px; top: 0; border: 0; visibility: hidden; }
+</style>
+</head>
+<body>
+<h1>浏览器自检 · 校签改版事件</h1>
+<p class="sub">在真实浏览器里运行协议断言与页面集成断言。运行结果同时写入 <code>window.__selftest</code>，可被无头浏览器读取。</p>
+
+<div class="summary">
+  <span class="big" id="score">运行中…</span>
+  <span class="detail" id="detail"></span>
+</div>
+
+<iframe id="page" src="./index.html" title="被测试页面"></iframe>
+
+<div id="results"></div>
+
+<script type="module" src="./selftest.js"></script>
+</body>
+</html>

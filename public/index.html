@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>打印窗校签 · 改版事件</title>
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1>打印窗校签 · 改版事件</h1>
+    <p class="sub">页面只给<strong>当前在用</strong>的校签发改版事件；旧签摘除后即使被打印窗口继续引用，也不再进入回调。每个事件每枚活签恰好应答一次。</p>
+  </div>
+  <div class="round-pill" id="round-pill">第 1 轮</div>
+</header>
+
+<main>
+  <section class="panel" aria-labelledby="controls-title">
+    <h2 id="controls-title">操作</h2>
+    <div class="controls">
+      <button id="btn-revision" class="primary" type="button">发一次改版事件</button>
+      <button id="btn-duplicate" type="button">重复投递同一事件</button>
+      <button id="btn-close" type="button">关闭本批校签</button>
+      <button id="btn-next" type="button">换入新一轮（17 枚同名）</button>
+      <button id="btn-delayed" type="button">设备延迟补送（含旧签引用）</button>
+      <button id="btn-reset" type="button" class="ghost">重置</button>
+    </div>
+    <label class="check">
+      <input type="checkbox" id="keep-print-refs" checked>
+      打印窗口继续持有被摘除旧签的引用（用于验证旧监听器不回调）
+    </label>
+    <p class="hint" id="hint">提示：先“发一次改版事件”，再“关闭本批”并“换入新一轮”，最后“设备延迟补送”，观察日志中只有活签应答。</p>
+  </section>
+
+  <section class="panel" aria-labelledby="badges-title">
+    <div class="panel-head">
+      <h2 id="badges-title">页面上的活签</h2>
+      <span class="badge-count" id="live-count">0 枚活签</span>
+    </div>
+    <div class="grid" id="badge-grid" aria-live="polite"></div>
+  </section>
+
+  <section class="panel" aria-labelledby="print-title">
+    <div class="panel-head">
+      <h2 id="print-title">打印窗口仍持有的引用</h2>
+      <span class="badge-count" id="print-count">0 个引用</span>
+    </div>
+    <div class="grid print-grid" id="print-grid" aria-live="polite"></div>
+  </section>
+
+  <section class="panel" aria-labelledby="stats-title">
+    <div class="panel-head">
+      <h2 id="stats-title">计数</h2>
+    </div>
+    <dl class="stats">
+      <div><dt>轮次</dt><dd id="stat-round">1</dd></div>
+      <div><dt>活签</dt><dd id="stat-live">0</dd></div>
+      <div><dt>已撤签</dt><dd id="stat-retired">0</dd></div>
+      <div><dt>应答总数</dt><dd id="stat-answers">0</dd></div>
+      <div><dt>最近事件应答</dt><dd id="stat-last">—</dd></div>
+    </dl>
+    <table class="events" id="events-table">
+      <caption>按事件汇总（应等于该事件发生时活签数量，且不随重复投递增加）</caption>
+      <thead>
+        <tr><th scope="col">事件 id</th><th scope="col">应答数</th><th scope="col">来自轮次</th></tr>
+      </thead>
+      <tbody id="events-body"></tbody>
+    </table>
+  </section>
+
+  <section class="panel" aria-labelledby="log-title">
+    <div class="panel-head">
+      <h2 id="log-title">事件日志</h2>
+      <button id="btn-clear-log" type="button" class="ghost small">清空日志</button>
+    </div>
+    <ol class="log" id="log" aria-live="polite"></ol>
+  </section>
+</main>
+
+<footer class="foot">
+  <a href="./selftest.html">打开浏览器自检页 →</a>
+</footer>
+
+<script type="module" src="./app.js"></script>
+</body>
+</html>
