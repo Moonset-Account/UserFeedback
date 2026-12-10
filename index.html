@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>印样登记 · 双窗口</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <header class="app-header">
+      <h1>印样登记窗口 <span id="win-id"></span></h1>
+      <span id="net-status" class="net online">● 在线</span>
+    </header>
+
+    <section class="panel">
+      <div class="row">
+        <span class="label">印次标记</span>
+        <strong id="run-id"></strong>
+      </div>
+      <div class="row">
+        <span class="label">正文</span>
+        <span id="body-info">准备中…</span>
+      </div>
+      <div class="row actions">
+        <button id="btn-trial" class="btn trial">试印入口</button>
+        <button id="btn-formal" class="btn formal">正式印入口</button>
+        <button id="btn-refresh" class="btn ghost">重新取得回执（重连查看）</button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>当前版别</h2>
+      <div id="head-state" class="head none">当前版别：未发送</div>
+    </section>
+
+    <section class="panel">
+      <h2>本窗回执（保留版别 / 有效印章顺序 / 原提交窗）</h2>
+      <div id="receipt-list" class="receipt-list"></div>
+    </section>
+
+    <section class="panel">
+      <h2>事件日志</h2>
+      <div id="event-log" class="event-log"></div>
+    </section>
+  </main>
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>

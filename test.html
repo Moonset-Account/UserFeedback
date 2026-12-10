@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>印样登记 · 双窗口自动化核验</title>
+  <style>
+    body { margin: 0; font-family: -apple-system, "PingFang SC", sans-serif; background: #0f1420; color: #e6ebf5; }
+    header { padding: 14px 20px; border-bottom: 1px solid #26314a; display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+    h1 { font-size: 17px; margin: 0; }
+    button { background: #22304a; color: #e6ebf5; border: 1px solid #26314a; border-radius: 8px; padding: 8px 14px; cursor: pointer; }
+    button:hover { border-color: #5b8def; }
+    .summary { padding: 12px 20px; font-size: 14px; }
+    .summary.pass { color: #3fb37f; }
+    .summary.fail { color: #e06464; }
+    .results { padding: 0 20px 16px; display: flex; flex-direction: column; gap: 8px; }
+    .case { border: 1px solid #26314a; border-radius: 8px; padding: 10px 14px; background: #18202f; }
+    .case h3 { margin: 0 0 6px; font-size: 14px; }
+    .case.pass h3::before { content: "✓ "; color: #3fb37f; }
+    .case.fail h3::before { content: "✗ "; color: #e06464; }
+    .case .detail { font-family: ui-monospace, Menlo, monospace; font-size: 12px; color: #8b97ad; white-space: pre-wrap; }
+    .windows { display: flex; gap: 12px; padding: 0 20px 20px; }
+    .windows iframe {
+      flex: 1; height: 560px; border: 1px solid #26314a; border-radius: 10px; background: #18202f;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>双窗口正常 / 边界条件自动化核验</h1>
+    <button id="run-btn">运行全部测试</button>
+    <span style="width:1px;height:22px;background:#26314a"></span>
+    <button id="btn-offline">模拟网络短断</button>
+    <button id="btn-online">恢复在线</button>
+    <button id="btn-hold-trial">滞留试印回执</button>
+    <button id="btn-release">放行全部滞留</button>
+    <span id="status" style="color:#8b97ad">就绪</span>
+  </header>
+  <div id="summary" class="summary"></div>
+  <div id="results" class="results"></div>
+  <div class="windows">
+    <iframe id="win-a" src="index.html?win=win-A&run=RUN-001"></iframe>
+    <iframe id="win-b" src="index.html?win=win-B&run=RUN-001"></iframe>
+  </div>
+  <script type="module" src="src/test-runner.js"></script>
+</body>
+</html>
