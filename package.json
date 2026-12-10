@@ -1,0 +1,11 @@
+{
+  "name": "calib-desk",
+  "private": true,
+  "type": "module",
+  "description": "校准台 · 透明指示层（合成输入、localhost only）",
+  "scripts": {
+    "serve": "node tools/serve.js",
+    "test": "node --test tests/e2e.test.js",
+    "test:all": "node --test tests/*.test.js"
+  }
+}

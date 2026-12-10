@@ -1,0 +1,446 @@
+:root {
+  --cell-w: 24px;
+  --cell-h: 30px;
+  --ruler-h: 18px;
+  --cols: 16;
+  --rows: 4;
+  --bg: #0e1116;
+  --bg-2: #151b23;
+  --line: #25303d;
+  --ink: #dbe4ee;
+  --ink-dim: #8b99a8;
+  --accent: #5ec8ff;
+  --cover: rgba(94, 200, 255, 0.18);
+  --cover-line: #5ec8ff;
+  --hit-cell: #2b6f5e;
+  --hit-cover: #2d5f86;
+  --hit-handle: #7a5a1e;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 13px/1.45 ui-sans-serif, -apple-system, "Helvetica Neue", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px 16px 10px;
+}
+
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 10px 18px;
+}
+
+.title-block h1 {
+  margin: 0;
+  font-size: 16px;
+  letter-spacing: 0.02em;
+}
+
+.subtitle {
+  margin: 2px 0 0;
+  color: var(--ink-dim);
+  font-size: 11.5px;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.segmented {
+  display: inline-flex;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  overflow: hidden;
+  background: var(--bg-2);
+}
+
+.seg {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--ink-dim);
+  font: inherit;
+  font-size: 12px;
+  padding: 5px 10px;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.seg + .seg { border-left: 1px solid var(--line); }
+
+.seg.is-active {
+  background: #1d3a4d;
+  color: #d9f3ff;
+}
+
+.seg:focus-visible,
+.ghost:focus-visible,
+.cover-handle:focus-visible,
+.cell:focus-visible,
+.viewport:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.ghost {
+  appearance: none;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink-dim);
+  border-radius: 7px;
+  padding: 5px 10px;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.ghost:hover { color: var(--ink); border-color: #3a4a5c; }
+
+.stage {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.panel {
+  width: 268px;
+  max-width: 100%;
+  flex: 0 1 268px;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg-2);
+  padding: 10px 10px 8px;
+}
+
+body { overflow-x: hidden; }
+
+.controls { min-width: 0; }
+
+.panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-size: 11.5px;
+  color: var(--ink-dim);
+}
+
+.pill {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 1px 8px;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.pill[data-mode="pass"] {
+  color: #ffd479;
+  border-color: #57461d;
+}
+
+/* The scroll window: narrow, horizontally scrollable. */
+.viewport {
+  width: 100%;
+  /* 载尺总高 + 横向滚动条预留带；只在内容区滚动，纵向恒不滚动。 */
+  height: calc(var(--ruler-h) + var(--cell-h) * var(--rows) + 16px);
+  overflow-x: auto;
+  overflow-y: hidden;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #0b0f14;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #33404f #0b0f14;
+}
+
+.viewport:focus-visible { outline-offset: 1px; }
+
+/*
+ * The measured track. Its width is fixed by column count, never by content,
+ * so toggling the cover mode or swapping pages cannot reflow it.
+ */
+.track {
+  position: relative;
+  width: calc(var(--cell-w) * var(--cols));
+  height: calc(var(--ruler-h) + var(--cell-h) * var(--rows));
+  contain: layout style;
+}
+
+/* Ruler: lives in track coordinates so scrolling cannot displace it. */
+.ruler {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: var(--ruler-h);
+  width: calc(var(--cell-w) * var(--cols));
+  border-bottom: 1px solid var(--line);
+  background:
+    repeating-linear-gradient(
+      to right,
+      #3b4a5a 0 1px,
+      transparent 1px var(--cell-w)
+    ) 0 0 / 100% 6px no-repeat;
+  pointer-events: none;
+}
+
+.ruler-tick {
+  position: absolute;
+  top: 0;
+  height: var(--ruler-h);
+  width: var(--cell-w);
+  border-left: 1px solid #33404f;
+  color: #64748b;
+  font-size: 9px;
+  line-height: var(--ruler-h);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Cell layer: absolute children only — never affects flow. */
+.cells {
+  position: absolute;
+  left: 0;
+  top: var(--ruler-h);
+  width: calc(var(--cell-w) * var(--cols));
+  height: calc(var(--cell-h) * var(--rows));
+}
+
+.cell-layer {
+  position: absolute;
+  inset: 0;
+  width: calc(var(--cell-w) * var(--cols));
+  height: calc(var(--cell-h) * var(--rows));
+  margin: 0;
+  padding: 0;
+}
+
+.cell {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--cell-w);
+  height: var(--cell-h);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: #1a2430;
+  box-shadow: inset -1px -1px 0 #26323f, inset 1px 1px 0 #22303e;
+  color: #9fb0c1;
+  font: 600 9px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+  letter-spacing: 0;
+  cursor: pointer;
+  pointer-events: auto;
+  -webkit-font-smoothing: antialiased;
+}
+
+.cell[data-page="2"] {
+  background: #202b22;
+  color: #a8c3a4;
+}
+
+.cell:hover { background: #233447; }
+
+.cell.flash {
+  background: #3a7a68;
+  box-shadow: inset 0 0 0 1px #7fe0b0;
+}
+
+.cell-layer[data-page="2"] .cell.flash {
+  background: #4d7a45;
+  box-shadow: inset 0 0 0 1px #b6e89a;
+}
+
+/*
+ * Cover: absolutely positioned overlay. Mode changes only touch
+ * pointer-events/opacity — never display/visibility/position — so the
+ * track layout is bit-identical across toggles (no 24px shove).
+ */
+.cover {
+  position: absolute;
+  left: 0;
+  top: var(--ruler-h);
+  width: calc(var(--cell-w) * 2);
+  height: calc(var(--cell-h) * 2);
+  z-index: 3;
+  pointer-events: none;
+  transition: opacity 90ms linear;
+}
+
+.cover-surface {
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--cover-line);
+  border-radius: 3px;
+  background: var(--cover);
+  pointer-events: auto;
+}
+
+.cover[data-mode="pass"] .cover-surface {
+  background: transparent;
+  border-style: dashed;
+  pointer-events: none;
+}
+
+.cover[data-mode="pass"] {
+  opacity: 0.55;
+}
+
+.cover-tag {
+  position: absolute;
+  left: 3px;
+  top: 2px;
+  font-size: 8.5px;
+  letter-spacing: 0.04em;
+  color: var(--cover-line);
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+/* Own clickable region, preserved in both modes. */
+/* 无圆角：命中几何与矩形模型严格一致，避免角落亚像素歧义。 */
+.cover-handle {
+  position: absolute;
+  right: 2px;
+  bottom: 2px;
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  border: 1px solid #3d5c74;
+  border-radius: 0;
+  background: #142a3a;
+  color: var(--cover-line);
+  font: 700 9px/14px ui-monospace, Menlo, monospace;
+  cursor: grab;
+  pointer-events: auto;
+  z-index: 1;
+}
+
+.cover-handle:active { cursor: grabbing; background: #1c3d53; }
+
+.cover[data-mode="pass"] .cover-handle {
+  border-color: #8a6d2a;
+  color: #ffd479;
+  background: #2a2313;
+}
+
+.scrollbar-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.scrollbar-label {
+  font-size: 10.5px;
+  color: var(--ink-dim);
+}
+
+#scroll-range {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 16px;
+  margin: 0;
+}
+
+.scroll-out {
+  width: 62px;
+  text-align: right;
+  font-size: 10.5px;
+  color: var(--ink-dim);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.hint {
+  margin: 6px 0 0;
+  color: #6f7d8c;
+  font-size: 10.5px;
+  line-height: 1.4;
+}
+
+.readouts {
+  flex: 1 1 300px;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  align-content: start;
+}
+
+.stat {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg-2);
+  padding: 5px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.stat span {
+  color: var(--ink-dim);
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.stat strong {
+  font: 600 13px/1.3 ui-monospace, Menlo, monospace;
+  color: #cfe6f7;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.stat strong.bad { color: #ff8f8f; }
+.stat strong.good { color: #7fe0b0; }
+
+.log {
+  grid-column: 1 / -1;
+  list-style: none;
+  margin: 2px 0 0;
+  padding: 6px 8px;
+  height: 150px;
+  overflow-y: auto;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #0b0f14;
+  font: 11px/1.55 ui-monospace, Menlo, monospace;
+  color: #93a4b5;
+}
+
+.log li { white-space: nowrap; }
+.log .k { color: #d7e7f5; }
+.log .c { color: #7fe0b0; }
+.log .v { color: #ffd479; }
+.log .h { color: #ffb3c8; }
+
+.footer {
+  color: #5f6d7c;
+  font-size: 10.5px;
+  border-top: 1px solid #1b232c;
+  padding-top: 6px;
+}

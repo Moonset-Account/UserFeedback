@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>校准台 · 透明指示层</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="title-block">
+      <h1>校准台 · 透明指示层</h1>
+      <p class="subtitle">载尺网格 · 盖片命中 · 翻页切换 · 窄屏横向滚动</p>
+    </div>
+
+    <div class="controls">
+      <div class="segmented" role="group" aria-label="盖片模式">
+        <button type="button" class="seg" data-mode="block" aria-pressed="true" id="mode-block">拦截</button>
+        <button type="button" class="seg" data-mode="pass" aria-pressed="false" id="mode-pass">穿透</button>
+      </div>
+      <div class="segmented" role="group" aria-label="载尺页">
+        <button type="button" class="seg page-btn" data-page="1" aria-pressed="true" id="page-1">第 1 页</button>
+        <button type="button" class="seg page-btn" data-page="2" aria-pressed="false" id="page-2">第 2 页</button>
+      </div>
+      <button type="button" id="clear-log" class="ghost">清空记录</button>
+    </div>
+  </header>
+
+  <main class="stage">
+    <section class="panel" aria-labelledby="scale-title">
+      <div class="panel-head">
+        <span id="scale-title">载尺视口（窄屏，可横向滚动）</span>
+        <span id="mode-readout" class="pill" data-mode="block">模式：拦截</span>
+      </div>
+
+      <div id="viewport" class="viewport" tabindex="0" aria-label="载尺视口，可横向滚动；左右方向键滚动一格">
+        <div id="track" class="track" data-page="1">
+          <div id="cells" class="cells" role="grid" aria-label="校准按钮"></div>
+          <div id="cover" class="cover" data-mode="block" aria-hidden="false">
+            <div id="cover-surface" class="cover-surface">
+              <span class="cover-tag">指示层</span>
+            </div>
+            <button type="button" id="cover-handle" class="cover-handle" aria-label="盖片把手，始终可点" title="盖片把手：始终可点">⋮⋮</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="scrollbar-row">
+        <span class="scrollbar-label">滚动</span>
+        <input id="scroll-range" type="range" min="0" max="1000" value="0" step="1" aria-label="载尺水平滚动">
+        <output id="scroll-out" class="scroll-out">0 / 0 px</output>
+      </div>
+
+      <p class="hint">每格 24×30 CSS px · 盖片覆盖左起两列（2×2 格）· 方向键或滑块横向滚动 · 把手始终可点</p>
+    </section>
+
+    <aside class="readouts" aria-label="命中读数">
+      <div class="stat"><span>盖片命中</span><strong id="stat-cover">0</strong></div>
+      <div class="stat"><span>格点命中</span><strong id="stat-cell">0</strong></div>
+      <div class="stat"><span>把手命中</span><strong id="stat-handle">0</strong></div>
+      <div class="stat"><span>最近命中</span><strong id="stat-last">—</strong></div>
+      <div class="stat"><span>载尺漂移</span><strong id="stat-drift">0.00px</strong></div>
+      <div class="stat"><span>命中一致性</span><strong id="stat-audit">✓ 0/0</strong></div>
+      <div class="stat"><span>滚动位置</span><strong id="stat-scroll">0 px</strong></div>
+      <div class="stat"><span>陈旧帧</span><strong id="stat-stale">0</strong></div>
+      <ol id="log" class="log" aria-live="polite"></ol>
+    </aside>
+  </main>
+
+  <footer class="footer">
+    <span>仅使用合成数据与 localhost。滚动与模式切换交错时，载尺左缘相对滚动内容的漂移 ≤ 1 CSS px。</span>
+  </footer>
+
+  <script>
+    // 在应用脚本之前挂错误收集，供测试断言“无未捕获异常”。
+    window.__errors = [];
+    window.addEventListener('error', (e) => {
+      window.__errors.push(String((e && e.error && e.error.stack) || (e && e.message) || e));
+    });
+    window.addEventListener('unhandledrejection', (e) => {
+      window.__errors.push('unhandledrejection: ' + String((e && e.reason && e.reason.stack) || e.reason));
+    });
+  </script>
+  <script src="./app.js" defer></script>
+</body>
+</html>
