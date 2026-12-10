@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <title>录音剪辑台 · 双视口</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <h1>录音剪辑台 <span class="sub">两个独立视口 · 概览 4096 帧 / 精细 1024 帧 · 区间左闭右开</span></h1>
+      <div class="controls">
+        <label for="cursor-number">播放位置（帧）</label>
+        <input id="cursor" type="range" min="0" max="12288" step="1" value="4096" />
+        <input id="cursor-number" type="number" min="0" step="1" value="4096" aria-label="游标帧号" />
+        <div class="jump-buttons" role="group" aria-label="跳到边界">
+          <button type="button" data-jump="3071">3071</button>
+          <button type="button" data-jump="3072">3072</button>
+          <button type="button" data-jump="4095">4095</button>
+          <button type="button" data-jump="4096">4096</button>
+          <button type="button" data-jump="4097">4097</button>
+          <button type="button" data-jump="5119">5119</button>
+          <button type="button" data-jump="5120">5120</button>
+        </div>
+        <label for="network">网络</label>
+        <select id="network">
+          <option value="fast">正常</option>
+          <option value="slow" selected>慢速（概览 1200ms / 精细 80ms）</option>
+        </select>
+        <button type="button" id="reset">重置会话</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="viewport" data-viewport="overview-window">
+        <div class="viewport-head">
+          <h2>视口 A</h2>
+          <span class="badge" data-role="resolution">—</span>
+          <span class="badge" data-role="status">—</span>
+        </div>
+        <div class="viewport-body">
+          <label class="resolution-picker">缩放
+            <select data-role="resolution-select">
+              <option value="coarse">概览 4096 帧/块</option>
+              <option value="fine">精细 1024 帧/块</option>
+            </select>
+          </label>
+          <canvas width="900" height="180" data-role="canvas"></canvas>
+          <dl class="readouts">
+            <dt>当前分辨率</dt><dd data-role="resolution-text">—</dd>
+            <dt>覆盖区间</dt><dd data-role="interval">—</dd>
+            <dt>当前块</dt><dd data-role="block">—</dd>
+            <dt>左声部读数</dt><dd data-role="left">—</dd>
+            <dt>右声部读数</dt><dd data-role="right">—</dd>
+          </dl>
+          <div class="pan-buttons">
+            <button type="button" data-pan="-512">← 512</button>
+            <button type="button" data-pan="-1024">← 1024</button>
+            <button type="button" data-pan="1024">1024 →</button>
+            <button type="button" data-pan="512">512 →</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="viewport" data-viewport="detail-window">
+        <div class="viewport-head">
+          <h2>视口 B</h2>
+          <span class="badge" data-role="resolution">—</span>
+          <span class="badge" data-role="status">—</span>
+        </div>
+        <div class="viewport-body">
+          <label class="resolution-picker">缩放
+            <select data-role="resolution-select">
+              <option value="coarse">概览 4096 帧/块</option>
+              <option value="fine">精细 1024 帧/块</option>
+            </select>
+          </label>
+          <canvas width="900" height="180" data-role="canvas"></canvas>
+          <dl class="readouts">
+            <dt>当前分辨率</dt><dd data-role="resolution-text">—</dd>
+            <dt>覆盖区间</dt><dd data-role="interval">—</dd>
+            <dt>当前块</dt><dd data-role="block">—</dd>
+            <dt>左声部读数</dt><dd data-role="left">—</dd>
+            <dt>右声部读数</dt><dd data-role="right">—</dd>
+          </dl>
+          <div class="pan-buttons">
+            <button type="button" data-pan="-512">← 512</button>
+            <button type="button" data-pan="-1024">← 1024</button>
+            <button type="button" data-pan="1024">1024 →</button>
+            <button type="button" data-pan="512">512 →</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="stats">
+      <span>已到位正文 <b data-role="bytes">0</b> 字节（预算 7168）</span>
+      <span>请求块数 <b data-role="requests">0</b></span>
+      <span>去重拦截 <b data-role="dupes">0</b></span>
+      <span>迟到丢弃 <b data-role="stales">0</b></span>
+    </footer>
+
+    <script type="module">
+      import { createDesk } from './src/core.js';
+      import { makeNetworkLoader } from './src/synth.js';
+
+      const SESSION_BUDGET = 7168;
+      const viewportEls = new Map(
+        [...document.querySelectorAll('[data-viewport]')].map((el) => [el.dataset.viewport, el]),
+      );
+      const cursorRange = document.getElementById('cursor');
+      const cursorNumber = document.getElementById('cursor-number');
+      const networkSelect = document.getElementById('network');
+
+      const initialViewports = [
+        { id: 'overview-window', resolution: 'coarse', interval: [3072, 5120] },
+        { id: 'detail-window', resolution: 'fine', interval: [4096, 6144] },
+      ];
+
+      let desk = null;
+      let unsubscribe = null;
+      let currentFrame = 4096;
+
+      function intervalText([start, end]) {
+        return `[${start}, ${end})`;
+      }
+
+      function drawWave(canvas, block, vp, frame) {
+        const ctx = canvas.getContext('2d');
+        const { width, height } = canvas;
+        ctx.clearRect(0, 0, width, height);
+        ctx.fillStyle = '#0f172a';
+        ctx.fillRect(0, 0, width, height);
+
+        const chart = { x: 56, y: 22, w: width - 112, h: height - 64 };
+        const mid = chart.y + chart.h / 2;
+
+        ctx.strokeStyle = '#334155';
+        ctx.beginPath();
+        ctx.moveTo(chart.x, mid);
+        ctx.lineTo(chart.x + chart.w, mid);
+        ctx.stroke();
+
+        if (!block) {
+          ctx.fillStyle = vp.status === 'loading' ? '#64748b' : '#ef4444';
+          ctx.font = '15px ui-monospace, monospace';
+          ctx.fillText(vp.status === 'loading' ? '加载中…' : `无法显示：${vp.error}`, chart.x, mid - 12);
+          return;
+        }
+
+        const [vStart, vEnd] = vp.interval;
+        const [bStart, bEnd] = block.interval;
+        const spanStart = Math.max(vStart, bStart);
+        const spanEnd = Math.min(vEnd, bEnd);
+        const visibleSpan = Math.max(1, spanEnd - spanStart);
+        const samplesPerByte = block.resolution === 'coarse' ? 16 : 1;
+        const channelBytes = block.body.length / 2;
+
+        // 只画当前块；可见部分之外的区域留空，并在下方说明块边界。
+        for (let ch = 0; ch < 2; ch += 1) {
+          ctx.strokeStyle = ch === 0 ? '#38bdf8' : '#f472b6';
+          ctx.lineWidth = 1.25;
+          ctx.beginPath();
+          for (let px = 0; px <= chart.w; px += 1) {
+            const frameAt = spanStart + (px / chart.w) * visibleSpan;
+            const byteAt = Math.floor((frameAt - bStart) / samplesPerByte);
+            const clamped = Math.max(0, Math.min(channelBytes - 1, byteAt));
+            const byte = block.body[ch * channelBytes + clamped];
+            const gain = ch === 0 ? 1 : 0.82;
+            const y = mid - ((byte - 128) / 127) * (chart.h / 2 - 8) * gain;
+            if (px === 0) ctx.moveTo(chart.x, y);
+            else ctx.lineTo(chart.x + px, y);
+          }
+          ctx.stroke();
+        }
+
+        // 块边界
+        ctx.setLineDash([3, 3]);
+        ctx.lineWidth = 1;
+        ctx.strokeStyle = '#7dd3fc66';
+        for (const edge of [bStart, bEnd]) {
+          const x = chart.x + ((edge - vStart) / Math.max(1, vEnd - vStart)) * chart.w;
+          if (x < chart.x || x > chart.x + chart.w) continue;
+          ctx.beginPath();
+          ctx.moveTo(x, chart.y - 8);
+          ctx.lineTo(x, chart.y + chart.h + 8);
+          ctx.stroke();
+          ctx.fillStyle = '#7dd3fc';
+          ctx.font = '11px ui-monospace, monospace';
+          ctx.fillText(String(edge), edge === bEnd ? x - 32 : x + 2, chart.y - 10);
+        }
+        ctx.setLineDash([]);
+
+        // 游标：恰在块末端（右开点）时画在块右侧，视觉上也归入新块。
+        const cursorX = chart.x + ((frame - vStart) / Math.max(1, vEnd - vStart)) * chart.w;
+        if (cursorX >= chart.x && cursorX <= chart.x + chart.w) {
+          ctx.strokeStyle = '#eab308';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(cursorX, chart.y - 4);
+          ctx.lineTo(cursorX, chart.y + chart.h + 4);
+          ctx.stroke();
+          ctx.fillStyle = '#eab308';
+          ctx.font = 'bold 11px ui-monospace, monospace';
+          ctx.fillText(String(frame), cursorX + 3, chart.y + chart.h + 20);
+        }
+
+        ctx.fillStyle = '#e2e8f0';
+        ctx.font = 'bold 12px ui-monospace, monospace';
+        ctx.fillText(
+          `${block.resolution === 'coarse' ? '概览' : '精细'}块 ${block.key} · ${intervalText(block.interval)}`,
+          chart.x,
+          chart.y - 12,
+        );
+        ctx.fillStyle = '#94a3b8';
+        ctx.fillText(
+          `可见 ${intervalText([spanStart, spanEnd])} · 左 ${block.left.toFixed(2)} / 右 ${block.right.toFixed(2)}`,
+          chart.x,
+          height - 10,
+        );
+      }
+
+      function render() {
+        if (!desk) return;
+        const state = desk.getState();
+        currentFrame = state.frame;
+        cursorRange.value = String(state.frame);
+        cursorNumber.value = String(state.frame);
+        document.querySelectorAll('[data-jump]').forEach((btn) => {
+          btn.classList.toggle('active', Number(btn.dataset.jump) === state.frame);
+        });
+
+        for (const vp of state.viewports) {
+          const el = viewportEls.get(vp.id);
+          if (!el) continue;
+          el.dataset.status = vp.status;
+          el.dataset.resolution = vp.resolution;
+          el.querySelector('[data-role="resolution"]').textContent =
+            `${vp.resolutionLabel} ${vp.blockFrames} 帧/块`;
+          const statusEl = el.querySelector('[data-role="status"]');
+          statusEl.dataset.status = vp.status;
+          statusEl.textContent =
+            vp.status === 'settled' ? '已停稳' : vp.status === 'loading' ? '加载中' : '错误';
+          el.querySelector('[data-role="resolution-text"]').textContent =
+            `${vp.resolutionLabel}（${vp.resolution}）`;
+          el.querySelector('[data-role="interval"]').textContent = intervalText(vp.interval);
+          el.querySelector('[data-role="block"]').textContent = vp.currentKey
+            ? `${vp.currentKey}${vp.blockInterval ? ' · ' + intervalText(vp.blockInterval) : ''}`
+            : '—';
+          el.querySelector('[data-role="left"]').textContent = vp.left == null ? '—' : vp.left.toFixed(2);
+          el.querySelector('[data-role="right"]').textContent = vp.right == null ? '—' : vp.right.toFixed(2);
+          const select = el.querySelector('[data-role="resolution-select"]');
+          if (select.value !== vp.resolution) select.value = vp.resolution;
+          drawWave(el.querySelector('[data-role="canvas"]'), desk.blockFor(vp.id), vp, state.frame);
+        }
+
+        const bytesEl = document.querySelector('[data-role="bytes"]');
+        bytesEl.textContent = String(state.stats.bodyBytes);
+        bytesEl.dataset.overBudget = state.stats.bodyBytes > SESSION_BUDGET ? 'true' : 'false';
+        document.querySelector('[data-role="requests"]').textContent = String(state.stats.requestCount);
+        document.querySelector('[data-role="dupes"]').textContent = String(state.stats.duplicateSuppressed);
+        document.querySelector('[data-role="stales"]').textContent = String(state.stats.staleIgnored);
+      }
+
+      function makeDesk({ frame = currentFrame, mode = networkSelect.value, viewports } = {}) {
+        if (unsubscribe) unsubscribe();
+        desk = createDesk({
+          loader: makeNetworkLoader({ mode, coarseMs: 1200, fineMs: 80, fastMs: 40 }),
+          viewports: (viewports ?? initialViewports).map((vp) => ({ ...vp, interval: [...vp.interval] })),
+          startFrame: frame,
+        });
+        unsubscribe = desk.subscribe(render);
+        render();
+      }
+
+      // 供本地测试使用的稳定接口。
+      window.__desk = {
+        getState: () => desk.getState(),
+        setFrame: (frame) => desk.setFrame(frame),
+        setResolution: (id, resolution) => desk.setResolution(id, resolution),
+        configureViewport: (id, config) => desk.configureViewport(id, config),
+        pan: (id, delta) => desk.pan(id, delta),
+        whenSettled: () => desk.whenSettled(),
+        whenViewportSettled: (id) => desk.whenViewportSettled(id),
+        blockFor: (id) => desk.blockFor(id),
+        reset: (opts) => makeDesk(opts),
+      };
+
+      cursorRange.addEventListener('input', () => desk.setFrame(Number(cursorRange.value)));
+      cursorNumber.addEventListener('change', () => desk.setFrame(Math.max(0, Number(cursorNumber.value) || 0)));
+      document.querySelectorAll('[data-jump]').forEach((btn) => {
+        btn.addEventListener('click', () => desk.setFrame(Number(btn.dataset.jump)));
+      });
+      viewportEls.forEach((el, id) => {
+        el.querySelector('[data-role="resolution-select"]').addEventListener('change', (event) => {
+          desk.setResolution(id, event.target.value);
+        });
+        el.querySelectorAll('[data-pan]').forEach((btn) => {
+          btn.addEventListener('click', () => desk.pan(id, Number(btn.dataset.pan)));
+        });
+      });
+      networkSelect.addEventListener('change', () => makeDesk({ mode: networkSelect.value }));
+      document.getElementById('reset').addEventListener('click', () => makeDesk());
+
+      makeDesk({ frame: 4096 });
+    </script>
+  </body>
+</html>

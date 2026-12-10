@@ -1,0 +1,9 @@
+{
+  "name": "recording-desk-two-viewports",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "serve": "node tools/serve.mjs"
+  }
+}
