@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>远端图卷预览台</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <h1>远端图卷预览台</h1>
+      <p class="sub">
+        三个控件共享同一份图卷源。每页按 1024 字节独立取；同一张页只发一次网络；
+        结果按原请求次序排列。
+      </p>
+    </header>
+
+    <section class="panel">
+      <div class="row">
+        <label>当前卷
+          <select id="volume">
+            <option value="A">A · 旧卷</option>
+            <option value="B">B · 新卷</option>
+            <option value="C">C · 备卷</option>
+          </select>
+        </label>
+        <button id="openBtn" class="primary">冷开卷</button>
+        <button id="demoBtn">三控件并发读</button>
+        <button id="switchBtn">开卷中途换卷</button>
+        <label class="delay">预览延迟
+          <input id="d0" type="number" min="0" max="5000" step="50" value="0" />
+          ms
+        </label>
+        <label class="delay">放大镜延迟
+          <input id="d1" type="number" min="0" max="5000" step="50" value="0" />
+          ms
+        </label>
+        <label class="delay">缩略条延迟
+          <input id="d2" type="number" min="0" max="5000" step="50" value="0" />
+          ms
+        </label>
+      </div>
+      <p class="hint">延迟只加在本地响应上，用来打乱返回次序；轮廓仍按原请求次序填充。</p>
+    </section>
+
+    <section class="views">
+      <article class="view" data-view="preview">
+        <header>
+          <h2>预览层</h2>
+          <span class="range">[1024, 3072)</span>
+        </header>
+        <div class="slots" id="slots-preview"></div>
+        <div class="summary" id="summary-preview">未读取</div>
+      </article>
+
+      <article class="view" data-view="lens">
+        <header>
+          <h2>放大镜</h2>
+          <span class="range">[2048, 4096)</span>
+        </header>
+        <div class="slots" id="slots-lens"></div>
+        <div class="summary" id="summary-lens">未读取</div>
+      </article>
+
+      <article class="view" data-view="strip">
+        <header>
+          <h2>缩略条</h2>
+          <span class="range">[1024, 2048)</span>
+        </header>
+        <div class="slots" id="slots-strip"></div>
+        <div class="summary" id="summary-strip">未读取</div>
+      </article>
+    </section>
+
+    <section class="panel">
+      <h2 class="panel-title">整轮核验</h2>
+      <div class="metrics" id="metrics"></div>
+      <pre class="log" id="log" aria-live="polite"></pre>
+    </section>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

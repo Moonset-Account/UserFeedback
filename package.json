@@ -1,0 +1,11 @@
+{
+  "name": "remote-scroll-page-cache-demo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "远端图卷预览台：按 1024 字节整页取字节、并发去重、按原请求次序还原、换卷隔离",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/*.test.js"
+  }
+}
