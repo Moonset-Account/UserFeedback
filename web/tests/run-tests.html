@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>装订台测试运行器</title>
+<link rel="stylesheet" href="test.css">
+<script src="/js/core.js"></script>
+<script src="common.js"></script>
+</head>
+<body>
+<h1>装订台 · 真实与边界条件测试</h1>
+<p>全部使用本地合成数据（localhost），无外部请求。测试串行执行。</p>
+<!-- hidden but rendered: core.js needs real panel DOM for render() -->
+<div id="catalog" hidden></div>
+<div hidden>
+  <article id="panelA"><h3 class="panel-title"></h3><div class="panel-body"></div></article>
+  <article id="panelB"><h3 class="panel-title"></h3><div class="panel-body"></div></article>
+</div>
+<div id="state">等待目录加载…</div>
+<div id="report"><p>运行中…</p></div>
+<script src="suite.js"></script>
+<script>
+(function () {
+  function begin() {
+    document.getElementById("state").textContent =
+      "目录就绪，开始 " + "执行测试…";
+    runAll().then(function (s) {
+      document.getElementById("state").textContent =
+        "完成：" + s.passed + "/" + s.total + " 通过";
+      document.title = (s.failed ? "失败 " : "全过 ") + s.passed + "/" + s.total;
+    });
+  }
+  if (window.Binding && Binding.ready) begin();
+  else Binding.start().then(begin);
+})();
+</script>
+</body>
+</html>

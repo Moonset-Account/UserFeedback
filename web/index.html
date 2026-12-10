@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>浏览器装订台 · 三预览</title>
+<link rel="stylesheet" href="styles.css">
+<script src="js/core.js"></script>
+</head>
+<body>
+<header>
+  <h1>浏览器装订台</h1>
+  <p class="sub">冷页只加载明文目录（core.js）。gzip / ZBE 解压脚本在首次打开对应视图时才按需加载。</p>
+</header>
+
+<main>
+  <section class="catalog-card">
+    <h2>明文目录</h2>
+    <p class="hint">每行三个按钮：明文 / gzip / ZBE。点击后选择左、右面板。</p>
+    <div id="catalog"><p class="muted">目录加载中…</p></div>
+    <div class="target-pick">
+      目标面板：
+      <label><input type="radio" name="target" value="panelA" checked> 左面板 A</label>
+      <label><input type="radio" name="target" value="panelB"> 右面板 B</label>
+    </div>
+  </section>
+
+  <section class="panels">
+    <article class="panel" id="panelA">
+      <h3 class="panel-title">面板 A（未打开）</h3>
+      <div class="panel-body"><p class="muted">从目录选择稿件与视图。</p></div>
+    </article>
+    <article class="panel" id="panelB">
+      <h3 class="panel-title">面板 B（未打开）</h3>
+      <div class="panel-body"><p class="muted">从目录选择稿件与视图。</p></div>
+    </article>
+  </section>
+
+  <section class="stats-card">
+    <h2>本页脚本字节统计</h2>
+    <button id="refreshStats" type="button">刷新统计</button>
+    <pre id="stats">（尚无懒加载模块）</pre>
+    <p class="hint">预算：core ≤ 3072；core+gzip ≤ 14336；不打开 ZBE 时不计 zbe-view.js。</p>
+  </section>
+</main>
+
+<script>
+document.getElementById("catalog").addEventListener("click", function (e) {
+  var btn = e.target.closest("button[data-mode]");
+  if (!btn || !window.Binding || !Binding.ready) return;
+  var item = Binding.catalog.find(function (m) { return m.id === btn.dataset.id; });
+  var panel = document.querySelector('input[name="target"]:checked').value;
+  ({ plain: Binding.openPlain, gzip: Binding.openGzip, zbe: Binding.openZbe }
+    [btn.dataset.mode])(panel, item);
+});
+document.getElementById("refreshStats").addEventListener("click", function () {
+  var rows = Object.keys(Binding.bytes).map(function (u) {
+    return u + " : " + Binding.bytes[u] + " B";
+  });
+  document.getElementById("stats").textContent =
+    (rows.length ? rows.join("\n") : "（尚无懒加载模块）") +
+    "\njs/core.js（冷页，随页面加载）: 见测试页字节实测，预算 ≤ 3072 B";
+});
+</script>
+</body>
+</html>

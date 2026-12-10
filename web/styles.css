@@ -1,0 +1,56 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: #f4f1ea;
+  color: #2b2620;
+}
+header { padding: 18px 24px 8px; }
+header h1 { margin: 0 0 4px; font-size: 22px; }
+.sub { margin: 0; color: #6b6258; font-size: 13px; }
+main { padding: 12px 24px 40px; max-width: 1100px; margin: 0 auto; }
+.catalog-card, .stats-card, .panel {
+  background: #fff;
+  border: 1px solid #ddd4c6;
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin-bottom: 16px;
+}
+.catalog-card h2, .stats-card h2 { font-size: 16px; margin: 0 0 8px; }
+.hint, .muted { color: #8a8177; font-size: 12px; }
+.cat-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 0;
+  border-bottom: 1px dashed #e6dfd3;
+}
+.cat-title { flex: 0 0 120px; font-weight: 600; }
+.cat-row button {
+  border: 1px solid #9a8f7d;
+  background: #faf7f0;
+  border-radius: 6px;
+  padding: 4px 12px;
+  cursor: pointer;
+  font-size: 12px;
+}
+.cat-row button:hover { background: #efe7d8; }
+.target-pick { margin-top: 10px; font-size: 13px; }
+.target-pick label { margin-right: 16px; }
+.panels { display: flex; gap: 16px; }
+.panel { flex: 1; min-width: 0; }
+.panel-title { font-size: 15px; margin: 0 0 10px; }
+.panel-body p { margin: 4px 0; font-size: 13px; word-break: break-all; }
+.panel-body .mode { color: #7a5c2e; font-weight: 600; }
+.panel-body .err { color: #a33; }
+.snippet {
+  background: #f7f3ea;
+  border-radius: 6px;
+  padding: 8px;
+  font-size: 12px;
+  white-space: pre-wrap;
+  max-height: 160px;
+  overflow: auto;
+}
+#stats { background: #f7f3ea; padding: 10px; border-radius: 6px; font-size: 12px; }
+#refreshStats { margin-bottom: 8px; }

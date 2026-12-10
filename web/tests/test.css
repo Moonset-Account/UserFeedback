@@ -1,0 +1,16 @@
+body {
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  margin: 24px; background: #faf8f3; color: #2b2620;
+}
+h1 { font-size: 20px; }
+#state { font-weight: 600; margin-bottom: 12px; }
+#report ul { list-style: none; padding: 0; }
+#report li { padding: 6px 10px; margin: 4px 0; border-radius: 6px; font-size: 13px; }
+#report li.pass { background: #e7f4e4; border: 1px solid #b9dcb0; }
+#report li.fail { background: #fbe6e6; border: 1px solid #e0a3a3; }
+#report pre {
+  margin: 6px 0 0; font-size: 12px; white-space: pre-wrap;
+  background: #fff; padding: 8px; border-radius: 4px;
+}
+#report.done.pass { border-left: 4px solid #3a8f3a; padding-left: 10px; }
+#report.done.fail { border-left: 4px solid #b33; padding-left: 10px; }

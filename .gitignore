@@ -1,0 +1,9 @@
+# Generated synthetic fixtures (run a generator from tools/ to repopulate)
+web/data/plain/
+web/data/gzip/
+web/data/zbe/
+web/data/catalog.json
+
+# OS/editor noise
+.DS_Store
+*.log

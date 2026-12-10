@@ -1,0 +1,13 @@
+{
+  "name": "binding-station",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Browser binding station: plaintext/gzip/ZBE previews with lazy-loaded decoders. Localhost and synthetic data only.",
+  "scripts": {
+    "make-data": "node tools/make_data_node.js",
+    "check": "node tools/node-check.js",
+    "verify": "node tools/verify-modules.js",
+    "serve": "python3 -I tools/server.py 8123"
+  },
+  "engines": { "node": ">=18" }
+}
