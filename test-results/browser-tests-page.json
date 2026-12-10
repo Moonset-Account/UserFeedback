@@ -1,0 +1,105 @@
+{
+  "finishedAt": "2026-12-10T17:24:00.338Z",
+  "total": 12,
+  "passed": 12,
+  "failed": 0,
+  "ok": true,
+  "results": [
+    {
+      "name": "样例输入：轨A=64px、轨B=96px，每轨三个指定区间",
+      "ok": true,
+      "ms": 8,
+      "detail": "A rect=64px / B rect=96px；内联 height 与 data-public-height 一致"
+    },
+    {
+      "name": "覆盖数边界矩阵：半开 [start,end)，t=4 → 2",
+      "ok": true,
+      "ms": 7,
+      "detail": "12 个时刻 × 2 轨全部符合；样例 t=4 覆盖数=2"
+    },
+    {
+      "name": "t=4：[0,4) 结束不计，[4,7) 开始计入，当刻有效为 [2,5)+[4,7)",
+      "ok": true,
+      "ms": 889,
+      "detail": "DOM 覆盖读数显示 2；边界成员正确"
+    },
+    {
+      "name": "波形包到齐前，6 条静音带已绘制且有真实宽度",
+      "ok": true,
+      "ms": 798,
+      "detail": "6 条带同步可见；bandsReadyMs=127.4；首个波形包尚未到达"
+    },
+    {
+      "name": "波形包到齐后画布绘制出非透明波形",
+      "ok": true,
+      "ms": 929,
+      "detail": "A/B 各 3/3 包到齐，两块画布均有波形像素，静音带仍为 6 条"
+    },
+    {
+      "name": "核心验收：波形到达前后下一行播放头视口 Y 差 ≤ 1px",
+      "ok": true,
+      "ms": 1691,
+      "detail": "播放头Y 786.50→786.50（Δ=0.000px）；B底边 Δ=0.000；B带尾 Δ=0.000；CLS窗口=0"
+    },
+    {
+      "name": "离开又回到一轨：选中区间、记忆时刻与覆盖数恢复",
+      "ok": true,
+      "ms": 814,
+      "detail": "A(选中A-i1,t=0,覆盖1) ↔ B(选中B-i3,t=5,覆盖1) 来回切换均完整恢复"
+    },
+    {
+      "name": "边界跳转按钮、range 与播放头 x 坐标同步",
+      "ok": true,
+      "ms": 790,
+      "detail": "t=2/4/7 跳转后 range、读数、播放头 x、覆盖数全部一致"
+    },
+    {
+      "name": "两轨同名区间（起段/中段/尾段）标识隔离，不串选",
+      "ok": true,
+      "ms": 759,
+      "detail": "同名区间通过轨道前缀 id 隔离，换轨/点选互不串扰"
+    },
+    {
+      "name": "播放 1 秒 rAF 帧采样：动画循环存活并产出帧间隔统计",
+      "ok": true,
+      "ms": 1788,
+      "detail": "窗口1s：frames=13，fps≈13，avg=74.35ms，p95=116.7ms，max=116.7ms，>50ms长帧=9"
+    },
+    {
+      "name": "负对照：legacy-flow 旧布局下 A 迟到波形确实把播放头下推 >1px",
+      "ok": true,
+      "ms": 3473,
+      "detail": "旧布局推挤 ΔY=84.0px（A 64→112，B 96→132）；恢复后偏差 0.000px"
+    },
+    {
+      "name": "window.DTE 公共 API 与就绪钩子完整",
+      "ok": true,
+      "ms": 6,
+      "detail": "13 个公共方法均可用"
+    }
+  ],
+  "perf": {
+    "fps": 12,
+    "sampledFrames": 51,
+    "avgFrameMs": 88.23,
+    "p95FrameMs": 133.4,
+    "maxFrameMs": 383.2,
+    "longFramesOver50ms": 37,
+    "bandsReadyMs": 127.4,
+    "firstPacketAtMs": 12511.3,
+    "settledAtMs": 13005.6
+  },
+  "fpsSample": {
+    "sampledFrames": 13,
+    "fps": 13,
+    "avgFrameMs": 74.35,
+    "p95FrameMs": 116.7,
+    "maxFrameMs": 116.7,
+    "longFramesOver50ms": 9
+  },
+  "timing": {
+    "bandsReadyMs": 127.4,
+    "firstPacketAtMs": 12511.3,
+    "settledAtMs": 13005.6
+  }
+}

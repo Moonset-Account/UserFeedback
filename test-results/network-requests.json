@@ -1,0 +1,11 @@
+[
+  "http://127.0.0.1:57229/src/sample-input.js",
+  "http://127.0.0.1:57229/src/model.js",
+  "http://127.0.0.1:57229/src/state.js",
+  "http://127.0.0.1:57229/src/waveform.js",
+  "http://127.0.0.1:57229/tests/browser-suite.js",
+  "http://127.0.0.1:57229/tests/browser-tests.html",
+  "http://127.0.0.1:57229/src/styles.css",
+  "http://127.0.0.1:57229/index.html",
+  "http://127.0.0.1:57229/src/editor.js"
+]

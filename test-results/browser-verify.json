@@ -1,0 +1,43 @@
+{
+  "generatedAt": "2026-12-10T17:24:02.089Z",
+  "chrome": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+  "chromeVersion": "Chrome/158.0.8127.90",
+  "baseUrl": "http://127.0.0.1:57229",
+  "index": {
+    "ok": true,
+    "passed": 12,
+    "total": 12
+  },
+  "testPage": {
+    "ok": true,
+    "passed": 12,
+    "total": 12
+  },
+  "pageErrors": [],
+  "consoleErrors": [],
+  "externalRequests": [],
+  "perf": {
+    "fps": 14,
+    "sampledFrames": 56,
+    "avgFrameMs": 84.22,
+    "p95FrameMs": 200,
+    "maxFrameMs": 266.7,
+    "longFramesOver50ms": 38,
+    "bandsReadyMs": 242.5,
+    "firstPacketAtMs": 17530.6,
+    "settledAtMs": 18001.1
+  },
+  "fpsSample": {
+    "sampledFrames": 6,
+    "fps": 6,
+    "avgFrameMs": 147.22,
+    "p95FrameMs": 266.7,
+    "maxFrameMs": 266.7,
+    "longFramesOver50ms": 5
+  },
+  "timing": {
+    "bandsReadyMs": 242.5,
+    "firstPacketAtMs": 17530.6,
+    "settledAtMs": 18001.1
+  }
+}

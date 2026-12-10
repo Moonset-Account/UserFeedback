@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>浏览器测试 · 双轨剪辑页</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../src/styles.css">
+  <style>
+    body { padding: 22px; }
+    .run-controls { display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin: 0 0 12px; }
+    #rerun { padding: 8px 18px; }
+    .meta { font-size: 12px; color: var(--text-dim); }
+  </style>
+</head>
+<body>
+  <div class="test-page">
+    <header class="test-header">
+      <h1>双轨剪辑页 · 真实浏览器测试</h1>
+      <span class="test-summary" id="test-summary" data-state="running">正在运行…</span>
+      <button type="button" class="btn btn--primary" id="rerun">↻ 重新运行</button>
+    </header>
+
+    <div class="run-controls">
+      <span class="meta">被测入口：<code>index.html</code>（同源 iframe，真实 DOM / 定时器 / rAF / Canvas）</span>
+      <span class="meta" id="run-meta"></span>
+    </div>
+
+    <iframe id="test-frame" src="../index.html" title="双轨剪辑页被测入口"></iframe>
+
+    <div class="test-report" id="test-report" aria-live="polite"></div>
+  </div>
+
+  <script type="module">
+    import { runBrowserTests } from './browser-suite.js';
+
+    const frame = document.getElementById('test-frame');
+    const summary = document.getElementById('test-summary');
+    const report = document.getElementById('test-report');
+    const meta = document.getElementById('run-meta');
+    const rerunBtn = document.getElementById('rerun');
+
+    function sleep(ms) { return new Promise((r) => setTimeout(r, ms)); }
+
+    async function waitForDTE(timeoutMs = 15000) {
+      const started = Date.now();
+      while (Date.now() - started < timeoutMs) {
+        const w = frame.contentWindow;
+        if (w && w.DTE && w.document && w.document.readyState === 'complete') return w.DTE;
+        await sleep(50);
+      }
+      throw new Error('iframe 内 window.DTE 超时未就绪');
+    }
+
+    function render(result) {
+      window.__BROWSER_TEST_RESULT__ = result;
+      summary.textContent = result.ok
+        ? `全部通过 ${result.passed}/${result.total}`
+        : `失败 ${result.failed}/${result.total}（通过 ${result.passed}）`;
+      summary.dataset.state = result.ok ? 'pass' : 'fail';
+      summary.className = `test-summary test-summary--${result.ok ? 'pass' : 'fail'}`;
+      document.title = `TESTS ${result.passed}/${result.total}${result.ok ? ' PASS' : ' FAIL'}`;
+      meta.textContent = result.fpsSample
+        ? `播放1s窗口：${result.fpsSample.sampledFrames} 帧，fps≈${result.fpsSample.fps}，平均帧 ${result.fpsSample.avgFrameMs}ms，p95 ${result.fpsSample.p95FrameMs}ms，最大 ${result.fpsSample.maxFrameMs}ms；`
+          + `静音带构建 ${result.timing?.bandsReadyMs ?? '-'}ms`
+        : (result.perf
+          ? `性能：FPS ${result.perf.fps}，平均帧 ${result.perf.avgFrameMs}ms，p95 ${result.perf.p95FrameMs}ms；`
+            + `静音带构建 ${result.timing?.bandsReadyMs ?? '-'}ms，波形全部到齐 ${result.timing?.settledAtMs ?? '-'}ms`
+          : '');
+      report.innerHTML = '';
+      for (const r of result.results) {
+        const row = document.createElement('div');
+        row.className = `test-case test-case--${r.ok ? 'pass' : 'fail'}`;
+        row.dataset.test = r.name;
+        row.innerHTML = `
+          <span class="test-case__icon">${r.ok ? '✓' : '✕'}</span>
+          <div>
+            <div class="test-case__name">${r.name} <span class="meta">${r.ms}ms</span></div>
+            ${r.detail ? `<div class="test-case__detail">${escapeHtml(r.detail)}</div>` : ''}
+          </div>`;
+        report.appendChild(row);
+      }
+      // 供 CDP/外部读取的机器可读结果
+      const blob = document.createElement('script');
+      blob.type = 'application/json';
+      blob.id = 'test-result-json';
+      blob.textContent = JSON.stringify(result);
+      const old = document.getElementById('test-result-json');
+      if (old) old.remove();
+      document.body.appendChild(blob);
+    }
+
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, (c) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+      })[c]);
+    }
+
+    async function run() {
+      summary.textContent = '正在运行…';
+      summary.className = 'test-summary';
+      summary.dataset.state = 'running';
+      report.innerHTML = '';
+      try {
+        const dte = await waitForDTE();
+        // 等首帧与初始波形调度稳定后再开始（套件内部会自行 reset）
+        await sleep(150);
+        const result = await runBrowserTests(dte, frame.contentDocument);
+        render(result);
+      } catch (err) {
+        const result = {
+          ok: false, total: 1, passed: 0, failed: 1,
+          results: [{ name: '测试页引导', ok: false, detail: String(err?.stack || err) }],
+        };
+        render(result);
+      }
+    }
+
+    rerunBtn.addEventListener('click', async () => {
+      // 重新加载 iframe，保证从干净页面开始
+      frame.src = '../index.html';
+      await new Promise((resolve) => frame.addEventListener('load', resolve, { once: true }));
+      await run();
+    });
+
+    await run();
+  </script>
+</body>
+</html>

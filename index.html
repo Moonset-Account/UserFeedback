@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>双轨剪辑页 · 静音带先行与波形到达几何核验</title>
+  <meta name="description" content="双轨剪辑页：区间静音带先于波形包绘制；轨A/B保留公开高度64/96px，波形到达前后下一行播放头视口纵坐标差≤1px；换轨恢复选中与覆盖数；同刻结束/开始按半开区间计数。">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="src/styles.css">
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand__mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M3 12h2l2-7 3 14 3-10 2 3h6" stroke="white" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <div>
+          <h1>双轨剪辑页</h1>
+          <p class="brand__sub">合成输入 · 仅 localhost · 静音带先行 / 波形包异步到达 / 布局抗推挤</p>
+        </div>
+      </div>
+
+      <div class="transport" role="group" aria-label="播放控制与时刻">
+        <button type="button" class="btn" id="btn-restart" data-action="restart"
+                title="回到 0 秒并恢复当前轨记忆位置">⏮ 回到 0</button>
+        <button type="button" class="btn btn--primary" id="btn-play" data-action="play"
+                aria-pressed="false">▶ 播放</button>
+        <input type="range" id="time-scrub" min="0" max="7" step="0.01" value="4"
+               aria-label="播放头时刻（秒）" data-testid="time-scrub">
+        <output class="time-readout" id="time-readout" for="time-scrub"
+                data-testid="time-readout">4.00 s</output>
+        <button type="button" class="btn" id="btn-replay-wave" data-action="replay-wave"
+                title="重新模拟两轨波形包的迟到到达">↻ 重放波形包</button>
+      </div>
+    </header>
+
+    <section class="inspector" aria-label="轨道切换与覆盖数">
+      <div class="card" aria-label="轨道选择">
+        <h2>轨道（离开再回来会恢复选中与覆盖）</h2>
+        <div class="track-tabs" role="tablist" aria-label="选择轨道">
+          <button type="button" role="tab" id="tab-A" class="track-tab is-active"
+                  data-track="A" aria-selected="true" aria-controls="timeline">
+            <span class="track-tab__name">轨 A</span>
+            <span class="track-tab__h">公开高度 64px</span>
+          </button>
+          <button type="button" role="tab" id="tab-B" class="track-tab"
+                  data-track="B" aria-selected="false" aria-controls="timeline">
+            <span class="track-tab__name">轨 B</span>
+            <span class="track-tab__h">公开高度 96px</span>
+          </button>
+        </div>
+        <p class="hint" style="margin:0">
+          两轨均含同名区间「起段 / 中段 / 尾段」，范围同为 [0,4)、[2,5)、[4,7)。
+          切换轨道只切换检视焦点，各轨的选中区间与记忆时刻独立保存。
+        </p>
+      </div>
+
+      <div class="card coverage-card" id="coverage-card" data-coverage-warn="false"
+           aria-live="polite">
+        <h2>当前区间覆盖数（半开 [start, end)）</h2>
+        <div class="coverage-card__row">
+          <span class="coverage-card__label" id="coverage-label" data-testid="coverage-label">轨 A · 时刻 4.00s</span>
+          <span class="coverage-card__value" id="coverage-readout" data-coverage="2"
+                data-testid="coverage-readout">2</span>
+          <span class="coverage-card__unit">个区间当刻仍有效</span>
+        </div>
+        <div class="boundary-jumps" role="group" aria-label="边界时刻跳转">
+          <button type="button" class="btn" data-time="0" data-testid="jump-0">t = 0</button>
+          <button type="button" class="btn" data-time="2" data-testid="jump-2">t = 2</button>
+          <button type="button" class="btn is-current" data-time="4" data-testid="jump-4">t = 4（样例）</button>
+          <button type="button" class="btn" data-time="5" data-testid="jump-5">t = 5</button>
+          <button type="button" class="btn" data-time="7" data-testid="jump-7">t = 7</button>
+        </div>
+        <ul class="interval-list" id="interval-list" aria-label="当前轨道区间清单"></ul>
+      </div>
+
+      <div class="card selection-card" aria-label="选中位置">
+        <h2>选中位置</h2>
+        <p id="selection-readout" data-selected-interval="" data-testid="selection-readout">
+          未选中区间 —— 点击时间轴上的静音带，或下方清单选择。
+        </p>
+        <p class="hint">
+          验收要点：在某轨选中区间并移动时刻后切到另一轨再切回，
+          选中高亮、播放头时刻与覆盖数读数都会恢复到该轨离开前的状态。
+        </p>
+        <p class="hint" style="margin-top:8px">
+          自动化测试入口：<a href="tests/browser-tests.html" style="color:#9db8ff">tests/browser-tests.html</a>
+        </p>
+      </div>
+    </section>
+
+    <main class="studio">
+      <div class="timeline" id="timeline" data-layout="reserved"
+           data-testid="timeline" aria-label="双轨时间轴">
+        <aside class="gutter" id="gutter" aria-label="轨道头">
+          <div class="gutter__corner">TRACK / 秒</div>
+          <!-- 轨道头由 editor.js 按同一数据与高度生成，保证与泳道严格对齐 -->
+          <div class="gutter__ph">下一行 · 播放头</div>
+        </aside>
+
+        <div class="timeline__viewport" id="timeline-viewport" data-testid="timeline-viewport">
+          <div class="timeline__inner" id="timeline-inner"
+               style="--pps:150px; --duration:7; --h-A:64px; --h-B:96px; --ph-x:600px;"
+               data-testid="timeline-inner">
+            <div class="ruler" id="ruler" data-role="ruler" data-testid="ruler">
+              <!-- 刻度由 editor.js 生成 -->
+              <span class="playhead-head" id="playhead-head" data-role="playhead-head"
+                    data-testid="playhead-head" style="left:600px"></span>
+            </div>
+            <div class="lanes" id="lanes" data-testid="lanes"></div>
+            <div class="playhead-row" id="playhead-row" data-role="playhead-row"
+                 data-testid="playhead-row">
+              <span class="playhead-row__label">下一行：播放头定位行（测量其视口纵坐标）</span>
+              <span class="playhead-knob" id="playhead-knob" data-role="playhead-anchor"
+                    data-testid="next-row-playhead" style="left:600px"
+                    aria-hidden="true"></span>
+            </div>
+            <div class="playhead-line" id="playhead" data-role="playhead-line"
+                 data-testid="playhead" style="left:600px" data-time="4" aria-hidden="true">
+              <span class="playhead__line"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="statusbar" aria-label="实时核验读数">
+      <span class="chip" id="wave-status-A" data-track="A" data-testid="wave-status-A">
+        <span class="chip__dot is-loading" id="wave-dot-A"></span>轨 A 波形包
+        <b id="wave-count-A" data-count="0">0/3</b>
+      </span>
+      <span class="chip" id="wave-status-B" data-track="B" data-testid="wave-status-B">
+        <span class="chip__dot is-loading" id="wave-dot-B"></span>轨 B 波形包
+        <b id="wave-count-B" data-count="0">0/3</b>
+      </span>
+
+      <span class="chip chip--ok" id="chip-height-A" data-testid="height-chip-A">
+        轨 A 公开高度 <b id="height-a-readout" data-height="64">64px</b>
+      </span>
+      <span class="chip chip--ok" id="chip-height-B" data-testid="height-chip-B">
+        轨 B 公开高度 <b id="height-b-readout" data-height="96">96px</b>
+      </span>
+
+      <span class="chip chip--ok" id="geometry-chip" data-testid="geometry-chip">
+        下一行播放头 Y <b id="playhead-y-readout" data-y="">--</b>
+        到达前后 Δ <b id="geometry-delta" data-testid="geometry-readout"
+                    data-delta-y="0" data-pass="true">0px</b>
+      </span>
+
+      <span class="chip" id="cls-chip">布局偏移 CLS <b id="cls-readout" data-cls="0">0.000</b></span>
+      <span class="chip">渲染 FPS <b id="fps-readout" data-fps="0">--</b></span>
+
+      <span class="spacer"></span>
+      <label class="chip" for="layout-mode">布局对照</label>
+      <select class="layout-select" id="layout-mode" data-testid="layout-mode"
+              aria-label="布局模式：保留高度修复版或流式撑高旧布局对照">
+        <option value="reserved">保留公开高度（修复，默认）</option>
+        <option value="legacy-flow">流式撑高（复现旧缺陷对照）</option>
+      </select>
+    </footer>
+
+    <p class="footnote">
+      所有数据均为本地合成输入，波形由确定性算法在浏览器内生成；页面不发起任何网络请求。
+      打开 <a href="tests/browser-tests.html" style="color:#9db8ff">tests/browser-tests.html</a> 可运行真实浏览器测试。
+    </p>
+  </div>
+
+  <script type="module" src="src/editor.js"></script>
+</body>
+</html>

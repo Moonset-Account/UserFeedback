@@ -1,0 +1,21 @@
+{
+  "name": "dual-track-editor",
+  "version": "1.0.0",
+  "private": true,
+  "description": "双轨剪辑页：静音带先行、波形异步到达、播放头几何稳定、换轨状态恢复（合成输入 + 本地测试）",
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "serve": "node scripts/serve.mjs --port=8123",
+    "serve:py": "python3 -m http.server 8123 --bind 127.0.0.1",
+    "test": "node --test tests/model.test.mjs",
+    "test:browser": "node --test tests/cdp-browser.test.mjs",
+    "test:all": "node --test tests/model.test.mjs tests/cdp-browser.test.mjs",
+    "verify:browser": "node scripts/verify-browser.mjs",
+    "check": "node --test tests/model.test.mjs tests/cdp-browser.test.mjs"
+  },
+  "keywords": ["frontend", "timeline", "interval-coverage", "layout-stability", "zero-dependency-tests"],
+  "license": "UNLICENSED"
+}
