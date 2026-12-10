@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>双栏校样 · 浅色/深色交错切换</title>
+<style>
+  /* 基础样式（不属于任何主题包、不计入 12 KiB 主题预算）：
+     保证首屏在浅色包到达之前即可读，页面永不空白。 */
+  body { margin: 0; font: 15px/1.6 system-ui, sans-serif; background: #f2f2ef; color: #222; }
+  header { padding: 12px 16px 0; }
+  header h1 { font-size: 18px; margin: 0 0 4px; }
+  header p { margin: 0 0 12px; color: #555; }
+  main { display: flex; gap: 12px; padding: 0 16px 16px; }
+  section.column { flex: 1; border-radius: 10px; padding: 14px; min-height: 200px;
+                   background: #fafaf8; color: #1d1d1f; transition: background .25s, color .25s; }
+  section.column h2 { font-size: 15px; margin: 0 0 8px; }
+  .sample { display: inline-block; margin: 4px 6px 4px 0; padding: 4px 10px;
+            border-radius: 6px; border: 1px solid currentColor; }
+  /* 固定黑墨签：不跟随任何主题，始终为黑。 */
+  .ink { color: #000 !important; background: #fff !important; border-color: #000 !important; }
+  .controls { padding: 0 16px 12px; display: flex; flex-wrap: wrap; gap: 8px; }
+  button { padding: 6px 12px; border-radius: 6px; border: 1px solid #888; background: #fff; cursor: pointer; }
+  #status { margin: 0; padding: 0 16px 16px; font: 12px/1.5 ui-monospace, monospace; white-space: pre; }
+</style>
+</head>
+<body>
+<header>
+  <h1>双栏校样</h1>
+  <p>左、右两栏先共享浅色，随后各自换版；黑墨签固定为黑，不跟随主题。</p>
+</header>
+<main>
+  <section class="column" id="col-left">
+    <h2>左栏</h2>
+    <span class="sample">样签·甲</span>
+    <span class="sample ink">黑墨签</span>
+    <span class="sample">样签·乙</span>
+  </section>
+  <section class="column" id="col-right">
+    <h2>右栏</h2>
+    <span class="sample">样签·丙</span>
+    <span class="sample ink">黑墨签</span>
+    <span class="sample">样签·丁</span>
+  </section>
+</main>
+<div class="controls">
+  <button id="btn-both-dark">双栏同切深色</button>
+  <button id="btn-left-light">左栏回浅</button>
+  <button id="btn-right-light">右栏回浅</button>
+  <button id="btn-both-light">双栏回浅</button>
+  <button id="btn-interleave">交错演示（双深 → 左速回浅）</button>
+</div>
+<pre id="status"></pre>
+<script type="module">
+import { createThemeManager } from './theme-manager.js';
+
+const statusEl = document.getElementById('status');
+const loadedPkgs = new Map(); // theme -> 正文字节数
+const applied = new Map();    // columnId -> theme
+
+const manager = createThemeManager({
+  // 深色包只在首次需要时才拉取；镜像慢也不阻塞任何渲染
+  fetchText: (theme) =>
+    fetch(`themes/${theme}.css`, { cache: 'no-store' }).then((r) => {
+      if (!r.ok) throw new Error(`主题包 ${theme} 拉取失败: HTTP ${r.status}`);
+      return r.text();
+    }),
+  applyCss: (theme, text) => {
+    if (loadedPkgs.has(theme)) return;
+    loadedPkgs.set(theme, new Blob([text]).size);
+    const style = document.createElement('style');
+    style.dataset.themePkg = theme;
+    style.textContent = text;
+    document.head.appendChild(style);
+    renderStatus();
+  },
+  applyColumn: (columnId, theme) => {
+    document.getElementById(columnId).dataset.theme = theme;
+    applied.set(columnId, theme);
+    renderStatus();
+  },
+});
+
+function renderStatus() {
+  const pkgs = [...loadedPkgs].map(([t, n]) => `${t}: ${n} B`).join('   ') || '（仅基础样式）';
+  statusEl.textContent =
+    `左栏 = ${applied.get('col-left') ?? '基础样式'}    右栏 = ${applied.get('col-right') ?? '基础样式'}\n` +
+    `已载主题包   ${pkgs}`;
+}
+
+const go = (columnId, theme) => manager.switchColumn(columnId, theme);
+
+// 首屏：两栏共享浅色，只发一次浅色请求；深色不预取、不等待。
+go('col-left', 'light');
+go('col-right', 'light');
+
+document.getElementById('btn-both-dark').onclick = () => { go('col-left', 'dark'); go('col-right', 'dark'); };
+document.getElementById('btn-left-light').onclick = () => go('col-left', 'light');
+document.getElementById('btn-right-light').onclick = () => go('col-right', 'light');
+document.getElementById('btn-both-light').onclick = () => { go('col-left', 'light'); go('col-right', 'light'); };
+document.getElementById('btn-interleave').onclick = () => {
+  go('col-left', 'dark');
+  go('col-right', 'dark');
+  // 深色响应可能仍在途中：左栏立刻回浅，晚到的旧深色不得覆盖它
+  setTimeout(() => go('col-left', 'light'), 250);
+};
+renderStatus();
+</script>
+</body>
+</html>

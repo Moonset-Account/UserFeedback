@@ -1,0 +1,12 @@
+{
+  "name": "dual-column-proof-themes",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "双栏校样：浅色/深色主题包独立发布、交错切换、固定黑墨签",
+  "scripts": {
+    "start": "node server.mjs",
+    "start:slow-dark": "SLOW_DARK_MS=4000 node server.mjs",
+    "test": "node --test tests/"
+  }
+}
