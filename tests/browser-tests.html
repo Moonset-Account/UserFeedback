@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>37 刻线旋钮 · 浏览器真实测试</title>
+  <link rel="stylesheet" href="../src/styles.css" />
+  <style>
+    .test-wrap { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; }
+    #results { min-width: 340px; flex: 1; }
+    .case { border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; margin-bottom: 8px; }
+    .case.pass { border-left: 4px solid var(--ok); }
+    .case.fail { border-left: 4px solid #ff6b6b; }
+    .case .name { font-weight: 600; }
+    .case .detail { color: var(--muted); font-size: 12px; white-space: pre-wrap; }
+    .case.fail .detail { color: #ff9b9b; }
+    #summary { font-size: 16px; margin-bottom: 12px; }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <h1>浏览器真实测试（真实布局 / focus / click / rAF 帧时序）</h1>
+    <p class="subtitle">
+      页面加载后自动运行。所有坐标均取自 <code>getBoundingClientRect()</code> 真实渲染结果，
+      无 mock。<a class="test-link" href="../index.html">← 返回仪器页</a>
+    </p>
+    <div id="summary">运行中…</div>
+    <div class="test-wrap">
+      <section class="panel"><div id="dial-stage"></div></section>
+      <section class="panel" id="results" aria-live="polite"></section>
+    </div>
+  </main>
+
+  <script type="module">
+    import { createDial } from '../src/dial.js';
+    import { TICK_COUNT, TICK_SPACING, tickPoint, readAt } from '../src/geometry.js';
+
+    const resultsEl = document.getElementById('results');
+    const summaryEl = document.getElementById('summary');
+    const cases = [];
+
+    function record(name, passed, detail = '') {
+      cases.push({ name, passed, detail });
+      const el = document.createElement('div');
+      el.className = `case ${passed ? 'pass' : 'fail'}`;
+      el.innerHTML = `<div class="name">${passed ? '✔' : '✖'} ${name}</div><div class="detail"></div>`;
+      el.querySelector('.detail').textContent = detail;
+      resultsEl.appendChild(el);
+    }
+
+    function check(name, fn) {
+      try {
+        const r = fn();
+        if (r && typeof r.then === 'function') {
+          return r.then(
+            (detail) => record(name, true, detail ?? ''),
+            (err) => record(name, false, err && err.stack ? err.stack : String(err)),
+          );
+        }
+        record(name, true, r ?? '');
+      } catch (err) {
+        record(name, false, err && err.stack ? err.stack : String(err));
+      }
+    }
+
+    const assert = (cond, msg) => { if (!cond) throw new Error(msg); };
+    const nextFrame = () => new Promise((r) => requestAnimationFrame(() => r()));
+    const frames = async (n) => { for (let i = 0; i < n; i++) await nextFrame(); };
+
+    const stage = document.getElementById('dial-stage');
+    const dial = createDial(stage, { radius: 80 });
+    await nextFrame();
+
+    // 1. 37 个可聚焦刻线，编号与身份正确
+    check('37 个刻线均为独立 button，data-index 0..36 且可聚焦', () => {
+      assert(dial.ticks.length === TICK_COUNT, `刻线数=${dial.ticks.length}`);
+      dial.ticks.forEach((el, i) => {
+        assert(el.tagName === 'BUTTON', `#${i} 不是 button`);
+        assert(el.dataset.index === String(i), `#${i} data-index 错误`);
+        assert(el.tabIndex >= 0, `#${i} 不可聚焦 tabIndex=${el.tabIndex}`);
+      });
+      assert(new Set(dial.ticks).size === TICK_COUNT, '刻线元素有重复');
+    });
+
+    // 2. 初始布局：0 号在 12 点，半径 80
+    check('初始位置：0 号在 12 点方向、距中心 80px，各刻线均在圆周上', () => {
+      const rootRect = dial.root.getBoundingClientRect();
+      const c = { x: rootRect.left + rootRect.width / 2, y: rootRect.top + rootRect.height / 2 };
+      const p0 = dial.tickViewportPoint(0);
+      assert(Math.abs(p0.x - c.x) < 0.01 && Math.abs(p0.y - (c.y - 80)) < 0.01,
+        `0 号实际位置 (${p0.x}, ${p0.y})，期望 (${c.x}, ${c.y - 80})`);
+      dial.ticks.forEach((el, i) => {
+        const p = dial.tickViewportPoint(i);
+        const d = Math.hypot(p.x - c.x, p.y - c.y);
+        assert(Math.abs(d - 80) < 0.05, `#${i} 半径=${d}`);
+      });
+      return `中心 (${c.x.toFixed(1)}, ${c.y.toFixed(1)})，0 号 (${p0.x.toFixed(1)}, ${p0.y.toFixed(1)})`;
+    });
+
+    // 3. 题目样例：0→90→180→90 的屏幕位置序列，且点选读数=0
+    check('样例序列 0°→90°→180°→90°：0 号位置为 上→右→下→右，点选读数恒为 0', async () => {
+      const rootRect = dial.root.getBoundingClientRect();
+      const c = { x: rootRect.left + rootRect.width / 2, y: rootRect.top + rootRect.height / 2 };
+      const expected = [
+        { rot: 90,  want: { x: c.x + 80, y: c.y } },
+        { rot: 180, want: { x: c.x, y: c.y + 80 } },
+        { rot: 90,  want: { x: c.x + 80, y: c.y } },
+      ];
+      const detail = [];
+      for (const step of expected) {
+        await dial.rotateTo(step.rot);
+        const p = dial.tickViewportPoint(0);
+        assert(Math.abs(p.x - step.want.x) < 0.05 && Math.abs(p.y - step.want.y) < 0.05,
+          `旋转 ${step.rot}° 后 0 号在 (${p.x}, ${p.y})，期望 (${step.want.x}, ${step.want.y})`);
+        const reading = dial.readAtScreen(p.x, p.y);
+        assert(reading === 0, `在 0 号位置点选读到 ${reading}`);
+        detail.push(`${step.rot}° → (${p.x.toFixed(1)}, ${p.y.toFixed(1)})，读数=${reading}`);
+      }
+      await dial.rotateTo(0);
+      return detail.join('\n');
+    });
+
+    // 4. 键盘焦点身份保持（转动前聚焦的那一格）
+    check('转动全过程键盘焦点保持在转动前聚焦的刻线元素上', async () => {
+      const focusIndex = 13;
+      dial.getTickElement(focusIndex).focus();
+      assert(dial.getFocusedTickIndex() === focusIndex, '聚焦失败');
+      const focusedEl = document.activeElement;
+      const seq = [90, 180, 90, 0, -90, 270, 360, 0];
+      for (const rot of seq) {
+        await dial.rotateTo(rot);
+        assert(document.activeElement === focusedEl, `转到 ${rot}° 后 activeElement 改变`);
+        assert(dial.getFocusedTickIndex() === focusIndex, `转到 ${rot}° 后焦点刻号变化`);
+      }
+      return `聚焦 13 号，经历 ${seq.join('→')} 度后焦点仍为 13 号`;
+    });
+
+    // 5. 每次转动只有一次几何样式写入
+    check('一次转动 = 父盘一次 transform 写入；刻线自身从不写几何样式', async () => {
+      const before = dial.writeStats().writeCount;
+      await dial.rotateBy(47);
+      const after = dial.writeStats().writeCount;
+      assert(after - before === 1, `写入次数增量=${after - before}`);
+      assert(dial.disc.style.transform.includes('rotate(47deg)'), '父盘 transform 内容不符');
+      const bad = dial.ticks.filter((el) => el.style.transform !== '').map((el) => el.dataset.index);
+      assert(bad.length === 0, `刻线存在 transform 写入: ${bad.join(',')}`);
+      const badLeft = dial.ticks.filter((el) => !el.style.left || !el.style.top);
+      assert(badLeft.length === 0, '刻线初始几何位置不完整');
+      return '父盘 transform = ' + dial.disc.style.transform;
+    });
+
+    // 6. 同帧连续转动请求合并为一次写入，中间角度永不上屏
+    check('同一帧连发三次转动：仅一次写入，被合并的中间目标从不出现在 transform 上', async () => {
+      await dial.rotateTo(0);
+      const seen = [];
+      const observer = new MutationObserver(() => seen.push(dial.disc.style.transform));
+      observer.observe(dial.disc, { attributes: true, attributeFilter: ['style'] });
+      const base = dial.getRotation();
+      const p1 = dial.rotateBy(90);
+      const p2 = dial.rotateBy(90);
+      const p3 = dial.rotateBy(-90); // 最终目标 = base + 90
+      await Promise.all([p1, p2, p3]);
+      await frames(2);
+      observer.disconnect();
+      const stats = dial.writeStats();
+      assert(stats.skippedCoalesced >= 2, `合并计数=${stats.skippedCoalesced}`);
+      assert(seen.length === 1, `style 变更次数=${seen.length}: ${seen.join(' | ')}`);
+      assert(seen[0].includes(`rotate(${base + 90}deg)`), `上屏值=${seen[0]}`);
+      assert(!seen.some((s) => s.includes(`rotate(${base + 180}deg)`)), '被取代的中间角度上屏了');
+      assert(dial.getRotation() === base + 90, '最终角度错误');
+      return `观测到 style 变更 ${seen.length} 次：${seen[0]}`;
+    });
+
+    // 7. 同角度请求不产生写入
+    check('目标角未变化时不产生几何写入（no-op 计数）', async () => {
+      const w0 = dial.writeStats();
+      const cur = dial.getRotation();
+      await dial.rotateTo(cur);
+      const w1 = dial.writeStats();
+      assert(w1.writeCount === w0.writeCount, '同角请求产生了写入');
+      assert(w1.skippedNoop === w0.skippedNoop + 1, 'no-op 未计数');
+    });
+
+    // 8. 不存在“刻线之间角度不一致”的帧：rAF 回调中所有刻线朝向一致
+    check('帧一致性：随机转动期间每个 rAF 时刻所有刻线相对中心方位都符合同一盘面角', async () => {
+      let violations = 0;
+      let samples = 0;
+      let stop = false;
+      const checkFrame = () => {
+        if (stop) return;
+        const rootRect = dial.root.getBoundingClientRect();
+        const c = { x: rootRect.left + rootRect.width / 2, y: rootRect.top + rootRect.height / 2 };
+        const rot = dial.getRotation();
+        for (let i = 0; i < TICK_COUNT; i++) {
+          const p = dial.tickViewportPoint(i);
+          const expected = tickPoint({ x: 0, y: 0 }, 80, i, rot);
+          const actual = { x: p.x - c.x, y: p.y - c.y };
+          if (Math.hypot(actual.x - expected.x, actual.y - expected.y) > 0.1) violations += 1;
+        }
+        samples += 1;
+        requestAnimationFrame(checkFrame);
+      };
+      requestAnimationFrame(checkFrame);
+      const targets = [30, -60, 120, 200, -150, 360, 720, 11, 0];
+      for (const t of targets) {
+        dial.rotateTo(t);
+        await frames(1);
+      }
+      await frames(3);
+      stop = true;
+      assert(violations === 0, `${violations} 个刻线/帧方位不一致`);
+      assert(samples >= 3, `采样帧数不足: ${samples}`);
+      return `${samples} 个 rAF 帧 × 37 刻线全部符合同一盘面角`;
+    });
+
+    // 9. 任意旋转角 × 全部 37 刻线：真实矩形中心点选读回原号
+    check('真实渲染坐标点选：多组角度下 37 刻线逐一读回原刻号', async () => {
+      const angles = [0, 90, TICK_SPACING, 123.456, 270, -45, 360 + 7];
+      let total = 0;
+      for (const rot of angles) {
+        await dial.rotateTo(rot);
+        for (let i = 0; i < TICK_COUNT; i++) {
+          const p = dial.tickViewportPoint(i);
+          const reading = dial.readAtScreen(p.x, p.y);
+          assert(reading === i, `rot=${rot}, 在 #${i} 中心读到 ${reading}`);
+          total += 1;
+        }
+      }
+      return `${angles.length} 组角度 × 37 = ${total} 次点选全部读回原号`;
+    });
+
+    // 10. 边界命中：边缘恰好命中、径向外侧 1px 未命中、中心与空白未命中
+    check('边界条件：命中半径边缘含等于；外侧 1px、圆心、空白处返回 null', async () => {
+      await dial.rotateTo(58);
+      const rootRect = dial.root.getBoundingClientRect();
+      const c = { x: rootRect.left + rootRect.width / 2, y: rootRect.top + rootRect.height / 2 };
+      const i = 9;
+      const p = dial.tickViewportPoint(i);
+      const vx = (p.x - c.x) / 80;
+      const vy = (p.y - c.y) / 80;
+      assert(dial.readAtScreen(p.x, p.y) === i, '刻线中心未命中');
+      // 真实布局存在亚像素浮点误差，边缘点向内收 1e-6 px 验证“含等于”语义
+      const edge = { x: p.x + vx * (14 - 1e-6), y: p.y + vy * (14 - 1e-6) };
+      assert(dial.readAtScreen(edge.x, edge.y) === i, '命中半径边缘应命中');
+      const beyond = { x: p.x + vx * 15, y: p.y + vy * 15 };
+      assert(dial.readAtScreen(beyond.x, beyond.y) === null, '外侧 1px 应未命中');
+      assert(dial.readAtScreen(c.x, c.y) === null, '圆心应未命中');
+      assert(dial.readAtScreen(rootRect.left + 2, rootRect.top + 2) === null, '角落空白应未命中');
+    });
+
+    // 11. 真实 click 事件：点刻线按钮与点空白处
+    check('真实 click：点刻线按钮可命中；点两刻线之间的空白按距离判 null', async () => {
+      await dial.rotateTo(0);
+      let clickRead = 'not-fired';
+      const host1 = document.createElement('div');
+      document.body.appendChild(host1);
+      const local = createDial(host1, {
+        radius: 80,
+        onTickClick: (idx) => { clickRead = idx; },
+      });
+      local.getTickElement(0).dispatchEvent(new MouseEvent('click', { bubbles: true }));
+      assert(clickRead === 0, `刻线 click 回调读数=${clickRead}`);
+      let bgRead = 'not-fired';
+      const host2 = document.createElement('div');
+      document.body.appendChild(host2);
+      const local2 = createDial(host2, {
+        radius: 80,
+        onBackgroundPick: (idx) => { bgRead = idx; },
+      });
+      await nextFrame();
+      const rect = local2.root.getBoundingClientRect();
+      local2.root.dispatchEvent(new MouseEvent('click', {
+        bubbles: true, clientX: rect.left + 4, clientY: rect.top + 4,
+      }));
+      assert(bgRead === null, `空白 click 应返回 null，实际=${bgRead}`);
+      local.destroy();
+      local2.destroy();
+      host1.remove();
+      host2.remove();
+      return '刻线 click → 0；空白 click → null';
+    });
+
+    // 12. 顺时针一圈复原
+    check('顺时针一圈（+360）：所有刻线真实位置复原且读数不变', async () => {
+      await dial.rotateTo(0);
+      const before = dial.ticks.map((_, i) => dial.tickViewportPoint(i));
+      await dial.rotateBy(360);
+      const after = dial.ticks.map((_, i) => dial.tickViewportPoint(i));
+      before.forEach((p, i) => {
+        assert(Math.hypot(p.x - after[i].x, p.y - after[i].y) < 0.05, `#${i} 未复原`);
+        assert(dial.readAtScreen(after[i].x, after[i].y) === i, `#${i} 读数变化`);
+      });
+      return '37 个刻线位置与读数全部复原';
+    });
+
+    // 13. 第三步反向回拨：+90,+90,-90 净 +90，几何与直接 +90 一致
+    check('反向回拨序列 +90→+90→-90：净角度 +90，刻线位置与直接 +90 一致', async () => {
+      await dial.rotateTo(0);
+      await dial.rotateBy(90);
+      await dial.rotateBy(90);
+      await dial.rotateBy(-90);
+      assert(dial.getRotation() === 90, `净角度=${dial.getRotation()}`);
+      const rootRect = dial.root.getBoundingClientRect();
+      const c = { x: rootRect.left + rootRect.width / 2, y: rootRect.top + rootRect.height / 2 };
+      for (let i = 0; i < TICK_COUNT; i++) {
+        const p = dial.tickViewportPoint(i);
+        const want = tickPoint(c, 80, i, 90);
+        assert(Math.hypot(p.x - want.x, p.y - want.y) < 0.05, `#${i} 位置与 +90 不符`);
+      }
+      // 回拨后焦点身份仍保持（沿用上一个聚焦元素 13 号）
+      assert(dial.getFocusedTickIndex() === 13, '回拨后焦点刻号改变');
+      return '净 +90°，37 刻线位置与直接转 90° 完全一致，焦点仍为 13 号';
+    });
+
+    // 14. 纯几何模块在浏览器环境同样可用（防止模块耦合 DOM）
+    check('geometry 模块可独立计算：readAt 与控制器读数一致', () => {
+      const rootRect = dial.root.getBoundingClientRect();
+      const c = { x: rootRect.left + rootRect.width / 2, y: rootRect.top + rootRect.height / 2 };
+      const p = tickPoint(c, 80, 20, dial.getRotation());
+      assert(readAt(c, 80, p.x, p.y, dial.getRotation()) === 20, '纯模块读数错误');
+      assert(dial.readAtScreen(p.x, p.y) === 20, '控制器读数错误');
+    });
+
+    await Promise.resolve();
+    await frames(2);
+    const failed = cases.filter((c) => !c.passed).length;
+    summaryEl.textContent = `共 ${cases.length} 项：通过 ${cases.length - failed}，失败 ${failed}`;
+    summaryEl.style.color = failed ? '#ff6b6b' : 'var(--ok)';
+    window.__TEST_RESULT__ = { total: cases.length, failed };
+  </script>
+</body>
+</html>

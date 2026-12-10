@@ -1,0 +1,13 @@
+{
+  "name": "dial-37-tick",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "37 刻线旋钮读数仪：纯前端，无第三方依赖，本地静态服务运行",
+  "scripts": {
+    "test": "node --test \"tests/*.test.mjs\"",
+    "test:math": "node --test tests/math.test.mjs",
+    "test:dial": "node --test tests/dial.test.mjs",
+    "serve": "python3 -m http.server 8123 --bind 127.0.0.1"
+  }
+}

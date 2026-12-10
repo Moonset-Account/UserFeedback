@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>37 刻线旋钮 · 读数与焦点保持</title>
+  <link rel="stylesheet" href="./src/styles.css" />
+</head>
+<body>
+  <main class="app">
+    <h1>37 刻线旋钮读数仪</h1>
+    <p class="subtitle">
+      整盘转动后按屏幕坐标点选，读数与原刻号一致；键盘焦点保持在转动前那一格。
+      每次转动只有一次几何样式写入（父盘 transform）。
+      <a class="test-link" href="./tests/browser-tests.html">打开真实浏览器测试页 →</a>
+    </p>
+
+    <div class="layout">
+      <section class="panel" aria-label="旋钮盘面">
+        <div id="dial-stage"></div>
+      </section>
+
+      <section class="panel controls" aria-label="控制与读数">
+        <div class="button-row">
+          <button class="action primary" id="btn-cw90" type="button">顺时针 90°</button>
+          <button class="action" id="btn-ccw90" type="button">逆时针 90°</button>
+          <button class="action" id="btn-cw360" type="button">顺时针一圈</button>
+          <button class="action" id="btn-burst" type="button">同帧连发三次（合并写一次）</button>
+          <button class="action" id="btn-reset" type="button">归零</button>
+        </div>
+
+        <dl class="readout">
+          <dt>盘面角</dt><dd id="read-angle">0°</dd>
+          <dt>最近点选读数</dt><dd id="read-pick"><span class="badge">暂无</span></dd>
+          <dt>当前键盘焦点</dt><dd id="read-focus">（无）</dd>
+          <dt>几何样式写入次数</dt><dd id="read-writes">0</dd>
+          <dt>同帧合并请求数</dt><dd id="read-coalesced">0</dd>
+          <dt>同角跳过请求数</dt><dd id="read-noop">0</dd>
+        </dl>
+
+        <p class="hint">
+          操作：点击刻线或盘面空白处进行点选；点刻线后按 Tab/方向键移动焦点，
+          再用按钮或 [ / ] 键转动，检查焦点身份是否保持。
+        </p>
+
+        <pre class="log" id="event-log" aria-live="polite"></pre>
+      </section>
+    </div>
+  </main>
+
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>
