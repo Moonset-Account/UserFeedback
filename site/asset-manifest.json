@@ -1,0 +1,17 @@
+{
+  "base.js": {
+    "bytes": 4096,
+    "kibibytes": 4.0,
+    "exact_target": 4096
+  },
+  "left.js": {
+    "bytes": 12288,
+    "kibibytes": 12.0,
+    "exact_target": 12288
+  },
+  "right.js": {
+    "bytes": 20480,
+    "kibibytes": 20.0,
+    "exact_target": 20480
+  }
+}

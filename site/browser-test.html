@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>录音页浏览器核验</title>
+  <style>
+    body { margin: 0; padding: 24px; font: 14px/1.5 system-ui, sans-serif; background: #0f172a; color: #e2e8f0; }
+    h1 { margin-top: 0; }
+    #summary { font-size: 18px; font-weight: 800; }
+    .pass { color: #86efac; }
+    .fail { color: #fca5a5; }
+    ol { padding-left: 22px; }
+    li { margin: 7px 0; }
+    iframe { width: 100%; height: 560px; border: 1px solid #334155; border-radius: 10px; background: white; }
+    code { background: #1e293b; padding: 2px 5px; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <h1>录音页按需加载浏览器核验</h1>
+  <p id="summary" class="fail">测试运行中…</p>
+  <ol id="results"></ol>
+  <iframe id="app-frame" title="受测录音页" src="/index.html"></iframe>
+
+  <script>
+    const results = document.querySelector("#results");
+    const summary = document.querySelector("#summary");
+    const frame = document.querySelector("#app-frame");
+    const checks = [];
+
+    function check(name, condition, detail) {
+      checks.push({ name, passed: Boolean(condition), detail: String(detail ?? "") });
+      const item = document.createElement("li");
+      item.className = condition ? "pass" : "fail";
+      item.textContent = `${condition ? "通过" : "失败"} · ${name}${detail ? ` — ${detail}` : ""}`;
+      results.appendChild(item);
+    }
+
+    async function control(action) {
+      const response = await fetch(`/__control/${action}`, { cache: "no-store" });
+      if (!response.ok) throw new Error(`${action}: HTTP ${response.status}`);
+      return response.json();
+    }
+
+    const waitFor = async (predicate, description, timeoutMs = 4000) => {
+      const started = Date.now();
+      while (Date.now() - started < timeoutMs) {
+        const value = await predicate();
+        if (value) return value;
+        await new Promise((resolve) => setTimeout(resolve, 50));
+      }
+      throw new Error(`等待超时：${description}`);
+    };
+
+    const documentResources = () => frame.contentWindow.performance
+      .getEntriesByType("resource")
+      .map((entry) => ({
+        name: entry.name,
+        bytes: entry.encodedBodySize,
+        transferred: entry.transferSize,
+        delivered: entry.encodedBodySize > 0
+      }));
+
+    const assetResources = (fileName) => documentResources()
+      .filter((entry) => entry.name.endsWith(`/assets/${fileName}`) && entry.delivered);
+
+    const resourceBytes = (fileName) => assetResources(fileName)
+      .reduce((sum, entry) => sum + entry.bytes, 0);
+
+    const click = (selector) => frame.contentDocument.querySelector(selector).click();
+    const card = (id) => frame.contentDocument.querySelector(`[data-card-id="${id}"]`);
+    const panel = (id) => frame.contentDocument.querySelector(`#panel-${id}`);
+    const reading = (id) => card(id).querySelector('[data-role="reading"]').textContent.trim();
+    const analysisReading = (id) => panel(id).querySelector('[data-role="analysis-reading"]').textContent.trim();
+
+    async function run() {
+      try {
+        await waitFor(() => frame.contentDocument && frame.contentDocument.readyState === "complete", "录音页加载");
+        await control("reset");
+        await new Promise((resolve) => setTimeout(resolve, 100));
+
+        check("初始页面包含两张左侧卡", frame.contentDocument.querySelectorAll('[data-channel="left"]').length === 2);
+        check("初始页面包含两张右侧卡", frame.contentDocument.querySelectorAll('[data-channel="right"]').length === 2);
+        check("右声部按钮初始禁用展开", card("right-a").querySelector("button").disabled === true);
+        check("冷开前无任何分析脚本", assetResources("left.js").length === 0 && assetResources("right.js").length === 0);
+        check("基础运行时页面加载即下载且为 4096 字节", resourceBytes("base.js") === 4096, `实际 ${resourceBytes("base.js")} 字节`);
+        check("左声道 A 文字读数不依赖分析脚本", reading("left-a").includes("−6.2 dB"));
+        check("左声道 B 文字读数不依赖分析脚本", reading("left-b").includes("−4.8 dB"));
+        check("右声道 A 名称和刻度仍在基础 HTML 中", card("right-a").textContent.includes("右声道 A") && card("right-a").textContent.includes("基础刻度"));
+
+        click('[data-card-id="left-a"] .card__head');
+        await waitFor(() => panel("left-a").dataset.ready === "true", "左卡 A 分析完成");
+        click('[data-card-id="left-b"] .card__head');
+        await waitFor(() => panel("left-b").dataset.ready === "true", "左卡 B 分析完成");
+
+        check("两张左侧卡只产生一次 left.js 请求", assetResources("left.js").length === 1, `实际 ${assetResources("left.js").length} 次`);
+        check("left.js 正文为 12288 字节", resourceBytes("left.js") === 12288, `实际 ${resourceBytes("left.js")} 字节`);
+        check("右脚本尚未请求", assetResources("right.js").length === 0);
+        check("左阶段分析正文不超过 16384 字节", resourceBytes("left.js") <= 16384);
+        check("右声部暂停不影响左侧名称", reading("left-a").includes("左声道 A") && reading("left-b").includes("左声道 B"));
+        check("左侧分析面板保留基础文字读数", analysisReading("left-a") === reading("left-a") && analysisReading("left-b") === reading("left-b"));
+
+        const statsAfterLeft = (await control("stats")).stats;
+        check("服务端左脚本只传输一次", statsAfterLeft["left.js"].requests === 1);
+        check("服务端左阶段分析传输为 12288 字节", statsAfterLeft.totals.analysis_delivered_bytes === 12288);
+
+        await control("pause-right");
+        click("#enable-right");
+        check("开启入口本身不下载 right.js", assetResources("right.js").length === 0);
+        check("右卡解除锁定但保持折叠", card("right-a").querySelector("button").disabled === false && panel("right-a").hidden === true);
+        click('[data-card-id="right-a"] .card__head');
+        await waitFor(() => panel("right-a").textContent.includes("暂时不可用"), "右卡显示暂停失败");
+        check("右脚本暂停期间左侧文字仍可读", reading("left-a").includes("−6.2 dB") && reading("left-b").includes("−4.8 dB"));
+        check("暂停时 right.js 未形成已完成下载", assetResources("right.js").length === 0);
+        check("暂停时不影响已挂载的左分析面板", panel("left-a").dataset.ready === "true" && panel("left-b").dataset.ready === "true");
+
+        await control("resume-right");
+        await waitFor(() => panel("right-a").hidden === true, "失败提示自动收回");
+        click('[data-card-id="right-a"] .card__head');
+        await waitFor(() => assetResources("right.js").length === 1, "恢复重试后 right.js 下载", 5000);
+        await waitFor(() => panel("right-a").dataset.ready === "true", "右卡 A 分析完成", 5000);
+
+        click('[data-card-id="right-b"] .card__head');
+        await waitFor(() => panel("right-b").dataset.ready === "true", "右卡 B 分析完成");
+        check("两张右侧卡只产生一次 right.js 请求", assetResources("right.js").length === 1, `实际 ${assetResources("right.js").length} 次`);
+        check("right.js 正文为 20480 字节", resourceBytes("right.js") === 20480, `实际 ${resourceBytes("right.js")} 字节`);
+        check("双侧分析正文合计不超过 36864 字节", resourceBytes("left.js") + resourceBytes("right.js") <= 36864, `实际 ${resourceBytes("left.js") + resourceBytes("right.js")} 字节`);
+        check("左右通道读数可以不同", reading("left-a") !== reading("right-a") && reading("left-b") !== reading("right-b"));
+        check("右侧分析读数与基础文字一致", analysisReading("right-a") === reading("right-a") && analysisReading("right-b") === reading("right-b"));
+
+        click('[data-card-id="left-a"] .card__head');
+        click('[data-card-id="left-a"] .card__head');
+        await waitFor(() => panel("left-a").dataset.ready === "true", "左卡重新展开");
+        check("回到左侧不重传 left.js", assetResources("left.js").length === 1);
+
+        const finalStats = (await control("stats")).stats;
+        check("服务端整次访问分析正文至多 36864 字节", finalStats.totals.analysis_delivered_bytes === 32768 && 32768 <= 36864, `实际 ${finalStats.totals.analysis_delivered_bytes}`);
+        check("服务端 left.js 请求总数仍为 1", finalStats["left.js"].requests === 1);
+        check("服务端 right.js 成功传输次数为 1", finalStats["right.js"].completed_requests === 1);
+        check("暂停失败不会增加分析正文字节", finalStats["right.js"].requests === 2 && finalStats["right.js"].delivered_bytes === 20480);
+        check("右暂停失败后服务端总正文仍为双侧一次成功下载", finalStats.totals.analysis_delivered_bytes === 32768);
+      } catch (error) {
+        check("测试框架未发生异常", false, error.stack || error.message);
+      }
+
+      const failed = checks.filter((item) => !item.passed);
+      summary.textContent = failed.length ? `${failed.length} 项失败 / ${checks.length} 项` : `全部通过：${checks.length} 项`;
+      summary.className = failed.length ? "fail" : "pass";
+      document.title = failed.length ? `失败 ${failed.length} 项` : "BROWSER_TESTS_PASSED";
+      document.body.dataset.result = failed.length ? "failed" : "passed";
+    }
+
+    frame.addEventListener("load", run, { once: true });
+  </script>
+</body>
+</html>

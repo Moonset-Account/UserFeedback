@@ -1,0 +1,51 @@
+{
+  "scenario": "entry_keeps_left_open_and_right_later",
+  "description": "入口只开左声部的两张卡，右声部稍后开启。",
+  "data_source": "synthetic_local_only",
+  "initial_readings": [
+    {
+      "card_id": "left-a",
+      "channel": "left",
+      "name": "左声道 A",
+      "scale": "基础刻度 −12 dB → 0 dB · 每格 1 dB",
+      "reading": "文字读数：−6.2 dB"
+    },
+    {
+      "card_id": "left-b",
+      "channel": "left",
+      "name": "左声道 B",
+      "scale": "基础刻度 −12 dB → 0 dB · 每格 1 dB",
+      "reading": "文字读数：−4.8 dB"
+    },
+    {
+      "card_id": "right-a",
+      "channel": "right",
+      "name": "右声道 A",
+      "scale": "基础刻度 0 dB → +12 dB · 每格 1 dB",
+      "reading": "文字读数：+1.3 dB",
+      "initially_locked": true
+    },
+    {
+      "card_id": "right-b",
+      "channel": "right",
+      "name": "右声道 B",
+      "scale": "基础刻度 0 dB → +12 dB · 每格 1 dB",
+      "reading": "文字读数：+3.7 dB",
+      "initially_locked": true
+    }
+  ],
+  "script_budget_bytes": {
+    "base": 4096,
+    "left_chunk": 12288,
+    "right_chunk": 20480,
+    "left_stage_observed_max": 16384,
+    "whole_visit_analysis_max": 36864
+  },
+  "expected_observable_result": "左侧阶段≤16384字节，双侧均打开后≤36864字节。",
+  "expected_network": {
+    "left_stage": ["base.js", "left.js"],
+    "before_right_gate": [],
+    "after_right_gate_and_first_expand": ["right.js"],
+    "left_revisit": []
+  }
+}
