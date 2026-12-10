@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>折叠键盘组测试</title>
+  <style>
+    body { font-family: -apple-system, "PingFang SC", sans-serif; margin: 16px; color: #1f2933; }
+    h1 { font-size: 18px; }
+    table { border-collapse: collapse; width: 100%; font-size: 13px; }
+    th, td { border: 1px solid #cbd2d9; padding: 6px 8px; text-align: left; vertical-align: top; }
+    tr.pass td { background: #ebfbee; }
+    tr.fail td { background: #fff5f5; }
+    tr.skip td { background: #f0f4f8; color: #52606d; }
+    #summary { font-weight: 700; margin: 10px 0; }
+    #fixture { position: absolute; left: -99999px; top: 0; width: 1200px; }
+    pre#machine-results { display: none; }
+  </style>
+</head>
+<body>
+  <h1>成排折叠键盘组 —— 真实浏览器测试（合成数据，全程 localhost / file://）</h1>
+  <div id="summary">运行中…</div>
+  <table>
+    <thead><tr><th style="width:40px">#</th><th>用例</th><th>结果</th><th>说明</th></tr></thead>
+    <tbody id="results-body"></tbody>
+  </table>
+  <pre id="machine-results">{}</pre>
+  <div id="fixture"></div>
+
+  <script src="../js/keyboard.js"></script>
+  <script>
+  (function () {
+    'use strict';
+
+    const fixture = document.getElementById('fixture');
+    const body = document.getElementById('results-body');
+    const summaryEl = document.getElementById('summary');
+    const machineEl = document.getElementById('machine-results');
+    const tests = [];
+
+    function test(name, fn) { tests.push({ name: name, fn: fn }); }
+
+    function assert(condition, message) {
+      if (!condition) { throw new Error(message || '断言失败'); }
+    }
+
+    function makeView(config) {
+      const container = document.createElement('div');
+      fixture.appendChild(container);
+      const engine = new KeyboardEngine(config || KeyboardEngine.createSampleConfig());
+      const view = new KeyboardView(engine, container);
+      return { engine: engine, view: view, container: container };
+    }
+
+    function expectThrow(fn, fragment) {
+      let threw = null;
+      try { fn(); } catch (err) { threw = err; }
+      assert(threw instanceof Error, '预期抛错但没有抛出');
+      if (fragment) {
+        assert(threw.message.indexOf(fragment) >= 0, '错误信息应包含「' + fragment + '」，实际：' + threw.message);
+      }
+    }
+
+    /* ---------- 1. 样例初始化 ---------- */
+    test('样例初始化：两组各 17 键，组内编号 1（第二键）初始锁定，第一组活动', function () {
+      const ctx = makeView();
+      const engine = ctx.engine;
+      assert(engine.getGroupIds().join(',') === 'A,B', '应有 A、B 两组');
+      assert(engine.getKeyCount('A') === 17 && engine.getKeyCount('B') === 17, '每组 17 键');
+      assert(engine.getActiveGroupId() === 'A', '第一组活动');
+      assert(engine.isLocked('A', 1) && engine.isLocked('B', 1), '两组 #1 均锁定');
+      assert(!engine.isLocked('A', 0) && !engine.isLocked('B', 0), '#0 未锁定');
+      assert(ctx.view.getFieldset('A').disabled === false, '活动组 fieldset 未禁用');
+      assert(ctx.view.getFieldset('B').disabled === true, '后台组 fieldset 已禁用');
+    });
+
+    /* ---------- 2. 有效禁用语义 ---------- */
+    test('有效禁用 = 组非活动 或 键锁定（以浏览器 matches(:disabled) 为准）', function () {
+      const ctx = makeView();
+      const view = ctx.view;
+      // 活动组：未锁定键可用，锁定键禁用
+      assert(view.getKeyButton('A', 0).matches(':disabled') === false, 'A#0 应有效可用');
+      assert(view.getKeyButton('A', 1).matches(':disabled') === true, 'A#1 因自身锁定应禁用');
+      // 后台组：所有键有效禁用，无论键本身是否锁定
+      for (let i = 0; i < 17; i++) {
+        assert(view.getKeyButton('B', i).matches(':disabled') === true, '后台组 B#' + i + ' 应禁用');
+      }
+      // 后台组未锁定键：button.disabled 属性为 false，但仍是 :disabled（fieldset 传导）
+      assert(view.getKeyButton('B', 0).disabled === false, 'B#0 键属性未禁用');
+      assert(view.getKeyButton('B', 0).matches(':disabled') === true, 'B#0 受 fieldset 传导仍有效禁用');
+    });
+
+    /* ---------- 3. 整组交接后的状态吻合 ---------- */
+    test('切换到第二组后：第二组可用且其 #1 仍锁定，第一组全体有效禁用', async function () {
+      const ctx = makeView();
+      const engine = ctx.engine, view = ctx.view;
+      const outcome = await view.runTransaction(function () { return engine.switchGroup('B'); });
+      assert(outcome.result.changed === true, '应发生交接');
+      assert(engine.getActiveGroupId() === 'B', '当前组为 B');
+      assert(view.getFieldset('B').disabled === false, 'B fieldset 解除禁用');
+      assert(view.getFieldset('A').disabled === true, 'A fieldset 被禁用');
+      assert(view.getKeyButton('B', 0).matches(':disabled') === false, 'B#0 可用');
+      assert(view.getKeyButton('B', 1).matches(':disabled') === true, 'B#1 锁定仍在');
+      assert(engine.isLocked('B', 1) === true, 'B#1 锁定状态未被切换破坏');
+      for (let i = 0; i < 17; i++) {
+        assert(view.getKeyButton('A', i).matches(':disabled') === true, '后台 A#' + i + ' 应禁用');
+      }
+    });
+
+    /* ---------- 4. 交接 disabled 变更预算（17 键） ---------- */
+    test('17 键整组交接：disabled 属性实测变更恰好 2 处', async function () {
+      const ctx = makeView();
+      const outcome = await ctx.view.runTransaction(function () { return ctx.engine.switchGroup('B'); });
+      assert(outcome.mutations === 2, '实测变更应为 2，实际 ' + outcome.mutations);
+    });
+
+    /* ---------- 5. 题面样例全流程：后台解锁另一组单键 ---------- */
+    test('题面路径：激活第二组期间后台解锁第一组 #1，切回后可用且第二组原 #1 锁定仍在', async function () {
+      const ctx = makeView();
+      const engine = ctx.engine, view = ctx.view;
+
+      await view.runTransaction(function () { return engine.switchGroup('B'); });
+
+      // 后台（A 组 fieldset 处于禁用）单独解锁 A#1
+      const unlock = await view.runTransaction(function () { return engine.unlockKey('A', 1); });
+      assert(unlock.result.changed === true && unlock.mutations === 1,
+        '单键解锁应只产生 1 处变更，实际 ' + unlock.mutations);
+      assert(engine.isLocked('A', 1) === false, 'A#1 引擎状态已解锁');
+      assert(view.getKeyButton('A', 1).disabled === false, 'A#1 按钮属性已解除');
+      assert(view.getKeyButton('A', 1).matches(':disabled') === true,
+        'A 组仍在后台，fieldset 传导使其保持有效禁用');
+
+      // 下一次打开（切回 A）看到新状态
+      const back = await view.runTransaction(function () { return engine.switchGroup('A'); });
+      assert(back.mutations === 2, '切回交接仍应只有 2 处变更，实际 ' + back.mutations);
+      assert(view.getKeyButton('A', 1).matches(':disabled') === false, '切回后 A#1 有效可用（新状态生效）');
+      assert(view.getKeyButton('A', 0).matches(':disabled') === false, 'A#0 仍可用');
+
+      // 第二组全体有效禁用，其原有 #1 锁定仍在
+      for (let i = 0; i < 17; i++) {
+        assert(view.getKeyButton('B', i).matches(':disabled') === true, '后台 B#' + i + ' 应禁用');
+      }
+      assert(engine.isLocked('B', 1) === true, 'B#1 原有锁定保持不变');
+      assert(view.getKeyButton('B', 1).disabled === true, 'B#1 按钮属性仍为禁用');
+    });
+
+    /* ---------- 6. 后台解锁、下次展开可见（独立复核） ---------- */
+    test('后台组单键状态变更会持久化，下次展开呈现新状态', async function () {
+      const ctx = makeView();
+      const engine = ctx.engine, view = ctx.view;
+      await view.runTransaction(function () { return engine.switchGroup('B'); });
+      await view.runTransaction(function () { return engine.unlockKey('A', 1); });
+      await view.runTransaction(function () { return engine.switchGroup('A'); });
+      assert(view.getSection('A').classList.contains('is-active'), 'A 已展开');
+      assert(!view.getKeyButton('A', 1).classList.contains('is-locked'), 'A#1 锁定样式已移除');
+      assert(view.getKeyButton('A', 1).disabled === false, 'A#1 未禁用');
+    });
+
+    /* ---------- 7. 37 键压力配置 + 预算 ---------- */
+    test('37 键 × 2 组：交接仍恰好 2 处变更，且 74 个键有效状态全部吻合', async function () {
+      const ctx = makeView(KeyboardEngine.createUniformConfig(2, 37, [1]));
+      const engine = ctx.engine, view = ctx.view;
+      assert(engine.getKeyCount('A') === 37 && engine.getKeyCount('B') === 37, '每组 37 键');
+      const outcome = await view.runTransaction(function () { return engine.switchGroup('B'); });
+      assert(outcome.mutations === 2, '37 键交接实测变更应为 2，实际 ' + outcome.mutations);
+      ['A', 'B'].forEach(function (groupId) {
+        const active = engine.isGroupActive(groupId);
+        for (let i = 0; i < 37; i++) {
+          const expectedDisabled = !active || engine.isLocked(groupId, i);
+          assert(view.getKeyButton(groupId, i).matches(':disabled') === expectedDisabled,
+            groupId + '#' + i + ' 有效状态不符');
+        }
+      });
+      assert(view.getKeyButton('B', 1).matches(':disabled') === true, 'B#1 锁定禁用');
+      assert(view.getKeyButton('B', 0).matches(':disabled') === false, 'B#0 可用');
+    });
+
+    /* ---------- 8. 重复切换同组 ---------- */
+    test('切换到当前组是无操作：0 处 disabled 变更，活动组不变', async function () {
+      const ctx = makeView();
+      const engine = ctx.engine, view = ctx.view;
+      const outcome = await view.runTransaction(function () { return engine.switchGroup('A'); });
+      assert(outcome.result.changed === false, 'changed 应为 false');
+      assert(outcome.mutations === 0, '不应有属性变更，实际 ' + outcome.mutations);
+      assert(engine.getActiveGroupId() === 'A', '活动组保持 A');
+      assert(view.getFieldset('A').disabled === false && view.getFieldset('B').disabled === true,
+        'fieldset 状态不变');
+    });
+
+    /* ---------- 9. 重复同态锁定/解锁 ---------- */
+    test('对已解锁键再解锁、已锁定键再锁定：0 处变更', async function () {
+      const ctx = makeView();
+      const engine = ctx.engine, view = ctx.view;
+      const r1 = await view.runTransaction(function () { return engine.unlockKey('A', 0); });
+      const r2 = await view.runTransaction(function () { return engine.lockKey('A', 1); });
+      assert(r1.result.changed === false && r1.mutations === 0, '重复解锁无变更');
+      assert(r2.result.changed === false && r2.mutations === 0, '重复锁定无变更');
+    });
+
+    /* ---------- 10. 活动组单键锁定再解锁 ---------- */
+    test('活动组单键锁定/解锁：各 1 处变更，有效禁用即时翻转', async function () {
+      const ctx = makeView();
+      const engine = ctx.engine, view = ctx.view;
+      const lock = await view.runTransaction(function () { return engine.lockKey('A', 5); });
+      assert(lock.result.changed === true && lock.mutations === 1, '锁定应 1 处变更');
+      assert(view.getKeyButton('A', 5).matches(':disabled') === true, 'A#5 立即禁用');
+      const unlock = await view.runTransaction(function () { return engine.unlockKey('A', 5); });
+      assert(unlock.result.changed === true && unlock.mutations === 1, '解锁应 1 处变更');
+      assert(view.getKeyButton('A', 5).matches(':disabled') === false, 'A#5 恢复可用');
+    });
+
+    /* ---------- 11. 折叠视图与 legend 可点 ---------- */
+    test('非活动组折叠（键排隐藏），legend 内组标签不被 fieldset 禁用且可点击切回', async function () {
+      const ctx = makeView();
+      const engine = ctx.engine, view = ctx.view;
+      await view.runTransaction(function () { return engine.switchGroup('B'); });
+      const hiddenRow = view.getFieldset('A').querySelector('.keys');
+      assert(getComputedStyle(hiddenRow).display === 'none', '后台组键排应折叠隐藏');
+      assert(getComputedStyle(view.getSection('B').querySelector('.keys')).display !== 'none',
+        '活动组键排应展开');
+      const tabA = view.getSection('A').querySelector('.group-tab');
+      assert(tabA.matches(':disabled') === false, 'legend 内标签不应被 fieldset 禁用');
+      tabA.click();
+      await view.flushMutations();
+      assert(engine.getActiveGroupId() === 'A', '点击折叠组标签应能切回 A');
+      assert(getComputedStyle(view.getSection('A').querySelector('.keys')).display !== 'none',
+        '切回后 A 键排重新展开');
+    });
+
+    /* ---------- 12. 点击语义 ---------- */
+    test('有效键 click 触发 key-press；禁用键 click 不触发任何事件', function () {
+      const ctx = makeView();
+      const view = ctx.view;
+      let presses = 0;
+      view.root.addEventListener('key-press', function () { presses += 1; });
+      view.getKeyButton('A', 0).click(); // 可用
+      assert(presses === 1, '可用键应触发 1 次 key-press');
+      view.getKeyButton('A', 1).click(); // 自身锁定
+      view.getKeyButton('B', 0).click(); // 后台组
+      view.getKeyButton('B', 1).click(); // 后台且锁定
+      assert(presses === 1, '禁用键点击不应触发事件，实际次数 ' + presses);
+    });
+
+    /* ---------- 13. 后台锁定活动键的逆向场景 ---------- */
+    test('后台组中锁定一个原本可用的键，切到该组后该键禁用（边界对称）', async function () {
+      const ctx = makeView();
+      const engine = ctx.engine, view = ctx.view;
+      const lock = await view.runTransaction(function () { return engine.lockKey('B', 0); });
+      assert(lock.mutations === 1, '后台单键锁定 1 处变更');
+      assert(view.getKeyButton('B', 0).disabled === true, 'B#0 属性已禁用');
+      const sw = await view.runTransaction(function () { return engine.switchGroup('B'); });
+      assert(sw.mutations === 2, '交接 2 处变更');
+      assert(view.getKeyButton('B', 0).matches(':disabled') === true, '展开后 B#0 有效禁用');
+      assert(view.getKeyButton('B', 2).matches(':disabled') === false, 'B#2 仍可用');
+    });
+
+    /* ---------- 14. 引擎/DOM 不变量全量比对 ---------- */
+    test('全部键：引擎 isKeyEnabled 与 DOM :disabled 在多轮切换后始终一致', async function () {
+      const ctx = makeView();
+      const engine = ctx.engine, view = ctx.view;
+      const sequence = ['B', 'A', 'B', 'A'];
+      for (const gid of sequence) {
+        await view.runTransaction(function () { return engine.switchGroup(gid); });
+        ['A', 'B'].forEach(function (groupId) {
+          for (let i = 0; i < engine.getKeyCount(groupId); i++) {
+            const domDisabled = view.getKeyButton(groupId, i).matches(':disabled');
+            assert(domDisabled === !engine.isKeyEnabled(groupId, i),
+              groupId + '#' + i + ' 引擎与 DOM 状态不一致');
+          }
+        });
+      }
+    });
+
+    /* ---------- 15. fieldset 原生语义 ---------- */
+    test('fieldset disabled 原生传导：内部控件即便自身 disabled=false 仍 :disabled，legend 例外', function () {
+      const ctx = makeView();
+      const view = ctx.view;
+      const b0 = view.getKeyButton('B', 0);
+      assert(b0.disabled === false, 'B#0 自身未禁用');
+      assert(b0.closest('fieldset').disabled === true, 'B 组 fieldset 禁用');
+      assert(b0.matches(':disabled') === true, 'fieldset 传导导致有效禁用');
+      const legendTab = view.getSection('B').querySelector('legend .group-tab');
+      assert(legendTab.matches(':disabled') === false, 'legend 后代不受 fieldset 禁用传导');
+    });
+
+    /* ---------- 16. 事务返回值 ---------- */
+    test('事务返回值正确表达 changed 与预算 mutations', function () {
+      const engine = new KeyboardEngine(KeyboardEngine.createSampleConfig());
+      assert(engine.switchGroup('B').changed === true, '交接 changed=true');
+      assert(engine.switchGroup('B').changed === false, '重复交接 changed=false');
+      assert(engine.setKeyLocked('A', 1, false).changed === true, '解锁 changed=true');
+      assert(engine.setKeyLocked('A', 1, false).changed === false, '重复解锁 changed=false');
+      assert(engine.setKeyLocked('A', 1, true).changed === true, '重新锁定 changed=true');
+    });
+
+    /* ---------- 17. 非法输入 ---------- */
+    test('非法配置与越界参数全部抛错，不产生静默脏状态', function () {
+      expectThrow(function () { new KeyboardEngine({}); }, '至少需要一个组');
+      expectThrow(function () { new KeyboardEngine({ groups: [] }); }, '至少需要一个组');
+      expectThrow(function () {
+        new KeyboardEngine({ groups: [{ id: 'A', keys: [{}] }, { id: 'A', keys: [{}] }] });
+      }, '唯一');
+      expectThrow(function () {
+        new KeyboardEngine({ groups: [{ id: 'A', keys: [{}] }], activeGroupId: 'X' });
+      }, '活动组');
+      expectThrow(function () {
+        new KeyboardEngine({ groups: [{ id: 'A', keys: [] }] });
+      }, '至少需要一个键');
+      const engine = new KeyboardEngine(KeyboardEngine.createSampleConfig());
+      expectThrow(function () { engine.switchGroup('Z'); }, '不存在');
+      expectThrow(function () { engine.isLocked('A', 17); }, '越界');
+      expectThrow(function () { engine.isLocked('C', 0); }, '不存在');
+      expectThrow(function () { engine.setKeyLocked('A', -1, true); }, '越界');
+      const ctx = makeView();
+      expectThrow(function () { ctx.view.getKeyButton('A', 99); }, '越界');
+    });
+
+    /* ---------- 18. 多轮切换累计预算 ---------- */
+    test('连续 5 次来回切换：每次 2 处，累计 10 处，无额外 disabled 写入', async function () {
+      const ctx = makeView();
+      const engine = ctx.engine, view = ctx.view;
+      let total = 0;
+      const order = ['B', 'A', 'B', 'A', 'B'];
+      for (const gid of order) {
+        const outcome = await view.runTransaction(function () { return engine.switchGroup(gid); });
+        assert(outcome.mutations === 2, '每次交接必须恰好 2 处');
+        total += outcome.mutations;
+      }
+      assert(total === 10, '累计应为 10，实际 ' + total);
+      assert(engine.getActiveGroupId() === 'B', '最终活动组为 B');
+    });
+
+    /* ---------- 19. 入口页 iframe 冒烟 ---------- */
+    test('入口页面整体冒烟：渲染 34 个键、面板按钮可完成题面操作并显示计数', async function () {
+      if (location.protocol === 'file:') {
+        throw new Error('SKIP: file:// 下 iframe 跨源受限，HTTP 运行时自动执行');
+      }
+      const iframe = document.createElement('iframe');
+      iframe.style.width = '1200px';
+      iframe.style.height = '800px';
+      iframe.src = '../index.html';
+      fixture.appendChild(iframe);
+      await new Promise(function (resolve, reject) {
+        iframe.addEventListener('load', resolve);
+        setTimeout(function () { reject(new Error('iframe 加载超时')); }, 3000);
+      });
+      const win = iframe.contentWindow;
+      const doc = iframe.contentDocument;
+      await new Promise(function (r) { setTimeout(r, 200); });
+      assert(win.__app && win.__app.engine, '入口页应暴露 __app 句柄');
+      assert(doc.querySelectorAll('.key').length === 34, '应渲染 17×2 个键');
+      assert(doc.querySelectorAll('.group-tab').length === 2, '应有两个组标签');
+      doc.getElementById('btn-switch-b').click();
+      await new Promise(function (r) { setTimeout(r, 100); });
+      assert(win.__app.engine.getActiveGroupId() === 'B', '面板按钮成功切到 B 组');
+      assert(doc.getElementById('mutation-meta').textContent.indexOf('2 处') >= 0,
+        '面板应显示本次 2 处变更');
+      doc.getElementById('btn-unlock-bg').click();
+      await new Promise(function (r) { setTimeout(r, 100); });
+      assert(win.__app.engine.isLocked('A', 1) === false, '后台解锁 A#1 成功');
+      assert(doc.getElementById('mutation-meta').textContent.indexOf('1 处') >= 0,
+        '面板应显示本次 1 处变更');
+    });
+
+    /* ---------- 运行器 ---------- */
+
+    async function run() {
+      let pass = 0, fail = 0, skip = 0;
+      const failures = [];
+      for (let i = 0; i < tests.length; i++) {
+        const t = tests[i];
+        const tr = document.createElement('tr');
+        const num = document.createElement('td');
+        num.textContent = String(i + 1);
+        const nameTd = document.createElement('td');
+        nameTd.textContent = t.name;
+        const statusTd = document.createElement('td');
+        const detailTd = document.createElement('td');
+        tr.appendChild(num); tr.appendChild(nameTd); tr.appendChild(statusTd); tr.appendChild(detailTd);
+        body.appendChild(tr);
+        try {
+          await t.fn();
+          tr.className = 'pass';
+          statusTd.textContent = '通过';
+          detailTd.textContent = '—';
+          pass += 1;
+        } catch (err) {
+          if (err.message && err.message.indexOf('SKIP:') === 0) {
+            tr.className = 'skip';
+            statusTd.textContent = '跳过';
+            detailTd.textContent = err.message;
+            skip += 1;
+          } else {
+            tr.className = 'fail';
+            statusTd.textContent = '失败';
+            detailTd.textContent = err && err.stack ? err.stack : String(err);
+            fail += 1;
+            failures.push({ name: t.name, error: String(err && err.message || err) });
+          }
+        }
+      }
+      const total = tests.length;
+      summaryEl.textContent = '总计 ' + total + '：通过 ' + pass + '，失败 ' + fail + '，跳过 ' + skip;
+      document.title = fail === 0 ? ('PASS ' + pass + '/' + total) : ('FAIL ' + fail + '/' + total);
+      machineEl.textContent = JSON.stringify({
+        total: total, pass: pass, fail: fail, skip: skip, failures: failures
+      }, null, 2);
+    }
+
+    run();
+  })();
+  </script>
+</body>
+</html>

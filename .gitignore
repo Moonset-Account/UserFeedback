@@ -1,0 +1,3 @@
+# 测试运行产物（由 scripts/run_tests.sh 生成）
+tests/output/
+.DS_Store

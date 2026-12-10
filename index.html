@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>成排折叠键盘组</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header>
+    <h1>成排折叠键盘组</h1>
+    <p>只有当前组可用；非活动组折叠并由 fieldset 原生整组禁用。键自身锁定映射到 button.disabled，
+      浏览器有效禁用状态 = 组非活动 或 键锁定。所有数据均为本地合成数据。</p>
+  </header>
+
+  <section class="panel" aria-label="操作面板">
+    <h2>操作面板（合成输入，全部本地）</h2>
+    <div class="toolbar">
+      <button type="button" id="btn-switch-b">切换到第二组</button>
+      <button type="button" id="btn-switch-a">切回第一组</button>
+      <button type="button" id="btn-unlock-bg">在第二组后台解锁其 #1 键</button>
+      <button type="button" id="btn-lock-a1">重新锁定第一组 #1</button>
+      <button type="button" id="btn-rebuild-37">重建为 37 键 × 2 组（压力配置）</button>
+      <button type="button" id="btn-rebuild-sample">恢复 17 键 × 2 组（题面样例）</button>
+      <span class="meta" id="mutation-meta">本次操作 disabled 变更：0 处</span>
+    </div>
+  </section>
+
+  <main class="panel" aria-label="键盘区">
+    <h2>折叠键盘组</h2>
+    <div id="keyboard-root"></div>
+  </main>
+
+  <section class="panel" aria-label="事件日志">
+    <h2>事件日志</h2>
+    <pre id="event-log">（等待操作…）</pre>
+  </section>
+
+  <script src="js/keyboard.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
