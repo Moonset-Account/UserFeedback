@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Crect width='8' height='8' fill='%2360a5fa'/%3E%3Crect x='8' width='8' height='8' fill='%23e8edf7'/%3E%3C/svg%3E">
+  <title>制作席 · 诊断看图页</title>
+  <link rel="stylesheet" href="./seat.css">
+</head>
+<body data-role="studio" data-seat-name="制作席（获准诊断）">
+  <main class="seat-page">
+    <h1>制作席 <span class="badge badge-ok">获准诊断</span></h1>
+    <p class="lead">
+      本席与素材源、普通读者席同机不同端口。页面只对本席同名素材
+      <code>/frame.png</code> 发起 <strong>1 次</strong> 请求并直接解码显示；
+      本席边缘响应携带 <code>Timing-Allow-Origin: *</code>，
+      跨源核验入口可从资源计时读到真实响应起点与正文长度。
+    </p>
+    <div class="stage checkerboard">
+      <img id="seat-img" class="seat-img" alt="制作席 frame.png">
+    </div>
+    <dl class="seat-meta">
+      <dt>素材路径</dt><dd><code id="asset-path">/frame.png</code></dd>
+      <dt>解码尺寸</dt><dd id="dim">等待解码…</dd>
+      <dt>加载状态</dt><dd id="load-status">请求中…</dd>
+      <dt>TAO 策略</dt><dd class="ok-text">Timing-Allow-Origin: *</dd>
+    </dl>
+    <p><a class="entry-link" id="portal-link" href="http://127.0.0.1:9200/index.html">打开两席资源计时核验台（静态入口 :9200）→</a></p>
+  </main>
+  <script src="./seat.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+# 本地运行产物
+.run/
+test/reports/chrome-profile-*/
+*.log
+
+# 系统文件
+.DS_Store
+
+# 不引入任何依赖目录（本项目零第三方依赖）
+node_modules/

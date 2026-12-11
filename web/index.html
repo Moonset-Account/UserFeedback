@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Crect width='8' height='8' fill='%23e03131'/%3E%3Crect x='8' width='8' height='8' fill='%23ffb020'/%3E%3Crect y='8' width='8' height='8' fill='%2322a05a'/%3E%3Crect x='8' y='8' width='8' height='8' fill='%233060e0'/%3E%3C/svg%3E">
+  <title>两席同名素材 · 资源计时核验台</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="page-header">
+    <h1>两席同名 PNG · Resource Timing 约定核验</h1>
+    <p class="subtitle">
+      同一幅合成 <strong>2 像素宽</strong> PNG 经素材源分发到
+      <span class="tag tag-studio">制作席 :9202（获准诊断，TAO 放行）</span> 与
+      <span class="tag tag-reader">普通读者席 :9203（无 TAO，计时裁剪）</span>。
+      本页是可由任意本地静态服务打开的浏览器入口，对两席<strong>交错各发起一次</strong>同名素材请求，
+      并只从 <code>PerformanceResourceTiming</code> 读取结果——不做第二次 fetch 探针。
+    </p>
+    <div class="topology" aria-label="拓扑">
+      <div class="node node-source">素材源 :9201<br><code>/media/frame.png</code><br><small>唯一字节源 · 修订 r1/r2</small></div>
+      <div class="arrow">服务端回源<br>（不复制图片）</div>
+      <div class="node node-studio">制作席 :9202<br><code>/frame.png</code><br><small class="ok-text">Timing-Allow-Origin: *</small></div>
+      <div class="node node-reader">普通席 :9203<br><code>/frame.png</code><br><small class="zero-text">无 Timing-Allow-Origin</small></div>
+    </div>
+  </header>
+
+  <section class="controls" aria-label="核验控制">
+    <fieldset>
+      <legend>访问次序（对应公开样例“两席次序交换”）</legend>
+      <label><input type="radio" name="order" value="studio-first" checked> 制作席先取</label>
+      <label><input type="radio" name="order" value="reader-first"> 普通席先取（交换次序）</label>
+    </fieldset>
+    <div class="control-actions">
+      <label class="rev-label">修订标记（由测试/运维在素材源切换）：
+        <input id="revision-label" type="text" value="server-current" size="16" autocomplete="off">
+      </label>
+      <button id="rerun" type="button" class="btn-primary">重新执行一次核验</button>
+      <span id="run-state" class="run-state">等待执行…</span>
+    </div>
+    <p class="hint">
+      可选 URL 参数：<code>?order=reader-first</code>、<code>?revision=r2</code>、
+      <code>&amp;studio=http://127.0.0.1:9202/frame.png</code>、<code>&amp;reader=http://127.0.0.1:9203/frame.png</code>、
+      <code>&amp;autorun=0</code>。自动化核验通过 CDP 以 <code>?autorun=1</code> 驱动本页。
+    </p>
+  </section>
+
+  <main>
+    <section class="cards" id="cards">
+      <article class="seat-card card-studio" id="card-studio" data-role="studio">
+        <h2>制作席 <span class="badge badge-ok">获准诊断</span></h2>
+        <div class="stage checkerboard">
+          <img id="img-studio" class="asset-img" alt="制作席同名素材 frame.png" hidden>
+          <div class="stage-placeholder" id="ph-studio">尚未加载</div>
+        </div>
+        <dl class="metrics" id="metrics-studio"></dl>
+        <p class="verdict" id="verdict-studio"></p>
+      </article>
+
+      <article class="seat-card card-reader" id="card-reader" data-role="reader">
+        <h2>普通读者席 <span class="badge badge-zero">计时受限</span></h2>
+        <div class="stage checkerboard">
+          <img id="img-reader" class="asset-img" alt="普通席同名素材 frame.png" hidden>
+          <div class="stage-placeholder" id="ph-reader">尚未加载</div>
+        </div>
+        <dl class="metrics" id="metrics-reader"></dl>
+        <p class="verdict" id="verdict-reader"></p>
+      </article>
+    </section>
+
+    <section class="summary" aria-live="polite">
+      <h2>总判定</h2>
+      <div id="overall" class="overall overall-pending">尚未执行</div>
+      <ul id="check-list" class="check-list"></ul>
+    </section>
+
+    <section class="report-section">
+      <h2>机器可读结果（<code>window.__MATRIX_RESULT__</code> 同源内容）</h2>
+      <pre id="json-report" class="json-report">（执行后输出 JSON）</pre>
+    </section>
+  </main>
+
+  <footer class="page-footer">
+    <p>
+      配额约定：每次核验中，每个席位仅对同名素材发起 <strong>1 次</strong> 请求
+      （页面内 Resource Timing 条目数亦为 1）；不按席复制整张图片，不追加探针请求。
+      所有地址均为 localhost 合成输入，无外部网络访问。
+    </p>
+  </footer>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>

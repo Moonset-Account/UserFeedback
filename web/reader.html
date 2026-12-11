@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Crect width='8' height='8' fill='%23c084fc'/%3E%3Crect x='8' width='8' height='8' fill='%23e8edf7'/%3E%3C/svg%3E">
+  <title>普通读者席 · 看图页</title>
+  <link rel="stylesheet" href="./seat.css">
+</head>
+<body data-role="reader" data-seat-name="普通读者席">
+  <main class="seat-page">
+    <h1>普通读者席 <span class="badge badge-zero">计时受限</span></h1>
+    <p class="lead">
+      本席同样只对同名素材 <code>/frame.png</code> 发起 <strong>1 次</strong> 请求并正常看图；
+      本席边缘响应<strong>不</strong>携带 <code>Timing-Allow-Origin</code>，
+      因此跨源核验入口读到的 <code>responseStart</code> 与正文长度字段按浏览器规范为 0，
+      但图像解码不受影响，宽度仍为 2 像素。
+    </p>
+    <div class="stage checkerboard">
+      <img id="seat-img" class="seat-img" alt="普通读者席 frame.png">
+    </div>
+    <dl class="seat-meta">
+      <dt>素材路径</dt><dd><code id="asset-path">/frame.png</code></dd>
+      <dt>解码尺寸</dt><dd id="dim">等待解码…</dd>
+      <dt>加载状态</dt><dd id="load-status">请求中…</dd>
+      <dt>TAO 策略</dt><dd class="zero-text">不发送 Timing-Allow-Origin</dd>
+    </dl>
+    <p><a class="entry-link" id="portal-link" href="http://127.0.0.1:9200/index.html">打开两席资源计时核验台（静态入口 :9200）→</a></p>
+  </main>
+  <script src="./seat.js" defer></script>
+</body>
+</html>
