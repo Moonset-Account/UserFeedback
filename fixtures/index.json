@@ -1,0 +1,31 @@
+{
+  "note": "随题合成样例，仅本地使用",
+  "builds": [
+    {
+      "id": "build-a",
+      "label": "构建 A",
+      "root": "fixtures/build-a",
+      "files": [
+        "index.html",
+        "assets/ui.js",
+        "assets/ui.js.map",
+        "assets/empty.txt"
+      ]
+    },
+    {
+      "id": "build-b",
+      "label": "构建 B",
+      "root": "fixtures/build-b",
+      "files": [
+        "index.html",
+        "assets/ui.js",
+        "assets/ui.js.map"
+      ]
+    }
+  ],
+  "revision": {
+    "buildId": "build-b",
+    "root": "fixtures/revisions/build-b",
+    "path": "assets/ui.js"
+  }
+}

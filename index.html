@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'" />
+    <title>发布台 · 可见文件摘要清单</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%236ea8fe'/%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' fill='none' stroke='%2308111f' stroke-width='2'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="masthead">
+      <div>
+        <p class="eyebrow">本地发布台 / localhost</p>
+        <h1>可见文件 SHA-256 清单</h1>
+        <p class="lede">
+          每份可见文件以浏览器 WebCrypto 计算的 SHA-256 表示，对外只给相对路径、字节长度和摘要。
+          增量发布只对变更文件的内容字节重新求摘要；条目顺序可任意调换，清单指纹不变。
+        </p>
+      </div>
+      <div class="fingerprint-card" aria-live="polite">
+        <span class="label">清单指纹（与顺序无关）</span>
+        <code id="fingerprint" class="mono">—</code>
+        <span id="fingerprint-state" class="pill">等待载入</span>
+      </div>
+    </header>
+
+    <main>
+      <section class="panel" aria-labelledby="load-title">
+        <div class="panel-head">
+          <h2 id="load-title">① 载入发布批次</h2>
+          <p class="hint">样例来自本仓库 fixtures/，全部为合成数据，仅通过 localhost 读取。</p>
+        </div>
+        <div class="controls">
+          <button id="load-release" type="button" class="primary" disabled>载入并求摘要</button>
+          <button id="reset-all" type="button" class="ghost">清空</button>
+          <span id="release-summary" class="status">正在读取 fixtures/index.json…</span>
+        </div>
+        <p id="load-status" class="status" role="status">正在读取 fixtures/index.json…</p>
+      </section>
+
+      <section class="panel" aria-labelledby="manifest-title" hidden id="manifest-panel">
+        <div class="panel-head">
+          <h2 id="manifest-title">② 清单</h2>
+          <p class="hint">摘要列由浏览器现场计算，可逐条用“复核”重算比对。</p>
+        </div>
+        <div class="table-wrap">
+          <table id="manifest-table">
+            <caption class="visually-hidden">可见文件的相对路径、字节长度与 SHA-256 摘要</caption>
+            <thead>
+              <tr>
+                <th scope="col">#</th>
+                <th scope="col">显示名</th>
+                <th scope="col">相对路径</th>
+                <th scope="col" class="num">字节</th>
+                <th scope="col">SHA-256</th>
+                <th scope="col">资产 ID</th>
+                <th scope="col" class="num">修订</th>
+                <th scope="col">复核</th>
+              </tr>
+            </thead>
+            <tbody id="manifest-body"></tbody>
+          </table>
+        </div>
+        <p id="manifest-empty" class="status">尚未载入构建。</p>
+      </section>
+
+      <section class="panel" aria-labelledby="round-title" hidden id="round-panel">
+        <div class="panel-head">
+          <h2 id="round-title">③ 增量发布</h2>
+          <p class="hint">
+            变更文件：<code id="round-target" class="mono">—</code>，长度与上一轮相同。
+            应用后仅该文件的 128 字节进入摘要计算，其余条目复用上一轮摘要。
+          </p>
+        </div>
+        <div class="controls">
+          <button id="apply-revision" type="button" class="primary">应用变更并求摘要</button>
+          <button id="shuffle-order" type="button" class="ghost">调换条目顺序</button>
+          <button id="verify-all" type="button" class="ghost">逐条复核</button>
+        </div>
+        <dl class="meter" id="meter">
+          <div><dt>本轮内容字节</dt><dd id="meter-content">0</dd></div>
+          <div><dt>本轮元数据字节</dt><dd id="meter-meta">0</dd></div>
+          <div><dt>本轮摘要次数</dt><dd id="meter-digests">0</dd></div>
+          <div><dt>变更文件长度</dt><dd id="meter-changed">—</dd></div>
+        </dl>
+        <p id="budget" class="status" role="status">等待载入构建。</p>
+      </section>
+
+      <section class="panel" aria-labelledby="external-title" hidden id="external-panel">
+        <div class="panel-head">
+          <h2 id="external-title">④ 对外清单</h2>
+          <p class="hint">外部只取相对路径、长度、摘要；资产 ID、修订号与构建根目录不出现在这份视图里。</p>
+        </div>
+        <textarea id="external-json" class="mono" readonly rows="14" spellcheck="false"></textarea>
+        <div class="controls">
+          <button id="copy-external" type="button" class="ghost">复制 JSON</button>
+          <button id="export-external" type="button" class="ghost">下载 manifest.json</button>
+          <span id="copy-status" class="status" role="status"></span>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="audit-title">
+        <div class="panel-head">
+          <h2 id="audit-title">⑤ 独立复核</h2>
+          <p class="hint">用任意本地文件在浏览器里算一份摘要，不联网、不上传。文件只留在本页内存。</p>
+        </div>
+        <div class="controls">
+          <label class="field">
+            <span>本地文件</span>
+            <input id="audit-file" type="file" />
+          </label>
+        </div>
+        <dl class="meter" id="audit-result">
+          <div><dt>字节</dt><dd id="audit-bytes">—</dd></div>
+          <div><dt>SHA-256</dt><dd id="audit-sha" class="mono">—</dd></div>
+        </dl>
+      </section>
+    </main>
+
+    <footer>
+      <p>合成样例 · 仅 localhost · 无外部请求</p>
+    </footer>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

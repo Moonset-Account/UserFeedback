@@ -1,0 +1,15 @@
+{
+  "name": "publish-desk",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "本地发布台：浏览器内 SHA-256 清单、增量摘要与稳定资产标识（真题目面实现，仅本地合成数据）",
+  "scripts": {
+    "fixtures": "node tools/make-fixtures.mjs",
+    "serve": "node tools/serve.mjs",
+    "verify": "node tools/verify.mjs",
+    "test": "node --test tests/publish.test.mjs tests/boundaries.test.mjs tests/serve.test.mjs tests/ui.test.mjs",
+    "test:core": "node --test tests/publish.test.mjs tests/boundaries.test.mjs tests/serve.test.mjs",
+    "test:browser": "node --test tests/ui.test.mjs"
+  }
+}
