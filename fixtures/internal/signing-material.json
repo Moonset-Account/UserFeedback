@@ -1,0 +1,35 @@
+{
+  "warning": "内部发签资料，仅存于 fixtures/internal，禁止发布到 public/。",
+  "keys": [
+    {
+      "role": "outgoing",
+      "fingerprint": "JviGPjoJWUeu9u06R6dcPA",
+      "privateJwk": {
+        "key_ops": [
+          "sign"
+        ],
+        "ext": true,
+        "kty": "EC",
+        "x": "r6Dr6PW0iWxbQbJ3I9HZaJXj0d_NQNszGe5IaE0xuY0",
+        "y": "OXCPwQG1qYUHhqBN23AGGucJvSoqofMr9RX3ailbvlA",
+        "crv": "P-256",
+        "d": "_jGhx3Prdla4PPyjmz8aGwEWLC11_myvDcOnFvwS8cM"
+      }
+    },
+    {
+      "role": "incoming",
+      "fingerprint": "cIWYCIKUIdx2AnekNhGhqw",
+      "privateJwk": {
+        "key_ops": [
+          "sign"
+        ],
+        "ext": true,
+        "kty": "EC",
+        "x": "w6-7_0fYDtxgox1dJ885LpwMtTelfmMzo88N3FPXut4",
+        "y": "WTeDOAmiOAtZQYoLn7o-ClHcgMx26WWVx9hVXTlVVo4",
+        "crv": "P-256",
+        "d": "gRN-VLucZEBwOpmOCPHPq8LrfSQH3yPBGoAS6_UPICE"
+      }
+    }
+  ]
+}

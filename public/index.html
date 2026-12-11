@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>轮换窗口 · 双钥便笺核验</title>
+  <link rel="stylesheet" href="/app/styles.css">
+</head>
+<body>
+  <header>
+    <h1>轮换窗口 · 双钥便笺核验</h1>
+    <p class="sub">轮换窗口内两机构各持一把在册签名钥：版次与消息编号可以重合，只有密钥指纹区分来源。</p>
+  </header>
+
+  <section class="controls" aria-label="核验控制">
+    <form id="verify-form">
+      <label>便笺数据集
+        <select id="dataset">
+          <option value="notes">随题样例（3 份：合法×2 + 改文×1）</option>
+          <option value="cold37">冷访问 37 份（含重复便笺）</option>
+        </select>
+      </label>
+      <button type="submit" id="run">开始核验</button>
+    </form>
+    <div class="stats" id="stats" aria-live="polite">尚未核验。</div>
+  </section>
+
+  <main class="panes">
+    <section class="pane" id="pane-outgoing" aria-labelledby="pane-outgoing-title">
+      <h2 id="pane-outgoing-title">窗口 A · 机构甲轮出钥</h2>
+      <p class="pane-meta" id="outgoing-meta">等待核验…</p>
+      <ol class="results" id="outgoing-results"></ol>
+    </section>
+    <section class="pane" id="pane-incoming" aria-labelledby="pane-incoming-title">
+      <h2 id="pane-incoming-title">窗口 B · 机构乙轮入钥</h2>
+      <p class="pane-meta" id="incoming-meta">等待核验…</p>
+      <ol class="results" id="incoming-results"></ol>
+    </section>
+  </main>
+
+  <section class="audit" aria-labelledby="audit-title">
+    <h2 id="audit-title">网络审计（实际下载的公开验证资料）</h2>
+    <table>
+      <thead><tr><th scope="col">请求路径</th><th scope="col">状态</th><th scope="col">证书正文字节</th></tr></thead>
+      <tbody id="audit-rows"><tr><td colspan="3">—</td></tr></tbody>
+    </table>
+    <p id="audit-total" class="pane-meta">证书正文合计：0 字节（上限 4096）</p>
+  </section>
+
+  <script type="module" src="/app/main.js"></script>
+</body>
+</html>

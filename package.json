@@ -1,0 +1,12 @@
+{
+  "name": "rotation-window-notes",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "读者端轮换窗口双钥签名便笺核验（本地静态演示）",
+  "scripts": {
+    "serve": "node tools/serve.mjs --port 8787",
+    "fixtures": "node tools/generate-fixtures.mjs",
+    "test": "node --test --test-concurrency=1 \"tests/*.test.mjs\""
+  }
+}

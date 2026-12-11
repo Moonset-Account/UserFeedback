@@ -1,0 +1,32 @@
+{
+  "institution": "joint-editorial",
+  "edition": "2026-winter",
+  "messageNo": "10427",
+  "keys": [
+    {
+      "role": "outgoing",
+      "fingerprint": "JviGPjoJWUeu9u06R6dcPA"
+    },
+    {
+      "role": "incoming",
+      "fingerprint": "cIWYCIKUIdx2AnekNhGhqw"
+    }
+  ],
+  "notes": [
+    {
+      "id": "note-outgoing",
+      "pane": "outgoing",
+      "expected": "accepted"
+    },
+    {
+      "id": "note-incoming",
+      "pane": "incoming",
+      "expected": "accepted"
+    },
+    {
+      "id": "note-tampered",
+      "pane": "outgoing",
+      "expected": "rejected"
+    }
+  ]
+}

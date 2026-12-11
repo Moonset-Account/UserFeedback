@@ -1,0 +1,34 @@
+{
+  "notes": [
+    {
+      "v": "1",
+      "institution": "joint-editorial",
+      "edition": "2026-winter",
+      "messageNo": "10427",
+      "body": "轮换窗口内，两机构各自以在册钥独立签署同一条消息。",
+      "keyFingerprint": "JviGPjoJWUeu9u06R6dcPA",
+      "signature": "QI4WSKQypXrd3styblvvK8xfyOD6IbtF_7V5OhvJEAfFBrlBtEngawit8ukZWsQuS26Ho2frakGA9wfnaH9K9A",
+      "id": "note-outgoing"
+    },
+    {
+      "v": "1",
+      "institution": "joint-editorial",
+      "edition": "2026-winter",
+      "messageNo": "10427",
+      "body": "轮换窗口内，两机构各自以在册钥独立签署同一条消息。",
+      "keyFingerprint": "cIWYCIKUIdx2AnekNhGhqw",
+      "signature": "FIl7_lY3zkH4MANMyZqN0drep9Jlfz3jCR_v-bhcnS9_6PSM-5RzkIaCh4b_Krib4Wie1rfVDvo_XRhJzSSnmw",
+      "id": "note-incoming"
+    },
+    {
+      "v": "1",
+      "institution": "joint-editorial",
+      "edition": "2026-winter",
+      "messageNo": "10427",
+      "body": "轮换窗口内，两机构各自以在册钥独立签署同一条讯息。",
+      "keyFingerprint": "JviGPjoJWUeu9u06R6dcPA",
+      "signature": "QI4WSKQypXrd3styblvvK8xfyOD6IbtF_7V5OhvJEAfFBrlBtEngawit8ukZWsQuS26Ho2frakGA9wfnaH9K9A",
+      "id": "note-tampered"
+    }
+  ]
+}
