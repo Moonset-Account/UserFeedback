@@ -1,0 +1,11 @@
+# macOS / Python
+.DS_Store
+__pycache__/
+*.pyc
+
+# Node（本项目零依赖，仅在你自行安装工具时出现）
+node_modules/
+
+# 临时与核验产物
+*.log
+.verify/

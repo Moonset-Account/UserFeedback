@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>发布能力命中窗口核验 · K / L / M（合成样例）</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="site">
+    <div class="wrap">
+      <h1>两版浏览器脚本 · 发布能力命中窗口核验</h1>
+      <p>按发布号 A / B 与固定能力编号 K / L / M 输出命中窗口数；零调用不计命中，同一采样号副本只计一次，B 版 K、M 互换。</p>
+      <p>全部输入为随题合成的 37 份混合报告，页面只在本机浏览器内聚合，不发起任何外部请求。</p>
+      <div class="pills">
+        <span class="pill"><span class="dot"></span>纯本地前端</span>
+        <span class="pill">合成数据 data/reports.json</span>
+        <span class="pill">对外 JSON 预算 160 UTF-8 字节</span>
+        <span class="pill">无外部网络 / 无凭据 / 无上传</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div id="banner" class="banner" role="status" aria-live="polite"></div>
+
+    <!-- 规模统计 -->
+    <section class="panel" aria-labelledby="sec-scale">
+      <h2 id="sec-scale">① 输入与去重规模</h2>
+      <p class="sub">37 份投递记录中包含多窗口重传；按采样编号去重后得到 28 份唯一采样报告。</p>
+      <div class="stats" id="scale-stats">
+        <div class="stat"><div class="num" id="stat-rows">–</div><div class="lbl">投递记录总数（含重复副本）</div></div>
+        <div class="stat accent-a"><div class="num" id="stat-unique">–</div><div class="lbl">去重后采样号（计数单位）</div></div>
+        <div class="stat"><div class="num" id="stat-dup">–</div><div class="lbl">被抑制的重复副本</div></div>
+        <div class="stat accent-b"><div class="num" id="stat-groups">–</div><div class="lbl">含重传的采样号组数</div></div>
+      </div>
+      <h3 class="block-title">重复投递分组（同采样号只计一次）</h3>
+      <div class="dupgroups" id="dup-groups"><span class="detail" style="color:var(--muted)">加载中…</span></div>
+    </section>
+
+    <!-- 六张结果卡 -->
+    <section class="panel" aria-labelledby="sec-result">
+      <h2 id="sec-result">② 命中窗口数（六项，可按 发布号 → 能力 独立读取）</h2>
+      <p class="sub">口径：去重后的采样窗口中，该能力映射到的内部动作调用数为正整数才计 1；同一窗口命中多项能力时在各能力下分别计数。</p>
+
+      <div class="release-row" id="row-A" data-release="A">
+        <div class="release-tag a">
+          <span class="ver">A 版</span>
+          <span class="rule">rawK→K<br />rawL→L　rawM→M</span>
+        </div>
+        <article class="cap-card" data-release="A" data-cap="K">
+          <span class="path">A.K</span>
+          <span class="cap">K</span>
+          <div class="count" id="count-A-K" data-hit-windows="">–</div>
+          <div class="unit">个命中窗口</div>
+        </article>
+        <article class="cap-card" data-release="A" data-cap="L">
+          <span class="path">A.L</span>
+          <span class="cap">L</span>
+          <div class="count" id="count-A-L" data-hit-windows="">–</div>
+          <div class="unit">个命中窗口</div>
+        </article>
+        <article class="cap-card" data-release="A" data-cap="M">
+          <span class="path">A.M</span>
+          <span class="cap">M</span>
+          <div class="count" id="count-A-M" data-hit-windows="">–</div>
+          <div class="unit">个命中窗口</div>
+        </article>
+      </div>
+
+      <div class="release-row b" id="row-B" data-release="B">
+        <div class="release-tag b">
+          <span class="ver">B 版</span>
+          <span class="rule">K、M 互换：<br />rawK→M　rawM→K<br />rawL→L</span>
+        </div>
+        <article class="cap-card" data-release="B" data-cap="K">
+          <span class="path">B.K</span>
+          <span class="cap">K</span>
+          <div class="count" id="count-B-K" data-hit-windows="">–</div>
+          <div class="unit">个命中窗口（来自 rawM）</div>
+        </article>
+        <article class="cap-card" data-release="B" data-cap="L">
+          <span class="path">B.L</span>
+          <span class="cap">L</span>
+          <div class="count" id="count-B-L" data-hit-windows="">–</div>
+          <div class="unit">个命中窗口</div>
+        </article>
+        <article class="cap-card" data-release="B" data-cap="M">
+          <span class="path">B.M</span>
+          <span class="cap">M</span>
+          <div class="count" id="count-B-M" data-hit-windows="">–</div>
+          <div class="unit">个命中窗口（来自 rawK）</div>
+        </article>
+      </div>
+
+      <h3 class="block-title">窗口调用形态审计（去重后）</h3>
+      <div class="table-scroll">
+        <table class="data" id="shape-table">
+          <thead>
+            <tr><th>发布号</th><th class="num">唯一采样</th><th class="num">全零（未执行）</th><th class="num">仅单项</th><th class="num">调用两项</th><th class="num">调用三项</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 公开下载 -->
+    <section class="panel" aria-labelledby="sec-download">
+      <h2 id="sec-download">③ 公开下载：独立 UTF-8 JSON（预算 160 字节）</h2>
+      <p class="sub">下方内容就是对外文件的完整字节内容：仅含两个发布号与六个计数；不含内部函数名、生成位置或脚本地址。下载按钮在浏览器本地生成文件，不经过任何服务器。</p>
+      <div class="public-grid">
+        <div>
+          <pre class="json-box" id="json-preview" aria-label="公开 JSON 内容">加载中…</pre>
+          <div class="budget" id="budget-meter">
+            <div class="bar"><div class="fill" id="budget-fill"></div></div>
+            <div class="meta"><span id="budget-text">– 字节</span><span>预算上限 160 字节</span></div>
+          </div>
+          <div class="btn-row">
+            <button class="btn" id="btn-download" type="button">⬇ 下载 hit-windows.json</button>
+            <button class="btn secondary" id="btn-copy" type="button">复制 JSON</button>
+            <a class="btn ghost" href="dist/hit-windows.json" id="link-static" target="_blank" rel="noopener">打开静态产物 dist/hit-windows.json</a>
+          </div>
+          <p id="download-note" style="font-size:12.5px;color:var(--muted);margin:10px 0 0;"></p>
+        </div>
+        <div>
+          <h3 class="block-title" style="margin-top:0">发布前合规自检</h3>
+          <ul class="checks" id="compliance-checks"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 单项 vs 两项 差分 -->
+    <section class="panel" aria-labelledby="sec-diff">
+      <h2 id="sec-diff">④ 边界差分：只调用单项 → 调用两项，未执行能力的计数必须改变</h2>
+      <p class="sub">同一 A 版口径下的两条最小合成边界记录：第一条只调用 rawK（rawM 调用数为 0）；第二条额外以正整数调用 rawM。核验未执行能力 M 的计数是否真实由 0 变为 1。</p>
+      <div class="diff-grid" id="diff-grid"></div>
+    </section>
+
+    <!-- 错误基线对照 -->
+    <section class="panel" aria-labelledby="sec-baseline">
+      <h2 id="sec-baseline">⑤ 对照：题面所述“当前直接汇总”为什么是错的</h2>
+      <p class="sub">错误基线复刻三种缺陷：零调用槽位也算命中、重复副本逐行计数、B 版不做 K/M 互换（短名直映）。该表仅作本地诊断，<strong>不会</strong>进入公开 JSON。</p>
+      <div class="table-scroll">
+        <table class="data">
+          <thead>
+            <tr><th>口径</th><th class="num">A.K</th><th class="num">A.L</th><th class="num">A.M</th><th class="num">B.K</th><th class="num">B.L</th><th class="num">B.M</th><th>问题</th></tr>
+          </thead>
+          <tbody id="baseline-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 逐条审计 -->
+    <section class="panel audit" aria-labelledby="sec-audit">
+      <h2 id="sec-audit">⑥ 28 个唯一采样号逐条映射审计（本地源码映射，不进入对外文件）</h2>
+      <p class="sub">下表展示合成输入中每个采样号的三个内部动作调用数与按发布号映射后的命中能力，供人工复核；内部短名仅存在于本地源码与合成输入。</p>
+      <details class="audit" open>
+        <summary>展开 / 收起逐条明细（28 行）</summary>
+        <div class="table-scroll" style="margin-top:10px">
+          <table class="data" id="audit-table">
+            <thead>
+              <tr>
+                <th>采样编号</th><th>发布号</th>
+                <th class="num">rawK 调用</th><th class="num">rawL 调用</th><th class="num">rawM 调用</th>
+                <th>映射后命中能力</th><th>形态</th><th class="num">投递份数</th><th>重传窗口</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </details>
+    </section>
+
+    <!-- 测试与运行 -->
+    <section class="panel" aria-labelledby="sec-test">
+      <h2 id="sec-test">⑦ 测试与运行核验</h2>
+      <p class="sub">同一份断言套件同时被 Node 与浏览器执行，包含正常主结果、去重、零调用、版本互换、单项/两项差分、空输入与畸形值边界、160 字节预算和 20 万行性能。</p>
+      <div class="btn-row" style="margin-top:0">
+        <a class="btn" href="test/browser-tests.html" target="_blank" rel="noopener">在浏览器中运行全部测试</a>
+        <a class="btn secondary" href="README.md" target="_blank" rel="noopener">查看 README 运行与核验说明</a>
+      </div>
+      <h3 class="block-title">本地命令（在 workspace 目录）</h3>
+      <div class="table-scroll">
+        <table class="data">
+          <tbody>
+            <tr><td class="mono">python3 scripts/serve.py</td><td>启动仅绑定 127.0.0.1:8123 的静态服务，然后打开 http://127.0.0.1:8123/index.html</td></tr>
+            <tr><td class="mono">node test/run-tests.cjs</td><td>运行 19 组共享断言 + 磁盘产物一致性 + 20 万行性能检查</td></tr>
+            <tr><td class="mono">npm run build:json</td><td>由合成输入重新生成 dist/hit-windows.json 并做合规检查</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="site-foot">
+      本题为本地前端功能与防御性数据最小化验证：输入全部为随题合成样例，仅访问 localhost；不联网安装、不访问外部目标、不读取凭据、不上传任何数据。
+    </footer>
+  </main>
+
+  <script src="js/core.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

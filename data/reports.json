@@ -1,0 +1,298 @@
+[
+  {
+    "deliveryId": "D001",
+    "sampleId": "S01",
+    "release": "A",
+    "windowId": "WIN-001",
+    "reportedAt": "2026-12-01T08:01:00Z",
+    "calls": { "rawK": 2, "rawL": 0, "rawM": 0 }
+  },
+  {
+    "deliveryId": "D002",
+    "sampleId": "S02",
+    "release": "A",
+    "windowId": "WIN-002",
+    "reportedAt": "2026-12-01T08:02:00Z",
+    "calls": { "rawK": 0, "rawL": 5, "rawM": 0 }
+  },
+  {
+    "deliveryId": "D003",
+    "sampleId": "S03",
+    "release": "A",
+    "windowId": "WIN-003",
+    "reportedAt": "2026-12-01T08:03:00Z",
+    "calls": { "rawK": 0, "rawL": 0, "rawM": 7 }
+  },
+  {
+    "deliveryId": "D004",
+    "sampleId": "S03",
+    "release": "A",
+    "windowId": "WIN-004",
+    "reportedAt": "2026-12-01T08:03:40Z",
+    "calls": { "rawK": 0, "rawL": 0, "rawM": 7 }
+  },
+  {
+    "deliveryId": "D005",
+    "sampleId": "S04",
+    "release": "A",
+    "windowId": "WIN-005",
+    "reportedAt": "2026-12-01T08:05:00Z",
+    "calls": { "rawK": 3, "rawL": 4, "rawM": 0 }
+  },
+  {
+    "deliveryId": "D006",
+    "sampleId": "S05",
+    "release": "A",
+    "windowId": "WIN-006",
+    "reportedAt": "2026-12-01T08:06:00Z",
+    "calls": { "rawK": 6, "rawL": 0, "rawM": 2 }
+  },
+  {
+    "deliveryId": "D007",
+    "sampleId": "S05",
+    "release": "A",
+    "windowId": "WIN-007",
+    "reportedAt": "2026-12-01T08:07:10Z",
+    "calls": { "rawK": 6, "rawL": 0, "rawM": 2 }
+  },
+  {
+    "deliveryId": "D008",
+    "sampleId": "S06",
+    "release": "A",
+    "windowId": "WIN-008",
+    "reportedAt": "2026-12-01T08:08:00Z",
+    "calls": { "rawK": 0, "rawL": 1, "rawM": 9 }
+  },
+  {
+    "deliveryId": "D009",
+    "sampleId": "S07",
+    "release": "A",
+    "windowId": "WIN-009",
+    "reportedAt": "2026-12-01T08:09:00Z",
+    "calls": { "rawK": 1, "rawL": 1, "rawM": 1 }
+  },
+  {
+    "deliveryId": "D010",
+    "sampleId": "S07",
+    "release": "A",
+    "windowId": "WIN-010",
+    "reportedAt": "2026-12-01T08:09:20Z",
+    "calls": { "rawK": 1, "rawL": 1, "rawM": 1 }
+  },
+  {
+    "deliveryId": "D011",
+    "sampleId": "S07",
+    "release": "A",
+    "windowId": "WIN-011",
+    "reportedAt": "2026-12-01T08:09:55Z",
+    "calls": { "rawK": 1, "rawL": 1, "rawM": 1 }
+  },
+  {
+    "deliveryId": "D012",
+    "sampleId": "S08",
+    "release": "A",
+    "windowId": "WIN-012",
+    "reportedAt": "2026-12-01T08:10:00Z",
+    "calls": { "rawK": 0, "rawL": 0, "rawM": 0 }
+  },
+  {
+    "deliveryId": "D013",
+    "sampleId": "S09",
+    "release": "A",
+    "windowId": "WIN-013",
+    "reportedAt": "2026-12-01T08:11:00Z",
+    "calls": { "rawK": 4, "rawL": 0, "rawM": 0 }
+  },
+  {
+    "deliveryId": "D014",
+    "sampleId": "S10",
+    "release": "A",
+    "windowId": "WIN-014",
+    "reportedAt": "2026-12-01T08:12:00Z",
+    "calls": { "rawK": 0, "rawL": 0, "rawM": 0 }
+  },
+  {
+    "deliveryId": "D015",
+    "sampleId": "S11",
+    "release": "A",
+    "windowId": "WIN-015",
+    "reportedAt": "2026-12-01T08:13:00Z",
+    "calls": { "rawK": 0, "rawL": 8, "rawM": 0 }
+  },
+  {
+    "deliveryId": "D016",
+    "sampleId": "S12",
+    "release": "A",
+    "windowId": "WIN-016",
+    "reportedAt": "2026-12-01T08:14:00Z",
+    "calls": { "rawK": 2, "rawL": 2, "rawM": 0 }
+  },
+  {
+    "deliveryId": "D017",
+    "sampleId": "S12",
+    "release": "A",
+    "windowId": "WIN-017",
+    "reportedAt": "2026-12-01T08:14:30Z",
+    "calls": { "rawK": 2, "rawL": 2, "rawM": 0 }
+  },
+  {
+    "deliveryId": "D018",
+    "sampleId": "S13",
+    "release": "A",
+    "windowId": "WIN-018",
+    "reportedAt": "2026-12-01T08:15:00Z",
+    "calls": { "rawK": 0, "rawL": 0, "rawM": 3 }
+  },
+  {
+    "deliveryId": "D019",
+    "sampleId": "S14",
+    "release": "A",
+    "windowId": "WIN-019",
+    "reportedAt": "2026-12-01T08:16:00Z",
+    "calls": { "rawK": 5, "rawL": 0, "rawM": 5 }
+  },
+  {
+    "deliveryId": "D020",
+    "sampleId": "S15",
+    "release": "B",
+    "windowId": "WIN-020",
+    "reportedAt": "2026-12-01T08:17:00Z",
+    "calls": { "rawK": 9, "rawL": 0, "rawM": 0 }
+  },
+  {
+    "deliveryId": "D021",
+    "sampleId": "S15",
+    "release": "B",
+    "windowId": "WIN-021",
+    "reportedAt": "2026-12-01T08:17:45Z",
+    "calls": { "rawK": 9, "rawL": 0, "rawM": 0 }
+  },
+  {
+    "deliveryId": "D022",
+    "sampleId": "S16",
+    "release": "B",
+    "windowId": "WIN-022",
+    "reportedAt": "2026-12-01T08:18:00Z",
+    "calls": { "rawK": 0, "rawL": 2, "rawM": 0 }
+  },
+  {
+    "deliveryId": "D023",
+    "sampleId": "S17",
+    "release": "B",
+    "windowId": "WIN-023",
+    "reportedAt": "2026-12-01T08:19:00Z",
+    "calls": { "rawK": 1, "rawL": 3, "rawM": 0 }
+  },
+  {
+    "deliveryId": "D024",
+    "sampleId": "S18",
+    "release": "B",
+    "windowId": "WIN-024",
+    "reportedAt": "2026-12-01T08:20:00Z",
+    "calls": { "rawK": 5, "rawL": 0, "rawM": 5 }
+  },
+  {
+    "deliveryId": "D025",
+    "sampleId": "S19",
+    "release": "B",
+    "windowId": "WIN-025",
+    "reportedAt": "2026-12-01T08:21:00Z",
+    "calls": { "rawK": 0, "rawL": 7, "rawM": 2 }
+  },
+  {
+    "deliveryId": "D026",
+    "sampleId": "S19",
+    "release": "B",
+    "windowId": "WIN-026",
+    "reportedAt": "2026-12-01T08:21:35Z",
+    "calls": { "rawK": 0, "rawL": 7, "rawM": 2 }
+  },
+  {
+    "deliveryId": "D027",
+    "sampleId": "S20",
+    "release": "B",
+    "windowId": "WIN-027",
+    "reportedAt": "2026-12-01T08:22:00Z",
+    "calls": { "rawK": 2, "rawL": 2, "rawM": 2 }
+  },
+  {
+    "deliveryId": "D028",
+    "sampleId": "S21",
+    "release": "B",
+    "windowId": "WIN-028",
+    "reportedAt": "2026-12-01T08:23:00Z",
+    "calls": { "rawK": 0, "rawL": 0, "rawM": 0 }
+  },
+  {
+    "deliveryId": "D029",
+    "sampleId": "S22",
+    "release": "B",
+    "windowId": "WIN-029",
+    "reportedAt": "2026-12-01T08:24:00Z",
+    "calls": { "rawK": 4, "rawL": 0, "rawM": 0 }
+  },
+  {
+    "deliveryId": "D030",
+    "sampleId": "S23",
+    "release": "B",
+    "windowId": "WIN-030",
+    "reportedAt": "2026-12-01T08:25:00Z",
+    "calls": { "rawK": 0, "rawL": 6, "rawM": 0 }
+  },
+  {
+    "deliveryId": "D031",
+    "sampleId": "S24",
+    "release": "B",
+    "windowId": "WIN-031",
+    "reportedAt": "2026-12-01T08:26:00Z",
+    "calls": { "rawK": 2, "rawL": 5, "rawM": 0 }
+  },
+  {
+    "deliveryId": "D032",
+    "sampleId": "S24",
+    "release": "B",
+    "windowId": "WIN-032",
+    "reportedAt": "2026-12-01T08:26:40Z",
+    "calls": { "rawK": 2, "rawL": 5, "rawM": 0 }
+  },
+  {
+    "deliveryId": "D033",
+    "sampleId": "S25",
+    "release": "B",
+    "windowId": "WIN-033",
+    "reportedAt": "2026-12-01T08:27:00Z",
+    "calls": { "rawK": 1, "rawL": 0, "rawM": 8 }
+  },
+  {
+    "deliveryId": "D034",
+    "sampleId": "S26",
+    "release": "B",
+    "windowId": "WIN-034",
+    "reportedAt": "2026-12-01T08:28:00Z",
+    "calls": { "rawK": 0, "rawL": 3, "rawM": 4 }
+  },
+  {
+    "deliveryId": "D035",
+    "sampleId": "S27",
+    "release": "B",
+    "windowId": "WIN-035",
+    "reportedAt": "2026-12-01T08:29:00Z",
+    "calls": { "rawK": 7, "rawL": 0, "rawM": 0 }
+  },
+  {
+    "deliveryId": "D036",
+    "sampleId": "S28",
+    "release": "B",
+    "windowId": "WIN-036",
+    "reportedAt": "2026-12-01T08:30:00Z",
+    "calls": { "rawK": 0, "rawL": 0, "rawM": 0 }
+  },
+  {
+    "deliveryId": "D037",
+    "sampleId": "S28",
+    "release": "B",
+    "windowId": "WIN-037",
+    "reportedAt": "2026-12-01T08:30:25Z",
+    "calls": { "rawK": 0, "rawL": 0, "rawM": 0 }
+  }
+]

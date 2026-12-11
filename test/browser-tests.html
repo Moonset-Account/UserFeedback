@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>浏览器测试 · 命中窗口聚合核验</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+  <style>
+    .run-meta { font-size: 13px; color: var(--muted); margin: 6px 0 16px; }
+    pre.console { background:#10182b; color:#d7e3ff; border-radius:10px; padding:12px 14px; font-size:12.5px; overflow-x:auto; max-height:260px; overflow-y:auto; }
+  </style>
+</head>
+<body>
+  <header class="site">
+    <div class="wrap">
+      <h1>浏览器内真实测试 · 共享断言套件</h1>
+      <p>本页与 <code style="color:#dbe7ff;background:rgba(255,255,255,.12);padding:1px 6px;border-radius:5px">node test/run-tests.cjs</code> 执行同一份 <code style="color:#dbe7ff;background:rgba(255,255,255,.12);padding:1px 6px;border-radius:5px">test/cases.js</code> 用例，输入同为 data/reports.json 的 37 条合成报告。</p>
+      <div class="pills">
+        <span class="pill"><span class="dot"></span>纯 localhost</span>
+        <span class="pill">无外部依赖</span>
+        <span class="pill"><a href="../index.html" style="color:#fff">← 返回核验入口</a></span>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="panel">
+      <h2>测试结果</h2>
+      <p class="run-meta" id="run-meta">正在加载合成输入并执行断言…</p>
+      <div id="summary" class="summary-bar" style="display:none"></div>
+      <ul class="test-list" id="test-list"></ul>
+
+      <h3 class="block-title">控制台输出（与 Node 用例同名）</h3>
+      <pre class="console" id="console-out">（等待运行）</pre>
+
+      <div class="btn-row">
+        <button class="btn" id="rerun" type="button">重新运行</button>
+        <a class="btn secondary" href="../index.html">打开主核验页面</a>
+      </div>
+    </section>
+  </main>
+
+  <script src="../js/core.js"></script>
+  <script src="cases.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      const listEl = document.getElementById('test-list');
+      const summaryEl = document.getElementById('summary');
+      const metaEl = document.getElementById('run-meta');
+      const consoleEl = document.getElementById('console-out');
+
+      function log(line) {
+        consoleEl.textContent += (consoleEl.textContent === '（等待运行）' ? '' : '\n') + line;
+      }
+
+      async function loadRows() {
+        const res = await fetch('../data/reports.json', { cache: 'no-store' });
+        if (!res.ok) throw new Error('reports.json HTTP ' + res.status);
+        return res.json();
+      }
+
+      async function run() {
+        listEl.textContent = '';
+        summaryEl.style.display = 'none';
+        summaryEl.className = 'summary-bar';
+        consoleEl.textContent = '';
+        metaEl.textContent = '正在加载合成输入并执行断言…';
+        try {
+          if (!window.ReportCore || !window.ReportCases) throw new Error('core/cases 脚本未加载（请通过静态服务器打开本页）');
+          const rows = await loadRows();
+          log('== 合成输入 data/reports.json：' + rows.length + ' 份投递 ==');
+          const results = window.ReportCases.runAll(window.ReportCore, rows);
+          let passed = 0;
+          results.forEach(function (r) {
+            if (r.ok) {
+              passed += 1;
+              log('PASS  ' + r.name);
+            } else {
+              log('FAIL  ' + r.name + '\n      ' + r.error);
+            }
+            const li = document.createElement('li');
+            li.className = r.ok ? 'pass' : 'fail';
+            const name = document.createElement('div');
+            name.className = 'tname';
+            name.textContent = (r.ok ? '✅ PASS  ' : '❌ FAIL  ') + r.name;
+            li.appendChild(name);
+            if (!r.ok) {
+              const err = document.createElement('div');
+              err.className = 'terr';
+              err.textContent = r.error;
+              li.appendChild(err);
+            }
+            listEl.appendChild(li);
+          });
+          const allOk = passed === results.length;
+          summaryEl.style.display = 'block';
+          summaryEl.className = 'summary-bar ' + (allOk ? 'allpass' : 'hasfail');
+          summaryEl.textContent = (allOk ? '全部通过 ✅  ' : '存在失败 ❌  ') + passed + ' / ' + results.length + ' 组浏览器断言';
+          metaEl.textContent = '运行环境：' + navigator.userAgent + '；时间：' + new Date().toISOString();
+          log('\n共享用例：' + passed + '/' + results.length + ' 通过');
+          document.title = (allOk ? 'PASS ' : 'FAIL ') + passed + '/' + results.length + ' · 浏览器测试';
+        } catch (error) {
+          metaEl.textContent = '运行失败：' + error.message;
+          summaryEl.style.display = 'block';
+          summaryEl.className = 'summary-bar hasfail';
+          summaryEl.textContent = '测试页自身出错：' + error.message;
+          log('ERROR ' + (error && error.stack ? error.stack : String(error)));
+        }
+      }
+
+      document.getElementById('rerun').addEventListener('click', run);
+      run();
+    })();
+  </script>
+</body>
+</html>

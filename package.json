@@ -1,0 +1,15 @@
+{
+  "name": "feishu-capability-hit-windows",
+  "version": "1.0.0",
+  "private": true,
+  "description": "两版浏览器脚本 K/L/M 发布能力命中窗口聚合（合成 37 份报告，去重、零调用排除、B 版 K/M 互换，对外 JSON <=160 字节）",
+  "scripts": {
+    "test": "node test/run-tests.cjs",
+    "build:json": "node scripts/build-public-json.cjs",
+    "serve": "python3 scripts/serve.py"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "UNLICENSED"
+}
