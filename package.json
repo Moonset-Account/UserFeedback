@@ -1,0 +1,19 @@
+{
+  "name": "receipt-desk-referrer-lab",
+  "version": "1.0.0",
+  "private": true,
+  "description": "本地合成题面实现：/desk/private?seat=8 预览页的印版回执与匿名回执 Referer 策略核验",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server/server.mjs",
+    "serve": "node server/server.mjs",
+    "test:server": "node --test test/server.test.mjs",
+    "test:browser": "node test/browser-cdp.mjs",
+    "test:browser:runner": "node --test test/browser-cdp.test.mjs",
+    "test": "node --test test/server.test.mjs test/browser-cdp.test.mjs"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>印版回执领取台 · 本地合成预览 /desk/private</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <div>
+        <p class="eyebrow">本地合成题面 · 仅 localhost 核验</p>
+        <h1>印版回执领取台</h1>
+        <p class="subtitle">公开读者可从本预览页领取两类回执：<strong>印版端回执</strong>（来源凭据仅含源站）与<strong>匿名领取回执</strong>（完全不带 Referer）。</p>
+      </div>
+      <div class="env-badge" aria-label="运行环境">
+        <span class="dot"></span> 本地 HTTP 服务
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="context-card" aria-labelledby="ctx-title">
+      <h2 id="ctx-title">预览地址上下文</h2>
+      <dl class="context-grid">
+        <div><dt>当前路径</dt><dd><code id="page-path">/desk/private</code></dd></div>
+        <div><dt>查询串</dt><dd><code id="page-search">?seat=8</code></dd></div>
+        <div><dt>内部稿号</dt><dd id="draft-value">SYN-DRAFT-20261211-001</dd></div>
+        <div><dt>校对席编号</dt><dd id="seat-value">8</dd></div>
+      </dl>
+      <p class="note" id="context-note">路径与查询仅用于页面上下文与回执绑定；来源凭据是否外带由每个领取请求的 Referrer-Policy 单独决定。</p>
+    </section>
+
+    <section aria-labelledby="endpoints-title">
+      <h2 id="endpoints-title">登记收件端点与领取</h2>
+      <p class="section-hint">每个按钮只发起 <strong>一次</strong> POST 领取请求，不使用重定向补发，失败也不自动重试。</p>
+      <div class="endpoint-grid" id="endpoint-cards"><!-- 由 app.js 依据 /api/registry 渲染 --></div>
+    </section>
+
+    <section class="burst-card" aria-labelledby="burst-title">
+      <h2 id="burst-title">交错领取核验</h2>
+      <p class="section-hint">按「印版 → 匿名」交替并发领取，验证交错请求下每张回执都回到对应收件方。</p>
+      <div class="burst-controls">
+        <label for="burst-cycles">交错轮数（每轮 2 次请求）</label>
+        <select id="burst-cycles" data-testid="burst-cycles">
+          <option value="1">1 轮（2 次）</option>
+          <option value="2" selected>2 轮（4 次）</option>
+          <option value="4">4 轮（8 次）</option>
+          <option value="10">10 轮（20 次）</option>
+        </select>
+        <button type="button" class="btn btn-burst" data-action="burst" data-testid="burst-claim">
+          开始交错领取
+        </button>
+        <span id="burst-status" class="burst-status" role="status" aria-live="polite"></span>
+      </div>
+    </section>
+
+    <section aria-labelledby="receipts-title">
+      <div class="section-head">
+        <h2 id="receipts-title">本次领取回执</h2>
+        <button type="button" class="btn btn-ghost" data-action="refresh-ledger" data-testid="refresh-ledger">读取服务端台账</button>
+      </div>
+      <div id="app-status" class="app-status" role="status" aria-live="polite"></div>
+      <ul class="receipt-list" id="receipt-list" aria-label="已领取回执列表"></ul>
+    </section>
+
+    <section class="ledger-card" aria-labelledby="ledger-title">
+      <h2 id="ledger-title">服务端观察台账（本地核验）</h2>
+      <p class="section-hint">直接读取服务器登记的原始请求记录，核对每个端点实际收到的 Referer 与请求次数。</p>
+      <div id="ledger-summary" class="ledger-summary"></div>
+      <div class="table-scroll">
+        <table class="ledger-table">
+          <thead>
+            <tr>
+              <th>#</th><th>收件方</th><th>领取编号</th><th>席号</th><th>服务端实际收到的 Referer</th><th>策略核对</th><th>时间</th>
+            </tr>
+          </thead>
+          <tbody id="ledger-table-body">
+            <tr class="placeholder-row"><td colspan="7">尚未读取台账。</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="explain-card" aria-labelledby="why-title">
+      <h2 id="why-title">题面要求与实现对应</h2>
+      <ul class="check-list">
+        <li><span class="tick">✓</span>印版端请求使用 <code>referrerPolicy: "origin"</code>，服务端收到的 Referer 仅为源站加末尾斜杠，例如 <code>http://127.0.0.1:8787/</code>，不含 <code>/desk/private</code> 与 <code>?seat=8</code>。</li>
+        <li><span class="tick">✓</span>匿名端请求使用 <code>referrerPolicy: "no-referrer"</code>，请求中完全没有 Referer 头。</li>
+        <li><span class="tick">✓</span>两类请求可任意交错并发，响应按各自 Promise 回到对应卡片，回执中的 <code>kind</code> 与端点一一对应。</li>
+        <li><span class="tick">✓</span>领取一律使用 <code>fetch</code> 直接 POST 到登记端点（<code>redirect: "error"</code>），服务器直接签发 201 回执，不存在 3xx 重定向补发；每次点击只产生一次请求。</li>
+        <li><span class="tick">✓</span>请求体只携带 <code>claimId / draftId / seat</code> 三个最小字段，不发送 Cookie 或凭据（<code>credentials: "omit"</code>）。</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>合成练习环境 · 输入样例：<code>/desk/private?seat=8</code> · 不联网、不访问外部站点、不读取凭据。</p>
+    </div>
+  </footer>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>
