@@ -1,0 +1,18 @@
+{
+  "id": "show-02",
+  "label": "场次二 · 21:30 二号厅试映",
+  "screenDate": "2026-09-12",
+  "language": "zh-CN",
+  "roster": [
+    {
+      "voiceKey": "voice-lin-lan",
+      "realName": "林岚",
+      "alias": "乙"
+    },
+    {
+      "voiceKey": "voice-zhou-yu",
+      "realName": "周屿",
+      "alias": "甲"
+    }
+  ]
+}

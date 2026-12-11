@@ -1,0 +1,169 @@
+----- browser-smoke stdout -----
+[1/4] 启动静态服务 :8133（日志 /Users/xingyaolei/Desktop/feedback-studio/runs/feedback-20261211-midnight-frontend-60/UID-49524/round-1/attempt-1/workspace/logs/smoke-access.jsonl）
+[2/4] 启动无头 Chrome 并打开浏览器自测页
+2026-12-11T01:09:05.292Z GET /tests/browser-tests.html -> 200 3284B 10ms
+2026-12-11T01:09:05.526Z GET /tests/browser-tests.js -> 200 24077B 0ms
+2026-12-11T01:09:05.965Z GET /src/core/subtitles.js -> 200 3770B 1ms
+2026-12-11T01:09:05.965Z GET /src/core/vtt.js -> 200 4398B 0ms
+2026-12-11T01:09:05.966Z GET /src/core/markup.js -> 200 1581B 0ms
+2026-12-11T01:09:05.969Z GET /src/core/controller.js -> 200 12999B 1ms
+2026-12-11T01:09:05.970Z GET /src/core/transport.js -> 200 4730B 1ms
+2026-12-11T01:09:05.970Z GET /src/core/config.js -> 200 1861B 1ms
+2026-12-11T01:09:06.229Z GET /data/manifest.json -> 200 745B 0ms
+2026-12-11T01:09:06.232Z GET /data/sessions/show-01.json -> 200 333B 1ms
+2026-12-11T01:09:06.233Z GET /data/sessions/show-02.json -> 200 336B 0ms
+2026-12-11T01:09:06.233Z GET /data/subtitles/external/cues.part1.json -> 200 664B 0ms
+2026-12-11T01:09:06.236Z GET /data/subtitles/external/cues.part2.json -> 200 609B 0ms
+2026-12-11T01:09:06.236Z GET /data/subtitles/internal/show-02.review.json -> 200 3434B 0ms [INTERNAL]
+2026-12-11T01:09:06.419Z GET /favicon.ico -> 404 0B 0ms
+2026-12-11T01:09:10.551Z GET /data/manifest.json -> 200 745B 1ms
+2026-12-11T01:09:10.592Z GET /data/subtitles/external/cues.part1.json -> 200 664B 1ms
+2026-12-11T01:09:10.593Z GET /data/subtitles/external/cues.part2.json -> 200 609B 0ms
+2026-12-11T01:09:10.593Z GET /data/sessions/show-01.json -> 200 333B 0ms
+2026-12-11T01:09:10.648Z GET /data/sessions/show-02.json -> 200 336B 0ms
+2026-12-11T01:09:10.993Z GET /data/subtitles/internal/show-02.review.json -> 200 3434B 1ms [INTERNAL]
+
+浏览器自测：26 通过 / 1 失败 / 共 27
+  ✗ A. 解析/映射/标记（纯逻辑） :: 性能：2000 条字幕的映射+VTT 构建+解析+一致性在 500ms 内
+    Error: 耗时 685.7ms 超过 500ms
+        at assert (http://127.0.0.1:8133/tests/browser-tests.js:42:25)
+        at cases (http://127.0.0.1:8133/tests/browser-tests.js:244:7)
+        at suiteLogic (http://127.0.0.1:8133/tests/browser-tests.js:251:27)
+
+[3/4] 导航到 index.html?race=1 核验题面竞态
+2026-12-11T01:09:11.717Z GET /index.html -> 200 7116B 1ms
+2026-12-11T01:09:11.860Z GET /src/ui/styles.css -> 200 13858B 1ms
+2026-12-11T01:09:11.861Z GET /src/ui/app.js -> 200 29174B 0ms
+2026-12-11T01:09:13.987Z GET /src/core/config.js -> 200 1861B 1ms
+2026-12-11T01:09:13.987Z GET /src/core/transport.js -> 200 4730B 1ms
+2026-12-11T01:09:13.987Z GET /src/core/controller.js -> 200 12999B 1ms
+2026-12-11T01:09:13.989Z GET /src/core/subtitles.js -> 200 3770B 0ms
+2026-12-11T01:09:13.989Z GET /src/core/markup.js -> 200 1581B 0ms
+2026-12-11T01:09:14.003Z GET /src/core/vtt.js -> 200 4398B 0ms
+2026-12-11T01:09:14.183Z GET /data/manifest.json -> 200 745B 0ms
+2026-12-11T01:09:16.005Z GET /data/subtitles/external/cues.part1.json -> 200 664B 0ms
+2026-12-11T01:09:16.175Z GET /data/subtitles/external/cues.part2.json -> 200 609B 0ms
+2026-12-11T01:09:16.205Z GET /data/sessions/show-01.json -> 200 333B 0ms
+2026-12-11T01:09:16.502Z GET /data/sessions/show-02.json -> 200 336B 0ms
+竞态结果 allPass=false，最终场次=show-02，旧回执丢弃=1，内审请求=0，标记命中=0
+  ✗ 导出构建 — c2 is not defined
+页面 API 网络计数：{"total":5,"internalRequests":0,"markerHits":0,"bytes":2687}
+
+[4/4] 真实下载 .vtt 并回读文件
+  ✓ 下载核验：文件名属于场次二
+  ✓ 下载核验：VTT 标注 session=show-02
+  ✓ 下载核验：重叠 c3 时间 00:00:08.000 --> 00:00:12.000
+  ✓ 下载核验：重叠 c4 时间 00:00:09.500 --> 00:00:13.500
+  ✓ 下载核验：c4 新署名 <v 甲>（周屿→甲）
+  ✓ 下载核验：c3 新署名 <v 乙>（林岚→乙）
+  ✓ 下载核验：正文斜体原样
+  ✓ 下载核验：下载文件不含内审专属标记
+下载文件：/var/folders/lh/7_kw9vx10jq45db2rmzvdcmm0000gn/T/feedback-studio-chrome-YAFHCR/downloads/yuye-xinhao_external_show-02.vtt（874 B）
+
+
+----- browser-smoke stderr -----
+
+❌ browser-smoke 失败 4 项：
+ - [browser-tests] A. 解析/映射/标记（纯逻辑） :: 性能：2000 条字幕的映射+VTT 构建+解析+一致性在 500ms 内
+ - 浏览器自测有 1 个失败用例
+ - [race] export: c2 is not defined
+ - 题面竞态八项核验未全部通过
+
+✖ Chrome 端到端：浏览器自测套件 + index?race=1 竞态八项 + 真实下载 (18689.134875ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 18751.59675
+
+✖ failing tests:
+
+test at tests/browser-smoke.test.mjs:16:1
+✖ Chrome 端到端：浏览器自测套件 + index?race=1 竞态八项 + 真实下载 (18689.134875ms)
+  AssertionError [ERR_ASSERTION]: browser-smoke 失败，退出码 1
+  
+  ❌ browser-smoke 失败 4 项：
+   - [browser-tests] A. 解析/映射/标记（纯逻辑） :: 性能：2000 条字幕的映射+VTT 构建+解析+一致性在 500ms 内
+   - 浏览器自测有 1 个失败用例
+   - [race] export: c2 is not defined
+   - 题面竞态八项核验未全部通过
+  
+  [1/4] 启动静态服务 :8133（日志 /Users/xingyaolei/Desktop/feedback-studio/runs/feedback-20261211-midnight-frontend-60/UID-49524/round-1/attempt-1/workspace/logs/smoke-access.jsonl）
+  [2/4] 启动无头 Chrome 并打开浏览器自测页
+  2026-12-11T01:09:05.292Z GET /tests/browser-tests.html -> 200 3284B 10ms
+  2026-12-11T01:09:05.526Z GET /tests/browser-tests.js -> 200 24077B 0ms
+  2026-12-11T01:09:05.965Z GET /src/core/subtitles.js -> 200 3770B 1ms
+  2026-12-11T01:09:05.965Z GET /src/core/vtt.js -> 200 4398B 0ms
+  2026-12-11T01:09:05.966Z GET /src/core/markup.js -> 200 1581B 0ms
+  2026-12-11T01:09:05.969Z GET /src/core/controller.js -> 200 12999B 1ms
+  2026-12-11T01:09:05.970Z GET /src/core/transport.js -> 200 4730B 1ms
+  2026-12-11T01:09:05.970Z GET /src/core/config.js -> 200 1861B 1ms
+  2026-12-11T01:09:06.229Z GET /data/manifest.json -> 200 745B 0ms
+  2026-12-11T01:09:06.232Z GET /data/sessions/show-01.json -> 200 333B 1ms
+  2026-12-11T01:09:06.233Z GET /data/sessions/show-02.json -> 200 336B 0ms
+  2026-12-11T01:09:06.233Z GET /data/subtitles/external/cues.part1.json -> 200 664B 0ms
+  2026-12-11T01:09:06.236Z GET /data/subtitles/external/cues.part2.json -> 200 609B 0ms
+  2026-12-11T01:09:06.236Z GET /data/subtitles/internal/show-02.review.json -> 200 3434B 0ms [INTERNAL]
+  2026-12-11T01:09:06.419Z GET /favicon.ico -> 404 0B 0ms
+  2026-12-11T01:09:10.551Z GET /data/manifest.json -> 200 745B 1ms
+  2026-12-11T01:09:10.592Z GET /data/subtitles/external/cues.part1.json -> 200 664B 1ms
+  2026-12-11T01:09:10.593Z GET /data/subtitles/external/cues.part2.json -> 200 609B 0ms
+  2026-12-11T01:09:10.593Z GET /data/sessions/show-01.json -> 200 333B 0ms
+  2026-12-11T01:09:10.648Z GET /data/sessions/show-02.json -> 200 336B 0ms
+  2026-12-11T01:09:10.993Z GET /data/subtitles/internal/show-02.review.json -> 200 3434B 1ms [INTERNAL]
+  
+  浏览器自测：26 通过 / 1 失败 / 共 27
+    ✗ A. 解析/映射/标记（纯逻辑） :: 性能：2000 条字幕的映射+VTT 构建+解析+一致性在 500ms 内
+      Error: 耗时 685.7ms 超过 500ms
+          at assert (http://127.0.0.1:8133/tests/browser-tests.js:42:25)
+          at cases (http://127.0.0.1:8133/tests/browser-tests.js:244:7)
+          at suiteLogic (http://127.0.0.1:8133/tests/browser-tests.js:251:27)
+  
+  [3/4] 导航到 index.html?race=1 核验题面竞态
+  2026-12-11T01:09:11.717Z GET /index.html -> 200 7116B 1ms
+  2026-12-11T01:09:11.860Z GET /src/ui/styles.css -> 200 13858B 1ms
+  2026-12-11T01:09:11.861Z GET /src/ui/app.js -> 200 29174B 0ms
+  2026-12-11T01:09:13.987Z GET /src/core/config.js -> 200 1861B 1ms
+  2026-12-11T01:09:13.987Z GET /src/core/transport.js -> 200 4730B 1ms
+  2026-12-11T01:09:13.987Z GET /src/core/controller.js -> 200 12999B 1ms
+  2026-12-11T01:09:13.989Z GET /src/core/subtitles.js -> 200 3770B 0ms
+  2026-12-11T01:09:13.989Z GET /src/core/markup.js -> 200 1581B 0ms
+  2026-12-11T01:09:14.003Z GET /src/core/vtt.js -> 200 4398B 0ms
+  2026-12-11T01:09:14.183Z GET /data/manifest.json -> 200 745B 0ms
+  2026-12-11T01:09:16.005Z GET /data/subtitles/external/cues.part1.json -> 200 664B 0ms
+  2026-12-11T01:09:16.175Z GET /data/subtitles/external/cues.part2.json -> 200 609B 0ms
+  2026-12-11T01:09:16.205Z GET /data/sessions/show-01.json -> 200 333B 0ms
+  2026-12-11T01:09:16.502Z GET /data/sessions/show-02.json -> 200 336B 0ms
+  竞态结果 allPass=false，最终场次=show-02，旧回执丢弃=1，内审请求=0，标记命中=0
+    ✗ 导出构建 — c2 is not defined
+  页面 API 网络计数：{"total":5,"internalRequests":0,"markerHits":0,"bytes":2687}
+  
+  [4/4] 真实下载 .vtt 并回读文件
+    ✓ 下载核验：文件名属于场次二
+    ✓ 下载核验：VTT 标注 session=show-02
+    ✓ 下载核验：重叠 c3 时间 00:00:08.000 --> 00:00:12.000
+    ✓ 下载核验：重叠 c4 时间 00:00:09.500 --> 00:00:13.500
+    ✓ 下载核验：c4 新署名 <v 甲>（周屿→甲）
+    ✓ 下载核验：c3 新署名 <v 乙>（林岚→乙）
+    ✓ 下载核验：正文斜体原样
+    ✓ 下载核验：下载文件不含内审专属标记
+  下载文件：/var/folders/lh/7_kw9vx10jq45db2rmzvdcmm0000gn/T/feedback-studio-chrome-YAFHCR/downloads/yuye-xinhao_external_show-02.vtt（874 B）
+  
+  
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file:///Users/xingyaolei/Desktop/feedback-studio/runs/feedback-20261211-midnight-frontend-60/UID-49524/round-1/attempt-1/workspace/tests/browser-smoke.test.mjs:42:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

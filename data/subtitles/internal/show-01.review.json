@@ -1,0 +1,67 @@
+{
+  "edition": "internal-review",
+  "sessionId": "show-01",
+  "title": "雨夜信号 · 内审专用字幕（含实名注解）",
+  "marker": "INTERNAL_REALNAME_ANNOTATION_DO_NOT_PUBLISH",
+  "banner": "【内审·实名注解】本副本仅限内审席加载，含配音者实名注解；未进内审席的外放冷页不得请求本文件，其任何副本不得进入外放读者网络记录。",
+  "rosterAnnotation": [
+    {
+      "realName": "林岚",
+      "voiceKey": "voice-lin-lan",
+      "externalAlias": "甲",
+      "annotation": "实名：林岚（配音演员，合成样例人物）；场次一外放署名映射为 甲。"
+    },
+    {
+      "realName": "周屿",
+      "voiceKey": "voice-zhou-yu",
+      "externalAlias": "乙",
+      "annotation": "实名：周屿（配音演员，合成样例人物）；场次一外放署名映射为 乙。"
+    }
+  ],
+  "annotations": [
+    {
+      "cueId": "c1",
+      "speakerRealName": "林岚",
+      "externalAlias": "甲",
+      "note": "结构化署名实名注解：c1 的 speaker=林岚，场次一解析为甲；台词正文首字“林岚”是合法字面词，不得按映射替换。"
+    },
+    {
+      "cueId": "c2",
+      "speakerRealName": "周屿",
+      "externalAlias": "乙",
+      "note": "结构化署名实名注解：c2 的 speaker=周屿，场次一解析为乙；正文中的“林岚”为台词字面词。"
+    },
+    {
+      "cueId": "c3",
+      "speakerRealName": "林岚",
+      "externalAlias": "甲",
+      "note": "重叠字幕对 c3/c4 之一：c3 为林岚（甲），8.000–12.000s，与 c4 在 9.500–12.000s 重叠。"
+    },
+    {
+      "cueId": "c4",
+      "speakerRealName": "周屿",
+      "externalAlias": "乙",
+      "note": "重叠字幕对 c3/c4 之一：c4 为周屿（乙），9.500–13.500s。"
+    },
+    {
+      "cueId": "c5",
+      "speakerRealName": "周屿",
+      "externalAlias": "乙",
+      "note": "结构化署名实名注解：c5 的 speaker=周屿，场次一解析为乙。"
+    },
+    {
+      "cueId": "c6",
+      "speakerRealName": "林岚",
+      "externalAlias": "甲",
+      "note": "结构化署名实名注解：c6 的 speaker=林岚，场次一解析为甲；正文同时含“林岚”“周屿”两个字面姓名。"
+    }
+  ],
+  "cues": [
+    { "id": "c1", "startMs": 500, "endMs": 4000, "reviewSpeaker": "林岚（实名）", "text": "林岚把伞倾向周屿一侧，低声说：“<i>别急</i>，钟声快停了。”" },
+    { "id": "c2", "startMs": 4200, "endMs": 8500, "reviewSpeaker": "周屿（实名）", "text": "周屿举起手电：“林岚，看塔尖，<b>信号还在</b>。”" },
+    { "id": "c3", "startMs": 8000, "endMs": 12000, "reviewSpeaker": "林岚（实名）", "text": "“<i>两件事同时做</i>。”林岚摊开接线图，“我去机房，周屿守门口。”" },
+    { "id": "c4", "startMs": 9500, "endMs": 13500, "reviewSpeaker": "周屿（实名）", "text": "周屿按住图纸：“不行，<i>我跟你一起</i>——林岚。”" },
+    { "id": "c5", "startMs": 14000, "endMs": 18000, "reviewSpeaker": "周屿（实名）", "text": "周屿摸了摸怀表，雨声里只剩<b>滴答</b>。" },
+    { "id": "c6", "startMs": 18200, "endMs": 22000, "reviewSpeaker": "林岚（实名）", "text": "林岚回头，看见周屿的手电在雨幕里<i>一闪</i>。" }
+  ]
+}

@@ -1,0 +1,17 @@
+{"ts":"2026-12-11T01:02:31.651Z","method":"GET","path":"/index.html","status":200,"bytes":7097,"durationMs":2,"ua":"node"}
+{"ts":"2026-12-11T01:02:31.659Z","method":"GET","path":"/tests/browser-tests.html","status":200,"bytes":3284,"durationMs":0,"ua":"node"}
+{"ts":"2026-12-11T01:02:31.661Z","method":"GET","path":"/src/core/controller.js","status":200,"bytes":12999,"durationMs":1,"ua":"node"}
+{"ts":"2026-12-11T01:02:31.663Z","method":"GET","path":"/src/ui/app.js","status":200,"bytes":28124,"durationMs":0,"ua":"node"}
+{"ts":"2026-12-11T01:02:31.665Z","method":"GET","path":"/src/ui/styles.css","status":200,"bytes":13858,"durationMs":1,"ua":"node"}
+{"ts":"2026-12-11T01:02:31.667Z","method":"GET","path":"/data/manifest.json","status":200,"bytes":745,"durationMs":0,"ua":"node"}
+{"ts":"2026-12-11T01:02:31.668Z","method":"GET","path":"/data/sessions/show-01.json","status":200,"bytes":333,"durationMs":0,"ua":"node"}
+{"ts":"2026-12-11T01:02:31.669Z","method":"GET","path":"/data/sessions/show-02.json","status":200,"bytes":336,"durationMs":0,"ua":"node"}
+{"ts":"2026-12-11T01:02:31.670Z","method":"GET","path":"/data/subtitles/external/cues.part1.json","status":200,"bytes":664,"durationMs":0,"ua":"node"}
+{"ts":"2026-12-11T01:02:31.671Z","method":"GET","path":"/data/subtitles/external/cues.part2.json","status":200,"bytes":609,"durationMs":0,"ua":"node"}
+{"ts":"2026-12-11T01:02:31.672Z","method":"GET","path":"/data/subtitles/internal/show-01.review.json","status":200,"bytes":3350,"durationMs":0,"ua":"node"}
+{"ts":"2026-12-11T01:02:31.673Z","method":"GET","path":"/data/subtitles/internal/show-02.review.json","status":200,"bytes":3434,"durationMs":0,"ua":"node"}
+{"ts":"2026-12-11T01:02:31.674Z","method":"GET","path":"/tests/browser-tests.js","status":200,"bytes":23845,"durationMs":0,"ua":"node"}
+{"ts":"2026-12-11T01:02:31.675Z","method":"GET","path":"/tools/serve.mjs","status":200,"bytes":7018,"durationMs":1,"ua":"node"}
+{"ts":"2026-12-11T01:02:31.677Z","method":"GET","path":"/../../../etc/passwd","status":403,"bytes":0,"durationMs":0,"ua":"node"}
+{"ts":"2026-12-11T01:02:31.677Z","method":"GET","path":"/data/does-not-exist.json","status":404,"bytes":0,"durationMs":0,"ua":"node"}
+{"ts":"2026-12-11T01:02:31.678Z","method":"GET","path":"/data/manifest.json","status":200,"bytes":745,"durationMs":1,"ua":"node"}

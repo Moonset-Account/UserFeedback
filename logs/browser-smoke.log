@@ -1,0 +1,131 @@
+----- browser-smoke stdout -----
+[1/4] 启动静态服务 :8131（日志 /Users/xingyaolei/Desktop/feedback-studio/runs/feedback-20261211-midnight-frontend-60/UID-49524/round-1/attempt-1/workspace/logs/smoke-access.jsonl）
+[2/4] 启动无头 Chrome 并打开浏览器自测页
+2026-12-11T01:02:41.477Z GET /tests/browser-tests.html -> 200 3284B 2ms
+2026-12-11T01:02:41.657Z GET /tests/browser-tests.js -> 200 23845B 1ms
+2026-12-11T01:02:41.998Z GET /src/core/subtitles.js -> 200 3770B 0ms
+2026-12-11T01:02:41.997Z GET /src/core/vtt.js -> 200 4398B 1ms
+2026-12-11T01:02:42.000Z GET /src/core/markup.js -> 200 1581B 0ms
+2026-12-11T01:02:42.000Z GET /src/core/controller.js -> 200 12999B 1ms
+2026-12-11T01:02:42.001Z GET /src/core/transport.js -> 200 4730B 0ms
+2026-12-11T01:02:42.005Z GET /src/core/config.js -> 200 1861B 1ms
+2026-12-11T01:02:42.223Z GET /data/manifest.json -> 200 745B 0ms
+2026-12-11T01:02:42.227Z GET /data/sessions/show-01.json -> 200 333B 0ms
+2026-12-11T01:02:42.227Z GET /data/sessions/show-02.json -> 200 336B 0ms
+2026-12-11T01:02:42.227Z GET /data/subtitles/external/cues.part1.json -> 200 664B 0ms
+2026-12-11T01:02:42.227Z GET /data/subtitles/external/cues.part2.json -> 200 609B 1ms
+2026-12-11T01:02:42.227Z GET /data/subtitles/internal/show-02.review.json -> 200 3434B 1ms [INTERNAL]
+2026-12-11T01:02:42.385Z GET /favicon.ico -> 404 0B 0ms
+2026-12-11T01:02:45.846Z GET /data/manifest.json -> 200 745B 1ms
+2026-12-11T01:02:45.927Z GET /data/subtitles/external/cues.part1.json -> 200 664B 0ms
+2026-12-11T01:02:45.927Z GET /data/subtitles/external/cues.part2.json -> 200 609B 0ms
+2026-12-11T01:02:45.927Z GET /data/sessions/show-01.json -> 200 333B 0ms
+2026-12-11T01:02:45.947Z GET /data/sessions/show-02.json -> 200 336B 0ms
+2026-12-11T01:02:46.346Z GET /data/subtitles/internal/show-02.review.json -> 200 3434B 0ms [INTERNAL]
+
+浏览器自测：26 通过 / 1 失败 / 共 27
+  ✗ A. 解析/映射/标记（纯逻辑） :: 6 条分片合并、按时间排序、检测出 c3/c4 重叠对
+    Error: 相等断言：期望 1，实际 2
+        at assertEq (http://127.0.0.1:8131/tests/browser-tests.js:54:22)
+        at cases.cues.cues (http://127.0.0.1:8131/tests/browser-tests.js:132:7)
+        at suiteLogic (http://127.0.0.1:8131/tests/browser-tests.js:249:27)
+
+[3/4] 导航到 index.html?race=1 核验题面竞态
+2026-12-11T01:02:46.730Z GET /index.html -> 200 7097B 0ms
+2026-12-11T01:02:46.831Z GET /src/ui/styles.css -> 200 13858B 0ms
+2026-12-11T01:02:46.832Z GET /src/ui/app.js -> 200 28124B 1ms
+2026-12-11T01:02:48.240Z GET /src/core/config.js -> 200 1861B 0ms
+2026-12-11T01:02:48.240Z GET /src/core/controller.js -> 200 12999B 0ms
+2026-12-11T01:02:48.240Z GET /src/core/transport.js -> 200 4730B 0ms
+2026-12-11T01:02:48.242Z GET /src/core/subtitles.js -> 200 3770B 0ms
+2026-12-11T01:02:48.242Z GET /src/core/markup.js -> 200 1581B 0ms
+2026-12-11T01:02:48.255Z GET /src/core/vtt.js -> 200 4398B 0ms
+2026-12-11T01:02:48.424Z GET /data/manifest.json -> 200 745B 0ms
+2026-12-11T01:02:49.782Z GET /data/subtitles/external/cues.part1.json -> 200 664B 0ms
+2026-12-11T01:02:49.967Z GET /data/subtitles/external/cues.part2.json -> 200 609B 0ms
+2026-12-11T01:02:50.003Z GET /data/sessions/show-01.json -> 200 333B 0ms
+
+----- browser-smoke stderr -----
+browser-smoke 运行异常： Error: 轮询超时：JSON.stringify(window.__RACE_RESULT__ || null)；最后值="null"
+    at pollValue (file:///Users/xingyaolei/Desktop/feedback-studio/runs/feedback-20261211-midnight-frontend-60/UID-49524/round-1/attempt-1/workspace/tools/browser-smoke.mjs:118:9)
+    at async main (file:///Users/xingyaolei/Desktop/feedback-studio/runs/feedback-20261211-midnight-frontend-60/UID-49524/round-1/attempt-1/workspace/tools/browser-smoke.mjs:189:18)
+
+✖ Chrome 端到端：浏览器自测套件 + index?race=1 竞态八项 + 真实下载 (29752.199167ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 29814.840958
+
+✖ failing tests:
+
+test at tests/browser-smoke.test.mjs:16:1
+✖ Chrome 端到端：浏览器自测套件 + index?race=1 竞态八项 + 真实下载 (29752.199167ms)
+  AssertionError [ERR_ASSERTION]: browser-smoke 失败，退出码 1
+  browser-smoke 运行异常： Error: 轮询超时：JSON.stringify(window.__RACE_RESULT__ || null)；最后值="null"
+      at pollValue (file:///Users/xingyaolei/Desktop/feedback-studio/runs/feedback-20261211-midnight-frontend-60/UID-49524/round-1/attempt-1/workspace/tools/browser-smoke.mjs:118:9)
+      at async main (file:///Users/xingyaolei/Desktop/feedback-studio/runs/feedback-20261211-midnight-frontend-60/UID-49524/round-1/attempt-1/workspace/tools/browser-smoke.mjs:189:18)
+  
+  [1/4] 启动静态服务 :8131（日志 /Users/xingyaolei/Desktop/feedback-studio/runs/feedback-20261211-midnight-frontend-60/UID-49524/round-1/attempt-1/workspace/logs/smoke-access.jsonl）
+  [2/4] 启动无头 Chrome 并打开浏览器自测页
+  2026-12-11T01:02:41.477Z GET /tests/browser-tests.html -> 200 3284B 2ms
+  2026-12-11T01:02:41.657Z GET /tests/browser-tests.js -> 200 23845B 1ms
+  2026-12-11T01:02:41.998Z GET /src/core/subtitles.js -> 200 3770B 0ms
+  2026-12-11T01:02:41.997Z GET /src/core/vtt.js -> 200 4398B 1ms
+  2026-12-11T01:02:42.000Z GET /src/core/markup.js -> 200 1581B 0ms
+  2026-12-11T01:02:42.000Z GET /src/core/controller.js -> 200 12999B 1ms
+  2026-12-11T01:02:42.001Z GET /src/core/transport.js -> 200 4730B 0ms
+  2026-12-11T01:02:42.005Z GET /src/core/config.js -> 200 1861B 1ms
+  2026-12-11T01:02:42.223Z GET /data/manifest.json -> 200 745B 0ms
+  2026-12-11T01:02:42.227Z GET /data/sessions/show-01.json -> 200 333B 0ms
+  2026-12-11T01:02:42.227Z GET /data/sessions/show-02.json -> 200 336B 0ms
+  2026-12-11T01:02:42.227Z GET /data/subtitles/external/cues.part1.json -> 200 664B 0ms
+  2026-12-11T01:02:42.227Z GET /data/subtitles/external/cues.part2.json -> 200 609B 1ms
+  2026-12-11T01:02:42.227Z GET /data/subtitles/internal/show-02.review.json -> 200 3434B 1ms [INTERNAL]
+  2026-12-11T01:02:42.385Z GET /favicon.ico -> 404 0B 0ms
+  2026-12-11T01:02:45.846Z GET /data/manifest.json -> 200 745B 1ms
+  2026-12-11T01:02:45.927Z GET /data/subtitles/external/cues.part1.json -> 200 664B 0ms
+  2026-12-11T01:02:45.927Z GET /data/subtitles/external/cues.part2.json -> 200 609B 0ms
+  2026-12-11T01:02:45.927Z GET /data/sessions/show-01.json -> 200 333B 0ms
+  2026-12-11T01:02:45.947Z GET /data/sessions/show-02.json -> 200 336B 0ms
+  2026-12-11T01:02:46.346Z GET /data/subtitles/internal/show-02.review.json -> 200 3434B 0ms [INTERNAL]
+  
+  浏览器自测：26 通过 / 1 失败 / 共 27
+    ✗ A. 解析/映射/标记（纯逻辑） :: 6 条分片合并、按时间排序、检测出 c3/c4 重叠对
+      Error: 相等断言：期望 1，实际 2
+          at assertEq (http://127.0.0.1:8131/tests/browser-tests.js:54:22)
+          at cases.cues.cues (http://127.0.0.1:8131/tests/browser-tests.js:132:7)
+          at suiteLogic (http://127.0.0.1:8131/tests/browser-tests.js:249:27)
+  
+  [3/4] 导航到 index.html?race=1 核验题面竞态
+  2026-12-11T01:02:46.730Z GET /index.html -> 200 7097B 0ms
+  2026-12-11T01:02:46.831Z GET /src/ui/styles.css -> 200 13858B 0ms
+  2026-12-11T01:02:46.832Z GET /src/ui/app.js -> 200 28124B 1ms
+  2026-12-11T01:02:48.240Z GET /src/core/config.js -> 200 1861B 0ms
+  2026-12-11T01:02:48.240Z GET /src/core/controller.js -> 200 12999B 0ms
+  2026-12-11T01:02:48.240Z GET /src/core/transport.js -> 200 4730B 0ms
+  2026-12-11T01:02:48.242Z GET /src/core/subtitles.js -> 200 3770B 0ms
+  2026-12-11T01:02:48.242Z GET /src/core/markup.js -> 200 1581B 0ms
+  2026-12-11T01:02:48.255Z GET /src/core/vtt.js -> 200 4398B 0ms
+  2026-12-11T01:02:48.424Z GET /data/manifest.json -> 200 745B 0ms
+  2026-12-11T01:02:49.782Z GET /data/subtitles/external/cues.part1.json -> 200 664B 0ms
+  2026-12-11T01:02:49.967Z GET /data/subtitles/external/cues.part2.json -> 200 609B 0ms
+  2026-12-11T01:02:50.003Z GET /data/sessions/show-01.json -> 200 333B 0ms
+  
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file:///Users/xingyaolei/Desktop/feedback-studio/runs/feedback-20261211-midnight-frontend-60/UID-49524/round-1/attempt-1/workspace/tests/browser-smoke.test.mjs:42:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

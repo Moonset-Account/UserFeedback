@@ -1,0 +1,32 @@
+2026-12-11T01:02:31.651Z GET /index.html -> 200 7097B 2ms
+2026-12-11T01:02:31.659Z GET /tests/browser-tests.html -> 200 3284B 0ms
+▶ 静态服务 HTTP 合约
+  ✔ 入口与自测页 200 且内容正确 (17.179542ms)
+2026-12-11T01:02:31.661Z GET /src/core/controller.js -> 200 12999B 1ms
+2026-12-11T01:02:31.663Z GET /src/ui/app.js -> 200 28124B 0ms
+2026-12-11T01:02:31.665Z GET /src/ui/styles.css -> 200 13858B 1ms
+  ✔ ES 模块以 JavaScript MIME 提供 (4.96025ms)
+2026-12-11T01:02:31.667Z GET /data/manifest.json -> 200 745B 0ms
+2026-12-11T01:02:31.668Z GET /data/sessions/show-01.json -> 200 333B 0ms
+2026-12-11T01:02:31.669Z GET /data/sessions/show-02.json -> 200 336B 0ms
+2026-12-11T01:02:31.670Z GET /data/subtitles/external/cues.part1.json -> 200 664B 0ms
+2026-12-11T01:02:31.671Z GET /data/subtitles/external/cues.part2.json -> 200 609B 0ms
+2026-12-11T01:02:31.672Z GET /data/subtitles/internal/show-01.review.json -> 200 3350B 0ms [INTERNAL]
+2026-12-11T01:02:31.673Z GET /data/subtitles/internal/show-02.review.json -> 200 3434B 0ms [INTERNAL]
+2026-12-11T01:02:31.674Z GET /tests/browser-tests.js -> 200 23845B 0ms
+  ✔ 全部合成数据与源码资源可访问且 JSON 合法 (10.41475ms)
+2026-12-11T01:02:31.675Z GET /tools/serve.mjs -> 200 7018B 1ms
+2026-12-11T01:02:31.677Z GET /../../../etc/passwd -> 403 0B 0ms
+2026-12-11T01:02:31.677Z GET /data/does-not-exist.json -> 404 0B 0ms
+  ✔ 路径穿越与缺失资源被正确拒绝 (1.483083ms)
+2026-12-11T01:02:31.678Z GET /data/manifest.json -> 200 745B 1ms
+  ✔ 访问日志记录请求且包含路径字段（服务端核验证据） (124.924333ms)
+✔ 静态服务 HTTP 合约 (162.611042ms)
+ℹ tests 5
+ℹ suites 1
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 230.608791

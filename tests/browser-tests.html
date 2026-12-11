@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>试映页 · 浏览器自测（正常/边界/竞态/数据最小化）</title>
+  <style>
+    :root { color-scheme: dark; }
+    body { margin: 0; font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; background: #0b0f17; color: #e8edf7; }
+    header { padding: 18px 24px; border-bottom: 1px solid #283449; position: sticky; top: 0; background: rgba(11,15,23,.92); backdrop-filter: blur(8px); z-index: 5; }
+    h1 { font-size: 18px; margin: 0 0 6px; }
+    .meta { color: #9aa7bd; font-size: 12.5px; }
+    .toolbar { margin-top: 12px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    button { background: #3d7bf0; color: white; border: 0; border-radius: 9px; padding: 9px 18px; font-size: 14px; cursor: pointer; font-weight: 650; }
+    button.secondary { background: #1c2638; border: 1px solid #283449; color: #e8edf7; }
+    #summary { font-family: ui-monospace, Menlo, monospace; font-size: 13px; padding: 6px 12px; border-radius: 8px; background: #161e2e; border: 1px solid #283449; }
+    #summary.pass { color: #3ddc97; border-color: rgba(61,220,151,.5); }
+    #summary.fail { color: #ff6b6b; border-color: rgba(255,107,107,.55); }
+    main { padding: 18px 24px 60px; }
+    .suite { margin-bottom: 22px; }
+    .suite h2 { font-size: 15px; color: #6ea8fe; border-bottom: 1px solid #283449; padding-bottom: 6px; }
+    .case { border: 1px solid #283449; background: #161e2e; border-radius: 10px; padding: 10px 14px; margin-bottom: 8px; }
+    .case.pass { border-left: 4px solid #3ddc97; }
+    .case.fail { border-left: 4px solid #ff6b6b; }
+    .case-title { font-size: 13.5px; display: flex; gap: 8px; align-items: baseline; }
+    .case-icon { font-weight: 800; }
+    .case.pass .case-icon { color: #3ddc97; }
+    .case.fail .case-icon { color: #ff6b6b; }
+    .case-error { margin-top: 6px; font-family: ui-monospace, Menlo, monospace; font-size: 11.5px; color: #ffb3b3; white-space: pre-wrap; background: rgba(120,20,20,.25); border-radius: 8px; padding: 8px 10px; }
+    .case-detail { margin-top: 4px; font-size: 12px; color: #9aa7bd; }
+    .running { color: #ffc857; }
+    code { font-family: ui-monospace, Menlo, monospace; color: #b9d2ff; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>《雨夜信号》试映页 · 浏览器自测套件</h1>
+    <div class="meta">
+      覆盖：时间戳/VTT 往返、分片合并与重叠、两场相反映射、字面姓名与斜体保留、安全渲染、空集边界、
+      脚本化旧回执乱序竞态（含“朴素 last-write-wins”反例对照）、真实 HTTP 延迟竞态、冷页数据最小化、内审闸门、播放时刻、性能。
+      全部使用 <code>/data</code> 下随题合成样例，仅访问 localhost。
+    </div>
+    <div class="toolbar">
+      <button id="run-btn" type="button">运行全部测试</button>
+      <button class="secondary" id="rerun-btn" type="button">重新运行</button>
+      <span id="summary">尚未运行（打开 <code>?autorun=1</code> 可自动运行）</span>
+    </div>
+  </header>
+  <main id="report"></main>
+  <script type="module" src="./browser-tests.js"></script>
+</body>
+</html>

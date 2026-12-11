@@ -1,0 +1,24 @@
+{
+  "title": "雨夜信号",
+  "subtitleKind": "同语种中文字幕（合成样片）",
+  "edition": "external-playback",
+  "note": "外放版共享同一份字幕正文分片；配音者署名由浏览器按当前场次名单解析为甲/乙，台词中的同名字面词与斜体原样保留。",
+  "external": {
+    "sharedCueParts": [
+      "/data/subtitles/external/cues.part1.json",
+      "/data/subtitles/external/cues.part2.json"
+    ]
+  },
+  "sessions": [
+    {
+      "id": "show-01",
+      "label": "场次一 · 19:00 主厅试映",
+      "rosterUrl": "/data/sessions/show-01.json"
+    },
+    {
+      "id": "show-02",
+      "label": "场次二 · 21:30 二号厅试映",
+      "rosterUrl": "/data/sessions/show-02.json"
+    }
+  ]
+}

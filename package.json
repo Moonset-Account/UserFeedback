@@ -1,0 +1,18 @@
+{
+  "name": "yuye-signal-preview-subtitles",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "试映页同语种字幕：内审/外放两版、换场名单乱序回执竞态、播放与下载一致性、冷页数据最小化（纯本地合成样例）",
+  "scripts": {
+    "serve": "node tools/serve.mjs",
+    "test": "node --test --test-timeout=20000 tests/core.test.mjs",
+    "test:server": "node --test --test-timeout=30000 tests/e2e.server.test.mjs",
+    "test:browser": "node --test --test-timeout=240000 tests/browser-smoke.test.mjs",
+    "verify": "node tools/verify.mjs",
+    "smoke": "node tools/browser-smoke.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

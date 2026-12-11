@@ -1,0 +1,75 @@
+----- browser-smoke stdout -----
+[1/4] 启动静态服务 :8134（日志 /Users/xingyaolei/Desktop/feedback-studio/runs/feedback-20261211-midnight-frontend-60/UID-49524/round-1/attempt-1/workspace/logs/smoke-access.jsonl）
+[2/4] 启动无头 Chrome 并打开浏览器自测页
+2026-12-11T01:10:48.123Z GET /tests/browser-tests.html -> 200 3284B 3ms
+2026-12-11T01:10:48.413Z GET /tests/browser-tests.js -> 200 24117B 1ms
+2026-12-11T01:10:48.932Z GET /src/core/subtitles.js -> 200 3770B 1ms
+2026-12-11T01:10:48.932Z GET /src/core/vtt.js -> 200 4398B 1ms
+2026-12-11T01:10:48.936Z GET /src/core/markup.js -> 200 1581B 0ms
+2026-12-11T01:10:48.937Z GET /src/core/controller.js -> 200 12999B 0ms
+2026-12-11T01:10:48.938Z GET /src/core/transport.js -> 200 4730B 0ms
+2026-12-11T01:10:48.939Z GET /src/core/config.js -> 200 1861B 0ms
+2026-12-11T01:10:49.242Z GET /data/manifest.json -> 200 745B 1ms
+2026-12-11T01:10:49.248Z GET /data/sessions/show-01.json -> 200 333B 1ms
+2026-12-11T01:10:49.248Z GET /data/subtitles/external/cues.part1.json -> 200 664B 1ms
+2026-12-11T01:10:49.248Z GET /data/sessions/show-02.json -> 200 336B 1ms
+2026-12-11T01:10:49.249Z GET /data/subtitles/external/cues.part2.json -> 200 609B 0ms
+2026-12-11T01:10:49.249Z GET /data/subtitles/internal/show-02.review.json -> 200 3434B 1ms [INTERNAL]
+2026-12-11T01:10:49.472Z GET /favicon.ico -> 404 0B 1ms
+2026-12-11T01:10:53.905Z GET /data/manifest.json -> 200 745B 0ms
+2026-12-11T01:10:53.942Z GET /data/subtitles/external/cues.part1.json -> 200 664B 0ms
+2026-12-11T01:10:53.942Z GET /data/subtitles/external/cues.part2.json -> 200 609B 0ms
+2026-12-11T01:10:53.943Z GET /data/sessions/show-01.json -> 200 333B 0ms
+2026-12-11T01:10:54.127Z GET /data/sessions/show-02.json -> 200 336B 1ms
+2026-12-11T01:10:54.432Z GET /data/subtitles/internal/show-02.review.json -> 200 3434B 0ms [INTERNAL]
+
+浏览器自测：27 通过 / 0 失败 / 共 27
+
+[3/4] 导航到 index.html?race=1 核验题面竞态
+2026-12-11T01:10:54.729Z GET /index.html -> 200 7116B 0ms
+2026-12-11T01:10:54.825Z GET /src/ui/styles.css -> 200 13858B 0ms
+2026-12-11T01:10:54.826Z GET /src/ui/app.js -> 200 29203B 0ms
+2026-12-11T01:10:56.541Z GET /src/core/transport.js -> 200 4730B 1ms
+2026-12-11T01:10:56.541Z GET /src/core/controller.js -> 200 12999B 1ms
+2026-12-11T01:10:56.541Z GET /src/core/config.js -> 200 1861B 1ms
+2026-12-11T01:10:56.542Z GET /src/core/subtitles.js -> 200 3770B 1ms
+2026-12-11T01:10:56.543Z GET /src/core/markup.js -> 200 1581B 0ms
+2026-12-11T01:10:56.559Z GET /src/core/vtt.js -> 200 4398B 0ms
+2026-12-11T01:10:56.757Z GET /data/manifest.json -> 200 745B 0ms
+2026-12-11T01:10:58.762Z GET /data/subtitles/external/cues.part1.json -> 200 664B 0ms
+2026-12-11T01:10:59.030Z GET /data/subtitles/external/cues.part2.json -> 200 609B 0ms
+2026-12-11T01:10:59.075Z GET /data/sessions/show-01.json -> 200 333B 0ms
+2026-12-11T01:10:59.370Z GET /data/sessions/show-02.json -> 200 336B 0ms
+竞态结果 allPass=true，最终场次=show-02，旧回执丢弃=1，内审请求=0，标记命中=0
+  ✓ 播放与下载归属最近场次（场次二） — active=show-02，view=show-02，pending=false
+  ✓ 旧场次一名单的晚到回执被世代守卫丢弃 — staleRejections=1（事件日志含 stale-receipt-discarded）
+  ✓ 新名单署名生效：林岚→乙、周屿→甲 — c1=乙（林岚），c2=甲（周屿）
+  ✓ 正文不变：同名字面词与斜体原样保留 — 林岚把伞倾向周屿一侧，低声说：“<i>别急</i>，钟声快停了。”
+  ✓ 播放模型与下载 VTT 的署名/起止/正文逐字段一致 — 6 条全部往返一致
+  ✓ 两条重叠字幕 c3/c4 的起止与署名在播放/下载中一致 — c3=8000-12000/乙；c4=9500-13500/甲
+  ✓ 冷页全程内审专用字幕响应数为零 — internalRequests=0，总响应=5
+  ✓ 网络记录中无含实名注解标记的副本 — markerHits=0，外放路径 2687 B
+页面 API 网络计数：{"total":5,"internalRequests":0,"markerHits":0,"bytes":2687}
+
+[4/4] 真实下载 .vtt 并回读文件
+  ✓ 下载核验：文件名属于场次二
+  ✓ 下载核验：VTT 标注 session=show-02
+  ✓ 下载核验：重叠 c3 时间 00:00:08.000 --> 00:00:12.000
+  ✓ 下载核验：重叠 c4 时间 00:00:09.500 --> 00:00:13.500
+  ✓ 下载核验：c4 新署名 <v 甲>（周屿→甲）
+  ✓ 下载核验：c3 新署名 <v 乙>（林岚→乙）
+  ✓ 下载核验：正文斜体原样
+  ✓ 下载核验：下载文件不含内审专属标记
+下载文件：/var/folders/lh/7_kw9vx10jq45db2rmzvdcmm0000gn/T/feedback-studio-chrome-whn3FQ/downloads/yuye-xinhao_external_show-02.vtt（874 B）
+
+✅ browser-smoke 全部关键核验通过（真实 Chrome + localhost 静态服务）。
+
+✔ Chrome 端到端：浏览器自测套件 + index?race=1 竞态八项 + 真实下载 (19193.055417ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 19252.717834

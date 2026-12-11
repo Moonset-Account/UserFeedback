@@ -1,0 +1,171 @@
+----- browser-smoke stdout -----
+[1/4] 启动静态服务 :8132（日志 /Users/xingyaolei/Desktop/feedback-studio/runs/feedback-20261211-midnight-frontend-60/UID-49524/round-1/attempt-1/workspace/logs/smoke-access.jsonl）
+[2/4] 启动无头 Chrome 并打开浏览器自测页
+2026-12-11T01:06:19.246Z GET /tests/browser-tests.html -> 200 3284B 11ms
+2026-12-11T01:06:19.434Z GET /tests/browser-tests.js -> 200 24029B 0ms
+2026-12-11T01:06:19.781Z GET /src/core/vtt.js -> 200 4398B 0ms
+2026-12-11T01:06:19.782Z GET /src/core/subtitles.js -> 200 3770B 0ms
+2026-12-11T01:06:19.788Z GET /src/core/markup.js -> 200 1581B 1ms
+2026-12-11T01:06:19.790Z GET /src/core/controller.js -> 200 12999B 3ms
+2026-12-11T01:06:19.793Z GET /src/core/config.js -> 200 1861B 1ms
+2026-12-11T01:06:19.793Z GET /src/core/transport.js -> 200 4730B 1ms
+2026-12-11T01:06:19.988Z GET /data/manifest.json -> 200 745B 0ms
+2026-12-11T01:06:19.992Z GET /data/subtitles/external/cues.part1.json -> 200 664B 1ms
+2026-12-11T01:06:19.992Z GET /data/sessions/show-02.json -> 200 336B 1ms
+2026-12-11T01:06:19.992Z GET /data/sessions/show-01.json -> 200 333B 0ms
+2026-12-11T01:06:19.993Z GET /data/subtitles/external/cues.part2.json -> 200 609B 1ms
+2026-12-11T01:06:19.994Z GET /data/subtitles/internal/show-02.review.json -> 200 3434B 1ms [INTERNAL]
+2026-12-11T01:06:20.149Z GET /favicon.ico -> 404 0B 1ms
+2026-12-11T01:06:23.574Z GET /data/manifest.json -> 200 745B 0ms
+2026-12-11T01:06:23.617Z GET /data/subtitles/external/cues.part1.json -> 200 664B 0ms
+2026-12-11T01:06:23.617Z GET /data/subtitles/external/cues.part2.json -> 200 609B 0ms
+2026-12-11T01:06:23.641Z GET /data/sessions/show-01.json -> 200 333B 0ms
+2026-12-11T01:06:23.645Z GET /data/sessions/show-02.json -> 200 336B 0ms
+2026-12-11T01:06:24.016Z GET /data/subtitles/internal/show-02.review.json -> 200 3434B 0ms [INTERNAL]
+
+浏览器自测：27 通过 / 0 失败 / 共 27
+
+[3/4] 导航到 index.html?race=1 核验题面竞态
+2026-12-11T01:06:24.426Z GET /index.html -> 200 7097B 1ms
+2026-12-11T01:06:24.530Z GET /src/ui/styles.css -> 200 13858B 0ms
+2026-12-11T01:06:24.531Z GET /src/ui/app.js -> 200 28554B 0ms
+2026-12-11T01:06:25.455Z GET /src/core/config.js -> 200 1861B 0ms
+2026-12-11T01:06:25.455Z GET /src/core/controller.js -> 200 12999B 0ms
+2026-12-11T01:06:25.455Z GET /src/core/transport.js -> 200 4730B 0ms
+2026-12-11T01:06:25.455Z GET /src/core/subtitles.js -> 200 3770B 0ms
+2026-12-11T01:06:25.456Z GET /src/core/markup.js -> 200 1581B 0ms
+2026-12-11T01:06:25.464Z GET /src/core/vtt.js -> 200 4398B 0ms
+2026-12-11T01:06:25.603Z GET /data/manifest.json -> 200 745B 1ms
+  [page-console.error] [auto-race] Error: 未知场次：show-02
+2026-12-11T01:06:27.661Z GET /data/subtitles/external/cues.part1.json -> 200 664B 1ms
+2026-12-11T01:06:27.861Z GET /data/subtitles/external/cues.part2.json -> 200 609B 0ms
+2026-12-11T01:06:27.895Z GET /data/sessions/show-01.json -> 200 333B 0ms
+
+----- browser-smoke stderr -----
+
+[race 超时诊断]
+ {
+  "raceResult": null,
+  "api": {
+    "activeSessionId": "show-01",
+    "viewSessionId": "show-01",
+    "phase": "ready",
+    "rosterPending": false,
+    "staleRejections": 0,
+    "viewCues": 6,
+    "events": [
+      "manifest-loaded",
+      "session-switch",
+      "bundle-start",
+      "bundle-ready",
+      "roster-committed",
+      "view-rebuilt"
+    ]
+  },
+  "raceBoxText": "竞态脚本运行中…（约 1.2 秒）",
+  "readyState": "complete",
+  "url": "http://127.0.0.1:8132/index.html?race=1"
+}
+browser-smoke 运行异常： Error: 轮询超时：JSON.stringify(window.__RACE_RESULT__ || null)；最后值="null"
+    at pollValue (file:///Users/xingyaolei/Desktop/feedback-studio/runs/feedback-20261211-midnight-frontend-60/UID-49524/round-1/attempt-1/workspace/tools/browser-smoke.mjs:118:9)
+    at async main (file:///Users/xingyaolei/Desktop/feedback-studio/runs/feedback-20261211-midnight-frontend-60/UID-49524/round-1/attempt-1/workspace/tools/browser-smoke.mjs:204:14)
+
+✖ Chrome 端到端：浏览器自测套件 + index?race=1 竞态八项 + 真实下载 (57478.575958ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 57550.318375
+
+✖ failing tests:
+
+test at tests/browser-smoke.test.mjs:16:1
+✖ Chrome 端到端：浏览器自测套件 + index?race=1 竞态八项 + 真实下载 (57478.575958ms)
+  AssertionError [ERR_ASSERTION]: browser-smoke 失败，退出码 1
+  
+  [race 超时诊断]
+   {
+    "raceResult": null,
+    "api": {
+      "activeSessionId": "show-01",
+      "viewSessionId": "show-01",
+      "phase": "ready",
+      "rosterPending": false,
+      "staleRejections": 0,
+      "viewCues": 6,
+      "events": [
+        "manifest-loaded",
+        "session-switch",
+        "bundle-start",
+        "bundle-ready",
+        "roster-committed",
+        "view-rebuilt"
+      ]
+    },
+    "raceBoxText": "竞态脚本运行中…（约 1.2 秒）",
+    "readyState": "complete",
+    "url": "http://127.0.0.1:8132/index.html?race=1"
+  }
+  browser-smoke 运行异常： Error: 轮询超时：JSON.stringify(window.__RACE_RESULT__ || null)；最后值="null"
+      at pollValue (file:///Users/xingyaolei/Desktop/feedback-studio/runs/feedback-20261211-midnight-frontend-60/UID-49524/round-1/attempt-1/workspace/tools/browser-smoke.mjs:118:9)
+      at async main (file:///Users/xingyaolei/Desktop/feedback-studio/runs/feedback-20261211-midnight-frontend-60/UID-49524/round-1/attempt-1/workspace/tools/browser-smoke.mjs:204:14)
+  
+  [1/4] 启动静态服务 :8132（日志 /Users/xingyaolei/Desktop/feedback-studio/runs/feedback-20261211-midnight-frontend-60/UID-49524/round-1/attempt-1/workspace/logs/smoke-access.jsonl）
+  [2/4] 启动无头 Chrome 并打开浏览器自测页
+  2026-12-11T01:06:19.246Z GET /tests/browser-tests.html -> 200 3284B 11ms
+  2026-12-11T01:06:19.434Z GET /tests/browser-tests.js -> 200 24029B 0ms
+  2026-12-11T01:06:19.781Z GET /src/core/vtt.js -> 200 4398B 0ms
+  2026-12-11T01:06:19.782Z GET /src/core/subtitles.js -> 200 3770B 0ms
+  2026-12-11T01:06:19.788Z GET /src/core/markup.js -> 200 1581B 1ms
+  2026-12-11T01:06:19.790Z GET /src/core/controller.js -> 200 12999B 3ms
+  2026-12-11T01:06:19.793Z GET /src/core/config.js -> 200 1861B 1ms
+  2026-12-11T01:06:19.793Z GET /src/core/transport.js -> 200 4730B 1ms
+  2026-12-11T01:06:19.988Z GET /data/manifest.json -> 200 745B 0ms
+  2026-12-11T01:06:19.992Z GET /data/subtitles/external/cues.part1.json -> 200 664B 1ms
+  2026-12-11T01:06:19.992Z GET /data/sessions/show-02.json -> 200 336B 1ms
+  2026-12-11T01:06:19.992Z GET /data/sessions/show-01.json -> 200 333B 0ms
+  2026-12-11T01:06:19.993Z GET /data/subtitles/external/cues.part2.json -> 200 609B 1ms
+  2026-12-11T01:06:19.994Z GET /data/subtitles/internal/show-02.review.json -> 200 3434B 1ms [INTERNAL]
+  2026-12-11T01:06:20.149Z GET /favicon.ico -> 404 0B 1ms
+  2026-12-11T01:06:23.574Z GET /data/manifest.json -> 200 745B 0ms
+  2026-12-11T01:06:23.617Z GET /data/subtitles/external/cues.part1.json -> 200 664B 0ms
+  2026-12-11T01:06:23.617Z GET /data/subtitles/external/cues.part2.json -> 200 609B 0ms
+  2026-12-11T01:06:23.641Z GET /data/sessions/show-01.json -> 200 333B 0ms
+  2026-12-11T01:06:23.645Z GET /data/sessions/show-02.json -> 200 336B 0ms
+  2026-12-11T01:06:24.016Z GET /data/subtitles/internal/show-02.review.json -> 200 3434B 0ms [INTERNAL]
+  
+  浏览器自测：27 通过 / 0 失败 / 共 27
+  
+  [3/4] 导航到 index.html?race=1 核验题面竞态
+  2026-12-11T01:06:24.426Z GET /index.html -> 200 7097B 1ms
+  2026-12-11T01:06:24.530Z GET /src/ui/styles.css -> 200 13858B 0ms
+  2026-12-11T01:06:24.531Z GET /src/ui/app.js -> 200 28554B 0ms
+  2026-12-11T01:06:25.455Z GET /src/core/config.js -> 200 1861B 0ms
+  2026-12-11T01:06:25.455Z GET /src/core/controller.js -> 200 12999B 0ms
+  2026-12-11T01:06:25.455Z GET /src/core/transport.js -> 200 4730B 0ms
+  2026-12-11T01:06:25.455Z GET /src/core/subtitles.js -> 200 3770B 0ms
+  2026-12-11T01:06:25.456Z GET /src/core/markup.js -> 200 1581B 0ms
+  2026-12-11T01:06:25.464Z GET /src/core/vtt.js -> 200 4398B 0ms
+  2026-12-11T01:06:25.603Z GET /data/manifest.json -> 200 745B 1ms
+    [page-console.error] [auto-race] Error: 未知场次：show-02
+  2026-12-11T01:06:27.661Z GET /data/subtitles/external/cues.part1.json -> 200 664B 1ms
+  2026-12-11T01:06:27.861Z GET /data/subtitles/external/cues.part2.json -> 200 609B 0ms
+  2026-12-11T01:06:27.895Z GET /data/sessions/show-01.json -> 200 333B 0ms
+  
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file:///Users/xingyaolei/Desktop/feedback-studio/runs/feedback-20261211-midnight-frontend-60/UID-49524/round-1/attempt-1/workspace/tests/browser-smoke.test.mjs:42:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
