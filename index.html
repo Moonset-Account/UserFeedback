@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%231d4ed8'/%3E%3Ctext x='50' y='70' font-size='54' text-anchor='middle' fill='white' font-family='sans-serif'%3E%E7%AE%B1%3C/text%3E%3C/svg%3E">
+  <title>同源展箱 · 离线缓存退场核验台</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <span class="eyebrow">Same-Origin Cache Namespace · Local Synthetic Lab</span>
+      <h1>同源展箱：独立缓存命名空间与单次退场核验</h1>
+      <p>
+        同一源（localhost）下用浏览器 Cache Storage 保存两届公开资料、本场评议包，以及名字相近的另一个活动。
+        执行退场时<strong>只对 <code>ex-staff</code> 执行一次命名空间删除</strong>：评议包每个 URL 随即离线不可读；
+        <code>ex-public</code>、<code>ex-public-2025</code> 与 <code>ex-stafford</code> 的每个 URL 仍逐个返回原字节。
+        全部数据均为随题合成，仅在本机 localhost 运行。
+      </p>
+      <div class="status-bar" aria-live="polite">
+        <span class="chip" id="chip-boot" data-state="busy"><span class="dot"></span><span id="boot-text">正在初始化…</span></span>
+        <span class="chip" id="chip-secure" data-state="busy"><span class="dot"></span><span id="secure-text">安全上下文检测…</span></span>
+        <span class="chip" id="chip-origin" data-state="ok"><span class="dot"></span><span id="origin-text">origin：—</span></span>
+        <span class="chip" id="chip-keys" data-state="busy"><span class="dot"></span><span id="keys-text">缓存命名空间：—</span></span>
+        <span class="chip" id="chip-exit" data-state="busy"><span class="dot"></span><span id="exit-text">退场状态：未执行</span></span>
+      </div>
+    </header>
+
+    <div class="result-banner" id="result-banner" role="status" aria-live="polite"></div>
+
+    <section class="panel" aria-labelledby="controls-title">
+      <h2 id="controls-title">操作控制台</h2>
+      <p class="sub">建议顺序：① 装载合成缓存 → ② 逐字节核验（退场前基线）→ ③ 执行退场 → 自动核验退场结果。也可直接打开自动化测试页运行全部真实断言。</p>
+      <div class="controls">
+        <button class="btn btn-ghost" id="btn-seed" type="button">① 装载 / 修复合成缓存</button>
+        <button class="btn btn-ghost" id="btn-verify" type="button">② 逐字节核验全部 URL</button>
+        <button class="btn btn-danger" id="btn-exit" type="button">③ 执行退场（仅删除 ex-staff 一次）</button>
+        <button class="btn btn-ghost" id="btn-reset" type="button">↺ 重新装载演示数据（只写入，不删除）</button>
+        <a class="btn btn-link" href="./tests/browser-tests.html" target="_blank" rel="noopener">打开浏览器自动化测试页 →</a>
+      </div>
+      <div class="rule-note danger" id="exit-rule">
+        退场不变量：一次退场动作最多调用 <code>caches.delete("ex-staff")</code> <strong>一次</strong>；
+        不按 URL 逐条删除，不 <code>caches.keys()</code> 后整域清空，不删除并重建其他命名空间。
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="sample-title">
+      <h2 id="sample-title">公开样例契约：相同相对 URL，不同正文</h2>
+      <p class="sub">
+        <code>ex-public</code>、<code>ex-staff</code>、<code>ex-stafford</code> 三个独立命名空间都含有
+        <code>/hall/notice.txt</code>，但各自正文与 SHA-256 不同。下表按命名空间作用域读取，验证隔离与原字节。
+      </p>
+      <div class="table-wrap">
+        <table class="contract" id="sample-table">
+          <thead>
+            <tr>
+              <th>命名空间</th>
+              <th>相对 URL</th>
+              <th>正文首行（合成）</th>
+              <th>SHA-256（前 16 位）</th>
+              <th>退场后状态</th>
+            </tr>
+          </thead>
+          <tbody id="sample-tbody">
+            <tr><td colspan="5" style="color:var(--ink-faint)">尚未装载，请点击「① 装载合成缓存」。</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="cards-title">
+      <h2 id="cards-title">命名空间与逐 URL 字节核验</h2>
+      <p class="sub">每张卡片对应一个独立缓存命名空间；核验直接读取 Cache Storage 中响应的 ArrayBuffer 并比对 SHA-256，不发起任何网络请求。</p>
+      <div class="grid" id="ns-grid">
+        <p style="color:var(--ink-faint)">正在加载清单…</p>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="audit-title">
+      <h2 id="audit-title">操作审计（含缓存删除计数）</h2>
+      <p class="sub">审计记录来自编排层；自动化测试还会在 <code>CacheStorage.prototype.delete</code> 上安装探针，独立核对原生删除调用次数与目标参数。</p>
+      <pre class="audit" id="audit-log" aria-live="polite">（暂无操作）</pre>
+    </section>
+
+    <footer class="footer-note">
+      纯本地合成数据 · 零第三方依赖 · 仅通过 http://127.0.0.1 / localhost 静态服务运行 ·
+      运行与核验说明见仓库 <code>README.md</code>
+    </footer>
+  </div>
+
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>

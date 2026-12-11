@@ -1,0 +1,15 @@
+# 依赖（本项目零依赖，预留）
+node_modules/
+
+# Python 缓存
+__pycache__/
+*.pyc
+
+# CDP 核验失败时的排障日志
+.browser-check-debug.log
+
+# 系统文件
+.DS_Store
+
+# 临时目录
+.tmp/

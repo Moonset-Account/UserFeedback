@@ -1,0 +1,19 @@
+{
+  "name": "same-origin-cache-exit-box",
+  "version": "1.0.0",
+  "private": true,
+  "description": "同源展箱：Cache Storage 独立命名空间与单次退场删除的本地前端核验台（纯合成输入，零依赖）",
+  "type": "module",
+  "scripts": {
+    "serve": "python3 scripts/serve.py 8123",
+    "test:core": "node --test tests/core.test.mjs",
+    "test:browser": "node scripts/run-browser-check.mjs",
+    "test:browser:cdp": "node --test tests/browser-cdp.test.mjs",
+    "test": "node --test tests/core.test.mjs tests/browser-cdp.test.mjs",
+    "check": "node --check src/fixtures.js && node --check src/cache-box.js && node --check src/app.js && node --check tests/browser-tests.js && node --check tests/fake-cache.js && node --check tests/core.test.mjs && node --check tests/browser-cdp.test.mjs && node --check scripts/run-browser-check.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT"
+}
