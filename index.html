@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>双预览窗 · 消息端口隔离演示</title>
+  <style>
+    :root { color-scheme: light dark; --bg:#0f1115; --panel:#171a21; --line:#2a303c; --fg:#e6e9ef; --muted:#98a2b3; --accent:#6ea8fe; --good:#3fb950; --bad:#f85149; }
+    * { box-sizing: border-box; }
+    body { margin:0; font:14px/1.5 ui-sans-serif,system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif; background:var(--bg); color:var(--fg); }
+    header { padding:20px 24px 8px; }
+    h1 { font-size:18px; margin:0 0 4px; }
+    p.lead { margin:0; color:var(--muted); max-width:78ch; }
+    main { display:grid; grid-template-columns:1fr 1fr; gap:16px; padding:16px 24px 32px; }
+    section { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:16px; }
+    h2 { font-size:14px; margin:0 0 12px; letter-spacing:.02em; }
+    .row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:10px; }
+    button { background:#22304a; color:var(--fg); border:1px solid #33456a; border-radius:8px; padding:7px 12px; cursor:pointer; }
+    button:hover { background:#2a3b5c; }
+    input[type=number] { width:76px; background:#0e1320; color:var(--fg); border:1px solid var(--line); border-radius:8px; padding:6px 8px; }
+    .kv { display:grid; grid-template-columns:max-content 1fr; gap:4px 12px; margin:8px 0 12px; color:var(--muted); }
+    .kv b { color:var(--fg); font-weight:600; }
+    ul { margin:8px 0 0; padding-left:18px; }
+    li { margin:2px 0; }
+    .seq { color:var(--accent); font-variant-numeric:tabular-nums; }
+    .kind { color:var(--muted); font-size:12px; }
+    .empty { color:var(--muted); list-style:none; margin-left:-18px; }
+    .good { color:var(--good); } .bad { color:var(--bad); }
+    #public { grid-column:1 / -1; }
+    #public-number { font-size:26px; font-weight:700; letter-spacing:.01em; color:var(--accent); }
+    #log { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:12px; color:var(--muted); }
+    footer { padding:0 24px 28px; color:var(--muted); font-size:12px; }
+    @media (max-width:760px){ main{ grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>双预览窗 · 专用消息通道隔离</h1>
+    <p class="lead">
+      左窗每换一稿都会先让旧端口排队若干内部批注，再切换到新稿；右窗始终保留同一条通道，需按序收齐编号 0–16。
+      对外预览只读取当前稿的公开展示号。
+    </p>
+  </header>
+
+  <main>
+    <section id="public">
+      <h2>对外预览 · 当前公开展示号</h2>
+      <div id="public-number">—</div>
+      <div class="kv">
+        <span>左窗当前稿</span><b id="left-draft">—</b>
+        <span>左窗公开号</span><b id="left-public">—</b>
+      </div>
+    </section>
+
+    <section>
+      <h2>左窗 · 校样窗（每次换稿重建专用端口）</h2>
+      <div class="row">
+        <button id="switch">换一稿</button>
+        <span>已收批注 <b id="left-count">0</b></span>
+      </div>
+      <ul id="left-notes"><li class="empty">尚无批注</li></ul>
+      <div class="kv" style="margin-top:14px">
+        <span>切换后旧批注进入新处理器</span><b id="stat-stale">0</b>
+        <span>新稿批注送达</span><b id="stat-delivered">0</b>
+        <span>已退役端口</span><b id="stat-retired">0</b>
+        <span>累计换稿</span><b id="stat-commits">0</b>
+      </div>
+    </section>
+
+    <section>
+      <h2>右窗 · 校对窗（固定专用通道）</h2>
+      <div class="row">
+        <button id="send-right">发送编号 0–16</button>
+        <span>已收 <b id="right-count">0</b></span>
+        <span id="right-status">未收齐</span>
+      </div>
+      <div class="kv">
+        <span>接收顺序</span><b id="right-order">—</b>
+      </div>
+    </section>
+
+    <section>
+      <h2>压力核验 · 17–37 次换稿</h2>
+      <div class="row">
+        <label for="switch-count">换稿次数</label>
+        <input id="switch-count" type="number" min="17" max="37" value="17" />
+        <button id="run-stress">运行</button>
+      </div>
+      <div id="stress-result" class="good">尚未运行</div>
+    </section>
+
+    <section>
+      <h2>事件日志</h2>
+      <ul id="log"></ul>
+    </section>
+  </main>
+
+  <footer>仅本地演示：全部数据为合成输入，不发起任何网络请求。</footer>
+
+  <script type="module" src="./src/app.mjs"></script>
+</body>
+</html>

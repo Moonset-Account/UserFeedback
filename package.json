@@ -1,0 +1,11 @@
+{
+  "name": "preview-port-isolation",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Two preview panes, one dedicated MessageChannel each; draft switches must never leak queued annotations into the new handler.",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test tests/core.test.mjs tests/server.test.mjs tests/ui.test.mjs"
+  }
+}
