@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>印版曝光并集 · 性能时间线两轮核验</title>
+  <meta name="description" content="印版曝光半开区间并集计算、标签乱序配对、帧界两轮短标签复用与 Performance 精确清理的纯前端实验室（合成输入、本地运行）。">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-mark" aria-hidden="true">曝</div>
+    <div>
+      <h1>印版曝光并集 · 性能时间线核验台</h1>
+      <div class="sub">半开区间 [start,end) 并集 · 标签开/关乱序 · 帧界两轮复用短标签 · 精确清理不波及他业务</div>
+    </div>
+    <div class="spacer"></div>
+    <a class="nav-link" href="README.md">运行说明</a>
+    <a class="nav-link primary" href="tests.html">▶ 打开测试套件</a>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h2>一个曝光被嵌套观察窗重复记录时，整场只计一次实际曝光</h2>
+      <p>
+        页面使用纯函数核心合并半开区间（重叠与端点相接都只计一次），并在浏览器真实的
+        <code>performance</code> 时间线上以短标签名写入两轮记录；每轮汇总后仅按确切名称清除本轮条目，
+        其他业务的同名后缀记录 <code>other/window</code> 始终保留。所有输入均为合成数据，不发起任何网络请求。
+      </p>
+      <div class="contracts">
+        <span class="chip"><span class="dot"></span>样例答案：整场 10 ms</span>
+        <span class="chip"><span class="dot"></span>[12,12) 零长度不计</span>
+        <span class="chip"><span class="dot"></span>开/关顺序允许相反</span>
+        <span class="chip ok"><span class="dot"></span>本轮条目残留 = 0</span>
+        <span class="chip ok"><span class="dot"></span>other/window 保留</span>
+      </div>
+    </section>
+
+    <!-- ───────────────────── 1. 题面样例核验 ───────────────────── -->
+    <section class="card" aria-labelledby="sample-title" style="margin-bottom:18px">
+      <h3 id="sample-title"><span class="section-tag">公开样例</span>题面输入与可观察结果（页面加载即自动核验）</h3>
+      <p class="card-desc">
+        输入曝光区间 <code>[0,7)</code>、<code>[3,8)</code>、<code>[8,10)</code>、<code>[12,12)</code>，
+        另有业务名 <code>other/window</code> 的一条记录。
+      </p>
+
+      <div class="result-hero">
+        <div>
+          <div class="result-number"><span id="sample-total" data-testid="sample-total-ms">—</span><span class="unit">ms</span></div>
+          <div class="result-meta" id="sample-meta">正在计算…</div>
+        </div>
+        <div class="verdict pending" id="sample-verdict" data-testid="sample-verdict">
+          <span class="big">●</span><span id="sample-verdict-text">核验中…</span>
+        </div>
+      </div>
+
+      <div class="track-block">
+        <div class="track-label"><span>原始逐段记录（合成毫秒轴，单位 ms）</span><span>颜色区分四条输入</span></div>
+        <div class="track" id="sample-raw-track" data-testid="sample-raw-track"></div>
+        <div class="axis" id="sample-axis"></div>
+      </div>
+      <div class="track-block">
+        <div class="track-label"><span>并集结果：交集只计一次（端点相接连续）</span><span id="sample-merged-label"></span></div>
+        <div class="track" id="sample-merged-track" data-testid="sample-merged-track"></div>
+        <div class="axis" id="sample-merged-axis"></div>
+      </div>
+      <div class="legend">
+        <span><i style="background:#2f54eb"></i>[0,7) 长度 7</span>
+        <span><i style="background:#08979c"></i>[3,8) 长度 5（与前段重叠 5ms）</span>
+        <span><i style="background:#722ed1"></i>[8,10) 长度 2（与 [3,8) 在 8 端点相接）</span>
+        <span><i style="background:repeating-linear-gradient(45deg,#d48806 0 4px,#fff7e6 4px 8px)"></i>[12,12) 零长度</span>
+        <span><i style="background:#15a05a"></i>并集 [0,10) 长度 10</span>
+      </div>
+
+      <div class="metric-grid" aria-live="polite">
+        <div class="metric">
+          <div class="k">汇总前 · 本轮 exposure/window</div>
+          <div class="v" id="m-before" data-testid="ledger-before">—</div>
+          <div class="note">4 条逐段度量（含零长度）</div>
+        </div>
+        <div class="metric">
+          <div class="k">汇总后 · 本轮条目残留</div>
+          <div class="v zero-ok" id="m-after" data-testid="ledger-after">—</div>
+          <div class="note">按确切名称清理后必须为 0</div>
+        </div>
+        <div class="metric">
+          <div class="k">本轮短标签标记 s0/e0… 残留</div>
+          <div class="v zero-ok" id="m-marks" data-testid="mark-residual">—</div>
+          <div class="note">clearMarks(确切短名)</div>
+        </div>
+        <div class="metric">
+          <div class="k">他业务 other/window</div>
+          <div class="v keep" id="m-foreign" data-testid="foreign-remaining">—</div>
+          <div class="note">共享 /window 后缀，全名不同，保留</div>
+        </div>
+      </div>
+
+      <div class="grid cols-2" style="margin-top:6px">
+        <div>
+          <table class="data" id="sample-merged-table" data-testid="sample-merged-table">
+            <thead><tr><th>合并后的并集段</th><th class="num">时长 (ms)</th><th>说明</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div>
+          <table class="data" id="sample-snapshot-table" data-testid="sample-snapshot-table">
+            <thead><tr><th>清理前时间线快照</th><th class="num">startTime</th><th class="num">duration</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn" id="btn-rerun-sample" type="button">重新运行样例核验</button>
+        <button class="btn ghost" id="btn-refresh-ledger" type="button">刷新右侧真实时间线台账</button>
+        <a class="nav-link" href="tests.html">查看全部 23 项断言测试 →</a>
+      </div>
+      <div class="notice info">
+        核验也可在 DevTools Console 执行：<code>ExposureLab.runSampleVerification()</code>，
+        然后 <code>performance.getEntriesByName('other/window')</code> 应仍有 1 条，
+        <code>performance.getEntriesByName('exposure/window')</code> 应为空数组。
+      </div>
+    </section>
+
+    <div class="grid cols-2">
+      <!-- ───────────────────── 2. 两轮帧界演示 ───────────────────── -->
+      <section class="card" aria-labelledby="rounds-title">
+        <h3 id="rounds-title"><span class="section-tag" style="color:var(--violet);background:var(--violet-soft)">帧界两轮</span>复用短标签名，第一轮明细可回收</h3>
+        <p class="card-desc">
+          每轮的记录与清理都在一个 <code>requestAnimationFrame</code> 帧回调内完成，两轮之间跨越帧边界；
+          第二轮复用 <code>s0/e0…</code> 与通道名 <code>exposure/window</code>。
+          第一轮的 Performance 条目已按名清除，内部明细台账仅存在于轮次函数作用域，返回后无强引用。
+        </p>
+
+        <div class="round-cards">
+          <div class="round-card" id="round-card-1" data-testid="round-card-1">
+            <h4>第一轮 <span class="frame-badge">FRAME 1</span> <span class="pill gray" id="round-1-status">待运行</span></h4>
+            <div class="event-stream" id="round-1-events"></div>
+            <div id="round-1-body" class="result-meta">点击下方按钮开始。</div>
+          </div>
+          <div class="round-card" id="round-card-2" data-testid="round-card-2">
+            <h4>第二轮 <span class="frame-badge">FRAME 2</span> <span class="pill gray" id="round-2-status">待运行</span></h4>
+            <div class="event-stream" id="round-2-events"></div>
+            <div id="round-2-body" class="result-meta">等待第一轮帧界完成。</div>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn" id="btn-run-rounds" type="button">开始两轮帧界演示</button>
+          <span class="result-meta" id="rounds-hint">将使用真实 requestAnimationFrame 调度</span>
+        </div>
+        <div class="log" id="round-log" data-testid="round-log" aria-live="polite">等待开始…</div>
+        <div id="round-verdict"></div>
+      </section>
+
+      <!-- ───────────────────── 3. 真实时间线台账 ───────────────────── -->
+      <section class="card" aria-labelledby="ledger-title">
+        <h3 id="ledger-title"><span class="section-tag" style="color:var(--teal);background:var(--teal-soft)">Performance Timeline</span>本页真实时间线条目台账</h3>
+        <p class="card-desc">
+          下表直接读取当前页面的 <code>performance.getEntriesByType('measure' / 'mark')</code>。
+          本实验每轮结束后自清；<code>other/window</code> 由“其他业务”写入并保留。
+        </p>
+        <div style="max-height:330px;overflow:auto">
+          <table class="data" id="live-ledger-table" data-testid="live-ledger-table">
+            <thead><tr><th>类型</th><th>名称</th><th class="num">duration (ms)</th><th class="num">startTime</th></tr></thead>
+            <tbody><tr><td colspan="4" class="result-meta">加载中…</td></tr></tbody>
+          </table>
+        </div>
+        <div class="metric-grid" style="grid-template-columns:repeat(2,1fr)">
+          <div class="metric">
+            <div class="k">exposure/window 残留</div>
+            <div class="v zero-ok" id="live-our-residual" data-testid="live-our-residual">–</div>
+          </div>
+          <div class="metric">
+            <div class="k">other/window 记录数</div>
+            <div class="v keep" id="live-foreign-count" data-testid="live-foreign-count">–</div>
+          </div>
+        </div>
+        <div class="console-box"><span class="prompt">$</span>  // 控制台自检命令
+ExposureLab.timeline()
+performance.getEntriesByName('other/window')
+performance.getEntriesByName('exposure/window')</div>
+      </section>
+    </div>
+
+    <!-- ───────────────────── 4. 交互实验台 ───────────────────── -->
+    <section class="card" aria-labelledby="custom-title" style="margin-top:18px">
+      <h3 id="custom-title"><span class="section-tag">交互实验台</span>输入任意合成区间，实时求并集并执行同一套清理纪律</h3>
+      <p class="card-desc">每行一条，支持 <code>[0,7)</code>、<code>[0,7]</code>、<code>(0,7)</code>、<code>0,7</code> 与中文逗号；<code>#</code> 开头为注释。</p>
+      <textarea class="input" id="custom-input" spellcheck="false" aria-label="自定义曝光区间文本"></textarea>
+      <label class="check-row">
+        <input type="checkbox" id="custom-timeline" checked>
+        计算后把这些区间写入真实 Performance 时间线（短标签 s0/e0… + 通道 exposure/window），汇总后精确清理并显示残留
+      </label>
+      <div class="btn-row">
+        <button class="btn" id="btn-custom-run" type="button">计算并核验</button>
+        <button class="btn ghost" id="btn-custom-reset" type="button">恢复题面样例文本</button>
+      </div>
+      <div id="custom-result" data-testid="custom-result"></div>
+    </section>
+
+    <!-- ───────────────────── 5. 测试与核验入口 ───────────────────── -->
+    <section class="card" aria-labelledby="verify-title" style="margin-top:18px">
+      <h3 id="verify-title"><span class="section-tag" style="color:var(--green);background:var(--green-soft)">测试与核验</span>真实正常 / 边界用例，零编造</h3>
+      <p class="card-desc">
+        浏览器打开 <a href="tests.html">tests.html</a> 可运行 23 项断言（题面样例、重叠/相接/零长/乱序/重复/小数/非法输入、
+        开关键序相反、两轮复用、精确清理调用审计、WeakRef 回收、真实 Performance 冒烟），结果同时写入
+        <code>window.__TEST_RESULTS__</code> 与页面内 JSON 节点，便于无头浏览器抓取。
+      </p>
+      <div class="console-box"><span class="prompt"># 1) 启动本地静态服务（仓库根目录）</span>
+bash serve.sh 8123
+<span class="prompt"># 2) 浏览器入口</span>
+open http://127.0.0.1:8123/index.html
+open http://127.0.0.1:8123/tests.html
+<span class="prompt"># 3) Node 侧同一套用例 + 回收断言</span>
+npm test            # node --expose-gc --test tests/node.test.js
+npm run suites      # 共享迷你 runner（含 WeakRef+gc）
+<span class="prompt"># 4) 静态资源与无头浏览器核验</span>
+npm run check-http
+npm run verify-browser</div>
+    </section>
+
+    <p class="footer-note">
+      本页面仅使用浏览器原生 API 与合成输入，不联网、不安装依赖、不读取任何凭据或外部数据。<br>
+      题面原文见 <a href="PROBLEM.md">PROBLEM.md</a>，运行与核验细则见 <a href="README.md">README.md</a>。
+    </p>
+  </main>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

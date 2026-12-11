@@ -1,0 +1,18 @@
+{
+  "name": "exposure-union-timeline-lab",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "印版曝光区间并集计算与 Performance 时间线两轮精确清理核验（纯前端、零第三方依赖、仅合成输入）",
+  "scripts": {
+    "serve": "python3 -m http.server 8123 --bind 127.0.0.1",
+    "test": "node --expose-gc --test tests/node.test.js",
+    "suites": "node --expose-gc tests/run-suites.mjs",
+    "check-http": "node scripts/check-http.mjs http://127.0.0.1:8123",
+    "verify-browser": "bash scripts/verify-browser.sh",
+    "test:e2e": "node --test tests/e2e-browser.test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

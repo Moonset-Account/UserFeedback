@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>测试套件 · 印版曝光并集实验室</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-mark" aria-hidden="true">✓</div>
+    <div>
+      <h1>真实测试套件</h1>
+      <div class="sub">同一套用例同时运行于本页面与 Node（node:test / 共享 runner）</div>
+    </div>
+    <div class="spacer"></div>
+    <a class="nav-link" href="index.html">← 返回核验入口</a>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h3>用例范围</h3>
+      <p class="card-desc">
+        A 题面公开样例（10ms、清理前 4 条、清理后 0、other/window 保留、快照时长 7/5/2/0）；
+        B 并集正常与边界（包含/重叠/相接/零长/空/乱序/重复/不相交/小数/非法/文本解析）；
+        C 标签开/关顺序相同与相反；D 两轮复用短标签名、精确清理调用审计、WeakRef 明细回收；
+        E 浏览器/Node 全局真实 Performance API 冒烟。全部使用合成输入。
+      </p>
+      <div class="test-summary pending" id="test-summary" data-testid="test-summary">正在运行测试…</div>
+      <div id="test-output" data-testid="test-output" aria-live="polite"></div>
+
+      <div class="btn-row">
+        <a class="btn secondary" href="index.html">回到主页面查看可视化</a>
+        <button class="btn ghost" id="btn-rerun-tests" type="button">重新运行</button>
+      </div>
+    </section>
+
+    <p class="footer-note">
+      自动化核验可读取 <code>window.__TEST_RESULTS__</code> 或本页
+      <code>&lt;script id="test-results" type="application/json"&gt;</code> 中的 JSON 结果。
+    </p>
+  </main>
+
+  <script type="application/json" id="test-results">{}</script>
+  <script type="module" src="js/tests-page.js"></script>
+</body>
+</html>
