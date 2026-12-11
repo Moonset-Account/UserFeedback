@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <title>校样图例发布稿 · 浅深主题与条件规则</title>
+    <script>
+      // Set the cold-open theme before the dynamic theme stylesheet is injected.
+      // This bootstrap only reads a synthetic query/local preference; it loads no CSS.
+      (function () {
+        try {
+          var params = new URLSearchParams(window.location.search);
+          var requested = params.get('theme');
+          var stored = window.localStorage.getItem('proof-legend-theme');
+          var theme = requested === 'light' || requested === 'dark'
+            ? requested
+            : (stored === 'dark' ? 'dark' : 'light');
+          document.documentElement.dataset.theme = theme;
+        } catch (error) {
+          document.documentElement.dataset.theme = 'light';
+        }
+      })();
+    </script>
+    <link rel="stylesheet" href="assets/css/base.css" data-proof-base>
+  </head>
+  <body data-mode="public">
+    <div class="proof-shell">
+      <header class="proof-header">
+        <p class="proof-eyebrow">Proof Legend · Public Release</p>
+        <h1 class="proof-title">校样发布物：逐个图例的文字与条件色</h1>
+        <p class="proof-lead">
+          题面公开样例：基础图例为 <code>a/*合法*/b</code>；宽窗与窄窗的条件色不同；
+          未选主题保有单独地址。页面仅使用合成图例与 localhost 资源。
+        </p>
+      </header>
+
+      <div class="proof-toolbar">
+        <div class="theme-switch" role="group" aria-label="选择校样主题">
+          <button type="button" class="theme-button" data-theme-choice="light" aria-pressed="true">浅稿 CSS</button>
+          <button type="button" class="theme-button" data-theme-choice="dark" aria-pressed="false">深稿 CSS</button>
+        </div>
+        <p class="proof-status" data-role="theme-status" aria-live="polite">
+          <strong>正在载入所选主题……</strong>
+        </p>
+      </div>
+
+      <p class="proof-status" data-role="viewport-badge" style="margin:-8px 0 18px;"></p>
+      <div data-role="error-region" class="internal-banner" role="alert" hidden></div>
+
+      <main>
+        <section class="legend-list" data-role="legend-list" aria-label="全部校样图例"></section>
+      </main>
+
+      <footer class="proof-footer">
+        <p>
+          公开 CSS 由 <code>scripts/build-public.mjs</code> 从 <code>proof/internal/*.css</code>
+          字符串感知地移除注释生成；内部批号不会进入 <code>assets/css/**</code>。
+          冷开只请求当前主题文件，切换后才注入另一份主题响应。
+        </p>
+      </footer>
+    </div>
+
+    <script src="assets/js/proof-app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,62 @@
+[
+  {
+    "id": "sample-a-slash-star-b",
+    "order": 1,
+    "title": "基础图例（题面公开样例）",
+    "text": "a/*合法*/b",
+    "colors": {
+      "light": { "wide": "#1d4ed8", "narrow": "#be123c" },
+      "dark": { "wide": "#93c5fd", "narrow": "#fda4af" }
+    }
+  },
+  {
+    "id": "slash-star-ascii-quotes",
+    "order": 2,
+    "title": "斜杠、星号与 ASCII 引号",
+    "text": "A / B * C \"双引号\" '单引号'",
+    "colors": {
+      "light": { "wide": "#047857", "narrow": "#b45309" },
+      "dark": { "wide": "#6ee7b7", "narrow": "#fcd34d" }
+    }
+  },
+  {
+    "id": "comment-like-inside-quotes",
+    "order": 3,
+    "title": "引号内的注释形态（边界）",
+    "text": "引号内注释形态：\"/* 不是注释 */\" / *",
+    "colors": {
+      "light": { "wide": "#6d28d9", "narrow": "#b91c1c" },
+      "dark": { "wide": "#c4b5fd", "narrow": "#fca5a5" }
+    }
+  },
+  {
+    "id": "continuous-punctuation-boundary",
+    "order": 4,
+    "title": "连续符号与注释起始边界",
+    "text": "连续边界：/**/ * /*!*/ \"q\" 'r'",
+    "colors": {
+      "light": { "wide": "#0e7490", "narrow": "#9d174d" },
+      "dark": { "wide": "#67e8f9", "narrow": "#f9a8d4" }
+    }
+  },
+  {
+    "id": "whitespace-quote-boundary",
+    "order": 5,
+    "title": "空白、空引号与符号边界",
+    "text": "空白边界： \" \" ' '  /  *  /* */",
+    "colors": {
+      "light": { "wide": "#334155", "narrow": "#7c2d12" },
+      "dark": { "wide": "#cbd5e1", "narrow": "#fdba74" }
+    }
+  },
+  {
+    "id": "unicode-quote-mixed",
+    "order": 6,
+    "title": "中文引号与混排符号",
+    "text": "中文引号：“a/*合法*/b” / *",
+    "colors": {
+      "light": { "wide": "#9a3412", "narrow": "#166534" },
+      "dark": { "wide": "#fdba74", "narrow": "#86efac" }
+    }
+  }
+]

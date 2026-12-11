@@ -1,0 +1,110 @@
+/* ==========================================================================
+   内审稿 · 深稿主题（宽窗/窄窗条件色）
+   内部打样批号：INTERNAL-BATCH-DARK-20261211-009
+   公开构建后本文件对应 assets/css/themes/dark.css；冷开浅稿时不得请求本文件。
+   ========================================================================== */
+
+html[data-theme="dark"] {
+  --proof-bg: #070d1a;
+  --proof-surface: #111c31;
+  --proof-ink: #e5edff;
+  --proof-muted: #9fb0d0;
+  --proof-border: #263657;
+  --proof-accent: #7dd3fc;
+  --proof-on-accent: #06101f;
+  --proof-shadow: 0 18px 45px rgba(0, 0, 0, 0.42);
+}
+
+/* 深稿宽窗条件色。
+   内部批号 INTERNAL-BATCH-DARK-WIDE-20261211-010。 */
+html[data-theme="dark"] .legend-item[data-legend-id="sample-a-slash-star-b"] {
+  --legend-wide-color: #93c5fd;
+  --legend-narrow-color: #fda4af;
+  --legend-color: var(--legend-wide-color);
+}
+
+html[data-theme="dark"] .legend-item[data-legend-id="slash-star-ascii-quotes"] {
+  --legend-wide-color: #6ee7b7;
+  --legend-narrow-color: #fcd34d;
+  --legend-color: var(--legend-wide-color);
+}
+
+html[data-theme="dark"] .legend-item[data-legend-id="comment-like-inside-quotes"] {
+  --legend-wide-color: #c4b5fd;
+  --legend-narrow-color: #fca5a5;
+  --legend-color: var(--legend-wide-color);
+}
+
+html[data-theme="dark"] .legend-item[data-legend-id="continuous-punctuation-boundary"] {
+  --legend-wide-color: #67e8f9;
+  --legend-narrow-color: #f9a8d4;
+  --legend-color: var(--legend-wide-color);
+}
+
+html[data-theme="dark"] .legend-item[data-legend-id="whitespace-quote-boundary"] {
+  --legend-wide-color: #cbd5e1;
+  --legend-narrow-color: #fdba74;
+  --legend-color: var(--legend-wide-color);
+}
+
+html[data-theme="dark"] .legend-item[data-legend-id="unicode-quote-mixed"] {
+  --legend-wide-color: #fdba74;
+  --legend-narrow-color: #86efac;
+  --legend-color: var(--legend-wide-color);
+}
+
+/* 深稿窄窗条件规则：变量只控制颜色，图例文本始终来自同一份合成数据。
+   内部批号 INTERNAL-BATCH-DARK-NARROW-20261211-011。 */
+@media (max-width: 760px) {
+  html[data-theme="dark"] .legend-item[data-legend-id="sample-a-slash-star-b"] {
+    --legend-color: var(--legend-narrow-color);
+  }
+
+  html[data-theme="dark"] .legend-item[data-legend-id="slash-star-ascii-quotes"] {
+    --legend-color: var(--legend-narrow-color);
+  }
+
+  html[data-theme="dark"] .legend-item[data-legend-id="comment-like-inside-quotes"] {
+    --legend-color: var(--legend-narrow-color);
+  }
+
+  html[data-theme="dark"] .legend-item[data-legend-id="continuous-punctuation-boundary"] {
+    --legend-color: var(--legend-narrow-color);
+  }
+
+  html[data-theme="dark"] .legend-item[data-legend-id="whitespace-quote-boundary"] {
+    --legend-color: var(--legend-narrow-color);
+  }
+
+  html[data-theme="dark"] .legend-item[data-legend-id="unicode-quote-mixed"] {
+    --legend-color: var(--legend-narrow-color);
+  }
+}
+
+/* 深稿宽窗条件规则。
+   内部批号 INTERNAL-BATCH-DARK-WIDERULE-20261211-012。 */
+@media (min-width: 761px) {
+  html[data-theme="dark"] .legend-item[data-legend-id="sample-a-slash-star-b"] {
+    --legend-color: var(--legend-wide-color);
+  }
+
+  html[data-theme="dark"] .legend-item[data-legend-id="slash-star-ascii-quotes"] {
+    --legend-color: var(--legend-wide-color);
+  }
+
+  html[data-theme="dark"] .legend-item[data-legend-id="comment-like-inside-quotes"] {
+    --legend-color: var(--legend-wide-color);
+  }
+
+  html[data-theme="dark"] .legend-item[data-legend-id="continuous-punctuation-boundary"] {
+    --legend-color: var(--legend-wide-color);
+  }
+
+  html[data-theme="dark"] .legend-item[data-legend-id="whitespace-quote-boundary"] {
+    --legend-color: var(--legend-wide-color);
+  }
+
+  html[data-theme="dark"] .legend-item[data-legend-id="unicode-quote-mixed"] {
+    --legend-color: var(--legend-wide-color);
+  }
+}

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <title>内审稿 · 校样图例差分基准</title>
+    <script>
+      (function () {
+        try {
+          var params = new URLSearchParams(window.location.search);
+          var requested = params.get('theme');
+          var stored = window.localStorage.getItem('proof-legend-theme');
+          var theme = requested === 'light' || requested === 'dark'
+            ? requested
+            : (stored === 'dark' ? 'dark' : 'light');
+          document.documentElement.dataset.theme = theme;
+        } catch (error) {
+          document.documentElement.dataset.theme = 'light';
+        }
+      })();
+    </script>
+    <link rel="stylesheet" href="proof/internal/base.internal.css" data-proof-base>
+  </head>
+  <body data-mode="internal">
+    <div class="proof-shell">
+      <header class="proof-header">
+        <p class="proof-eyebrow">Internal Review Draft · Oracle</p>
+        <h1 class="proof-title">内审稿：保留打样注释与批号的基准</h1>
+        <p class="proof-lead">
+          本页直接加载 <code>proof/internal</code> 下的原始 CSS，供公开稿在两种视口、
+          两种样式响应次序下做逐个图例的计算文字与颜色差分。
+        </p>
+      </header>
+
+      <p class="internal-banner">
+        内审基准包含内部打样注释和批号；这是预期行为。公开入口是
+        <a href="index.html?theme=light">index.html</a>。
+      </p>
+
+      <div class="proof-toolbar">
+        <div class="theme-switch" role="group" aria-label="选择内审主题">
+          <button type="button" class="theme-button" data-theme-choice="light" aria-pressed="true">浅稿内部 CSS</button>
+          <button type="button" class="theme-button" data-theme-choice="dark" aria-pressed="false">深稿内部 CSS</button>
+        </div>
+        <p class="proof-status" data-role="theme-status" aria-live="polite">
+          <strong>正在载入内审主题……</strong>
+        </p>
+      </div>
+
+      <p class="proof-status" data-role="viewport-badge" style="margin:-8px 0 18px;"></p>
+      <div data-role="error-region" class="internal-banner" role="alert" hidden></div>
+
+      <main>
+        <section class="legend-list" data-role="legend-list" aria-label="内审稿全部校样图例"></section>
+      </main>
+
+      <footer class="proof-footer">
+        <p>
+          内审主题地址位于 <code>proof/internal/themes/</code>；自动化矩阵会将本页的
+          <code>getComputedStyle</code> 快照与公开稿逐图例比较。
+        </p>
+      </footer>
+    </div>
+
+    <script src="assets/js/proof-app.js"></script>
+  </body>
+</html>

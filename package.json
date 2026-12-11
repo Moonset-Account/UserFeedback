@@ -1,0 +1,25 @@
+{
+  "name": "proof-legend-publication",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Synthetic proof-legend release with comment-safe CSS publishing and lazy theme loading.",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build-public.mjs",
+    "serve": "node scripts/serve.mjs --host 127.0.0.1 --port 8080",
+    "test:unit": "node --test tests/unit.test.mjs tests/server.test.mjs",
+    "test:browser": "node tests/browser-matrix.mjs",
+    "test": "npm run build && npm run test:unit && npm run test:browser",
+    "verify": "node scripts/verify.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "css",
+    "static-site",
+    "playwright",
+    "synthetic-test-fixture"
+  ],
+  "license": "MIT"
+}
