@@ -1,0 +1,16 @@
+{
+  "name": "busy-bucket-flamegraph-local",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "本地合成的双版本 shell.js 繁忙格导出与内网源稿定位验证（纯 localhost，无外部依赖）",
+  "scripts": {
+    "test": "node --test 'tests/**/*.test.js'",
+    "start:public": "node server/serve-public.js",
+    "start:internal": "node server/serve-internal.js",
+    "start": "node server/start-all.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

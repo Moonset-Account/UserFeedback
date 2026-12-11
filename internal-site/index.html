@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>内网采样定位分析（含源稿映射）</title>
+  <style>
+    body { font-family: system-ui, -apple-system, "PingFang SC", sans-serif; margin: 2rem; line-height: 1.6; }
+    code, pre { background: #f4f4f5; padding: .15rem .35rem; border-radius: 4px; }
+    pre { padding: 1rem; overflow:auto; }
+    table { border-collapse: collapse; margin: 1rem 0; }
+    th, td { border: 1px solid #d4d4d8; padding: .4rem .8rem; text-align: left; }
+    .ok { color: #15803d; font-weight: 600; }
+    .bad { color: #b91c1c; font-weight: 600; }
+    li { margin: .25rem 0; }
+  </style>
+</head>
+<body>
+  <h1>内网采样定位分析</h1>
+  <p>本页仅由内网站点提供，使用各版<strong>各自</strong>的 source map 把采样定位回源稿行；
+     公开站点不持有任何映射。</p>
+
+  <h2>各版定位结果（每版至多一份响应）</h2>
+  <table>
+    <thead><tr><th>版本</th><th>状态</th><th>生成坐标</th><th>源稿</th><th>源稿行</th><th>函数</th><th>内部采样数</th></tr></thead>
+    <tbody id="loc-table"></tbody>
+  </table>
+
+  <h2>浏览器端自检</h2>
+  <ul id="check-list"></ul>
+
+  <h2>公开导出原始 JSON（白名单字段）</h2>
+  <pre id="public-json"></pre>
+
+  <p>
+    <label>公开站基址：<input id="public-base" size="28" value="http://127.0.0.1:8080" /></label>
+    <button id="rerun">重新自检</button>
+  </p>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

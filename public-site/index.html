@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>公开火焰图导出（仅 10ms 繁忙格）</title>
+  <style>
+    body { font-family: system-ui, -apple-system, "PingFang SC", sans-serif; margin: 2rem; line-height: 1.6; }
+    code, pre { background: #f4f4f5; padding: .15rem .35rem; border-radius: 4px; }
+    pre { padding: 1rem; overflow:auto; }
+    table { border-collapse: collapse; margin: 1rem 0; }
+    th, td { border: 1px solid #d4d4d8; padding: .4rem .8rem; text-align: left; }
+    .ok { color: #15803d; font-weight: 600; }
+    .bad { color: #b91c1c; font-weight: 600; }
+    .grid { display: flex; gap: .5rem; margin: .5rem 0 1rem; }
+    .cell { width: 2.2rem; height: 2.2rem; display:flex; align-items:center; justify-content:center; border:1px solid #d4d4d8; border-radius:4px; }
+    .busy { background: #f59e0b; color: #111; }
+    .idle { background: #fafafa; color: #a1a1aa; }
+  </style>
+</head>
+<body>
+  <h1>公开火焰图导出</h1>
+  <p>对外只公布每个 10ms 时间格是否繁忙；<strong>采样次数、源稿行、函数名属于内部资料，不出现在本页任何输出中</strong>。</p>
+
+  <h2>忙区 [10ms, 30ms) 的繁忙格</h2>
+  <div id="grid" class="grid"></div>
+
+  <h2>三种等价上报方式的字节一致性</h2>
+  <table>
+    <thead><tr><th>上报方式</th><th>公开导出 JSON</th><th>字节长度</th></tr></thead>
+    <tbody id="byte-table"></tbody>
+  </table>
+  <p id="byte-verdict"></p>
+
+  <h2>生产入口源码映射探测（外网视角）</h2>
+  <p>对两个 <code>shell.js</code> 入口的常见映射路径发起请求，统计可取得的映射份数。</p>
+  <table>
+    <thead><tr><th>入口</th><th>探测路径</th><th>HTTP 状态</th></tr></thead>
+    <tbody id="probe-table"></tbody>
+  </table>
+  <p id="map-verdict"></p>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
