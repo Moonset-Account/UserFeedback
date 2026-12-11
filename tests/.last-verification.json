@@ -1,0 +1,239 @@
+{
+  "generatedAt": "2026-12-11T00:54:28.023Z",
+  "base": "http://127.0.0.1:61881",
+  "total": 46,
+  "passed": 46,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "GET / → 200",
+      "pass": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "GET /index.html → 200",
+      "pass": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "GET /reader.html → 200",
+      "pass": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "GET /console.html → 200",
+      "pass": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "GET /tests/browser-tests.html → 200",
+      "pass": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "GET /README.md → 200",
+      "pass": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "GET /assets/styles.css → 200",
+      "pass": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "GET /assets/reader.js → 200",
+      "pass": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "GET /assets/console.js → 200",
+      "pass": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "GET /src/core.js → 200",
+      "pass": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "GET /src/replay.js → 200",
+      "pass": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "GET /src/materials.js → 200",
+      "pass": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "GET /data/alerts.json → 200",
+      "pass": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "GET /data/sample-input.json → 200",
+      "pass": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "GET /data/sample-cases.json → 200",
+      "pass": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "私有资料 old-main.sym 状态 200 且恰好 4096 B",
+      "pass": true,
+      "detail": "status=200 bytes=4096 type=application/octet-stream"
+    },
+    {
+      "name": "私有资料 new-main.sym 状态 200 且恰好 4096 B",
+      "pass": true,
+      "detail": "status=200 bytes=4096 type=application/octet-stream"
+    },
+    {
+      "name": "夹具 alerts.json 为 37 条数组",
+      "pass": true,
+      "detail": "len=37"
+    },
+    {
+      "name": "路径穿越原始请求被拦截（403/404 且不返回系统文件内容）",
+      "pass": true,
+      "detail": "status=403"
+    },
+    {
+      "name": "样例 S1（PUB-20260115 列3）→ 无源",
+      "pass": true,
+      "detail": "actual=无源 segment=guide"
+    },
+    {
+      "name": "样例 S2（PUB-20260115 列12）→ 折页",
+      "pass": true,
+      "detail": "actual=折页 segment=fold"
+    },
+    {
+      "name": "样例 S3（PUB-20261120 列12）→ 印章",
+      "pass": true,
+      "detail": "actual=印章 segment=seal"
+    },
+    {
+      "name": "样例 S4（PUB-20260115 列30）→ 页尾",
+      "pass": true,
+      "detail": "actual=页尾 segment=footer"
+    },
+    {
+      "name": "样例 S5（PUB-20261120 列30）→ 页尾",
+      "pass": true,
+      "detail": "actual=页尾 segment=footer"
+    },
+    {
+      "name": "可观察顺序：无源(列3) 先于 折页(旧列12) 与 印章(新列12)，二者先于 页尾(列30)",
+      "pass": true,
+      "detail": "verdicts=无源 / 折页 / 印章 / 页尾 / 页尾"
+    },
+    {
+      "name": "回放行数 = 37",
+      "pass": true,
+      "detail": "rows=37 elapsed=184ms"
+    },
+    {
+      "name": "37 条全部路由成功（夹具均为合法输入）",
+      "pass": true,
+      "detail": "invalid=0"
+    },
+    {
+      "name": "A01 旧·列3 → 无源",
+      "pass": true,
+      "detail": "列 3 左侧最近有效段 → 列 0「无源引导区」（覆盖列 0–7）"
+    },
+    {
+      "name": "A03 旧·列12 → 折页（回到旧版）",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "A02 新·列12 → 印章（回到新版）",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "A04/A05 列30 → 页尾（两版）",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "A36 行/列对象位置（行12列12）→ 旧版折页",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "A37 “4:30” 行:列字符串 → 新版页尾",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "资料 loader 仅调用 2 次（每版本一次，37 告警去重）",
+      "pass": true,
+      "detail": "loaderCalls=2 counts={\"old\":1,\"new\":1}"
+    },
+    {
+      "name": "每版本私有资料各请求 1 次",
+      "pass": true,
+      "detail": "{\"old\":1,\"new\":1}"
+    },
+    {
+      "name": "私有正文字节 old=4096 / new=4096 / total=8192（上限 8192）",
+      "pass": true,
+      "detail": "bytes={\"new\":4096,\"old\":4096} total=8192"
+    },
+    {
+      "name": "旧资料延迟场景下到达顺序为 新 → 旧",
+      "pass": true,
+      "detail": "arrivals=new@1 old@2"
+    },
+    {
+      "name": "37 条符号富化全部命中合成符号表",
+      "pass": true,
+      "detail": "missing=0"
+    },
+    {
+      "name": "服务端日志：回放窗口内 old-main.sym 仅 1 次 GET 200/4096B",
+      "pass": true,
+      "detail": "events=[{\"method\":\"GET\",\"path\":\"/private/new-main.sym\",\"status\":200,\"bytes\":4096,\"durationMs\":0},{\"method\":\"GET\",\"path\":\"/private/old-main.sym\",\"status\":200,\"bytes\":4096,\"durationMs\":0}]"
+    },
+    {
+      "name": "服务端日志：回放窗口内 new-main.sym 仅 1 次 GET 200/4096B",
+      "pass": true,
+      "detail": "privateEventCount=2"
+    },
+    {
+      "name": "服务端记录的私有正文流量合计 = 8192 B",
+      "pass": true,
+      "detail": "serverBytes=8192"
+    },
+    {
+      "name": "反向到达顺序（旧先到/新晚到）下路由投影与延迟旧资料回放完全一致",
+      "pass": true,
+      "detail": "reverseArrivals=old→new"
+    },
+    {
+      "name": "reader.html 无 /private/ 资源标签，也不引用 materials/replay 模块（说明文字中的路径不算请求）",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "读者模块图闭包精确等于 reader.js + 公开 core.js（私有加载器/回放引擎不在图中）",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "读者模块图不含私有资料加载/回放代码，也不 fetch /private/",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "所有运行时资源中的 URL 均为 localhost 或无外部 URL",
+      "pass": true,
+      "detail": "no external URL"
+    }
+  ]
+}

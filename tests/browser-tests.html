@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>浏览器自测 · 诊断台核心断言</title>
+  <link rel="stylesheet" href="../assets/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">🧪 浏览器内真实测试</div>
+    <span class="env-badge">ES Module · 同源 localhost</span>
+    <nav>
+      <a href="../index.html">入口</a>
+      <a href="../reader.html?release=old">读者·旧版</a>
+      <a href="../reader.html?release=new">读者·新版</a>
+      <a href="../console.html">诊断台</a>
+    </nav>
+  </header>
+  <main class="page">
+    <div class="page-head">
+      <h1>核心逻辑浏览器断言</h1>
+      <p>本页直接 import <code>src/core.js</code> 与 <code>src/replay.js</code>，在真实浏览器引擎中运行正常、边界与防御用例；结果同时写入 <code>window.__BROWSER_TESTS__</code>，供 CDP 冒烟读取。</p>
+    </div>
+    <div id="summary" class="test-summary">正在运行…</div>
+    <ul id="test-list" class="test-list"></ul>
+  </main>
+
+  <script type="module">
+    import {
+      RELEASES, normalizeRelease, normalizePackage, parsePosition,
+      resolveColumn, routeAlert, summarizeRows,
+    } from '../src/core.js';
+    import { createMaterialStore, runReplay, routingProjection, parseSymbolText } from '../src/replay.js';
+
+    const results = [];
+    function record(name, pass, detail = '') {
+      results.push({ name, pass: Boolean(pass), detail: String(detail ?? '') });
+      render();
+    }
+    function assert(cond, message) {
+      if (!cond) throw new Error(message || 'assertion failed');
+    }
+    assert.deepEqual = (actual, expected, message) => {
+      const a = JSON.stringify(actual);
+      const e = JSON.stringify(expected);
+      if (a !== e) throw new Error(message || `deepEqual failed: ${a} !== ${e}`);
+    };
+    assert.equal = (actual, expected, message) => {
+      if (actual !== expected) {
+        throw new Error(message || `equal failed: ${JSON.stringify(actual)} !== ${JSON.stringify(expected)}`);
+      }
+    };
+    assert.doesNotThrow = (fn) => fn();
+    async function test(name, fn) {
+      try {
+        await fn();
+        record(name, true);
+      } catch (err) {
+        record(name, false, err?.message ?? String(err));
+      }
+    }
+    function render() {
+      const passed = results.filter((r) => r.pass).length;
+      const failed = results.length - passed;
+      const total = results.length + (running ? 1 : 0);
+      const summary = document.getElementById('summary');
+      if (!finished) {
+        summary.className = 'test-summary';
+        summary.textContent = `运行中… 已完成 ${results.length} 项（通过 ${passed} / 失败 ${failed}）`;
+      } else {
+        summary.className = `test-summary ${failed === 0 ? 'pass' : 'fail'}`;
+        summary.textContent = failed === 0
+          ? `全部通过：${passed}/${results.length} 项浏览器断言 ✔`
+          : `存在失败：${passed} 通过 / ${failed} 失败（共 ${results.length}）`;
+        document.title = failed === 0 ? 'BROWSER_TESTS_PASS' : 'BROWSER_TESTS_FAIL';
+      }
+      document.getElementById('test-list').innerHTML = results.map((r) => `
+        <li class="${r.pass ? 'pass' : 'fail'}">
+          <span class="mark">${r.pass ? '✔' : '✘'}</span>
+          <span>${r.name}${r.detail ? `<div class="detail">${r.detail}</div>` : ''}</span>
+        </li>`).join('');
+      window.__BROWSER_TESTS__ = { finished, passed, failed, total: results.length, results };
+    }
+
+    let running = true;
+    let finished = false;
+    render();
+
+    await test('版本段表事实（包名 main / 0–7 引导 / 列12 分化 / 24+ 页尾）', () => {
+      assert(RELEASES.old.packageName === 'main' && RELEASES.new.packageName === 'main');
+      assert(RELEASES.old.segments.find((s) => s.id === 'fold').name === '折页');
+      assert(RELEASES.new.segments.find((s) => s.id === 'seal').name === '印章');
+      assert(RELEASES.old.segments.find((s) => s.id === 'guide').end === 8);
+      assert(RELEASES.new.segments.find((s) => s.id === 'footer').start === 24);
+    });
+
+    await test('发布号别名与坏值防御', () => {
+      for (const [v, k] of [['PUB-20260115', 'old'], ['旧版', 'old'], ['v1', 'old'], ['PUB-20261120', 'new'], ['新版', 'new'], ['2', 'new']]) {
+        assert(normalizeRelease(v).key === k, `${v} → ${k}`);
+      }
+      for (const v of [null, '', '???', 999]) assert(normalizeRelease(v).ok === false);
+      assert(normalizePackage(' MAIN ').value === 'main');
+      assert(normalizePackage('other').reason === 'package_mismatch');
+    });
+
+    await test('生成位置多格式解析与非法输入不抛异常', () => {
+      assert.deepEqual(parsePosition(12), { ok: true, row: null, column: 12 });
+      assert.equal(parsePosition({ 行: 4, 列: 30 }).column, 30);
+      assert.deepEqual(parsePosition('7:12'), { ok: true, row: 7, column: 12 });
+      assert.equal(parsePosition('行7列12').column, 12);
+      for (const bad of ['', 'abc', '1.5', '-2', true, { column: 'x' }]) {
+        let r;
+        assert.doesNotThrow(() => { r = parsePosition(bad); });
+        assert(r.ok === false, `应拒绝 ${JSON.stringify(bad)}`);
+      }
+    });
+
+    await test('列边界：3→无源，12 旧折页/新印章，30→页尾（含 7/8、11/12、23/24）', () => {
+      const table = [
+        [3, 'old', 'guide', '无源'], [3, 'new', 'guide', '无源'],
+        [7, 'old', 'guide', '无源'], [8, 'old', 'lead', '正文前段'], [11, 'new', 'lead', '正文前段'],
+        [12, 'old', 'fold', '折页'], [12, 'new', 'seal', '印章'],
+        [17, 'old', 'fold', '折页'], [18, 'new', 'body', '正文后段'], [23, 'old', 'body', '正文后段'],
+        [24, 'new', 'footer', '页尾'], [30, 'old', 'footer', '页尾'], [999, 'new', 'footer', '页尾'],
+      ];
+      for (const [col, key, seg, verdict] of table) {
+        const r = resolveColumn(key, col);
+        assert(r.segmentId === seg && r.verdict === verdict, `列${col} ${key}: ${r.segmentId}/${r.verdict} != ${seg}/${verdict}`);
+      }
+    });
+
+    await test('随题样例序列的可观察顺序', async () => {
+      const doc = await (await fetch('../data/sample-cases.json', { cache: 'no-store' })).json();
+      const verdicts = [];
+      for (const item of doc.sequence) {
+        const r = routeAlert(item.alert);
+        assert(r.status === 'ok', `${item.id} 路由失败`);
+        for (const [k, v] of Object.entries(item.expect)) assert(r[k] === v, `${item.id} ${k}`);
+        verdicts.push(r.verdict);
+      }
+      assert(verdicts.indexOf('无源') === 0, '第一个可观察结论应为无源');
+      assert(verdicts.indexOf('折页') < verdicts.indexOf('印章'), '旧版折页先于/区别于新版印章');
+      assert(verdicts.lastIndexOf('页尾') > verdicts.indexOf('印章'), '页尾在版本功能之后');
+    });
+
+    await test('37 条夹具全部按各自版本正确路由且统计为 旧19/新18/无源9', async () => {
+      const alerts = await (await fetch('../data/alerts.json', { cache: 'no-store' })).json();
+      assert(alerts.length === 37);
+      const rows = alerts.map(routeAlert);
+      assert(rows.every((r) => r.status === 'ok'), '存在路由失败');
+      const s = summarizeRows(rows);
+      assert(s.byRelease.old === 19 && s.byRelease.new === 18, JSON.stringify(s.byRelease));
+      assert(s.byVerdict['无源'] === 9, `无源计数 ${s.byVerdict['无源']}`);
+      const a36 = rows.find((r) => r.id === 'A36');
+      assert(a36 && a36.row === 12 && a36.verdict === '折页');
+      const a37 = rows.find((r) => r.id === 'A37');
+      assert(a37 && a37.row === 4 && a37.column === 30 && a37.verdict === '页尾');
+    });
+
+    await test('回放去重与 8192 B 上限（内存假资料，乱序到达）', async () => {
+      const alerts = await (await fetch('../data/alerts.json', { cache: 'no-store' })).json();
+      let calls = 0;
+      const store = createMaterialStore((key) => {
+        calls += 1;
+        return new Promise((resolve) => setTimeout(() => resolve({
+          key, bytes: 4096, symbols: parseSymbolText('# c\nSYM-OLD-0001|x\n'),
+        }), key === 'old' ? 80 : 8));
+      });
+      const { rows, metrics } = await runReplay(alerts, { store });
+      assert(rows.length === 37);
+      assert(calls === 2 && metrics.loaderCalls === 2, '每版本仅加载一次');
+      assert(metrics.totalBytes === 8192 && metrics.totalBytes <= 8192, `total=${metrics.totalBytes}`);
+      assert(metrics.arrivals.map((a) => a.key).join(',') === 'new,old', '旧资料延迟时新资料先到');
+      const store2 = createMaterialStore((key) => Promise.resolve({ key, bytes: 4096, symbols: new Map() }));
+      const rev = await runReplay([...alerts].reverse(), { store: store2 });
+      const a = routingProjection(rows).map((r) => `${r.alertId}:${r.releaseKey}:${r.segmentId}:${r.verdict}`).sort();
+      const b = routingProjection(rev.rows).map((r) => `${r.alertId}:${r.releaseKey}:${r.segmentId}:${r.verdict}`).sort();
+      assert(JSON.stringify(a) === JSON.stringify(b), '处理顺序不影响路由投影');
+    });
+
+    await test('坏三元组进入 invalid 且不抛出', () => {
+      for (const p of [
+        { release: 'X', package: 'main', column: 1 },
+        { release: 'old', package: 'x', column: 1 },
+        { release: 'new', package: 'main', position: 'bad' },
+      ]) {
+        const r = routeAlert(p);
+        assert(r.status === 'invalid', JSON.stringify(p));
+      }
+    });
+
+    finished = true;
+    running = false;
+    render();
+    console.log('BROWSER_TESTS_DONE', window.__BROWSER_TESTS__);
+  </script>
+</body>
+</html>

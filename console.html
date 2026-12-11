@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>内部诊断台 · 告警路由与 37 条交错回放</title>
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">🛠️ 内部诊断台</div>
+    <span class="env-badge">合成输入 · localhost · 数据最小化</span>
+    <nav>
+      <a href="index.html">入口</a>
+      <a href="reader.html?release=old">读者·旧版</a>
+      <a href="reader.html?release=new">读者·新版</a>
+      <a href="console.html" class="active">诊断台</a>
+      <a href="tests/browser-tests.html">浏览器自测</a>
+      <a href="README.md" target="_blank" rel="noopener">核验说明</a>
+    </nav>
+  </header>
+
+  <main class="page">
+    <div id="file-protocol-notice" class="notice warn" hidden style="margin-bottom:16px;">
+      当前通过 <code>file://</code> 打开，浏览器会阻止 ES 模块与 <code>fetch</code>。请改用本地静态服务，例如
+      <code>node scripts/serve.mjs</code> 后访问 <code>http://127.0.0.1:8123/console.html</code>。
+    </div>
+
+    <section class="grid cols-2" style="align-items:start;">
+      <div class="card">
+        <h2>① 接收浏览器产出的告警三元组</h2>
+        <p class="sub">字段顺序对应题面：<strong>发布号、包号、生成位置</strong>。路由只认发布号所属版本的段表。</p>
+        <form id="ingest-form" autocomplete="off">
+          <div class="form-grid-3">
+            <div class="form-row">
+              <label for="f-release">发布号</label>
+              <select id="f-release" name="release">
+                <option value="PUB-20260115">旧版 PUB-20260115（旧代，列12=折页）</option>
+                <option value="PUB-20261120">新版 PUB-20261120（新代，列12=印章）</option>
+              </select>
+              <span class="hint">两版压缩包都叫 main，不能用包名区分</span>
+            </div>
+            <div class="form-row">
+              <label for="f-package">包号</label>
+              <input id="f-package" name="package" type="text" value="main" required />
+              <span class="hint">仅接受 <code>main</code></span>
+            </div>
+            <div class="form-row">
+              <label for="f-position">生成位置（列）</label>
+              <input id="f-position" name="position" type="text" placeholder="12 或 7:12" value="12" required />
+              <span class="hint">整数列，或 <code>行:列</code></span>
+            </div>
+          </div>
+          <div class="btn-row">
+            <button class="btn" type="submit">接收并路由告警</button>
+            <button class="btn secondary small" type="button" id="btn-sample-sequence">投递题面样例序列（列 3 / 12 / 30）</button>
+            <button class="btn ghost small" type="button" id="btn-clear-table">清空流水</button>
+          </div>
+        </form>
+        <div id="ingest-result" class="result-box" aria-live="polite" style="margin-top:14px;">
+          <span class="tag muted">等待告警</span>
+          <div class="rule">提交一条三元组后，这里会显示该告警回到的版本、命中的左侧最近有效段与最终结论。</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>② 内部回放：37 条新旧交错告警</h2>
+        <p class="sub">
+          夹具 <code>data/alerts.json</code> 共 37 条（旧 19 / 新 18），顺序本身交错；默认让旧版 4 KiB 资料延迟返回，
+          复现“符号资料到达顺序不固定”。
+        </p>
+        <div class="btn-row" style="margin-bottom:14px;">
+          <button class="btn" id="btn-replay" type="button">▶ 运行 37 条交错回放</button>
+          <label class="btn ghost small" style="cursor:pointer;">
+            <input type="checkbox" id="chk-old-delay" checked /> 模拟旧资料延迟（旧 420ms / 新 40ms）
+          </label>
+        </div>
+        <div class="metric-grid" id="replay-metrics">
+          <div class="metric"><div class="k">回放告警</div><div class="v" id="m-alerts">–</div><div class="sub">夹具固定 37 条</div></div>
+          <div class="metric"><div class="k">私有资料响应</div><div class="v" id="m-requests">–</div><div class="sub">按版本去重后应为 2 次</div></div>
+          <div class="metric"><div class="k">私有正文合计</div><div class="v" id="m-bytes">–</div><div class="sub">上限 8192 B（两版各 4096）</div></div>
+          <div class="metric"><div class="k">资料到达顺序</div><div class="v" style="font-size:15px;line-height:1.5;" id="m-arrival">–</div><div class="sub">路由不依赖到达顺序</div></div>
+        </div>
+        <ul id="invariant-checks" class="test-list" style="margin-top:14px;"></ul>
+        <div class="log-box" id="replay-log" style="margin-top:14px;">
+          <div class="log-info">日志将显示在这里；点击“运行 37 条交错回放”开始。</div>
+        </div>
+        <div id="replay-report" data-ready="0" hidden></div>
+      </div>
+    </section>
+
+    <section class="card" style="margin-top:18px;">
+      <h2>③ 告警流水（实时投递 + 回放行）</h2>
+      <p class="sub">
+        每条告警都保留自己的发布号与定位结论；<span class="tag none">无源</span> 为列 0–7 的显式结论。
+        私有符号资料仅在回放中按版本加载一次。
+        <span id="table-count" class="tag muted">0 行</span>
+      </p>
+      <div class="table-wrap">
+        <table class="alerts">
+          <thead>
+            <tr>
+              <th>#</th><th>来源</th><th>告警 ID</th><th>回到版本</th><th>包</th>
+              <th>生成位置</th><th>命中列左侧最近有效段</th><th>结论</th><th>符号资料</th>
+            </tr>
+          </thead>
+          <tbody id="alert-tbody">
+            <tr><td colspan="9" style="text-align:center;color:var(--ink-soft);padding:22px;">暂无告警</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    本诊断台只访问本静态服务下的合成数据与 <code>/private/*.sym</code>；所有计量均来自真实 fetch 响应体。
+  </footer>
+
+  <script type="module" src="assets/console.js"></script>
+</body>
+</html>

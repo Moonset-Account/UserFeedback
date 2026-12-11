@@ -1,0 +1,19 @@
+{
+  "name": "feishu-local-diagnostic-console",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "本地合成的内部诊断台：按发布号/包号/生成位置把告警回投到对应版本，并定位命中列左侧最近有效段",
+  "scripts": {
+    "serve": "node scripts/serve.mjs",
+    "serve:py": "bash scripts/serve.sh",
+    "build:materials": "node scripts/build-materials.mjs",
+    "test": "node --test tests/core.test.js tests/replay.test.js tests/e2e.test.js",
+    "verify": "node tests/verify.mjs",
+    "browser:tests": "node tests/browser-smoke.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT"
+}

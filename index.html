@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>内部诊断台 · 发布号 / 包号 / 生成位置 本地合成实现</title>
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">内部诊断台 <span class="dot">●</span> 本地题面实现</div>
+    <span class="env-badge">仅 localhost · 合成输入 · 无外部请求</span>
+    <nav>
+      <a href="index.html" class="active">入口</a>
+      <a href="reader.html?release=old">读者·旧版</a>
+      <a href="reader.html?release=new">读者·新版</a>
+      <a href="console.html">内部诊断台</a>
+      <a href="tests/browser-tests.html">浏览器自测</a>
+      <a href="README.md" target="_blank" rel="noopener">运行与核验说明</a>
+    </nav>
+  </header>
+
+  <main class="page">
+    <section class="page-head">
+      <h1>告警按“发布号”回到自己那一版，定位命中列左侧最近的有效段</h1>
+      <p>
+        浏览器产出的三元组为 <strong>发布号、包号、生成位置</strong>。两个发布号的压缩包都叫
+        <code>main</code>，因此包名不能区分世代；诊断台以发布号路由到旧版
+        <code>PUB-20260115</code> 或新版 <code>PUB-20261120</code> 的段表。
+        所有数据均为随题合成样例，服务仅绑定 127.0.0.1。
+      </p>
+    </section>
+
+    <section class="cards-entry" aria-label="浏览器入口">
+      <a class="entry-card" href="reader.html?release=old">
+        <div class="icon">📖</div>
+        <h3>普通读者入口 · 旧版</h3>
+        <p>发布号 PUB-20260115，包 main。阅读列标尺与版面段：列 12 为「折页」，列 0–7 显式「无源」，列 24+ 为「页尾」。</p>
+        <span class="go">打开旧版读者页 →</span>
+      </a>
+      <a class="entry-card" href="reader.html?release=new">
+        <div class="icon">📖</div>
+        <h3>普通读者入口 · 新版</h3>
+        <p>发布号 PUB-20261120，包 main。同一行的列 12 在新版属于「印章」；其余边界与旧版一致。读者页不加载任何私有符号资料。</p>
+        <span class="go">打开新版读者页 →</span>
+      </a>
+      <a class="entry-card" href="console.html">
+        <div class="icon">🛠️</div>
+        <h3>内部诊断台</h3>
+        <p>接收三元组告警、实时路由与留痕；一键回放 37 条新旧交错告警（含旧资料延迟），核验私有资料请求数与 8192 字节正文上限。</p>
+        <span class="go">进入诊断台 →</span>
+      </a>
+    </section>
+
+    <section class="grid cols-2" style="margin-top:18px;">
+      <div class="card">
+        <h2>题面规则映射</h2>
+        <p class="sub">实现中的段边界与结论完全对应题面与随题样例。</p>
+        <table class="spec">
+          <thead>
+            <tr><th>列位置</th><th>旧版 PUB-20260115</th><th>新版 PUB-20261120</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>0–7</code>（无源引导区）</td>
+              <td><span class="tag none">无源</span> 无源引导区</td>
+              <td><span class="tag none">无源</span> 无源引导区</td>
+            </tr>
+            <tr>
+              <td><code>12</code>（同一行）</td>
+              <td><span class="tag fold">折页</span></td>
+              <td><span class="tag seal">印章</span></td>
+            </tr>
+            <tr>
+              <td><code>24 起</code></td>
+              <td><span class="tag footer">页尾</span></td>
+              <td><span class="tag footer">页尾</span></td>
+            </tr>
+            <tr>
+              <td>列 <code>3 / 12 / 30</code> 样例</td>
+              <td colspan="2">依次可区分：<span class="tag none">无源</span> → 版本对应功能（折页/印章）→ <span class="tag footer">页尾</span></td>
+            </tr>
+            <tr>
+              <td>私有符号资料</td>
+              <td colspan="2">每版一份恰好 4096 B；37 条交错回放去重后总正文 <strong>8192 B ≤ 8192 B</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h2>运行与核验（零安装）</h2>
+        <p class="sub">在本目录启动任意静态服务器后用浏览器打开入口。</p>
+        <div class="notice" style="margin-bottom:12px;">
+          <strong>方式 A（Node，推荐，同时供核验脚本复用）：</strong><br />
+          <code>npm run serve</code> 或 <code>node scripts/serve.mjs</code><br />
+          然后访问 <code>http://127.0.0.1:8123/</code>
+        </div>
+        <div class="notice" style="margin-bottom:12px;">
+          <strong>方式 B（Python 标准库）：</strong><br />
+          <code>python3 -I -m http.server 8123 --bind 127.0.0.1</code><br />
+          然后访问 <code>http://127.0.0.1:8123/</code>
+        </div>
+        <div class="btn-row">
+          <a class="btn secondary small" href="tests/browser-tests.html">运行浏览器内测试</a>
+          <a class="btn ghost small" href="console.html?autoplay=replay">直接看 37 条回放</a>
+          <a class="btn ghost small" href="README.md" target="_blank" rel="noopener">完整核验说明</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" style="margin-top:18px;">
+      <h2>测试与核验入口</h2>
+      <table class="spec">
+        <tbody>
+          <tr>
+            <td><code>npm test</code>（<code>node --test</code>）</td>
+            <td>正常 / 边界 / 防御性单元测试：发布号别名、位置解析、列边界、跨版本隔离、坏输入不抛出、回放去重与 8192 B 计量、乱序到达一致性。</td>
+          </tr>
+          <tr>
+            <td><code>npm run verify</code></td>
+            <td>启动随机端口静态服务做 HTTP 端到端核验：资源状态与 4096 B 尺寸、样例序列、37 条回放、服务端私有资料请求计数、读者页模块图隐私审计。</td>
+          </tr>
+          <tr>
+            <td><code>npm run browser:tests</code></td>
+            <td>若本机存在 Chrome，以 CDP 无头模式做真实浏览器冒烟：读者两版 <code>/private/</code> 响应数为 0、诊断台回放指标与三元组实时投递。</td>
+          </tr>
+          <tr>
+            <td><a href="tests/browser-tests.html">tests/browser-tests.html</a></td>
+            <td>无需命令行，在浏览器里直接运行同一套断言并显示通过/失败清单。</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    本项目仅使用随题合成输入与 localhost 资源；不联网安装、不访问外部站点、不读取凭据、不上传数据。
+  </footer>
+</body>
+</html>

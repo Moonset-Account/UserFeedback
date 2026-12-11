@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>普通读者视图 · 内部诊断台合成实现</title>
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">📖 普通读者视图</div>
+    <span class="env-badge">公开版面 · 不加载内部符号资料</span>
+    <nav>
+      <a href="index.html">入口</a>
+      <a id="nav-old" href="reader.html?release=old">旧版 PUB-20260115</a>
+      <a id="nav-new" href="reader.html?release=new">新版 PUB-20261120</a>
+      <a href="console.html">内部诊断台</a>
+      <a href="tests/browser-tests.html">浏览器自测</a>
+    </nav>
+  </header>
+
+  <main class="page">
+    <section class="page-head">
+      <h1 id="reader-title">读者视图</h1>
+      <p id="reader-desc"></p>
+    </section>
+
+    <div id="release-error" class="notice warn" hidden></div>
+
+    <div id="reader-content">
+      <section class="card" style="margin-bottom:18px;">
+        <h2>同一行的列标尺（列 0–30，列 31 起并入开放页尾）</h2>
+        <p class="sub">色块表示该列左侧最近有效段；顶部粗线为段首锚点（列 0 / 8 / 12 / 18 / 24）。</p>
+        <div class="ruler-scroll">
+          <div id="ruler" class="ruler" aria-label="列标尺"></div>
+        </div>
+        <div class="ruler-more">
+          列 <strong>0–7</strong>：<span class="tag none">无源</span> 无源引导区；
+          列 <strong>12</strong>：<span id="ruler-feature-tag" class="tag"></span>；
+          列 <strong>24+</strong>：<span class="tag footer">页尾</span>。
+        </div>
+      </section>
+
+      <section class="grid cols-2">
+        <div class="card">
+          <h2>版面段落（按列左侧最近有效段组织）</h2>
+          <p class="sub">读者看到的是公开版面结构；私有符号资料仅内部诊断台回放时加载。</p>
+          <div id="segment-list" class="seg-list"></div>
+        </div>
+
+        <div class="card">
+          <h2>位置查询（读者自查）</h2>
+          <p class="sub">输入生成位置列号，或 <code>行:列</code>（如 <code>7:12</code>），立即显示该版定位结论。</p>
+          <form id="lookup-form" class="form-row" autocomplete="off">
+            <label for="lookup-input">生成位置</label>
+            <input id="lookup-input" type="text" inputmode="numeric" placeholder="例如 3、12、30 或 7:12" value="12" />
+            <div class="btn-row">
+              <button class="btn" type="submit">查询定位</button>
+              <button class="btn secondary small" type="button" data-sample="3">试列 3（无源）</button>
+              <button class="btn secondary small" type="button" data-sample="12">试列 12（本版功能）</button>
+              <button class="btn secondary small" type="button" data-sample="30">试列 30（页尾）</button>
+            </div>
+          </form>
+          <div id="lookup-result" class="result-box" aria-live="polite"></div>
+
+          <div class="audit-strip" id="reader-audit" role="status">
+            <span>🔎</span>
+            <span id="reader-audit-text">正在统计本页资源响应…</span>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    合成样例仅用于本地功能与数据最小化验证；本页不发起任何 <code>/private/</code> 符号资料请求。
+  </footer>
+
+  <script type="module" src="assets/reader.js"></script>
+</body>
+</html>

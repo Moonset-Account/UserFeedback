@@ -1,0 +1,33 @@
+{
+  "description": "由随题公开输入样例展开的可执行核验序列：列3→无源；列12 旧/新分别→折页/印章；列30→页尾。",
+  "sourceSampleFile": "data/sample-input.json",
+  "sequence": [
+    {
+      "id": "S1",
+      "alert": { "id": "S1", "release": "PUB-20260115", "package": "main", "column": 3 },
+      "expect": { "releaseKey": "old", "segmentId": "guide", "verdict": "无源", "sourceFree": true }
+    },
+    {
+      "id": "S2",
+      "alert": { "id": "S2", "release": "PUB-20260115", "package": "main", "column": 12 },
+      "expect": { "releaseKey": "old", "segmentId": "fold", "verdict": "折页", "sourceFree": false }
+    },
+    {
+      "id": "S3",
+      "alert": { "id": "S3", "release": "PUB-20261120", "package": "main", "column": 12 },
+      "expect": { "releaseKey": "new", "segmentId": "seal", "verdict": "印章", "sourceFree": false }
+    },
+    {
+      "id": "S4",
+      "alert": { "id": "S4", "release": "PUB-20260115", "package": "main", "column": 30 },
+      "expect": { "releaseKey": "old", "segmentId": "footer", "verdict": "页尾", "sourceFree": false }
+    },
+    {
+      "id": "S5",
+      "alert": { "id": "S5", "release": "PUB-20261120", "package": "main", "column": 30 },
+      "expect": { "releaseKey": "new", "segmentId": "footer", "verdict": "页尾", "sourceFree": false }
+    }
+  ],
+  "observableOrder": ["无源", "折页", "印章", "页尾"],
+  "orderRule": "首个「无源」(列3) 必须先于列12 的版本功能结论（旧=折页、新=印章），二者先于列30 的「页尾」"
+}
