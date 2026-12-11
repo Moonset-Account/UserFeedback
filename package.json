@@ -1,0 +1,15 @@
+{
+  "name": "feedback-studio-track-changes",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "本地双窗审阅稿发布/订阅演示：插入删除标记清洗、乱序回执防护、数据最小化。",
+  "scripts": {
+    "test": "node --test test/model.test.js test/flow.test.js test/broadcast.test.js test/inline.test.js test/serve.smoke.test.js",
+    "serve": "node serve.mjs",
+    "serve:py": "python3 -m http.server 8123 --bind 127.0.0.1"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

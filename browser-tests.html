@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <title>浏览器端真实测试 · 双窗审阅发布</title>
+    <style>
+      body { font-family: -apple-system, "PingFang SC", sans-serif; margin: 24px; }
+      .result { padding: 2px 0; font-size: 14px; }
+      .pass { color: #1a7f37; }
+      .fail { color: #c00; font-weight: 600; }
+      pre { background: #f6f8fa; padding: 12px; border-radius: 6px; font-size: 12px; max-height: 300px; overflow: auto; }
+      iframe { width: 48%; height: 220px; border: 1px solid #aaa; margin: 4px; }
+      button { padding: 8px 14px; }
+    </style>
+  </head>
+  <body>
+    <h2>浏览器端真实测试（BroadcastChannel + 两个公开窗 iframe）</h2>
+    <button id="run" type="button">运行全部浏览器测试</button>
+    <div id="summary"></div>
+    <div id="results"></div>
+    <h3>两个真实公开窗（与测试同信道）</h3>
+    <iframe id="win1" src="public.html?channel=browser-test-channel&round=round-37"></iframe>
+    <iframe id="win2" src="public.html?channel=browser-test-channel&round=round-37"></iframe>
+    <pre id="wire-log">线路嗅探（原始消息，应为空直到出版）：
+</pre>
+
+    <script type="module">
+      import { BroadcastTransport, PublicSubscriber } from '/src/transport.js';
+      import { PublicPublisher } from '/src/state.js';
+      import {
+        SECRET,
+        runRound37,
+        runWithdrawReacceptCycle,
+      } from '/src/scenario.js';
+
+      const results = [];
+      function check(name, cond, detail = '') {
+        results.push({ name, pass: Boolean(cond), detail });
+        render();
+      }
+      function render() {
+        const el = document.querySelector('#results');
+        el.innerHTML = results
+          .map(
+            (r) =>
+              `<div class="result ${r.pass ? 'pass' : 'fail'}">${r.pass ? '✔' : '✘'} ${r.name}${
+                r.detail ? ` — <span>${r.detail}</span>` : ''
+              }</div>`,
+          )
+          .join('');
+        const passed = results.filter((r) => r.pass).length;
+        document.querySelector('#summary').textContent = `合计 ${results.length}，通过 ${passed}，失败 ${
+          results.length - passed
+        }`;
+      }
+
+      const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+      const CH = 'browser-test-channel';
+      const ROUND = 'round-37';
+
+      function makeHarness(roundId) {
+        const transport = new BroadcastTransport(CH);
+        const publisher = new PublicPublisher(transport, { roundId });
+
+        // 线路嗅探：记录信道上出现的每条原始消息的字符串形式。
+        const wire = [];
+        const sniffer = new BroadcastChannel(CH);
+        sniffer.addEventListener('message', (e) => wire.push(JSON.stringify(e.data)));
+
+        const subA = new PublicSubscriber(new BroadcastTransport(CH), { roundId });
+        const subB = new PublicSubscriber(new BroadcastTransport(CH), { roundId });
+        subA.start();
+        subB.start();
+        return { transport, publisher, wire, subA, subB, sniffer };
+      }
+
+      function loadIframe(id) {
+        const frame = document.getElementById(id);
+        return new Promise((resolve, reject) => {
+          const t = setTimeout(() => reject(new Error(`${id} 加载超时`)), 4000);
+          frame.addEventListener('load', function onLoad() {
+            frame.removeEventListener('load', onLoad);
+            clearTimeout(t);
+            resolve(frame);
+          });
+        });
+      }
+
+      async function waitForIframeState(frame, predicate, timeoutMs = 3000) {
+        const deadline = Date.now() + timeoutMs;
+        while (Date.now() < deadline) {
+          const hook = frame.contentWindow && frame.contentWindow.__PUBLIC_WINDOW__;
+          if (hook) {
+            const state = hook.getState();
+            if (predicate(state)) return state;
+          }
+          await wait(20);
+        }
+        throw new Error('等待公开窗状态超时');
+      }
+
+      document.querySelector('#run').addEventListener('click', async () => {
+        results.length = 0;
+        render();
+        const wireLog = document.querySelector('#wire-log');
+
+        const [f1, f2] = await Promise.all([loadIframe('win1'), loadIframe('win2')]);
+        await wait(100);
+
+        // ---------- 场景一：37 次草改，仅末版获准，两个真实公开窗 ----------
+        const h1 = makeHarness(ROUND);
+        runRound37(h1.publisher);
+        check('场景一：接受后、回执前两个订阅窗均无正文', h1.subA.receivedCount(ROUND) === 0 && h1.subB.receivedCount(ROUND) === 0);
+        check('场景一：回执前线路上没有任何消息', h1.wire.length === 0, `线路消息数=${h1.wire.length}`);
+
+        const r37 = h1.publisher.deliverReceipt(h1.publisher.getJobs()[0].jobId);
+        await wait(150);
+
+        check('场景一：末版回执成功出版', r37.published && r37.envelope.revisionId === 'rev-37');
+        check('场景一：订阅端口 A 只收到 1 份正文', h1.subA.receivedCount(ROUND) === 1);
+        check('场景一：订阅端口 B 只收到 1 份正文', h1.subB.receivedCount(ROUND) === 1);
+
+        const s1 = await waitForIframeState(f1, (s) => s.count >= 1);
+        const s2 = await waitForIframeState(f2, (s) => s.count >= 1);
+        check('场景一：真实公开窗 1 恰好收到 1 份正文', s1.count === 1, `count=${s1.count}`);
+        check('场景一：真实公开窗 2 恰好收到 1 份正文', s2.count === 1, `count=${s2.count}`);
+        check('场景一：两个公开窗都只显示 rev-37', s1.current.revisionId === 'rev-37' && s2.current.revisionId === 'rev-37');
+
+        const wireText = h1.wire.join('\n');
+        let noDraftLeak = true;
+        for (let n = 1; n <= 36; n += 1) {
+          if (wireText.includes(`${SECRET.draftPrefix}${n}】`)) noDraftLeak = false;
+        }
+        check('场景一：36 份未确认草改没有任何正文字节进入公开通道', noDraftLeak);
+        check('场景一：退稿与删除区嵌套插入不出现在线路上',
+          !wireText.includes(SECRET.deleted) && !wireText.includes(SECRET.nestedInDeletion));
+        check('场景一：公开正文保留合法强调与同名字面词 ins/del',
+          s1.current.bodyText.includes('合法强调') && s1.current.bodyText.includes('ins') && s1.current.bodyText.includes('del'));
+        check('场景一：下载副本与在线正文一致且无退稿',
+          s1.current.downloadText === s1.current.bodyText &&
+            !s1.current.downloadText.includes(SECRET.deleted) &&
+            !s1.current.downloadText.includes(SECRET.nestedInDeletion));
+        check('场景一：公开 HTML 不含 ins/del 标记',
+          !/<ins|<del|data-track/.test(s1.current.bodyHtml));
+
+        wireLog.textContent = `线路嗅探（共 ${h1.wire.length} 条，每条送达两个端口故为 2 条）：\n` + h1.wire.join('\n');
+
+        // ---------- 场景二：退稿后旧排版回执迟到 ----------
+        const h2 = makeHarness('round-ooo');
+        const { jobA, jobB } = runWithdrawReacceptCycle(h2.publisher);
+        const rb = h2.publisher.deliverReceipt(jobB);
+        const ra = h2.publisher.deliverReceipt(jobA); // 较早回执最后到达
+        check('场景二：新版 rev-B 正常出版', rb.published && rb.envelope.revisionId === 'rev-B');
+        check('场景二：迟到的 rev-A 回执被拒绝', ra.published === false && ra.reason === 'stale-accept-seq');
+        check('场景二：退稿正文【版本A-若退稿不得出现】不在任何线路消息中',
+          !h2.wire.join('\n').includes('【版本A-若退稿不得出现】'));
+        check('场景二：订阅端只读到 rev-B 且仅 1 份',
+          h2.subA.receivedCount('round-ooo') === 1 && h2.subA.current.envelope.revisionId === 'rev-B');
+
+        // ---------- 场景三：撤回先于回执，零出版 ----------
+        const h3 = makeHarness('round-withdraw');
+        const { publisher: p3 } = h3;
+        p3.submitDraft({
+          id: 'rev-never',
+          root: { type: 'block', id: 'x', children: [{ type: 'text', value: '【从未公开的版本】' }] },
+        });
+        const j3 = p3.acceptCurrent().jobId;
+        p3.withdrawCurrent();
+        const r3 = p3.deliverReceipt(j3);
+        check('场景三：撤回后到达的回执被拒且零出版',
+          r3.published === false && r3.reason === 'review-not-accepted' && p3.latestEnvelope === null);
+        check('场景三：线路上没有该轮任何消息', h3.wire.length === 0);
+
+        const passed = results.filter((r) => r.pass).length;
+        render();
+        document.querySelector('#summary').textContent =
+          `合计 ${results.length}，通过 ${passed}，失败 ${results.length - passed} —— ` +
+          (passed === results.length ? '全部通过' : '存在失败，请查看上方红色条目');
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>编辑页 · 审阅稿内部工作台</title>
+    <style>
+      body { font-family: -apple-system, "PingFang SC", sans-serif; margin: 24px; line-height: 1.7; }
+      h2 { margin-bottom: 4px; }
+      .hint { color: #666; font-size: 13px; }
+      .panel { border: 1px solid #ddd; border-radius: 8px; padding: 16px; margin: 16px 0; }
+      .track.ins { background: #d9f2d9; text-decoration: underline; }
+      .track.del { background: #f8d7da; text-decoration: line-through; }
+      button { padding: 8px 14px; margin: 4px 8px 4px 0; border-radius: 6px; border: 1px solid #888; cursor: pointer; }
+      button.primary { background: #1f6feb; color: #fff; border-color: #1f6feb; }
+      pre { background: #f6f8fa; padding: 12px; border-radius: 6px; font-size: 12px; max-height: 260px; overflow: auto; }
+      #state { font-family: ui-monospace, monospace; font-size: 13px; }
+      .ok { color: #1a7f37; font-weight: 600; }
+      .warn { color: #b35900; font-weight: 600; }
+    </style>
+  </head>
+  <body>
+    <h2>编辑页（内部工作台）</h2>
+    <p class="hint">
+      内部稿含插入/删除标记；只有“接受当前草稿”且排版回执通过三重校验后，清洗过的公开正文才会进入本地
+      BroadcastChannel。撤回、待接受草稿、删除区及其嵌套插入都不会外发。
+    </p>
+
+    <div class="panel">
+      <strong>内部审阅稿（末版 rev-37，标记可视化，仅本机可见）</strong>
+      <div id="internal"></div>
+    </div>
+
+    <div class="panel">
+      <strong>场景控制</strong>
+      <div>
+        <button class="primary" id="open-windows" type="button">打开两个公开窗（同源新窗口/标签页）</button>
+      </div>
+      <div>
+        <button id="run37" type="button">场景一：37 次草改，仅末版获准（回执延迟 300ms）</button>
+        <button id="run37-immediate" type="button">场景一（立即投递回执）</button>
+      </div>
+      <div>
+        <button id="run-ooo" type="button">场景二：接受→退稿→重新接受，旧回执迟到被丢弃</button>
+      </div>
+      <div>
+        <button id="clear" type="button">清空日志</button>
+      </div>
+      <div id="state"></div>
+      <pre id="log"></pre>
+    </div>
+
+    <script type="module">
+      import { BroadcastTransport } from '/src/transport.js';
+      import { PublicPublisher } from '/src/state.js';
+      import { renderInternalHtml } from '/src/render.js';
+      import {
+        buildSampleInternalDoc,
+        runRound37,
+        runWithdrawReacceptCycle,
+      } from '/src/scenario.js';
+
+      const CHANNEL = 'feedback-studio';
+      const ROUND = 'round-37';
+      let publisher = new PublicPublisher(new BroadcastTransport(CHANNEL), { roundId: ROUND });
+
+      const logEl = document.querySelector('#log');
+      const stateEl = document.querySelector('#state');
+      const log = (line) => {
+        logEl.textContent += `${new Date().toISOString()}  ${line}\n`;
+        logEl.scrollTop = logEl.scrollHeight;
+      };
+      const showState = () => {
+        const s = publisher.review.snapshot();
+        stateEl.innerHTML =
+          `内部状态：<span class="warn">${s.state}</span>　当前修订：${s.currentRevisionId ?? '（无）'}　` +
+          `已排队排版任务：${publisher.getJobs().length}　已出版信封：${publisher.latestEnvelope ? 1 : 0}`;
+      };
+
+      // 每次演示都用全新状态机，避免与上一轮的“已接受”状态冲突；
+      // 信道与轮次不变，公开窗会按 seq 丢弃重放的旧消息。
+      function freshPublisher() {
+        publisher.dispose();
+        publisher = new PublicPublisher(new BroadcastTransport(CHANNEL), { roundId: ROUND });
+        return publisher;
+      }
+
+      document.querySelector('#internal').innerHTML = renderInternalHtml(buildSampleInternalDoc());
+      showState();
+
+      document.querySelector('#open-windows').addEventListener('click', () => {
+        const url = `/public.html?channel=${encodeURIComponent(CHANNEL)}&round=${encodeURIComponent(ROUND)}`;
+        window.open(url, 'public-window-1');
+        window.open(url, 'public-window-2');
+        log('已请求打开两个公开窗（若被浏览器拦截，请允许弹窗，或手动打开两个 public.html 标签页）');
+      });
+
+      function settle(pub, jobId, delayMs) {
+        return new Promise((resolve) => {
+          setTimeout(() => {
+            const r = pub.deliverReceipt(jobId);
+            if (r.published) {
+              log(`✔ 排版回执通过校验并出版：${r.envelope.revisionId}，正文 ${r.envelope.bodyText.length} 字节`);
+            } else {
+              log(`✘ 排版回执被丢弃：job=${jobId} 原因=${r.reason}`);
+            }
+            showState();
+            resolve(r);
+          }, delayMs);
+        });
+      }
+
+      document.querySelector('#run37').addEventListener('click', () => runScenario37(300));
+      document.querySelector('#run37-immediate').addEventListener('click', () => runScenario37(0));
+
+      async function runScenario37(delayMs) {
+        const pub = freshPublisher();
+        const { jobId, totalRevisions } = runRound37(pub);
+        log(`场景一：已完成 ${totalRevisions} 次草改（前 36 次均待接受→撤回），末版 rev-37 已接受，等待排版回执…`);
+        showState();
+        await settle(pub, jobId, delayMs);
+      }
+
+      document.querySelector('#run-ooo').addEventListener('click', async () => {
+        const pub = freshPublisher();
+        const { jobA, jobB } = runWithdrawReacceptCycle(pub);
+        log('场景二：rev-A 接受后退稿，rev-B 重新接受。先投递 B，再让较早的 A 最后到达…');
+        showState();
+        const rb = await settle(pub, jobB, 50);
+        const ra = await settle(pub, jobA, 400);
+        log(`结果：rev-B 出版=${rb.published}；rev-A 迟到回执出版=${ra.published}（应为 false，原因=${ra.reason}）`);
+      });
+
+      document.querySelector('#clear').addEventListener('click', () => {
+        logEl.textContent = '';
+      });
+    </script>
+  </body>
+</html>

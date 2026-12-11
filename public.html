@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>公开窗 · 只显示获准正文</title>
+    <style>
+      body { font-family: -apple-system, "PingFang SC", sans-serif; margin: 24px; line-height: 1.7; }
+      #meta { font-size: 12px; color: #666; margin-bottom: 12px; }
+      #body { border: 1px solid #ddd; border-radius: 8px; padding: 16px; min-height: 120px; }
+      #body.empty::before { content: "（尚未收到任何获准正文）"; color: #999; }
+      .counter { font-weight: 600; color: #0a6; }
+      button { margin: 8px 8px 0 0; padding: 6px 12px; }
+      #log { font-family: ui-monospace, monospace; font-size: 12px; white-space: pre-wrap; margin-top: 16px; }
+    </style>
+  </head>
+  <body>
+    <h2>公开浏览器窗（订阅者）</h2>
+    <div id="meta">
+      轮次：<span id="roundId">（无）</span>
+      本窗累计收到正文：<span id="count" class="counter">0</span> 份
+      当前修订：<span id="revId">（无）</span>
+    </div>
+    <div id="body" class="empty"></div>
+    <button id="download" type="button">下载当前公开副本 .txt</button>
+    <button id="snapshot" type="button">请求当前快照（迟到订阅）</button>
+    <div id="log"></div>
+
+    <script type="module">
+      import { BroadcastTransport, PublicSubscriber } from '/src/transport.js';
+
+      const params = new URLSearchParams(location.search);
+      const roundId = params.get('round') || 'round-37';
+      const channelName = params.get('channel') || 'feedback-studio';
+
+      const transport = new BroadcastTransport(channelName);
+      const subscriber = new PublicSubscriber(transport, { roundId });
+      subscriber.start();
+
+      const els = {
+        roundId: document.querySelector('#roundId'),
+        count: document.querySelector('#count'),
+        revId: document.querySelector('#revId'),
+        body: document.querySelector('#body'),
+        log: document.querySelector('#log'),
+      };
+      els.roundId.textContent = roundId;
+
+      function log(line) {
+        els.log.textContent += `${new Date().toISOString()}  ${line}\n`;
+      }
+
+      function renderCurrent() {
+        const current = subscriber.current;
+        els.count.textContent = String(subscriber.receivedCount(roundId));
+        if (!current) return;
+        const env = current.envelope;
+        els.revId.textContent = env.revisionId;
+        els.body.classList.remove('empty');
+        // bodyHtml 来自服务端清洗管线，文本节点已做 HTML 转义。
+        els.body.innerHTML = env.bodyHtml;
+        log(`渲染正文：revision=${env.revisionId} seq=${env.seq} 字节=${env.bodyText.length}`);
+      }
+
+      // 任何信道消息后都重新取一次状态：正文更新、旧消息丢弃、快照到达都会刷新计数。
+      transport.channel.addEventListener('message', () => renderCurrent());
+      setInterval(renderCurrent, 250);
+      renderCurrent();
+
+      document.querySelector('#download').addEventListener('click', () => {
+        const current = subscriber.current;
+        if (!current) {
+          log('下载被拒绝：尚无获准正文');
+          return;
+        }
+        const env = current.envelope;
+        const blob = new Blob([env.download.text], { type: env.download.mime });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `public-${env.revisionId}.txt`;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        log(`下载副本：${env.download.text.length} 字节`);
+      });
+
+      document.querySelector('#snapshot').addEventListener('click', async () => {
+        const env = await subscriber.requestSnapshot(roundId, 500);
+        log(env ? `收到快照：${env.revisionId}（不计入正文计数）` : '快照为空：该轮尚无获准正文');
+      });
+
+      // 测试钩子：供 browser-tests.html 通过 iframe.contentWindow 调用。
+      window.__PUBLIC_WINDOW__ = {
+        subscriber,
+        renderCurrent,
+        getState: () => ({
+          roundId,
+          count: subscriber.receivedCount(roundId),
+          current: subscriber.current
+            ? {
+                revisionId: subscriber.current.envelope.revisionId,
+                bodyText: subscriber.current.envelope.bodyText,
+                bodyHtml: subscriber.current.envelope.bodyHtml,
+                downloadText: subscriber.current.envelope.download.text,
+              }
+            : null,
+        }),
+      };
+      log('公开窗已订阅，等待获准正文…');
+    </script>
+  </body>
+</html>
