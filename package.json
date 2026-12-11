@@ -1,0 +1,15 @@
+{
+  "name": "receipt-resequencer",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "两批交错签收消息的连续前缀公布与有界保留页面（纯前端，无依赖）",
+  "scripts": {
+    "serve": "node server.mjs",
+    "test": "node --test tests/core.test.mjs",
+    "test:perf": "node --test tests/perf.test.mjs",
+    "test:browser": "node --test tests/browser.test.mjs",
+    "test:server": "node --test tests/server.test.mjs",
+    "test:all": "node --test tests/core.test.mjs tests/perf.test.mjs tests/server.test.mjs tests/browser.test.mjs"
+  }
+}

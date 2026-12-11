@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>签收正文重排队 · 两批交错</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="title-block">
+      <h1>签收正文重排队</h1>
+      <p class="subtitle">同一来源的两批签收消息交错到达 · 外部复核员只读每批从 0 起的连续前缀</p>
+    </div>
+    <div class="gauges" id="gauges">
+      <div class="gauge" id="gauge-retained" data-testid="retained">
+        <span class="gauge-label">页面保留的完整正文</span>
+        <span class="gauge-value" id="retained-value">0</span>
+        <span class="gauge-note">上限：尚有缺口的不同消息数 = <b id="pending-value">0</b></span>
+      </div>
+      <div class="gauge" data-testid="downstream">
+        <span class="gauge-label">下游已确认正文</span>
+        <span class="gauge-value" id="downstream-value">0</span>
+        <span class="gauge-note">已交给下游，页面不再持有</span>
+      </div>
+      <div class="gauge" data-testid="duplicates">
+        <span class="gauge-label">重复投递</span>
+        <span class="gauge-value" id="duplicate-value">0</span>
+        <span class="gauge-note">重连重送，同号同文</span>
+      </div>
+      <div class="gauge" data-testid="violations">
+        <span class="gauge-label">同号异文</span>
+        <span class="gauge-value" id="violation-value">0</span>
+        <span class="gauge-note">拒绝，保留原正文</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel source-panel" aria-labelledby="source-title">
+      <h2 id="source-title">来源 / 投递控制</h2>
+      <p class="panel-hint">下列按钮只发送合成消息，不发往任何外部地址。</p>
+
+      <div class="controls" id="batch-controls"></div>
+
+      <div class="scenario-block">
+        <h3>预设剧本</h3>
+        <div class="button-row">
+          <button type="button" id="run-sample" class="primary">运行公开样例</button>
+          <button type="button" id="run-replay-storm">重连重送风暴</button>
+          <button type="button" id="run-gap-deep">深缺口</button>
+          <button type="button" id="reset-all" class="ghost">全部重置</button>
+        </div>
+        <label class="speed">
+          自动播放间隔 <input type="range" id="speed" min="60" max="900" step="60" value="300" />
+          <span id="speed-label">300 ms</span>
+        </label>
+      </div>
+
+      <div class="manual-block">
+        <h3>手动投递</h3>
+        <form id="manual-form" class="manual-form" autocomplete="off">
+          <label>批号 <input type="text" id="manual-batch" value="A" maxlength="32" /></label>
+          <label>编号 <input type="text" id="manual-index" value="0" inputmode="numeric" /></label>
+          <label>正文前缀 <input type="text" id="manual-body" value="正文" maxlength="64" /></label>
+          <button type="submit">投递</button>
+        </form>
+        <p class="panel-hint" id="manual-hint">非法字段会被拒绝并计数，不会改变任何批的状态。</p>
+      </div>
+    </section>
+
+    <section class="panel batches-panel" aria-labelledby="batches-title">
+      <div class="panel-head">
+        <h2 id="batches-title">每批的可见前缀</h2>
+        <span class="legend">
+          <span class="dot published-dot"></span>已公布
+          <span class="dot waiting-dot"></span>等待缺口
+          <span class="dot gap-dot"></span>缺口本身
+        </span>
+      </div>
+      <div id="batches" class="batches"></div>
+    </section>
+
+    <section class="panel log-panel" aria-labelledby="log-title">
+      <div class="panel-head">
+        <h2 id="log-title">投递回执</h2>
+        <button type="button" class="ghost small" id="clear-log">清空显示</button>
+      </div>
+      <ol id="delivery-log" class="delivery-log" reversed></ol>
+    </section>
+  </main>
+
+  <footer class="footnote">
+    数据全部为浏览器内合成；页面以本地静态服务打开，不联网、不读取凭据。
+  </footer>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
