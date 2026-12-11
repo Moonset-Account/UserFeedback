@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>浏览器自检 · 注释切片</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <style>
+      .result {
+        display: flex;
+        gap: 10px;
+        align-items: baseline;
+        padding: 8px 0;
+        border-bottom: 1px solid var(--line);
+        font-size: 14px;
+      }
+      .result .badge {
+        flex: none;
+        width: 54px;
+        text-align: center;
+        border-radius: 6px;
+        font-size: 11px;
+        letter-spacing: 0.08em;
+        padding: 2px 0;
+      }
+      .result.pass .badge {
+        background: rgba(111, 208, 182, 0.18);
+        color: #9fe6d2;
+      }
+      .result.fail .badge {
+        background: rgba(226, 106, 90, 0.2);
+        color: #ffb3a8;
+      }
+      .result.running .badge {
+        background: rgba(154, 166, 161, 0.16);
+        color: var(--muted);
+      }
+      .result .detail {
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .summary {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 13px;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">自检</p>
+          <h1>浏览器端注释切片验证</h1>
+        </div>
+        <div class="controls">
+          <button id="rerun" type="button">重新运行</button>
+          <a class="back-link" href="/">← 返回放映页</a>
+        </div>
+      </header>
+
+      <section class="detail">
+        <h2>结果</h2>
+        <p id="summary" class="summary" data-testid="summary">运行中…</p>
+        <div id="results" data-testid="results"></div>
+      </section>
+
+      <section class="stage-wrap">
+        <div id="stage" class="stage" data-slide=""></div>
+        <aside class="reel" aria-label="注释状态">
+          <p class="reel-label">当前片</p>
+          <p id="caption-status" class="status">—</p>
+          <p class="reel-label">首句</p>
+          <p id="caption-first" class="caption">—</p>
+          <p class="reel-label">尾句</p>
+          <p id="caption-last" class="caption">—</p>
+        </aside>
+      </section>
+    </main>
+    <script type="module" src="/browser-tests.js"></script>
+  </body>
+</html>

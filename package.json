@@ -1,0 +1,14 @@
+{
+  "name": "commentary-slice",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "description": "放映页：基础图 + 两段切片的选读注释（本地静态服务，仅 localhost）",
+  "scripts": {
+    "start": "node server.mjs 4173",
+    "test": "node --test --test-timeout=120000 tests/projector.test.mjs tests/server.test.mjs tests/browser.test.mjs",
+    "test:unit": "node --test tests/projector.test.mjs",
+    "test:server": "node --test tests/server.test.mjs",
+    "test:browser": "node --test --test-timeout=120000 tests/browser.test.mjs"
+  }
+}

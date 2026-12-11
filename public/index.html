@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>放映页 · 注释切片</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">放映页</p>
+          <h1>基础图 + 选读注释</h1>
+        </div>
+      </header>
+
+      <section class="controls-panel" aria-label="放映控制">
+        <div class="controls" role="group" aria-label="翻片控制">
+          <button id="to-old" type="button" data-action="goto-old">翻到旧片</button>
+          <button id="to-new" type="button" data-action="goto-new">翻到新片</button>
+          <button id="reset" type="button" class="ghost" data-action="reset">重置源</button>
+        </div>
+        <div class="controls" role="group" aria-label="尾段放行">
+          <button id="release-old" type="button" class="release" data-action="release-old">
+            放行旧尾段
+          </button>
+          <button id="release-new" type="button" class="release" data-action="release-new">
+            放行新尾段
+          </button>
+        </div>
+      </section>
+
+      <section class="stage-wrap">
+        <div id="stage" class="stage" data-slide=""></div>
+        <aside class="reel" aria-label="注释状态">
+          <p class="reel-label">当前片</p>
+          <p id="caption-status" class="status" data-testid="status">—</p>
+          <p class="reel-label">首句</p>
+          <p id="caption-first" class="caption" data-testid="first">—</p>
+          <p class="reel-label">尾句</p>
+          <p id="caption-last" class="caption" data-testid="last">—</p>
+          <p class="reel-label">本轮读取字节</p>
+          <p id="caption-bytes" class="status" data-testid="bytes">—</p>
+        </aside>
+      </section>
+
+      <section class="detail">
+        <h2>注释全文（仅当前片）</h2>
+        <pre id="body" data-testid="body"></pre>
+      </section>
+
+      <section class="detail">
+        <h2>服务端观测（真实写出的字节）</h2>
+        <pre id="server-stats" data-testid="server-stats">—</pre>
+      </section>
+
+      <section class="notes">
+        <h2>场景说明</h2>
+        <p>
+          注释分两段推送：首段固定 512 字节，尾段 32 KiB 由单独事件放行。旧片首段可读、尾段尚未放行时翻片，
+          旧片保持在连接上。新片有独立完整注释，且必须在旧尾段放行之前可用。画面只接受当前片的首尾句，
+          旧片已送出的字节最多 512。
+        </p>
+        <p class="link"><a href="/tests.html">打开浏览器自检页 →</a></p>
+      </section>
+    </main>
+    <script type="module" src="/main.js"></script>
+  </body>
+</html>
