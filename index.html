@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%238c2f22'/%3E%3Ctext x='50' y='70' font-size='62' text-anchor='middle' fill='%23fdf6e3' font-family='serif'%3E%E7%AC%BA%3C/text%3E%3C/svg%3E" />
+  <title>稿笺查看器 · 双格式阅读包核验台</title>
+  <link rel="stylesheet" href="src/browser/styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-seal">笺</span>
+        <div>
+          <h1>稿笺查看器</h1>
+          <p class="subtitle">两套独立格式阅读包 · 前缀 50 51 共有，第三字节 41=A / 42=B</p>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <span id="health-pill" class="health-pill">正在探测本机服务…</span>
+        <div class="budget-panel" aria-label="阅读包字节预算">
+          <div class="budget-row">
+            <span class="budget-label">A 阅读包</span>
+            <span id="meter-a-requests" class="budget-value">0 次</span>
+            <span id="meter-a-bytes" class="budget-value mono">0 / 7168 B</span>
+            <span class="budget-track"><span id="budget-a-bar" class="budget-bar bar-a"></span></span>
+          </div>
+          <div class="budget-row">
+            <span class="budget-label">B 阅读包</span>
+            <span id="meter-b-requests" class="budget-value">0 次</span>
+            <span id="meter-b-bytes" class="budget-value mono">0 / 9216 B</span>
+            <span class="budget-track"><span id="budget-b-bar" class="budget-bar bar-b"></span></span>
+          </div>
+          <div class="budget-row budget-total-row">
+            <span class="budget-label">混读累计</span>
+            <span id="meter-total" class="budget-value mono strong">0 / 16384 B</span>
+            <span class="budget-track"><span id="budget-total-bar" class="budget-bar bar-total"></span></span>
+          </div>
+          <p id="budget-summary" class="budget-summary pending">预算核验：尚未加载阅读包</p>
+        </div>
+      </div>
+    </header>
+
+    <section class="toolbar" aria-label="核验场景控制">
+      <button type="button" id="btn-cold-a" class="btn btn-primary">① 冷开两张 A 稿</button>
+      <button type="button" id="btn-mixed-b" class="btn btn-secondary">② 随后读一份 B 稿</button>
+      <button type="button" id="btn-race" class="btn btn-warn">③ 快速切签竞态</button>
+      <button type="button" id="btn-reset" class="btn btn-ghost">重置页签与台账</button>
+      <span class="toolbar-note">所有输入均为本地合成字节，仅访问 localhost；前缀未齐时纸面保持空白。</span>
+      <button type="button" id="benchmark-btn" class="btn btn-ghost btn-small">解析性能自检</button>
+      <span id="benchmark-result" class="benchmark-result"></span>
+    </section>
+
+    <main class="workspace">
+      <section class="viewer-col" aria-label="稿笺查看窗口">
+        <div id="tab-bar" class="tab-bar" role="tablist" aria-label="稿件页签"></div>
+        <div id="pane-stack" class="pane-stack">
+          <div class="empty-state" id="empty-state">
+            <div class="empty-mark">稿</div>
+            <p>尚无打开的稿笺。</p>
+            <p class="empty-hint">点击「① 冷开两张 A 稿」复现题面场景，或通过 <code>window.GaoJian.openTab(...)</code> 驱动。</p>
+            <ul class="protocol-legend">
+              <li><code>50 51</code>：A / B 两格式相同的前两字节（PQ）</li>
+              <li><code>41</code>（A）：只加载 <code>packages/reader-a.pkg</code>，响应体恰为 7168 字节</li>
+              <li><code>42</code>（B）：再加载 <code>packages/reader-b.pkg</code>，9216 字节；两包累计 16384 字节</li>
+              <li>第三字节未到 → 纸面空白；非法字节 → 拦截并报错，绝不猜测</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <aside class="inspector-col" aria-label="网络台账与事件流">
+        <div class="inspector-card">
+          <div class="inspector-head">
+            <h2>阅读包网络台账</h2>
+            <span class="inspector-tag">fetch 实测</span>
+          </div>
+          <div class="table-wrap">
+            <table class="ledger-table">
+              <thead>
+                <tr><th>格式</th><th>资源</th><th class="num">响应体</th><th>状态</th></tr>
+              </thead>
+              <tbody id="ledger-body"></tbody>
+            </table>
+            <p id="ledger-empty" class="ledger-empty">暂无阅读包请求。打开稿件并确认第三字节后，对应格式包才会出现。</p>
+          </div>
+          <p class="inspector-foot">与 Chrome DevTools Network、服务端 <code>/api/requests</code> 三方一致；同一格式在页面内只请求一次。</p>
+        </div>
+
+        <div class="inspector-card event-card">
+          <div class="inspector-head">
+            <h2>流式事件记录</h2>
+            <span class="inspector-tag">页签隔离可追溯</span>
+          </div>
+          <div id="event-log" class="event-log" aria-live="off"></div>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="footer">
+      <span>稿笺查看器 · 前端功能与性能核验工件</span>
+      <span>入口：<code>index.html</code> ｜ 本地服务：<code>npm start</code>（默认 http://127.0.0.1:8123）｜ 自动核验：<code>npm test</code></span>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="src/browser/app.js"></script>
+</body>
+</html>

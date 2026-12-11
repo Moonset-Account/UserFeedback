@@ -1,0 +1,19 @@
+{
+  "name": "gaojian-manuscript-viewer",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "稿笺查看器：双格式阅读包流式前缀识别、按需加载与页签隔离（纯合成输入 / localhost 核验）",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "start": "node server/serve.mjs",
+    "serve": "node server/serve.mjs",
+    "test:unit": "node tests/parser.test.mjs",
+    "test:browser": "node tests/browser.cdp.test.mjs",
+    "test": "node tools/build.mjs && node tests/parser.test.mjs && node tests/browser.cdp.test.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT"
+}
