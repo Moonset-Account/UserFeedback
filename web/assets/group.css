@@ -1,0 +1,121 @@
+/* 二级组页样式：内页卡片与权限读数。 */
+:root {
+  color-scheme: light;
+  --ink: #1b1a17;
+  --muted: #5b564d;
+  --line: #d7d1c6;
+  --card: #fffdf8;
+  --allow: #1d6b4f;
+  --allow-bg: #e4f3eb;
+  --deny: #8a3b2a;
+  --deny-bg: #f7e7e2;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+}
+
+body {
+  padding: 12px;
+  background: #fbf8f2;
+  color: var(--ink);
+  font: 13.5px/1.55 "Avenir Next", "Helvetica Neue", "PingFang SC", sans-serif;
+}
+
+.group-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  align-items: baseline;
+  margin-bottom: 10px;
+}
+
+.group-head h1 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.group-head .policy {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.leaves {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+
+.leaf {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  overflow: hidden;
+}
+
+.leaf header {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  align-items: center;
+  padding: 6px 9px;
+  border-bottom: 1px solid var(--line);
+  background: #f1ece2;
+  font-size: 12.5px;
+}
+
+.leaf header code {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.leaf iframe {
+  display: block;
+  width: 100%;
+  height: 190px;
+  border: 0;
+  background: #fff;
+}
+
+.leaf .state {
+  margin: 0;
+  padding: 6px 9px;
+  border-top: 1px dashed var(--line);
+  font: 11.5px/1.5 "SF Mono", "Menlo", monospace;
+  color: var(--muted);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.leaf .state[data-effective='on'] {
+  color: var(--allow);
+  background: var(--allow-bg);
+}
+
+.leaf .state[data-effective='off'] {
+  color: var(--deny);
+  background: var(--deny-bg);
+}
+
+.pill {
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid currentColor;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.pill.on {
+  color: var(--allow);
+  background: var(--allow-bg);
+}
+
+.pill.off {
+  color: var(--deny);
+  background: var(--deny-bg);
+}

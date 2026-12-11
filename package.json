@@ -1,0 +1,16 @@
+{
+  "name": "exhibition-embed-permission-demo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "展陈壳：讲解组与署名组同屏嵌入，演示祖先与本级共同决定的全屏有效权限。",
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "test:structure": "node --test tests/config.test.mjs tests/server.test.mjs tests/cli.test.mjs",
+    "test:browser": "node --test tests/browser.test.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

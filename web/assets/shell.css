@@ -1,0 +1,238 @@
+/* 展陈壳样式：两组并排/互换、内页签名常显。 */
+:root {
+  color-scheme: light;
+  --ink: #1b1a17;
+  --muted: #5b564d;
+  --line: #d7d1c6;
+  --paper: #f6f2ea;
+  --card: #fffdf8;
+  --allow: #1d6b4f;
+  --allow-bg: #e4f3eb;
+  --deny: #8a3b2a;
+  --deny-bg: #f7e7e2;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 32px 28px 48px;
+  background: var(--paper);
+  color: var(--ink);
+  font: 15px/1.6 "Avenir Next", "Helvetica Neue", "PingFang SC", sans-serif;
+}
+
+header.shell-head {
+  max-width: 1180px;
+  margin: 0 auto 24px;
+}
+
+header.shell-head h1 {
+  margin: 0 0 6px;
+  font-size: 24px;
+  letter-spacing: 0.01em;
+}
+
+header.shell-head p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px 32px;
+  align-items: flex-end;
+  margin: 20px auto 0;
+  max-width: 1180px;
+  padding: 14px 16px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.controls fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.controls legend {
+  padding: 0 0 6px;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.controls label {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  margin-right: 14px;
+  cursor: pointer;
+}
+
+.controls .hint {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 13px;
+  max-width: 360px;
+}
+
+.stage {
+  display: grid;
+  gap: 20px;
+  max-width: 1180px;
+  margin: 24px auto 0;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (max-width: 860px) {
+  .stage {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.exhibit-group {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.exhibit-group h2 {
+  margin: 0;
+  font-size: 17px;
+}
+
+.exhibit-group .group-summary {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  border: 1px solid currentColor;
+}
+
+.badge.allow {
+  color: var(--allow);
+  background: var(--allow-bg);
+}
+
+.badge.deny {
+  color: var(--deny);
+  background: var(--deny-bg);
+}
+
+.frame-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.leaf-card {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+  background: #fff;
+}
+
+.leaf-card > .leaf-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 10px;
+  background: #f1ece2;
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+}
+
+.leaf-card code {
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.leaf-card iframe {
+  display: block;
+  width: 100%;
+  height: 230px;
+  border: 0;
+  background: #fff;
+}
+
+.leaf-actions {
+  display: flex;
+  gap: 8px;
+  padding: 8px 10px;
+  border-top: 1px solid var(--line);
+  background: #fbf8f2;
+}
+
+.leaf-actions button {
+  font: inherit;
+  font-size: 13px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: #fff;
+  cursor: pointer;
+}
+
+.leaf-actions button:hover {
+  border-color: var(--ink);
+}
+
+.readout {
+  margin: 0;
+  padding: 8px 10px;
+  font: 12px/1.5 "SF Mono", "Menlo", monospace;
+  color: var(--muted);
+  border-top: 1px dashed var(--line);
+  background: #fffdf8;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.readout[data-state='allow'] {
+  color: var(--allow);
+}
+
+.readout[data-state='deny'] {
+  color: var(--deny);
+}
+
+.summary-bar {
+  max-width: 1180px;
+  margin: 24px auto 0;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--card);
+  font-size: 14px;
+}
+
+.summary-bar strong {
+  font-variant-numeric: tabular-nums;
+}

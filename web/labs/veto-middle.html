@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>中间层 · 本级允许但祖先禁止</title>
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/assets/lab.css" />
+  </head>
+  <body>
+    <p class="note">
+      本层向上被禁止全屏，却向下声明允许；内页自己也声明需要全屏。真实结果以浏览器为准。
+    </p>
+    <!-- 本级 allow 写全屏，但上层已禁止，因此有效资格仍应为关闭。 -->
+    <iframe
+      id="leaf-under-veto"
+      src="/previews/attribution-primary.html"
+      allow="fullscreen"
+      allowfullscreen
+      title="祖先禁止下的署名内页"
+    ></iframe>
+  </body>
+</html>

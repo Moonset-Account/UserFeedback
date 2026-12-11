@@ -1,0 +1,74 @@
+/* 内页预览样式：签名文字始终可见。 */
+:root {
+  color-scheme: light;
+  --ink: #1b1a17;
+  --muted: #5b564d;
+  --line: #d7d1c6;
+  --accent: #2f4f7a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+}
+
+body {
+  padding: 14px 16px 18px;
+  background: #fff;
+  color: var(--ink);
+  font: 13px/1.55 "Avenir Next", "Helvetica Neue", "PingFang SC", sans-serif;
+}
+
+.kicker {
+  margin: 0 0 4px;
+  font-size: 11px;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+h1 {
+  margin: 0 0 8px;
+  font-size: 17px;
+  line-height: 1.35;
+  word-break: break-word;
+}
+
+.note {
+  margin: 0 0 10px;
+  color: var(--muted);
+  font-size: 12.5px;
+}
+
+.status {
+  margin: 0 0 10px;
+  padding: 6px 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #faf7f0;
+  font: 11.5px/1.5 "SF Mono", "Menlo", monospace;
+  color: var(--muted);
+  word-break: break-word;
+}
+
+button {
+  font: inherit;
+  font-size: 12.5px;
+  padding: 5px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: #fff;
+  cursor: pointer;
+}
+
+button:disabled {
+  background: #f1ece2;
+  border-color: var(--line);
+  color: var(--muted);
+  cursor: not-allowed;
+}

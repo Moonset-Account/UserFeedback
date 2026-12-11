@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="展陈壳">
+  <rect width="32" height="32" rx="7" fill="#1b1a17" />
+  <rect x="6" y="8" width="8" height="16" rx="1.5" fill="#e4f3eb" />
+  <rect x="18" y="8" width="8" height="16" rx="1.5" fill="#f7e7e2" />
+</svg>

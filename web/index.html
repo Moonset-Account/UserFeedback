@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>展陈壳 · 全屏权限合成样例</title>
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/assets/shell.css" />
+  </head>
+  <body>
+    <header class="shell-head">
+      <h1>展陈壳 · 两级同源预览</h1>
+      <p>
+        外框为展陈壳，中间一级为讲解组与署名组页，最内一级为各自的内页预览。
+        本页只做本地合成样例演示，不加载任何外部资源。
+      </p>
+    </header>
+
+    <form class="controls" id="controls" aria-label="展陈参数">
+      <fieldset>
+        <legend>摆放次序</legend>
+        <label>
+          <input type="radio" name="layout" value="side-by-side" checked />
+          讲解组在左
+        </label>
+        <label>
+          <input type="radio" name="layout" value="swapped" />
+          次序互换
+        </label>
+      </fieldset>
+      <fieldset>
+        <legend>二级页权限声明</legend>
+        <label>
+          <input type="radio" name="mode" value="declared" checked />
+          按声明嵌入
+        </label>
+        <label>
+          <input type="radio" name="mode" value="silent" />
+          二级不再申请权限
+        </label>
+      </fieldset>
+      <p class="hint">
+        有效全屏资格由浏览器判定：每一级都允许才成立；祖先禁止时，下级无论如何声明都无法开启。
+      </p>
+    </form>
+
+    <main class="stage" id="stage" aria-label="展陈分组"></main>
+
+    <section class="summary-bar" id="summary" aria-live="polite">
+      <p id="summary-verdict">正在读取内页状态…</p>
+      <p>
+        实际获准全屏的文档数：讲解组
+        <strong id="count-narration" data-count="0">0</strong> ·
+        署名组
+        <strong id="count-attribution" data-count="0">0</strong>
+      </p>
+    </section>
+
+    <script type="module" src="/assets/shell.js"></script>
+  </body>
+</html>

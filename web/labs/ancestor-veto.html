@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>边界样例 · 祖先否决</title>
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/assets/lab.css" />
+  </head>
+  <body>
+    <!-- 中间层：向祖父声明禁止全屏，但向自己嵌入的内页声明允许。 -->
+    <iframe
+      id="veto-middle"
+      src="/labs/veto-middle.html"
+      allow="fullscreen 'none'"
+      title="祖先禁止的中间层"
+    ></iframe>
+  </body>
+</html>
