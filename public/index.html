@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Offline Proof Pack · public en/fr</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<main>
+  <header class="page-head">
+    <p class="kicker">Local demo · synthetic data only</p>
+    <h1>Offline Proof Pack</h1>
+    <p class="lede">
+      Two public locales share one cover. Pages that are not approved for
+      publication are never served. Pick a language to fetch its 512-byte
+      manifest and the shared 4096-byte cover, then download a self-contained
+      copy.
+    </p>
+  </header>
+
+  <section class="controls" aria-labelledby="select-heading">
+    <h2 id="select-heading">Language</h2>
+    <div class="locale-buttons" role="group" aria-label="Language selection">
+      <button type="button" data-locale-option="en" aria-pressed="false">English</button>
+      <button type="button" data-locale-option="fr" aria-pressed="false">Français</button>
+    </div>
+
+    <details class="race-lab">
+      <summary>Reproduce a late response (race lab)</summary>
+      <p>
+        Add a delay to one locale, click it, then quickly click the other. The
+        late response must be discarded and must not replace the current
+        download link.
+      </p>
+      <div class="delay-row">
+        <label>English delay (ms)
+          <input data-role="delay-en" type="number" min="0" max="3000" step="100" value="0">
+        </label>
+        <label>French delay (ms)
+          <input data-role="delay-fr" type="number" min="0" max="3000" step="100" value="1200">
+        </label>
+      </div>
+      <p class="delay-out" data-role="delay-value" aria-live="off">en=0ms · fr=1200ms</p>
+    </details>
+  </section>
+
+  <p class="status" data-role="status" role="status" aria-live="polite">Choose a language.</p>
+  <p class="error" data-role="error" role="alert" hidden></p>
+
+  <section class="result" aria-labelledby="result-heading">
+    <h2 id="result-heading">Current offline copy</h2>
+    <dl class="meta">
+      <dt>Title</dt><dd data-role="title">—</dd>
+      <dt>Locale</dt><dd><span data-role="locale">—</span></dd>
+    </dl>
+    <p>
+      <a class="download" data-role="download" hidden download>Download</a>
+    </p>
+    <h3>Approved public pages</h3>
+    <ul class="pages" data-role="pages"></ul>
+    <h3>Offline preview</h3>
+    <div class="preview" data-role="preview"></div>
+  </section>
+
+  <section class="stats" aria-labelledby="stats-heading">
+    <h2 id="stats-heading">Transfer accounting</h2>
+    <div data-role="stats"></div>
+    <p class="fineprint">
+      Budget: two 512-byte manifests + one shared 4096-byte cover = 5120 bytes.
+      Cached reloads and late stale responses add zero bytes. Check
+      <a href="/data/en.json?delay=200">/data/en.json?delay=200</a> to see a
+      delayed response with identical bytes.
+    </p>
+  </section>
+</main>
+<script type="module" src="/app.js"></script>
+</body>
+</html>

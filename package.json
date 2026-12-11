@@ -1,0 +1,17 @@
+{
+  "name": "offline-proof-pack",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Local-only synthetic offline proof pack demo (en/fr public, shared cover, staff never public).",
+  "scripts": {
+    "start": "node server.js",
+    "assets": "node scripts/build-assets.mjs",
+    "test": "node --test --test-force-exit tests/core.test.js tests/server.test.js",
+    "test:e2e": "node --test --test-force-exit tests/e2e.test.js",
+    "test:all": "node --test --test-force-exit tests/core.test.js tests/server.test.js tests/e2e.test.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
