@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>浏览器自检 · 密封批注题面</title>
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="10" width="16" height="10" rx="2"></rect>
+            <path d="M8 10V7a4 4 0 0 1 8 0v3"></path>
+          </svg>
+        </span>
+        密封批注审稿台
+      </a>
+      <nav class="topnav" aria-label="主导航">
+        <a href="index.html">入口</a>
+        <a href="review.html">内部审稿页</a>
+        <a href="public.html">公开页</a>
+        <a href="tests.html" class="active" aria-current="page">浏览器自检</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <div class="page-head">
+      <span class="badge-sample">真实浏览器 WebCrypto + 真实静态样例</span>
+      <h1>浏览器自检：正常路径与边界条件</h1>
+      <p>
+        本页在浏览器内直接运行断言：使用与页面相同的 <code>src/core.js</code> 和 <code>data/</code> 合成样例，
+        并以隐藏 iframe 对内部审稿页 / 公开页做端到端 DOM 集成检查。全部通过即代表浏览器入口可用。
+      </p>
+    </div>
+
+    <section class="panel test-summary" id="test-summary" data-testid="test-summary">
+      <span class="test-count" id="test-count">运行中…</span>
+      <span class="test-verdict" id="test-verdict">正在执行</span>
+    </section>
+
+    <section class="panel">
+      <h2 class="panel-title">断言明细</h2>
+      <ol class="test-list" id="test-results" data-testid="test-results"></ol>
+    </section>
+
+    <section class="panel">
+      <h2 class="panel-title">命令行等价测试</h2>
+      <p class="muted" style="margin-top:0">
+        Node 侧同一套核心逻辑另有 <code>test/core.test.mjs</code>（含 600 条性能数据集与生成器一致性校验），运行：
+      </p>
+      <pre class="code-block">node --test test/core.test.mjs
+# 或 bash verify.sh（测试 + 静态服务资源核验）</pre>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>测试只使用随题合成输入与 localhost，不包含任何漏洞利用或绕过用例。</span>
+      <span>结果同时写入 window.__BROWSER_TEST_SUMMARY__</span>
+    </div>
+  </footer>
+
+  <script type="module" src="test/browser-tests.js"></script>
+</body>
+</html>

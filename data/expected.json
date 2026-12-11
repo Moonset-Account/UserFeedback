@@ -1,0 +1,158 @@
+{
+  "format": "sealed-annotations-expected/v1",
+  "sample": true,
+  "corruptSeqs": [
+    7,
+    14,
+    21
+  ],
+  "records": [
+    {
+      "seq": 1,
+      "ver": 1,
+      "authorNo": "AUTH-001",
+      "summary": "建议补充第三季度的跨城市复现样本，否则结论的外推范围受限。",
+      "expect": "ok"
+    },
+    {
+      "seq": 2,
+      "ver": 2,
+      "authorNo": "AUTH-002",
+      "summary": "图 3 的误差棒未标注置信水平，请统一改为 95% 置信区间。",
+      "expect": "ok"
+    },
+    {
+      "seq": 3,
+      "ver": 1,
+      "authorNo": "AUTH-003",
+      "summary": "摘要中“显著提升”缺少效应量支撑，请补充具体数值与检验结果。",
+      "expect": "ok"
+    },
+    {
+      "seq": 4,
+      "ver": 2,
+      "authorNo": "AUTH-004",
+      "summary": "文献 [12] 与本文方法差异较大，需说明未纳入对比的原因。",
+      "expect": "ok"
+    },
+    {
+      "seq": 5,
+      "ver": 1,
+      "authorNo": "AUTH-005",
+      "summary": "实验部分缺少硬件与运行时版本信息，复现性不足，建议增加环境表。",
+      "expect": "ok"
+    },
+    {
+      "seq": 6,
+      "ver": 2,
+      "authorNo": "AUTH-006",
+      "summary": "第 4 节对换钥过渡期的描述与交替收到的记录统计口径不一致，请核对。",
+      "expect": "ok"
+    },
+    {
+      "seq": 7,
+      "ver": 1,
+      "authorNo": "AUTH-007",
+      "summary": "结论不应超出实验实际覆盖的两代密钥与本地静态部署场景。",
+      "expect": "tag-corrupt"
+    },
+    {
+      "seq": 8,
+      "ver": 2,
+      "authorNo": "AUTH-008",
+      "summary": "表 2 中两组样本量均为 128，正文却写成 126，请统一修正。",
+      "expect": "ok"
+    },
+    {
+      "seq": 9,
+      "ver": 1,
+      "authorNo": "AUTH-009",
+      "summary": "建议增加消融实验，分别评估 IV 唯一性与认证标签校验的作用。",
+      "expect": "ok"
+    },
+    {
+      "seq": 10,
+      "ver": 2,
+      "authorNo": "AUTH-010",
+      "summary": "相关工作对纯前端、本地解密与数据最小化的约束讨论不足，建议补威胁模型。",
+      "expect": "ok"
+    },
+    {
+      "seq": 11,
+      "ver": 1,
+      "authorNo": "AUTH-011",
+      "summary": "公式 (5) 的版本下标排版有误，应与正文 v1/v2 的命名保持一致。",
+      "expect": "ok"
+    },
+    {
+      "seq": 12,
+      "ver": 2,
+      "authorNo": "AUTH-012",
+      "summary": "匿名化说明不够明确，请在附录交代作者编号的生成与映射规则。",
+      "expect": "ok"
+    },
+    {
+      "seq": 13,
+      "ver": 1,
+      "authorNo": "AUTH-013",
+      "summary": "数据采集跨度仅六周，建议在“局限性”中明确说明时间范围。",
+      "expect": "ok"
+    },
+    {
+      "seq": 14,
+      "ver": 2,
+      "authorNo": "AUTH-014",
+      "summary": "参考文献格式不统一，[3] 缺少卷号与页码，请按目标期刊模板补齐。",
+      "expect": "tag-corrupt"
+    },
+    {
+      "seq": 15,
+      "ver": 1,
+      "authorNo": "AUTH-015",
+      "summary": "建议把损坏标签记录的处理流程写成伪代码，便于实现与核验逐项对照。",
+      "expect": "ok"
+    },
+    {
+      "seq": 16,
+      "ver": 2,
+      "authorNo": "AUTH-016",
+      "summary": "引言第二段逻辑跳跃，建议补充从协作批注到密封存储的过渡论述。",
+      "expect": "ok"
+    },
+    {
+      "seq": 17,
+      "ver": 1,
+      "authorNo": "AUTH-017",
+      "summary": "性能章节只报告了平均值，建议补充 P95 解密耗时与密钥导入次数。",
+      "expect": "ok"
+    },
+    {
+      "seq": 18,
+      "ver": 2,
+      "authorNo": "AUTH-018",
+      "summary": "附录中的密钥是固定合成样例，请添加显著声明，避免被误当作真实凭据。",
+      "expect": "ok"
+    },
+    {
+      "seq": 19,
+      "ver": 1,
+      "authorNo": "AUTH-019",
+      "summary": "讨论部分对本地静态服务适用边界的表述准确，可保留。",
+      "expect": "ok"
+    },
+    {
+      "seq": 20,
+      "ver": 2,
+      "authorNo": "AUTH-020",
+      "summary": "图 1 中“标签校验”箭头方向与文字描述相反，请修正流程图。",
+      "expect": "ok"
+    },
+    {
+      "seq": 21,
+      "ver": 1,
+      "authorNo": "AUTH-021",
+      "summary": "整体结构完整，修改上述问题后可进入二审；请逐条回复审稿意见。",
+      "expect": "tag-corrupt"
+    }
+  ]
+}

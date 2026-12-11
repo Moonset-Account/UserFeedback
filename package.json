@@ -1,0 +1,21 @@
+{
+  "name": "feishu-sealed-annotations-local",
+  "version": "1.0.0",
+  "private": true,
+  "description": "飞书前端题面的独立本地静态实现：两代 AES-GCM 密钥密封批注、内部/公开双视图与导入计数核验（仅合成输入）",
+  "type": "module",
+  "scripts": {
+    "generate": "node scripts/generate-fixtures.mjs",
+    "check:fixtures": "node scripts/generate-fixtures.mjs --check",
+    "test": "node --test test/core.test.mjs",
+    "test:bootstrap": "node --test test/bootstrap-generate.test.mjs",
+    "test:all-node": "node --test test/bootstrap-generate.test.mjs test/core.test.mjs",
+    "test:browser": "node --test scripts/browser-check.mjs",
+    "serve": "python3 -m http.server 8123 --bind 127.0.0.1",
+    "verify": "bash verify.sh"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "UNLICENSED"
+}

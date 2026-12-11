@@ -1,0 +1,21 @@
+{
+  "format": "sealed-annotation-keys/v1",
+  "sample": true,
+  "warning": "以下为随题合成的固定样本密钥，仅用于本地功能验证，不是任何真实凭据。",
+  "algorithm": "AES-128-GCM",
+  "keyBytes": 16,
+  "keys": [
+    {
+      "version": 1,
+      "label": "v1 旧钥（轮换前）",
+      "encoding": "hex",
+      "rawKeyHex": "2f7c9a41e83b6d05c1f2a94e7d8b3601"
+    },
+    {
+      "version": 2,
+      "label": "v2 新钥（轮换后）",
+      "encoding": "hex",
+      "rawKeyHex": "9c31e7b40a5d6f2813c8e04a7b9d25f6"
+    }
+  ]
+}

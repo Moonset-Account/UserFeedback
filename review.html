@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>内部审稿页 · 密封批注作者编号与摘要</title>
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="10" width="16" height="10" rx="2"></rect>
+            <path d="M8 10V7a4 4 0 0 1 8 0v3"></path>
+          </svg>
+        </span>
+        密封批注审稿台
+      </a>
+      <nav class="topnav" aria-label="主导航">
+        <a href="index.html">入口</a>
+        <a href="review.html" class="active" aria-current="page">内部审稿页</a>
+        <a href="public.html">公开页</a>
+        <a href="tests.html">浏览器自检</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <div class="page-head">
+      <span class="badge-sample">内部审稿视图 · 合成数据</span>
+      <h1>内部审稿页：密封批注的作者编号与摘要</h1>
+      <p>
+        两代正文使用不同的 AES-128-GCM 密钥，记录按序号交替携带 v1/v2 版本。
+        合法记录在本地解密后按原序号一一归位；标签损坏的记录不展示任何正文，只给出「不可读」标记。
+        下方台账可核验：整次访问每个密钥版本仅从原始密钥字节导入一次。
+      </p>
+    </div>
+
+    <div id="app">
+      <p class="muted">正在加载…</p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>内部页包含摘要明文，仅在当前浏览器内存中处理；无任何网络上报。</span>
+      <span>合成样例密钥 · localhost 静态服务</span>
+    </div>
+  </footer>
+
+  <noscript>
+    <div style="padding:24px;max-width:900px;margin:0 auto">本页面需要启用 JavaScript 并通过本地 HTTP 服务访问。</div>
+  </noscript>
+  <script type="module" src="src/review-page.js"></script>
+</body>
+</html>

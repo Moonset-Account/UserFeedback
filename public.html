@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>公开页 · 密封批注仅显示编号</title>
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="10" width="16" height="10" rx="2"></rect>
+            <path d="M8 10V7a4 4 0 0 1 8 0v3"></path>
+          </svg>
+        </span>
+        密封批注审稿台
+      </a>
+      <nav class="topnav" aria-label="主导航">
+        <a href="index.html">入口</a>
+        <a href="review.html">内部审稿页</a>
+        <a href="public.html" class="active" aria-current="page">公开页</a>
+        <a href="tests.html">浏览器自检</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <div class="page-head">
+      <span class="badge-sample">公开视图 · 数据最小化投影</span>
+      <h1>公开页：密封批注仅显示编号</h1>
+      <p>
+        公开页同样需要混合使用两代密钥完成本地解密，但视图层通过白名单投影只保留「编号」；
+        摘要不会进入页面模型或 DOM。标签损坏的记录无法确认编号，仅显示「不可读」标记。
+      </p>
+    </div>
+
+    <div id="app">
+      <p class="muted">正在加载…</p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>公开页不渲染摘要；可在「浏览器自检」中查看数据最小化断言。</span>
+      <span>合成样例密钥 · localhost 静态服务</span>
+    </div>
+  </footer>
+
+  <noscript>
+    <div style="padding:24px;max-width:900px;margin:0 auto">本页面需要启用 JavaScript 并通过本地 HTTP 服务访问。</div>
+  </noscript>
+  <script type="module" src="src/public-page.js"></script>
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>密封批注审稿台 · 本地 AES-GCM 合成核验入口</title>
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="10" width="16" height="10" rx="2"></rect>
+            <path d="M8 10V7a4 4 0 0 1 8 0v3"></path>
+          </svg>
+        </span>
+        密封批注审稿台
+      </a>
+      <nav class="topnav" aria-label="主导航">
+        <a href="index.html" class="active" aria-current="page">入口</a>
+        <a href="review.html">内部审稿页</a>
+        <a href="public.html">公开页</a>
+        <a href="tests.html">浏览器自检</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <section class="panel hero">
+      <span class="badge-sample">● 随题合成输入 · 仅 localhost · 无网络请求</span>
+      <h1>两代密钥交替下发的密封批注，<br />在浏览器本地完成解密、归位与拒绝标记</h1>
+      <p class="lead">
+        本工作区按题面实现一个可直接用本地静态服务打开的前端核验台：两代正文分别使用独立的
+        16 字节 AES-128-GCM 密钥，信封携带版本、唯一 12 字节 IV 与 16 字节认证标签；
+        同一页交替收到 v1/v2 记录，且每 7 条有 1 条标签末位被翻转。合法正文逐条归位，
+        标签损坏记录只显示「不可读」标记；整次访问每个密钥版本只从原始字节导入一次。
+      </p>
+      <div class="hero-meta">
+        <span class="meta-pill">AES-128-GCM × 2 代</span>
+        <span class="meta-pill">IV 12 字节 · 唯一</span>
+        <span class="meta-pill">Tag 16 字节 · 分离携带</span>
+        <span class="meta-pill">21 条样例 · 3 条标签损坏</span>
+        <span class="meta-pill">WebCrypto 本地解密</span>
+        <span class="meta-pill">零第三方依赖</span>
+      </div>
+
+      <div class="entry-grid">
+        <a class="entry-card" href="review.html" data-testid="entry-review">
+          <span class="entry-icon internal" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"></path>
+              <circle cx="12" cy="12" r="3"></circle>
+            </svg>
+          </span>
+          <h2>内部审稿页</h2>
+          <p>解密后显示每条密封批注的<strong>作者编号</strong>与<strong>摘要</strong>，展示密钥导入台账与逐条校验状态，可同会话重跑验证导入不重复。</p>
+          <span class="entry-cta">打开 review.html →</span>
+        </a>
+
+        <a class="entry-card" href="public.html" data-testid="entry-public">
+          <span class="entry-icon public" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="8" r="4"></circle>
+              <path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"></path>
+            </svg>
+          </span>
+          <h2>公开页</h2>
+          <p>同样完成两代密钥的本地解密，但经白名单投影后<strong>仅显示编号</strong>；摘要不进入渲染模型与 DOM，损坏记录仅给不可读标记。</p>
+          <span class="entry-cta">打开 public.html →</span>
+        </a>
+
+        <a class="entry-card" href="tests.html" data-testid="entry-tests">
+          <span class="entry-icon test" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 3h6"></path>
+              <path d="M10 3v6.5L4.6 18a2 2 0 0 0 1.7 3h11.4a2 2 0 0 0 1.7-3L14 9.5V3"></path>
+              <path d="M7.5 14h9"></path>
+            </svg>
+          </span>
+          <h2>浏览器自检</h2>
+          <p>在真实浏览器中运行正常与边界断言：解密正确性、标签/密文/IV 篡改、畸形信封、缺钥、导入次数与公开页数据最小化，并内嵌两页集成检查。</p>
+          <span class="entry-cta">打开 tests.html →</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2 class="panel-title">如何打开（本地 HTTP 静态服务）</h2>
+      <p class="muted" style="margin-top:0">
+        页面使用 ES 模块与 fetch 读取 <code>data/</code> 下的合成 JSON，请不要直接双击用 <code>file://</code> 打开。
+        在本工作区根目录执行任一命令：
+      </p>
+      <pre class="code-block">python3 -m http.server 8123 --bind 127.0.0.1
+# 或：./serve.sh        （默认端口 8123，可用 PORT=8000 ./serve.sh 覆盖）
+# 然后浏览器访问：http://127.0.0.1:8123/</pre>
+      <p class="muted" style="margin-bottom:0">
+        命令行测试：<code>node --test test/core.test.mjs</code>；一键核验（单测 + 静态资源 200 检查）：<code>bash verify.sh</code>。
+        详见 <code>README.md</code> 与 <code>VERIFICATION.md</code>。
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>飞书前端题面 · 独立空工作区本地实现 · 全部输入为随题合成样例</span>
+      <span>不联网安装依赖 · 不访问外部目标 · 不读取凭据 · 不上传数据</span>
+    </div>
+  </footer>
+</body>
+</html>

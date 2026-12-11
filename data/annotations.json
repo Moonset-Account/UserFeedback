@@ -1,0 +1,209 @@
+{
+  "format": "sealed-annotations/v1",
+  "sample": true,
+  "description": "合成题面样例：两代 16 字节 AES-128-GCM 密钥；每条消息使用唯一 12 字节 IV；每隔 7 条（序号 7、14、21）翻转标签末位。",
+  "keyVersions": [
+    1,
+    2
+  ],
+  "corruptRule": {
+    "every": 7,
+    "position": "tag-last-byte-lowest-bit",
+    "corruptSeqs": [
+      7,
+      14,
+      21
+    ]
+  },
+  "records": [
+    {
+      "seq": 1,
+      "envelope": {
+        "ver": 1,
+        "iv": "AAAAAYnXg+aier05",
+        "tag": "dheJlCrKeWOz8APGo8DNFA==",
+        "ciphertext": "cUQdt9sP3xdm/4oHJlEZjQp0qXN97LyJYLzXNUvY2+npRvMMKv3gtYuQoW0bVlQzw42EsyQ+v/nSfWB5lmjGFf/dEw3l7p7tVrjxP3r65jd8clJcTA9PUogO5dPTJPoWprjRITs8F+8aYiLfcI1VmSEbOibKZ2GBVw5L"
+      }
+    },
+    {
+      "seq": 2,
+      "envelope": {
+        "ver": 2,
+        "iv": "AAAAAruUi/71l3zd",
+        "tag": "3ZBiMg9qQmNoyGXfS3qg+g==",
+        "ciphertext": "H/zn6wD/U/N0IUMDF9xk5egI+v5Pgu09oaIpvG38WFJao52ESWX7dkQcmlXsMf9z7O5wfjEiZ6zWhFN4VDnaZE/2VVZSwUTWnO0MU1jchoTOw6WDTG4ZMzhvSx6en2qbZhGolWad5GkiYNmk7TPi5Po="
+      }
+    },
+    {
+      "seq": 3,
+      "envelope": {
+        "ver": 1,
+        "iv": "AAAAA413BjnESYWA",
+        "tag": "xhElTHhJqcFccnFEbTmyQw==",
+        "ciphertext": "TQXubN6qTruJ1FjYM8QqvU7KOPFlAfYNo7cIOE9oEvK4KT67a172yjhaK/+EUrcOO/XWV8jG39tTGtd70wVXBE0D4wyMENafZYBxcC1tzxWkG385bqGYEshHNidJLZ5CO4W9FMbdYy6qpxfNL7QtyVKE/6M/3r8FvAK6/Mqv"
+      }
+    },
+    {
+      "seq": 4,
+      "envelope": {
+        "ver": 2,
+        "iv": "AAAABKKhuaDqmgAh",
+        "tag": "wMVLRSli7FaQ/uYEYU7kug==",
+        "ciphertext": "rfHen4wsQMNyPO4+mNgKgOSzUMXEtLxilgxmbeDnAu7LQNoSBEvTnknCIe4qeHj3oWFo7hu2TR9jOreh/nlZVfbmxo6ilwJ46VvKTwl30mIJFn9UencckIcUpvWzvz1AM+AoPUZea4UEV6WijxFwdUR6"
+      }
+    },
+    {
+      "seq": 5,
+      "envelope": {
+        "ver": 1,
+        "iv": "AAAABbq+cpFf41eX",
+        "tag": "6Ux6GD5QP2eBc/kcyU9sUg==",
+        "ciphertext": "ONZYVqYw0JXbkH3f+YnJflqDvP3r5P+njnjgwT6eCEpec2Au1EyNtH795SzO4WANy2vSNcs9E8iWWqsQ5YvTIUhOgYCEUzh9sk3D6ZBcLLs5I+up97X+/bXlpPVBjuZrKDL+YBTS/Zim3tw7IbKAkS6H7tszb1GiRgfsCXcAAVPQ"
+      }
+    },
+    {
+      "seq": 6,
+      "envelope": {
+        "ver": 2,
+        "iv": "AAAABv9LVWpcnI/5",
+        "tag": "Sm6UMQDMUF0m0K2xOC4FHQ==",
+        "ciphertext": "t3DQySUR5Y0JnDAbmjCyb86mtR7kGxNfMoGa5H/TmStMEDOyrC1pt+0MmaLMsyQjsywZyDOmE9K3Cpt6CXzkEXWs0Hn8Bf/xcW10JNGs+ll+KgJDdSOmnltowGjTwibI/pUoFkS0jKy+qdT64LTsRFgnZ8n463VK7BTRJGpCvkufz1pZ"
+      }
+    },
+    {
+      "seq": 7,
+      "envelope": {
+        "ver": 1,
+        "iv": "AAAABzRFVcwZEset",
+        "tag": "UI5S2Jt4fi0e5W++Cinfwg==",
+        "ciphertext": "MfvfbnuqA8ia/xmS//fKMpvu85oOzhHa5qlzX6SKhk66akqcijB/jqZO06Zbof/IThMQyq7zm8AKm1ujIQljjRmTiQ1g1pB6ZrzqU+SeTBChm9ZOZPvz/hYKMyym+wIcQ3v09ww3RspAftmunqz7qvGu5kBP"
+      }
+    },
+    {
+      "seq": 8,
+      "envelope": {
+        "ver": 2,
+        "iv": "AAAACOiFCKt3gV1O",
+        "tag": "tRrxu1v2hy7h3fXOdHMriw==",
+        "ciphertext": "MJ6bsP+c+K0PA0nzdDxA7wja5Tybf4/Fo/KuD8IF99NMOz299zNsQl9zkKDxUdPrJSsXOulcMNJZJGyBPtuHF4BZ3ThbVPxhCHSfJjG2JwIo49hh+DATatU6RnSRJoMSQoIfPOjtX4UGU94bzcdNZw8="
+      }
+    },
+    {
+      "seq": 9,
+      "envelope": {
+        "ver": 1,
+        "iv": "AAAACfAwq6CoX+bh",
+        "tag": "rQFo/ZFZnVWEqvCuDLlrhA==",
+        "ciphertext": "Yg1roQxQtxA+ZP1nq+7bx2I8DyEQ8freTMjLsp5MFOfkTtRIZivzUN2lkrF5VP2/tgLqxK+TS6bF0TRRXUugVvIJQ0xdJcrbIPBy99p4Wq/S2++U+3cI7GqCRuISrUbW8aVTPEA0sEtjUo9+05vKHVt/9DdMp6qGrQ=="
+      }
+    },
+    {
+      "seq": 10,
+      "envelope": {
+        "ver": 2,
+        "iv": "AAAACg/Wi4SXNhlU",
+        "tag": "9wS7PD3SBTLCTFBZ86jJ1g==",
+        "ciphertext": "UrjkRIe1kVZi+eeRtOQ9ejANbBzRdtE47BdTQ9S4GE5h3UGxCQ9OYnw9y6OM/Gw3Pj+dvtJ4Kuay8jkJsYFi75ciUeHAwUjBEJkSiBKRbuTGZ6KB+7BvWQiaGJlbyCgjnXkrD8aWGsM8Lke0HftgKXY+bcBPYirXQRl7oJ5nxxwWMhPoGCxa1JXaNq/7"
+      }
+    },
+    {
+      "seq": 11,
+      "envelope": {
+        "ver": 1,
+        "iv": "AAAAC1Zg5NiS5YbC",
+        "tag": "emy1WKDmJf+1QbnB2HaWpw==",
+        "ciphertext": "+42UZ3jaP2IO9ID9UknfeK8XLhz5b9RlK0zDqQ0o0lHwP7fbUpow7dTV+22yYYb7BqjxEeZLuEGxT0ZtPEBYigrvHDQmp5ZB65Nedq+RUyI2db+VI1bKUT7Jdh0A7iq16pfdYoVh8+R/nnSyUGcew464WA1UQJLp"
+      }
+    },
+    {
+      "seq": 12,
+      "envelope": {
+        "ver": 2,
+        "iv": "AAAADKxTjTTT+lBb",
+        "tag": "30O3SMHGiY7CcgVDFwdvNA==",
+        "ciphertext": "0NbhO+FmwCWY6/4DpD0fmZImA355ErFZD/dwE8ibPDgo5s53/hm+kMgOVQd0wK9BG1vQSG0zAd9e3R5Y4xHDYLcqaSB9HKNOawfyEjLn9pEoOmzbQALhwfFxZ9DrxL7tCXhng9BlhBfIlls6ivtZZwy1SWEbdsx+LSxr"
+      }
+    },
+    {
+      "seq": 13,
+      "envelope": {
+        "ver": 1,
+        "iv": "AAAADT6tAfegw0SJ",
+        "tag": "TjpfCeL9h7kfOyI05ZsVRQ==",
+        "ciphertext": "KyjkLIsdRwd6ZozCa36mLok1ILv0VwpZNJHDl4+L7RYXk1rtNMfw4dYs3KWWz2qLCTwsdZblyZCMg0j4lEL1G4FwOJrhQQQUeTxSfIubA4t0jRPzA0JTq3+IEwHDIIrbLr6lnUMBKaKlzGsUo57WIE+lVzF9GH83"
+      }
+    },
+    {
+      "seq": 14,
+      "envelope": {
+        "ver": 2,
+        "iv": "AAAADvMRE+6O4YJX",
+        "tag": "P3hhDwR36Wrt+lsLGRpdNA==",
+        "ciphertext": "NlxxWuxyhpow3Alav8Ay9/rTcMoM/MZc+TX8NS3yrHG3GjlXkCQh5/XkU/0FZDBEu2EoBmVsCvB+nP68n2Nmbo98cAtbtoBfiEHppKogz+vycyKv3GlC2OPL6SXmnPVoIBpotkJDlTM9MYoFaFBMV/onO4XwHhNJHbDNq7MXLg=="
+      }
+    },
+    {
+      "seq": 15,
+      "envelope": {
+        "ver": 1,
+        "iv": "AAAAD8j+xvJJML9R",
+        "tag": "8sJ1hjDxOz3O1SkLOR5zfg==",
+        "ciphertext": "IIAaAvqxqVqi6lEHlUu9DjlXUpn0JleEqoBcbr4Vb4TrrBSkJPUbkZ+YjPAyi7Tn8CYbkZTHFpbsRdnWLXFbQjWRBQXKu+zPV4alf1HX/m605J78gHXNmEeCWZAIv9OT4/d72U/oxFHJPddBvK5f+xgD/EtV0ZxMbSuk5ttEiOcj8+Ap"
+      }
+    },
+    {
+      "seq": 16,
+      "envelope": {
+        "ver": 2,
+        "iv": "AAAAECoILDZ5T/aG",
+        "tag": "mGPzt+nJcmqQIKXKTWTqNQ==",
+        "ciphertext": "gQ2YwLnJrT03OqpNeEOcksHRL1/Y8799r/Ia8aoNUsolvjnZN4uSVnip9ULRb05Uq+mS7j9fEGkH9J+fAKH68+fIZMIEO4EQ7bOdXfjzfYOzX197URGeKAOO6ZVopc/n5WhO4s3JHMZPpr9qRN6X0iO3f/63rOdii0K8e/ZQ"
+      }
+    },
+    {
+      "seq": 17,
+      "envelope": {
+        "ver": 1,
+        "iv": "AAAAEevRUIzbg5aO",
+        "tag": "PbSx58pdF0jjnmKhqk3UHQ==",
+        "ciphertext": "U1sFPVgnbeYR+vse33tBQ7xGfzkmvyKIoC42zJEbpsiogn/pOFjOJUVMnWmkJKkYGCrutB00NVGpMXZsyJfIk+KFaCZ+VHwMZX8IS9V2bedHpxapdfyUlFLko7YQ9EytLziUdlvCgs32PvzEqix9uB4CH/4/oW0RMF1Gx+I="
+      }
+    },
+    {
+      "seq": 18,
+      "envelope": {
+        "ver": 2,
+        "iv": "AAAAEvdQxuAB0kEJ",
+        "tag": "+sM+lGkeEMCZXZiEmMuo5w==",
+        "ciphertext": "uhjYFNjCTUbufRs5T6xAV9v9ClY+mkp+I2UOZBt/g/QfgOLj18U2qTIzGQy5Bl2JcScH/bf+xnbcSceFN9envAmmosYSk3RLonitm/Ll6Z9m7XBeAOb+JtygohJA/HfH5R7uAroMbVycCppm9XCG3SEOWYOhLgLw+epWyHNSHmvu3+i9A+tH"
+      }
+    },
+    {
+      "seq": 19,
+      "envelope": {
+        "ver": 1,
+        "iv": "AAAAE6a5B0XG16W3",
+        "tag": "ME12EGvCS8bvhIRWi4W4qw==",
+        "ciphertext": "Nocfov/zgY8tV3qRNW277JPBY93SP+Ax6b+KOm/5ftx2VyFhSG9RV7ZGgyHKYLqrS8puNE4h5aU0KX4OkSAtNbu4NKJYMkeKnwJjY9gTyJD5pvqblCHCJMRTtsBoHGeJzktriWFFiDpX4l/46+5d"
+      }
+    },
+    {
+      "seq": 20,
+      "envelope": {
+        "ver": 2,
+        "iv": "AAAAFM3yK7B3O2qJ",
+        "tag": "boej2jYNuxi0nyTbkGTSGA==",
+        "ciphertext": "XllscoCu8KpXs9Wyp0+Wlb0Ghe98n7+azjHqjeeejZtuLX8jbj+G8rmtecNaD2zZ8QOyWwZgaSrZqp5UpIRxlMvkbvgOUpYB1PBiqC42yAOzvudSuiC8laDXhL3VTR6tTGUpdMe403M2dDQb1NeUdW9q0ylcdkBl"
+      }
+    },
+    {
+      "seq": 21,
+      "envelope": {
+        "ver": 1,
+        "iv": "AAAAFeeqByexqvYy",
+        "tag": "vW216CALpN2UfddOJEKmSA==",
+        "ciphertext": "jPpxtI7ihfg7acVK2RqPdpXSAgperZ/gP2U9vJg14z0oMkQSonZwWocV+eOrfCgGYVv35tzAvkGcF9qv3qF3zi2C+SIJSI3//zwk3+FJWWZaMXRBAvHCZ9m0el4jSM0XxQLSn61bRwvNR3MzA8uMatnmy06kEmIcfcUMU5a1"
+      }
+    }
+  ]
+}
