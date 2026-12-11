@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>单行稿 UTF-8 偏移 / UTF-16 列定位台（本地）</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <h1>单行生成稿定位台</h1>
+    <p class="sub">
+      原始 UTF-8 字节偏移 ⇄ 浏览器内 1 基行号 / 0 基 UTF-16 列。
+      仅加载本地合成数据 <code>data/samples.json</code>，不访问任何网络目标。
+    </p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>1. 稿件（两台构建机，单行）</h2>
+      <div class="toolbar">
+        <button id="load-btn" type="button">加载本地合成样例</button>
+        <button id="perf-btn" type="button" disabled>运行 2 MiB 合成大行性能自检</button>
+        <span id="load-status" class="status" role="status"></span>
+      </div>
+      <div class="table-wrap">
+        <table id="draft-table">
+          <thead>
+            <tr>
+              <th>稿号</th><th>来源构建机</th><th>行号(1基)</th>
+              <th>UTF-8 行长(字节)</th><th>UTF-16 列数(0基)</th>
+              <th>替换序列数</th><th>标记数</th><th>已解码字节</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>2. 定位查询（同一单行查询顺序可逆转，结果不变）</h2>
+      <div class="toolbar">
+        <label>稿号
+          <select id="q-draft"></select>
+        </label>
+        <label>原始 UTF-8 字节偏移
+          <input id="q-offset" type="number" min="0" step="1" placeholder="例如 8">
+        </label>
+        <button id="forward-btn" type="button">正向定位 → 行/列</button>
+        <button id="reverse-order-btn" type="button">按相反顺序再查一次</button>
+      </div>
+      <div class="toolbar">
+        <label>0 基 UTF-16 列
+          <input id="q-column" type="number" min="0" step="1" placeholder="例如 5">
+        </label>
+        <button id="back-btn" type="button">反向定位 → 字节偏移与原始标记</button>
+      </div>
+      <pre id="query-output" class="output" aria-live="polite">等待查询。</pre>
+    </section>
+
+    <section class="card">
+      <h2>3. 公开诊断表（数据最小化：仅行、列、稿号）</h2>
+      <p class="hint">
+        此表是唯一对外形态：不含字节偏移、标记 ID、机器名。点击“定位回原始标记”可在内部注册表中反查，
+        反查结果只渲染在页面下方的内部面板，不进入公开诊断表。
+      </p>
+      <div class="table-wrap">
+        <table id="diag-table">
+          <thead>
+            <tr><th>稿号</th><th>行号(1基)</th><th>UTF-16 列(0基)</th><th>操作（内部）</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card internal">
+      <h2>4. 内部面板（不公开）：调试点 ↔ 原始标记</h2>
+      <p class="hint">仅本地核验使用。展示标记 ID 与原始字节偏移，验证每个调试点都能定位回对应标记。</p>
+      <div class="table-wrap">
+        <table id="marker-table">
+          <thead>
+            <tr><th>标记 ID</th><th>稿号</th><th>原始字节偏移</th><th>状态</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <pre id="locate-output" class="output">尚未执行定位回原始标记。</pre>
+    </section>
+
+    <section class="card">
+      <h2>5. 解码预算核验</h2>
+      <pre id="budget-output" class="output">加载样例后显示：实际解码字节合计须 ≤ 单行长度之和（本实现为恰好一次）。</pre>
+      <p><a class="link" href="tests/browser-tests.html">打开浏览器内测试页（同一套真实测试）</a></p>
+    </section>
+  </main>
+
+  <footer>
+    <small>纯静态页面，无第三方依赖、无外部请求；所有输入均为随题合成数据，仅限 localhost 使用。</small>
+  </footer>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

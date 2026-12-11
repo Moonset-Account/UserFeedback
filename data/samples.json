@@ -1,0 +1,45 @@
+{
+  "description": "本地合成数据：两台构建机的单行生成稿。全部为虚构内容，仅经 localhost 使用。",
+  "drafts": [
+    {
+      "id": "A-001",
+      "machine": "build-alpha",
+      "line": 1,
+      "hex": [65, 240, 159, 153, 130, 101, 204, 129, 35],
+      "markers": [
+        { "id": "M-A-HEAD", "offset": 0 },
+        { "id": "M-A-HASH", "offset": 8 }
+      ]
+    },
+    {
+      "id": "B-001",
+      "machine": "build-beta",
+      "line": 7,
+      "text": "😀ab̧#x",
+      "markers": [
+        { "id": "M-B-HEAD", "offset": 0 },
+        { "id": "M-B-HASH", "offset": 8 },
+        { "id": "M-B-TAIL", "offset": 10 }
+      ]
+    },
+    {
+      "id": "C-EMPTY",
+      "machine": "build-alpha",
+      "line": 12,
+      "text": "",
+      "markers": [
+        { "id": "M-EMPTY-END", "offset": 0 }
+      ]
+    },
+    {
+      "id": "D-MALFORMED",
+      "machine": "build-beta",
+      "line": 21,
+      "hex": [65, 194, 66, 224, 160, 128, 240, 159, 153],
+      "markers": [
+        { "id": "M-MAL-HEAD", "offset": 0 },
+        { "id": "M-MAL-END", "offset": 9 }
+      ]
+    }
+  ]
+}

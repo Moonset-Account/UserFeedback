@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>浏览器内测试 — 单行稿定位台（本地）</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header>
+    <h1>浏览器内真实测试</h1>
+    <p class="sub">
+      与 Node 共用同一份测试体 <code>tests/shared-tests.mjs</code>。仅本地合成数据，无外部请求。
+      需通过本地 HTTP 静态服务打开（见 README）。
+    </p>
+  </header>
+  <main>
+    <section class="card">
+      <div class="toolbar">
+        <button id="run-btn" type="button">运行全部测试</button>
+        <span id="summary" class="status"></span>
+        <a class="link" href="../index.html">← 返回定位台</a>
+      </div>
+      <div id="report" class="table-wrap"></div>
+    </section>
+  </main>
+
+  <script type="module">
+    import { runSharedTests } from './shared-tests.mjs';
+
+    const btn = document.getElementById('run-btn');
+    const summary = document.getElementById('summary');
+    const report = document.getElementById('report');
+
+    btn.addEventListener('click', async () => {
+      btn.disabled = true;
+      summary.textContent = '运行中……';
+      report.innerHTML = '';
+      try {
+        const { results, passed, failed } = await runSharedTests({
+          readText: async (rel) => (await fetch(new URL(rel, import.meta.url), { cache: 'no-store' })).text(),
+          now: () => performance.now(),
+        });
+        let html = '';
+        for (const r of results) {
+          if (r.section) {
+            html += `<h2 style="margin:18px 0 8px">${r.section}</h2>`;
+          } else {
+            html += `<div style="padding:4px 0;color:${r.ok ? 'var(--ok)' : 'var(--err)'}">` +
+              `${r.ok ? '✓' : '✗'} ${r.name}${r.ok ? '' : `<br><small>${r.error}</small>`}</div>`;
+          }
+        }
+        report.innerHTML = html;
+        summary.textContent = `${passed} 项通过，${failed} 项失败`;
+        summary.className = `status ${failed === 0 ? 'ok' : 'err'}`;
+      } catch (err) {
+        summary.textContent = `测试框架错误：${err.message}`;
+        summary.className = 'status err';
+      } finally {
+        btn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
