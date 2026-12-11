@@ -1,0 +1,303 @@
+:root {
+  color-scheme: dark;
+  --bg: #10131a;
+  --panel: #181d27;
+  --panel-2: #222936;
+  --line: #2c3546;
+  --text: #e6ebf4;
+  --muted: #8b96aa;
+  --accent: #6aa6ff;
+  --ok: #49d39a;
+  --warn: #e6b45a;
+  --bad: #f0767b;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font: 14px/1.5 -apple-system, "Segoe UI", "PingFang SC", "Hiragino Sans GB", sans-serif;
+  background: radial-gradient(1200px 600px at 30% -10%, #1b2436, var(--bg));
+  color: var(--text);
+  min-height: 100vh;
+}
+
+.topbar {
+  padding: 22px 28px 12px;
+}
+
+.topbar h1 {
+  margin: 0 0 6px;
+  font-size: 22px;
+  letter-spacing: 0.2px;
+}
+
+.topbar .sub {
+  margin: 0;
+  color: var(--muted);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 380px;
+  gap: 20px;
+  padding: 12px 28px 32px;
+  align-items: start;
+}
+
+@media (max-width: 980px) {
+  .layout { grid-template-columns: 1fr; }
+}
+
+.stage {
+  min-width: 0;
+}
+
+.card, .stage {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+
+.stage {
+  position: relative;
+  padding: 18px;
+}
+
+.ruler {
+  position: relative;
+  height: 22px;
+  margin: 0 0 4px 60px;
+  border-bottom: 1px dashed var(--line);
+}
+
+.ruler-label {
+  position: absolute;
+  top: 0;
+  left: 0;
+  font-size: 11px;
+  color: var(--warn);
+  white-space: nowrap;
+}
+
+.threshold {
+  position: absolute;
+  top: 18px;
+  bottom: 18px;
+  width: 1px;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(230, 180, 90, 0.75) 0 4px,
+    transparent 4px 8px
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+.host-area {
+  position: relative;
+  min-height: 260px;
+  padding: 24px 0 24px 60px;
+  display: flex;
+  align-items: flex-start;
+  overflow: hidden;
+}
+
+.panel {
+  /* 外框尺寸与内边距由运行时写入。
+     注意：不用 border，改用以不占布局的 box-shadow 描边，
+     否则边框会从外框宽度里再吃掉 2px，实测内容宽就不是 184。 */
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #223149, #1a2434);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35), inset 0 0 0 1px #3a4a66;
+  /* 不要给 padding 加过渡：回执要在同一帧实测内容盒，
+     过渡会让测到的内容宽变成中间值。 */
+  overflow: hidden;
+}
+
+.panel[data-tier="wide"] {
+  background: linear-gradient(180deg, #243a5c, #1a2436);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35), inset 0 0 0 1px #4b6ea4;
+}
+
+.panel-content {
+  /* 内容盒：padding 在外层决定；这里是实际内容，必须能放进很小的高度。 */
+  height: 100%;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.panel-title {
+  font-weight: 600;
+  font-size: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.panel-meta {
+  display: none;
+}
+
+.host-readout {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 10px 12px;
+  margin-left: 60px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel-2);
+}
+
+.tag {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  border: 1px solid transparent;
+}
+
+.tag-compact { color: #8fd3ff; background: #12283a; border-color: #24465e; }
+.tag-wide { color: #ffd08a; background: #33270f; border-color: #5b441a; }
+
+.muted { color: var(--muted); font-size: 12px; }
+
+.note {
+  margin: 10px 0 0 60px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+fieldset.card {
+  margin: 0;
+  padding: 14px;
+}
+
+legend {
+  padding: 0 6px;
+  color: var(--muted);
+  font-size: 12px;
+  letter-spacing: 0.3px;
+}
+
+.field {
+  display: block;
+  margin-bottom: 10px;
+}
+
+.field > span {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+input[type="range"] {
+  width: 100%;
+  accent-color: var(--accent);
+}
+
+select {
+  width: 100%;
+  padding: 6px 8px;
+  background: var(--panel-2);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.quick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+button {
+  padding: 5px 9px;
+  font-size: 12px;
+  color: var(--text);
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+button:hover { border-color: #44536d; }
+button:active { transform: translateY(1px); }
+
+.check {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 8px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  font-size: 12px;
+}
+
+.stats .k { color: var(--muted); }
+.stats .v { text-align: right; font-variant-numeric: tabular-nums; }
+
+.reason-grid {
+  margin-top: 10px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 8px;
+  font-size: 12px;
+}
+
+.reason-grid .v { text-align: right; font-variant-numeric: tabular-nums; }
+.reason-grid .v.zero { color: #55607a; }
+
+.receipts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 280px;
+  overflow: auto;
+  font-size: 12px;
+}
+
+.receipts li {
+  padding: 6px 8px;
+  border-bottom: 1px solid #232c3b;
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  flex-wrap: wrap;
+}
+
+.receipts li:last-child { border-bottom: none; }
+
+.receipts .badge {
+  font-size: 11px;
+  padding: 0 6px;
+  border-radius: 6px;
+  border: 1px solid;
+}
+
+.badge-applied { color: var(--ok); border-color: #215c45; background: #10291f; }
+.badge-rejected { color: var(--bad); border-color: #6a2a2f; background: #2c1417; }
+
+.receipts .detail { color: var(--muted); }

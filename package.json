@@ -1,0 +1,13 @@
+{
+  "name": "floating-panel-sizing",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "按最终外框宽度选版、回报实际内容尺寸的浏览器浮窗示例",
+  "scripts": {
+    "serve": "node tools/serve.mjs",
+    "test": "node --test \"tests/*.test.mjs\"",
+    "test:browser": "node --test tools/browser-check.mjs",
+    "test:all": "node --test \"tests/*.test.mjs\" tools/browser-check.mjs"
+  }
+}

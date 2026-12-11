@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>浮窗选版与尺寸回执</title>
+<link rel="stylesheet" href="./css/demo.css" />
+</head>
+<body>
+<header class="topbar">
+  <h1>浮窗选版与尺寸回执</h1>
+  <p class="sub">外框由宿主页决定；面板只在帧末按<strong>最终外框宽度</strong>选版，并回报实测内容宽高。</p>
+</header>
+
+<main class="layout">
+  <section class="stage" id="stage" aria-label="宿主页舞台">
+    <div class="ruler" id="ruler" aria-hidden="true">
+      <span class="ruler-label" id="rulerLabel">200px 分界</span>
+    </div>
+    <div class="threshold" id="thresholdLine" aria-hidden="true"></div>
+    <div class="host-area" id="hostArea">
+      <div class="panel" id="panel" data-tier="compact">
+        <div class="panel-content" id="panelContent">
+          <span class="panel-title" id="panelTitle">浮窗</span>
+          <span class="panel-meta" id="panelMeta">紧凑版 · 176×44</span>
+        </div>
+      </div>
+    </div>
+    <div class="host-readout" id="hostReadout" aria-live="polite">
+      <span class="tag tag-compact" id="hostTierTag">紧凑版</span>
+      <span id="hostSizes">内容 176×44</span>
+      <span class="muted" id="hostSeq"></span>
+    </div>
+    <p class="note">宿主页原样显示回执中的版别，不据此改动外框，因此不会触发来回切换。</p>
+  </section>
+
+  <aside class="controls" aria-label="控制台">
+    <fieldset class="card">
+      <legend>外框（由宿主页决定）</legend>
+      <label class="field">
+        <span>宽度 <output id="widthOut">192</output> px</span>
+        <input id="widthRange" type="range" min="120" max="300" step="1" value="192" />
+      </label>
+      <label class="field">
+        <span>高度 <output id="heightOut">60</output> px</span>
+        <input id="heightRange" type="range" min="40" max="160" step="1" value="60" />
+      </label>
+      <div class="quick">
+        <button type="button" data-w="192" data-h="60">192×60</button>
+        <button type="button" data-w="216" data-h="60">216×60</button>
+        <button type="button" data-w="216" data-h="70">216×70</button>
+        <button type="button" data-w="200" data-h="60">200×60</button>
+        <button type="button" data-w="199" data-h="60">199×60</button>
+      </div>
+    </fieldset>
+
+    <fieldset class="card">
+      <legend>场景</legend>
+      <label class="field">
+        <span>模板</span>
+        <select id="modeSelect">
+          <option value="fixed" selected>修复版：帧末按最终外框选版</option>
+          <option value="legacy">旧版：按内容宽选版（复现）</option>
+        </select>
+      </label>
+      <div class="quick">
+        <button type="button" id="frameJumpBtn">一帧内 192→216</button>
+        <button type="button" id="lateReceiptBtn">注入迟到旧回执</button>
+        <button type="button" id="heightBumpBtn">仅高度 60→70</button>
+        <button type="button" id="resetBtn">重置场景</button>
+      </div>
+      <label class="check">
+        <input id="showLegacyStale" type="checkbox" />
+        <span>延迟投递旧帧回执（模拟网络乱序）</span>
+      </label>
+    </fieldset>
+
+    <fieldset class="card">
+      <legend>回执账本</legend>
+      <div class="stats" id="stats"></div>
+      <div class="reason-grid" id="reasonGrid"></div>
+    </fieldset>
+
+    <fieldset class="card">
+      <legend>收到的回执</legend>
+      <ol class="receipts" id="receiptList"></ol>
+    </fieldset>
+  </aside>
+</main>
+
+<script type="module" src="./js/demo.js"></script>
+</body>
+</html>
