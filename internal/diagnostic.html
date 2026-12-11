@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>内部诊断端 · 指纹隔离归属与定位资料预算（本地合成）</title>
+  <link rel="stylesheet" href="./diagnostic.css">
+</head>
+<body>
+  <header class="topbar diag-top">
+    <div>
+      <h1>内部诊断端 · 缩略图故障回放</h1>
+      <p class="sub">37 条乱序/重复报告按各自构建指纹归属 · 仅按需加载两版 1 KiB 定位资料 · 合计 ≤ 2048 字节</p>
+    </div>
+    <a class="btn btn-light" href="../web/index.html">← 返回公开预览</a>
+  </header>
+
+  <main class="layout">
+    <section class="panel">
+      <div class="panel-row">
+        <button id="replayBtn" class="btn btn-primary" type="button">逐帧回放 37 条</button>
+        <label class="mode-switch">
+          归属模式：
+          <select id="modeSelect">
+            <option value="fingerprint-isolated">正确：按报告自身指纹隔离（A→甲，B→乙）</option>
+            <option value="latest-fallback">错误对照：始终用最新构建 B 的同名行兜底（演示串版）</option>
+          </select>
+        </label>
+        <span id="loadStatus" class="phase">正在加载夹具与定位资料…</span>
+      </div>
+      <div class="cards" id="summaryCards"></div>
+    </section>
+
+    <section class="panel">
+      <h2>定位资料按需加载与字节预算</h2>
+      <div id="byteMeter" class="byte-meter"></div>
+      <div class="table-wrap">
+        <table class="map-table" id="mapTable">
+          <thead><tr><th>指纹</th><th>资料文件</th><th>响应字节</th><th>包含定位行</th><th>对应稿号</th><th>加载方式</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="note">公开端页面从不请求本表；诊断端只加载报告中实际出现的指纹对应的资料，且资料只含坐标（入口/生成行→稿号/稿内行），不含源稿正文。</p>
+    </section>
+
+    <section class="panel">
+      <h2>Headline 对照：同入口、同生成行 42，不同稿号</h2>
+      <div id="headlineCompare" class="headline-compare"></div>
+    </section>
+
+    <section class="panel">
+      <h2>37 条到达记录与归属结果</h2>
+      <div class="table-wrap tall">
+        <table class="report-table" id="replayTable">
+          <thead>
+            <tr><th>到达#</th><th>构建指纹</th><th>线程入口</th><th>生成行</th><th>投递序</th><th>去重</th><th>归属结果</th><th>串版</th></tr>
+          </thead>
+          <tbody id="replayTbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel" id="diagSelfPanel">
+      <h2>诊断端核验（真实断言）</h2>
+      <ul id="diagCheckList" class="checks"><li class="pending">初始化…</li></ul>
+      <details>
+        <summary>机器可读结果 window.__DIAGNOSTIC_SELFTEST__</summary>
+        <pre id="diagJson" class="json">（尚未生成）</pre>
+      </details>
+    </section>
+  </main>
+
+  <footer class="foot">
+    全部数据为随题合成样例，仅经 localhost 访问；不联网、不读取凭据、不上传任何内容。
+  </footer>
+
+  <script type="module" src="./diagnostic.js"></script>
+</body>
+</html>

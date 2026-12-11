@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>公开预览 · 缩略图线程换版晚错场景（本地合成）</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="title-block">
+      <h1>公开网页 · 缩略图预览</h1>
+      <p class="sub">飞书原始题面的本地合成实现 · 仅 localhost · 输入均为随题虚构样例</p>
+    </div>
+    <div class="build-badge" id="buildBadge">
+      <span>当前构建</span>
+      <strong id="buildName">冷开中…</strong>
+      <code id="buildFp">—</code>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel" id="scenarioPanel">
+      <div class="panel-row">
+        <button id="rerunBtn" type="button" class="btn btn-primary">冷开重跑（两版真实报错）</button>
+        <button id="switchBtn" type="button" class="btn">立即切换到构建 B</button>
+        <a class="btn btn-link" href="../internal/diagnostic.html">打开内部诊断端 →</a>
+        <span id="phaseLabel" class="phase">初始化…</span>
+      </div>
+      <p class="hint">
+        时间线：冷开构建 A 并启动缩略图 Worker；约 1.1s 换版到 B；B 的同名线程在生成第 42 行先报错；
+        A 旧线程的延迟故障约 3.2s 后才在<strong>同一生成行 42</strong> 报错。每份报告只含
+        <code>fp</code>（本次构建指纹）、<code>entry</code>（线程入口）、<code>line</code>（真实生成行号）。
+      </p>
+      <div class="tiles" id="tiles" aria-label="缩略图画廊（合成像素真实降采样绘制）"></div>
+    </section>
+
+    <section class="panel">
+      <h2>外发故障报告（按实际到达顺序）</h2>
+      <div class="table-wrap">
+        <table class="report-table" id="reportTable">
+          <thead>
+            <tr><th>#</th><th>到达时刻</th><th>构建指纹</th><th>线程入口</th><th>生成行</th><th>来源</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div id="transportState" class="transport">报告通道：初始化…</div>
+    </section>
+
+    <section class="panel" id="selfCheckPanel">
+      <h2>本页实时核验（公开端数据最小化）</h2>
+      <ul id="selfCheckList" class="checks"><li class="pending">场景运行中，等待两版真实报错…</li></ul>
+      <details>
+        <summary>查看机器可读自检 JSON（window.__PUBLIC_SELFTEST__）</summary>
+        <pre id="selfCheckJson" class="json">（尚未生成）</pre>
+      </details>
+    </section>
+  </main>
+
+  <footer class="foot">
+    公开端不加载、不请求任何内部定位资料（版本映射表）或私有源稿；
+    报告仅含三字段，经本地收集端点落盘到工作区 <code>data/</code>，
+    可用 <code>node scripts/verify-http.mjs</code> 做 HTTP 级核验。
+  </footer>
+
+  <script type="module" src="./public-app.js"></script>
+</body>
+</html>

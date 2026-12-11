@@ -1,0 +1,5 @@
+node_modules/
+data/captured-reports.jsonl
+data/captured-reports.*.jsonl
+.DS_Store
+*.log

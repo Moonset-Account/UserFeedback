@@ -1,0 +1,108 @@
+使用浏览器：/Applications/Google Chrome.app/Contents/MacOS/Google Chrome
+等待公开页场景自检（冷开 A→B，约 4–6 秒）…
+公开页自检 ok=true
+  ✅ 公开端私有源资料响应数 = 0（fetch/XHR/Worker/ResourceTiming 四层观测）
+  ✅ 两版 Worker + 两版主线程同名动作均在真实生成行 42 报错（共 4 条 headline）
+  ✅ 到达顺序：B worker#42 先于 A 旧线程 worker#42（旧错晚到且指纹各自正确）
+  ✅ Worker 报告行号来自 ErrorEvent.lineno，均为 42
+  ✅ 外发报告仅三字段且无合成源稿标记/正文泄漏
+  ✅ 普通预览真实渲染出 ≥8 张合成缩略图画布（正常条件）
+  观测请求 3 个；私有命中 0
+等待内部诊断页自检…
+诊断页自检 ok=true
+  ✅ 夹具确为 37 条记录
+  ✅ 去重后 16 个唯一三元组、21 条重复投递
+  ✅ 正确模式下 16 个唯一报告全部按自身指纹解析
+  ✅ 正确模式串版数为 0，A 全部→DRAFT-JIA、B 全部→DRAFT-YI
+  ✅ Headline 归属：A worker#42→原稿甲:7；B worker#42→原稿乙:11；主线程同名动作分别→甲:33 / 乙:47
+  ✅ 乱序到达中 B worker#42 首次位置(1)早于 A 旧线程 worker#42(24)
+  ✅ 两份定位资料合计 1509B ≤ 2048B，且每份 ≤ 1024B
+  ✅ 错误对照模式确实把 A 的 8 个唯一报告串到最新 B（A worker#42 被误归 DRAFT-YI:11），反证指纹隔离的必要性
+  ✅ 37 条回放记录均为三字段最小报告，不含合成源稿标记/正文
+
+BROWSER-CHECK: ALL BROWSER ASSERTIONS PASSED
+PROBE_RESULT {
+  "ran": true,
+  "ok": true,
+  "browser": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+  "pub": {
+    "ok": true,
+    "checks": [
+      [
+        "no-private-requests",
+        true
+      ],
+      [
+        "four-headline-reports",
+        true
+      ],
+      [
+        "late-a-order",
+        true
+      ],
+      [
+        "worker-lineno-real",
+        true
+      ],
+      [
+        "payload-minimal",
+        true
+      ],
+      [
+        "tiles-painted",
+        true
+      ]
+    ],
+    "privateHits": []
+  },
+  "diag": {
+    "ok": true,
+    "checks": [
+      [
+        "fixture-count",
+        true
+      ],
+      [
+        "dedupe",
+        true
+      ],
+      [
+        "correct-resolved",
+        true
+      ],
+      [
+        "correct-no-cross",
+        true
+      ],
+      [
+        "headline-jia-yi",
+        true
+      ],
+      [
+        "narrative-order",
+        true
+      ],
+      [
+        "byte-budget",
+        true
+      ],
+      [
+        "naive-contrast",
+        true
+      ],
+      [
+        "no-source-body",
+        true
+      ]
+    ]
+  }
+}
+✔ TEMP real-browser CDP probe (15458.3255ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 16070.311584

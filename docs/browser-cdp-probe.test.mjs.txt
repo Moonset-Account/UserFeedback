@@ -1,0 +1,20 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { runBrowserCheck } from '../scripts/browser-check.mjs';
+
+test('TEMP real-browser CDP probe', { timeout: 180000 }, async () => {
+  const r = await runBrowserCheck();
+  console.log('PROBE_RESULT', JSON.stringify({
+    ran: r.ran,
+    ok: r.ok,
+    browser: r.browser,
+    error: r.error,
+    pub: r.pub ? { ok: r.pub.ok, checks: (r.pub.checks ?? []).map((c) => [c.id, c.pass]), privateHits: r.pub.checks?.find((c) => c.id === 'no-private-requests')?.detail } : null,
+    diag: r.diag ? { ok: r.diag.ok, checks: (r.diag.checks ?? []).map((c) => [c.id, c.pass]) } : null,
+  }, null, 2));
+  if (!r.ran) {
+    console.log('NO_BROWSER_FOUND');
+    return;
+  }
+  assert.equal(r.ok, true, 'browser self-checks must pass');
+});

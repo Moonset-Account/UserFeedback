@@ -1,0 +1,20 @@
+{
+  "name": "thumb-thread-fingerprint-diagnosis",
+  "version": "1.0.0",
+  "private": true,
+  "description": "合成题面实现：缩略图线程换版晚错的指纹隔离归属 + 公开端数据最小化（仅 localhost 合成输入）",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "serve:py": "python3 -m http.server 8123",
+    "fixtures": "node scripts/build-fixtures.mjs",
+    "check:lines": "node scripts/check-generated-lines.mjs",
+    "test": "node --test",
+    "verify:http": "node scripts/verify-http.mjs",
+    "browser:check": "node scripts/browser-check.mjs"
+  },
+  "license": "MIT"
+}
