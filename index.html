@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>试映页 · 双版本字幕</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="page">
+    <h1 class="page-title">试映页 · 同语种双版本字幕</h1>
+
+    <!-- 播放器：舞台尺寸固定，字幕槽绝对定位且固定预留 48px，任何字幕变化都不引起文档回流 -->
+    <section class="player" aria-label="试映播放器">
+      <div class="stage" data-testid="stage">
+        <div class="stage-picture" aria-hidden="true">
+          <span class="stage-badge">合成画面 · 无外部素材</span>
+        </div>
+        <div class="timecode" data-testid="timecode">00:00.0 / 00:08.0</div>
+
+        <!-- 字幕槽：始终保留 48px（两套公开版面中的较大值），24px 短句与 48px 长句均不改变布局 -->
+        <div class="subtitle-slot is-waiting"
+             data-testid="subtitle-slot"
+             role="log" aria-live="off" aria-label="当前版本字幕"></div>
+      </div>
+
+      <!-- 控制条位于正常流中、舞台高度恒定，因此其相对视口位置不受字幕等待/就绪影响 -->
+      <div class="control-bar" data-testid="control-bar">
+        <button type="button" class="play-btn" data-testid="play-btn" aria-pressed="false">播放</button>
+        <input class="seek-slider" data-testid="seek-slider"
+               type="range" min="0" max="8" step="0.1" value="0"
+               aria-label="播放进度（秒）">
+        <span class="duration">8.0s</span>
+      </div>
+    </section>
+
+    <!-- 字幕轨面板：两个版本各有选择按钮与编辑提示按钮；非活跃（隐藏）轨的编辑提示始终可用 -->
+    <section class="track-panel" aria-label="字幕轨选择">
+      <h2 class="panel-title">字幕轨（中文）</h2>
+      <div class="track-row" data-testid="track-row-theatrical">
+        <div class="track-meta">
+          <span class="track-name">院线版</span>
+          <span class="track-status" data-testid="track-status-theatrical">未加载</span>
+        </div>
+        <div class="track-actions">
+          <button type="button" class="select-btn" data-testid="select-btn-theatrical" data-version="theatrical">选用</button>
+          <button type="button" class="edit-btn" data-testid="edit-btn-theatrical" data-version="theatrical">编辑提示</button>
+        </div>
+      </div>
+      <div class="track-row" data-testid="track-row-director">
+        <div class="track-meta">
+          <span class="track-name">导演版</span>
+          <span class="track-status" data-testid="track-status-director">未加载</span>
+        </div>
+        <div class="track-actions">
+          <button type="button" class="select-btn" data-testid="select-btn-director" data-version="director">选用</button>
+          <button type="button" class="edit-btn" data-testid="edit-btn-director" data-version="director">编辑提示</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 编辑提示弹层：fixed 定位，不参与文档流，避免任何布局位移 -->
+  <div class="editor-modal" data-testid="editor-root" hidden>
+    <div class="editor-dialog" role="dialog" aria-modal="true" aria-label="字幕编辑提示">
+      <div class="editor-head">
+        <span class="editor-title" data-testid="editor-title">编辑提示</span>
+        <button type="button" class="editor-close" data-testid="editor-close" aria-label="关闭">×</button>
+      </div>
+      <ul class="editor-cues" data-testid="editor-cues"></ul>
+      <label class="editor-note-label" for="editor-note">提示备注</label>
+      <textarea id="editor-note" class="editor-note" data-testid="editor-note" rows="3"></textarea>
+      <div class="editor-foot">
+        <span class="editor-saved" data-testid="editor-saved" role="status"></span>
+        <button type="button" class="editor-save" data-testid="editor-save">保存提示</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>双版本字幕 · 本地测试运行器</title>
+  <style>
+    body { font-family: -apple-system, "PingFang SC", sans-serif; margin: 0; padding: 20px; background: #0f131b; color: #dfe6f1; }
+    h1 { font-size: 17px; }
+    #summary { margin: 10px 0 16px; font-size: 14px; }
+    table { border-collapse: collapse; width: 100%; font-size: 13px; }
+    th, td { border: 1px solid #2a3550; padding: 6px 9px; text-align: left; vertical-align: top; }
+    th { background: #182133; }
+    tr.pass td:nth-child(3) { color: #7fd3a4; font-weight: 600; }
+    tr.fail td:nth-child(3) { color: #ff8f8f; font-weight: 600; }
+    tr.fail { background: #2a1718; }
+    #iframes iframe { position: absolute; left: -10000px; top: 0; background: #fff; }
+    #banner { font-size: 12px; color: #8fa0bd; }
+  </style>
+</head>
+<body>
+  <h1>双版本字幕 · 本地测试运行器（仅合成输入 / localhost）</h1>
+  <div id="banner">被测页面在离屏 iframe 中以真实布局渲染；窄屏用 360px 宽 iframe 复现。</div>
+  <div id="summary">运行中…</div>
+  <table id="results">
+    <thead><tr><th>套件</th><th>用例</th><th>结果</th><th>耗时(ms)</th><th>错误信息</th></tr></thead>
+    <tbody></tbody>
+  </table>
+  <div id="iframes" aria-hidden="true"></div>
+  <script type="module" src="./runner.js"></script>
+</body>
+</html>

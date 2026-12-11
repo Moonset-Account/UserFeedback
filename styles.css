@@ -1,0 +1,230 @@
+/* 基础 */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: #10131a;
+  color: #e8ecf3;
+}
+.page {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 20px 16px 48px;
+}
+.page-title { font-size: 18px; font-weight: 600; margin: 0 0 16px; }
+
+/* 播放器舞台：尺寸由宽高比锁定，字幕绝对定位于槽内，舞台高度永不随字幕变化 */
+.player { width: 100%; }
+.stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 10px;
+  overflow: hidden;
+  background:
+    radial-gradient(120% 90% at 30% 20%, #243049 0%, #141a28 60%, #0c1018 100%);
+  border: 1px solid #232a3a;
+}
+.stage-picture {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.stage-badge {
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  color: #7d8aa5;
+  border: 1px dashed #3a4560;
+  border-radius: 999px;
+  padding: 6px 14px;
+}
+.timecode {
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+  color: #aeb9cf;
+  background: rgba(0, 0, 0, 0.35);
+  padding: 3px 8px;
+  border-radius: 6px;
+}
+
+/* 字幕槽：固定 48px（短句 24px / 长句 48px 两套版面中的较大值），始终占位 */
+.subtitle-slot {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 48px;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 16px;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0));
+}
+.subtitle-slot.is-waiting::after {
+  content: "字幕等待中";
+  font-size: 12px;
+  line-height: 24px;
+  color: #93a0b8;
+}
+/* 活跃字幕：line-height 固定 24px，单行即 24px、两行即 48px，均落在预留槽内 */
+.cue {
+  margin: 0;
+  font-size: 17px;
+  line-height: 24px;
+  text-align: center;
+  white-space: pre-line;
+  color: #f5f7fb;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
+}
+
+/* 控制条：舞台尺寸恒定 + 控制条在正常流中，字幕等待/就绪不会推动它 */
+.control-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 10px;
+  padding: 10px 12px;
+  background: #1a2130;
+  border: 1px solid #232c40;
+  border-radius: 10px;
+}
+.play-btn {
+  min-width: 64px;
+  padding: 6px 12px;
+  border: 0;
+  border-radius: 8px;
+  background: #3d7bf5;
+  color: #fff;
+  font-size: 14px;
+  cursor: pointer;
+}
+.play-btn[aria-pressed="true"] { background: #b0641f; }
+.seek-slider { flex: 1; }
+.duration { font-variant-numeric: tabular-nums; font-size: 13px; color: #aeb9cf; }
+
+/* 字幕轨面板 */
+.track-panel {
+  margin-top: 18px;
+  background: #161d2b;
+  border: 1px solid #232c40;
+  border-radius: 10px;
+  padding: 14px 16px;
+}
+.panel-title { font-size: 14px; font-weight: 600; margin: 0 0 10px; color: #c6d0e2; }
+.track-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-top: 1px solid #232c40;
+}
+.track-row:first-of-type { border-top: 0; }
+.track-meta { display: flex; align-items: baseline; gap: 10px; min-width: 0; }
+.track-name { font-size: 14px; }
+.track-status {
+  font-size: 12px;
+  line-height: 20px;
+  min-width: 56px;
+  color: #8fa0bd;
+}
+.track-row.is-active .track-name { color: #8ab2ff; font-weight: 600; }
+.track-row.is-active .track-status { color: #7fd3a4; }
+.track-actions { display: flex; gap: 8px; flex-shrink: 0; }
+.select-btn, .edit-btn {
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid #33405c;
+  background: #202a3d;
+  color: #dbe4f2;
+  font-size: 13px;
+  cursor: pointer;
+}
+.track-row.is-active .select-btn { border-color: #3d7bf5; background: #24406f; }
+/* 隐藏轨的编辑提示按钮保持可用态，不做禁用 */
+.edit-btn { border-color: #4a5a2c; background: #28331d; }
+.edit-btn:hover { background: #34431f; }
+
+/* 编辑提示弹层：fixed 定位，不影响播放器文档流 */
+.editor-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(6, 9, 14, 0.62);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 50;
+}
+.editor-modal[hidden] { display: none; }
+.editor-dialog {
+  width: min(520px, 100%);
+  max-height: 86vh;
+  overflow: auto;
+  background: #1a2231;
+  border: 1px solid #2c3850;
+  border-radius: 12px;
+  padding: 16px;
+}
+.editor-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.editor-title { font-size: 15px; font-weight: 600; }
+.editor-close {
+  border: 0; background: transparent; color: #aeb9cf;
+  font-size: 20px; cursor: pointer; line-height: 1;
+}
+.editor-cues {
+  list-style: none;
+  margin: 0 0 12px;
+  padding: 0;
+  max-height: 220px;
+  overflow: auto;
+  border: 1px solid #2c3850;
+  border-radius: 8px;
+}
+.editor-cues li {
+  padding: 8px 10px;
+  border-bottom: 1px solid #232c40;
+  font-size: 13px;
+  white-space: pre-line;
+  line-height: 20px;
+}
+.editor-cues li:last-child { border-bottom: 0; }
+.editor-cues .cue-time { color: #8fa0bd; font-variant-numeric: tabular-nums; margin-right: 8px; }
+.editor-note-label { display: block; font-size: 13px; color: #aeb9cf; margin-bottom: 6px; }
+.editor-note {
+  width: 100%;
+  resize: vertical;
+  border-radius: 8px;
+  border: 1px solid #33405c;
+  background: #121927;
+  color: #e8ecf3;
+  padding: 8px 10px;
+  font-size: 13px;
+  font-family: inherit;
+}
+.editor-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; }
+.editor-saved { font-size: 12px; color: #7fd3a4; }
+.editor-save {
+  padding: 7px 16px;
+  border: 0;
+  border-radius: 8px;
+  background: #3d7bf5;
+  color: #fff;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+/* 窄屏：字号缩小但行高仍锁定 24px，槽高仍为 48px，版面切换不产生回流 */
+@media (max-width: 480px) {
+  .page { padding: 12px 10px 32px; }
+  .cue { font-size: 14px; }
+  .subtitle-slot { padding: 0 10px; }
+  .track-row { flex-direction: column; align-items: stretch; }
+  .track-actions { justify-content: flex-end; }
+}
