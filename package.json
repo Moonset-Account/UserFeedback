@@ -1,0 +1,11 @@
+{
+  "name": "typeset-location-minimization",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "本地静态前端演示：排版机错误定位条目汇集与外发数据最小化（纯合成数据，无依赖）",
+  "scripts": {
+    "test": "node tests/run-node.mjs",
+    "serve": "python3 -m http.server 8000"
+  }
+}

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>测试集 · 错误定位条目数据最小化</title>
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body>
+    <header class="page-head">
+      <h1>测试集（浏览器环境）</h1>
+      <p>
+        与 <code>tests/run-node.mjs</code> 共用同一份用例（<code>tests/cases.js</code>），
+        覆盖正常路径、边界条件、防御性最小化与本地性能阈值。全部数据为合成数据，仅含 localhost。
+      </p>
+      <p><a href="../index.html">← 返回收件页</a></p>
+    </header>
+    <main>
+      <section class="card">
+        <button id="run-tests" type="button">在浏览器中运行全部测试</button>
+        <div id="test-output" class="test-output">
+          <p class="muted">尚未运行。</p>
+        </div>
+      </section>
+    </main>
+    <script type="module">
+      import { registerTests } from "./cases.js";
+      import { createHarness, renderResults } from "./browser-harness.js";
+
+      document.getElementById("run-tests").addEventListener("click", () => {
+        const harness = createHarness();
+        registerTests(harness);
+        renderResults(harness.results, document.getElementById("test-output"));
+      });
+    </script>
+  </body>
+</html>

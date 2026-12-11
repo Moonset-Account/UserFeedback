@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>排版错误定位 · 收件页（本地演示）</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="page-head">
+      <h1>排版机错误定位收件页</h1>
+      <p class="subtitle">
+        本地静态演示：汇集多台排版机的错误定位条目，供外部印厂查阅。
+        内部缓存保留完整原始地址；外发索引仅保留卷别、公开稿号、行、列。
+      </p>
+      <nav>
+        <a href="tests/browser.html">打开浏览器测试集</a>
+      </nav>
+    </header>
+
+    <main class="grid">
+      <section class="card">
+        <h2>1. 载入 / 录入条目</h2>
+        <div class="row-actions">
+          <button id="load-samples" type="button">载入合成样例（卷A/卷B 同名稿等 8 条）</button>
+          <button id="clear-all" type="button" class="secondary">清空</button>
+        </div>
+        <form id="entry-form" class="stack">
+          <label>
+            卷别
+            <input name="volume" required placeholder="例如：卷A" />
+          </label>
+          <label>
+            来源 URL（内部，可含用户名/目录/查询参数）
+            <input
+              name="sourceUrl"
+              required
+              placeholder="http://operator.alice@localhost:8081/typeset/internal/queue37/drafts/%E6%A0%A1%E7%A8%BF.pdf?station=3"
+            />
+          </label>
+          <div class="two-col">
+            <label>
+              行（≥1 整数）
+              <input name="row" type="number" min="1" step="1" required />
+            </label>
+            <label>
+              列（≥1 整数）
+              <input name="column" type="number" min="1" step="1" required />
+            </label>
+          </div>
+          <button type="submit">收入条目</button>
+        </form>
+        <p id="entry-message" class="message" role="status"></p>
+      </section>
+
+      <section class="card">
+        <h2>2. 唯一找回（卷别 + 公开稿号 + 行 + 列）</h2>
+        <form id="lookup-form" class="stack">
+          <label>
+            卷别
+            <input name="volume" list="volume-list" required placeholder="例如：卷A" />
+            <datalist id="volume-list"></datalist>
+          </label>
+          <label>
+            公开稿号
+            <input name="publicId" list="publicid-list" required placeholder="例如：校稿.pdf" />
+            <datalist id="publicid-list"></datalist>
+          </label>
+          <div class="two-col">
+            <label>
+              行
+              <input name="row" type="number" min="1" step="1" required />
+            </label>
+            <label>
+              列
+              <input name="column" type="number" min="1" step="1" required />
+            </label>
+          </div>
+          <button type="submit">找回定位</button>
+        </form>
+        <div id="lookup-result" class="lookup-result"></div>
+      </section>
+
+      <section class="card wide">
+        <h2>3. 外发索引 vs 内部缓存</h2>
+        <div class="row-actions">
+          <button id="export-public" type="button">下载外发索引 JSON（最小化）</button>
+          <button id="toggle-view" type="button" class="secondary">切换查看内部缓存</button>
+        </div>
+        <p class="muted">
+          当前显示：<strong id="view-label">外发索引（最小化，可对外）</strong>
+        </p>
+        <pre id="index-view" class="json-view"></pre>
+      </section>
+
+      <section class="card wide">
+        <h2>4. 数据最小化审计（防御性验证）</h2>
+        <p class="muted">
+          对外发索引全文计数：用户名、目录前缀、查询参数等敏感 token 的出现次数必须为 0。
+          默认载入样例配套 token，也可追加自定义 token（每行一个）。
+        </p>
+        <form id="audit-form" class="stack">
+          <label>
+            额外敏感 token（可选，每行一个）
+            <textarea
+              name="extraTokens"
+              rows="3"
+              placeholder="例如：queue37&#10;operator.alice"
+            ></textarea>
+          </label>
+          <button type="submit">审计当前外发索引</button>
+        </form>
+        <div id="audit-result"></div>
+      </section>
+
+      <section class="card wide">
+        <h2>5. 本地性能验证（1 万条合成条目）</h2>
+        <div class="row-actions">
+          <button id="perf-run" type="button">运行性能验证（独立存储，不影响当前数据）</button>
+        </div>
+        <div id="perf-result"></div>
+      </section>
+    </main>
+
+    <footer class="page-foot">
+      仅合成输入与 localhost · 不联网 · 不读取凭据 · 不上传任何数据
+    </footer>
+
+    <script type="module" src="src/app.js"></script>
+  </body>
+</html>
