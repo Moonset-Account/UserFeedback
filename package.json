@@ -1,0 +1,13 @@
+{
+  "name": "local-hmac-seat-desk",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "本地 HMAC-SHA-256 审签席：两席各自持不可导出的本机钥匙。",
+  "scripts": {
+    "serve": "node scripts/serve.mjs",
+    "test": "node --test tests/model.test.mjs tests/serve.test.mjs",
+    "test:browser": "node --test tests/browser.e2e.mjs",
+    "test:all": "npm run test && npm run test:browser"
+  }
+}

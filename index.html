@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>本地 HMAC-SHA-256 审签席</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231d3a4d'/%3E%3Cpath d='M8 16h16M16 8v16' stroke='%235ad1ff' stroke-width='2.5'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <h1>本地 HMAC-SHA-256 审签席</h1>
+      <p class="subtitle">两席各自持一把不可导出的本机钥匙；共页缓存可清，钥匙不出本机。</p>
+    </div>
+    <div class="toolbar" aria-label="公共操作">
+      <button id="btn-clear-cache" type="button">清空公共页面缓存</button>
+      <button id="btn-selftest" type="button">运行本页自检</button>
+    </div>
+  </header>
+
+  <main class="seats" id="seats">
+    <!-- 席位面板由 app.js 生成 -->
+  </main>
+
+  <section class="logpanel" aria-live="polite">
+    <h2>操作记录</h2>
+    <ul id="log" class="log"></ul>
+  </section>
+
+  <footer class="foot">
+    <p>本页不发起任何外部网络请求；钥匙只存于本机 IndexedDB，且创建时即设为不可导出。</p>
+  </footer>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
