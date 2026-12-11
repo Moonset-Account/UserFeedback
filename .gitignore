@@ -1,0 +1,6 @@
+# 生成产物，全部可由 run_tests.py / 各构建脚本重建
+/internal/
+/site/
+__pycache__/
+*.pyc
+.DS_Store
