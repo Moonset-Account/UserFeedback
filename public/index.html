@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>多级批注公开化 · 本地样张</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <h1>多级批注公开化</h1>
+        <p class="subtitle">按“最近祖先 + 显式重新授权”计算可见文字，生成可核验的公开节选。全部计算在本机浏览器内完成。</p>
+      </div>
+      <span class="badge" id="offline-badge">本地运行 · 无网络请求</span>
+    </header>
+
+    <main class="layout">
+      <section class="panel editor-panel" aria-labelledby="editor-title">
+        <div class="panel-head">
+          <h2 id="editor-title">源批注稿（XML）</h2>
+          <div class="actions">
+            <button id="btn-sample" type="button" class="ghost">载入随题样例</button>
+            <button id="btn-boundary" type="button" class="ghost">载入边界样例</button>
+            <button id="btn-run" type="button" class="primary">生成公开节选</button>
+          </div>
+        </div>
+        <label class="sr-only" for="source">源批注稿 XML</label>
+        <textarea id="source" spellcheck="false" autocomplete="off" placeholder="&lt;doc 授权=&quot;公开&quot;&gt; ... &lt;/doc&gt;"></textarea>
+        <p class="hint">支持元素：doc &gt; p &gt; 段（可递归）。属性：id、授权（公开/内部）、重新授权（true/false）。输入上限 1,000,000 字符、100,000 个元素、嵌套 256 层。</p>
+      </section>
+
+      <section class="panel result-panel" aria-labelledby="result-title">
+        <div class="panel-head">
+          <h2 id="result-title">公开节选</h2>
+          <div class="actions">
+            <button id="btn-deliver" type="button" class="primary" disabled>发往另一份文档</button>
+          </div>
+        </div>
+
+        <div id="error-box" class="error-box" role="alert" hidden></div>
+
+        <div id="empty-state" class="empty-state">运行后在此显示公开段落。被遮内容不会写入 DOM。</div>
+
+        <ol id="paragraph-list" class="paragraph-list" aria-live="polite"></ol>
+
+        <dl id="stats" class="stats" hidden>
+          <div><dt>公开段落</dt><dd id="stat-paragraphs">0</dd></div>
+          <div><dt>公开文字</dt><dd id="stat-chars">0</dd></div>
+          <div><dt>遮蔽文本节点</dt><dd id="stat-hidden">0</dd></div>
+          <div><dt>提示</dt><dd id="stat-warnings">0</dd></div>
+        </dl>
+
+        <div id="warnings-box" class="warnings" hidden>
+          <h3>解析与授权提示</h3>
+          <ul id="warning-list"></ul>
+        </div>
+
+        <div id="delivery-box" class="delivery" hidden>
+          <h3>发往另一份文档的核验</h3>
+          <ul id="check-list"></ul>
+          <p class="transcript-label">接收方重组全文：</p>
+          <pre id="transcript"></pre>
+          <details>
+            <summary>查看发送的公开稿 XML</summary>
+            <pre id="payload"></pre>
+          </details>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <span>样例与输入均为合成数据，仅在本机 localhost 运行。</span>
+    </footer>
+  </body>
+</html>

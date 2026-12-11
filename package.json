@@ -1,0 +1,15 @@
+{
+  "name": "annotation-publication-local",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "多级 XML 批注授权继承与公开节选，纯本地前端实现",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test test/core.test.mjs test/server.test.mjs",
+    "test:ui": "node --test test/ui.test.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
