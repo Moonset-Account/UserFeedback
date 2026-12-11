@@ -1,0 +1,22 @@
+{
+  "name": "feishu-slides-share-minimization",
+  "version": "1.0.0",
+  "private": true,
+  "description": "飞书原始题面本地复现：投影片对外分享的白名单参数最小化、同源地域两跳回执与页码片段保留（全合成输入，仅 localhost）",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "serve": "node server/local-server.mjs",
+    "serve:py": "python3 -m http.server 8124",
+    "test": "node --test tests/share-core.test.mjs tests/server-integration.test.mjs",
+    "test:unit": "node --test tests/share-core.test.mjs",
+    "test:server": "node --test tests/server-integration.test.mjs",
+    "test:e2e": "node tests/e2e-chrome.mjs",
+    "test:e2e:test": "node --test tests/e2e-chrome.test.mjs",
+    "verify": "bash scripts/verify.sh",
+    "check:privacy": "node scripts/check-privacy.mjs"
+  },
+  "license": "MIT"
+}

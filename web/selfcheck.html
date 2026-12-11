@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="referrer" content="no-referrer" />
+  <title>浏览器内自检 · 分享最小化规则</title>
+  <link rel="stylesheet" href="/web/assets/app.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>浏览器内自检（真实 Chrome/Safari 执行）</h1>
+    <p>在浏览器中直接 import 同一份 <code>shared/share-core.mjs</code> 与合成样例，执行正常与边界断言。结果同时写入 <code>window.__SELFCHECK_RESULT</code>，供 CDP E2E 读取。</p>
+  </header>
+  <main class="wrap grid">
+    <section class="card">
+      <h2>结果汇总 <span id="summary" class="badge info">运行中…</span></h2>
+      <ul class="test-list" id="results"></ul>
+      <div class="btn-row">
+        <a class="btn secondary small" href="/web/index.html">返回控制台</a>
+        <a class="btn ghost small" href="/web/viewer.html?lang=fr&amp;slide=1#page=1">打开冷开法语页</a>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="/web/assets/selfcheck.js"></script>
+</body>
+</html>

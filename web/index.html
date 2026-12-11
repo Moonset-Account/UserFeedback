@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="referrer" content="no-referrer" />
+  <title>投影片分享 · 数据最小化本地核验台</title>
+  <link rel="stylesheet" href="/web/assets/app.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>浏览器入口 · 飞书投影片对外分享题面本地复现</h1>
+    <p>
+      用全合成输入在本机复现题面链路：当前页携带可重复的 <code>lang/slide</code>、页码片段
+      <code>#page=N</code> 与另存于地址的讲席身份；公开链接经一次<strong>同源地域跳转</strong>到达最终页；
+      两跳各留请求回执，查询仅含当下获准的 <code>lang/slide</code>，重复值与空值顺序一致，
+      片段保留原页码；回执中内部席位名与内部来源地址合计零次。
+    </p>
+    <div class="tags">
+      <span class="tag">Node 零依赖本地服务</span>
+      <span class="tag">真实 Chrome CDP E2E</span>
+      <span class="tag">node:test 单元/集成测试</span>
+      <span class="tag">合成数据 · 不联网</span>
+    </div>
+  </header>
+
+  <main class="wrap grid">
+    <section class="card">
+      <h2>① 打开场景</h2>
+      <div class="grid cols-3">
+        <div class="callout info u-margin-0">
+          <strong>冷开法语页（正常基线）</strong>
+          <p class="muted scenario-desc">直接以 <code>lang=fr&amp;slide=1#page=1</code> 冷开，应稳定渲染法语第 1 页。</p>
+          <a class="btn small" href="/web/viewer.html?lang=fr&amp;slide=1#page=1">打开冷开法语页</a>
+        </div>
+        <div class="callout warn u-margin-0">
+          <strong>退回历史位置（问题快照）</strong>
+          <p class="muted scenario-desc">地址含 <code>lang=en&amp;lang=fr</code>、<code>slide=2&amp;slide=&amp;slide=6</code>、<code>speaker</code> 与内部 <code>from</code>、<code>#page=6</code>。</p>
+          <a class="btn small secondary" id="open-history" href="#">打开历史位置地址</a>
+        </div>
+        <div class="callout ok u-margin-0">
+          <strong>直接走完整两跳（接收端）</strong>
+          <p class="muted scenario-desc">打开第一跳地域入口，观察 302、片段继承、第二跳下载与回执对照。</p>
+          <a class="btn small" href="/region/enter?lang=en&amp;lang=fr&amp;slide=2&amp;slide=&amp;slide=6#page=6">打开公开链接（两跳）</a>
+        </div>
+      </div>
+      <div class="btn-row">
+        <a class="btn ghost small" href="/web/selfcheck.html">浏览器内自检页（真实执行断言）</a>
+        <a class="btn ghost small" href="/__receipts" target="_blank" rel="noopener noreferrer">查看两跳回执 JSON</a>
+        <a class="btn ghost small" href="/__privacy-scan" target="_blank" rel="noopener noreferrer">回执隐私标记扫描</a>
+        <button class="btn ghost small" id="btn-reset" type="button">清空回执与日志（/__reset）</button>
+      </div>
+      <div class="status-line" id="console-status"></div>
+    </section>
+
+    <section class="card">
+      <h2>② 服务与回执实时状态</h2>
+      <div class="kv">
+        <dt>本地服务健康</dt><dd id="health">检测中…</dd>
+        <dt>第一跳回执（region-gateway）</dt><dd id="region-count">—</dd>
+        <dt>第二跳回执（deck-download）</dt><dd id="deck-count">—</dd>
+        <dt>私有标记合计命中</dt><dd id="privacy-total">—</dd>
+      </div>
+      <div id="receipt-table" class="u-mt-14"></div>
+      <div class="btn-row">
+        <button class="btn secondary small" id="btn-refresh" type="button">刷新状态</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>③ 命令行核验（在本目录执行）</h2>
+      <table class="receipts">
+        <thead><tr><th>目的</th><th>命令</th><th>说明</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>启动浏览器入口服务</td>
+            <td class="mono">npm run serve</td>
+            <td>打开 <code>http://127.0.0.1:8123/</code>（零依赖 Node）</td>
+          </tr>
+          <tr>
+            <td>纯逻辑 + 真实 HTTP 集成测试</td>
+            <td class="mono">npm test</td>
+            <td>node:test 单元边界 + 起临时端口走真实 302 链与回执扫描</td>
+          </tr>
+          <tr>
+            <td>真实 Chrome 历史退回 E2E</td>
+            <td class="mono">npm run test:e2e</td>
+            <td>CDP 驱动本机 Chrome：冷开→后退→分享→新标签两跳→断言</td>
+          </tr>
+          <tr>
+            <td>一键全量核验</td>
+            <td class="mono">bash scripts/verify.sh</td>
+            <td>依次运行全部测试并输出汇总</td>
+          </tr>
+          <tr>
+            <td>运行中服务的隐私扫描</td>
+            <td class="mono">npm run check:privacy</td>
+            <td>读取回执与 logs/*.jsonl，统计私有标记次数</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>④ 验收点与题面映射</h2>
+      <ul class="test-list">
+        <li><span class="mark pass">1</span><div><strong>两跳查询只含许可项：</strong>分享构造器与服务端都使用 <code>projectAllowed</code> 白名单（仅 <code>lang/slide</code>，大小写敏感），<code>speaker/from</code> 等在构造时即被剔除。</div></li>
+        <li><span class="mark pass">2</span><div><strong>重复值与空值顺序一致：</strong>解析保留有序键值对（不去重、不排序），第一跳 302 的 Location 与第二跳 <code>/api/deck</code> 查询为同一规范串，测试逐项深比较。</div></li>
+        <li><span class="mark pass">3</span><div><strong>片段保留原页码：</strong>片段不进入 HTTP 请求；302 Location 不含片段，浏览器继承 <code>#page=6</code>；落地页以片段渲染第 6 页（真实 Chrome 断言）。</div></li>
+        <li><span class="mark pass">4</span><div><strong>历史退回不再默认英文：</strong>生效语言取最后一个非空 <code>lang</code>，<code>lang=en&amp;lang=fr</code> 解析为 <code>fr</code>，修复旧 <code>URLSearchParams.get()</code> 取首值导致的陈旧英文。</div></li>
+        <li><span class="mark pass">5</span><div><strong>私有数据零次：</strong>回执只存投影查询与被剔除键名；访问日志不记 query；<code>Referrer-Policy: no-referrer</code>；测试对回执内存与 JSONL 文件做多形态标记扫描，合计为 0。</div></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="footer-note">
+    本控制台仅访问 127.0.0.1 · 所有人物/机构/地址均为虚构合成样例（内部来源使用 .invalid 保留域）· 不实施任何绕过或入侵行为
+  </footer>
+
+  <script type="module" src="/web/assets/index.js"></script>
+</body>
+</html>

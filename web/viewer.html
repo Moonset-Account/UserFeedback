@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- 纵深防御：即使服务器头缺失，页面自身也不向外发送 Referer（含 speaker/from 的当前地址） -->
+  <meta name="referrer" content="no-referrer" />
+  <title>投影片当前页 · 对外分享（本地合成核验）</title>
+  <link rel="stylesheet" href="/web/assets/app.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>简页投影片 · 分享源当前页（合成样例）</h1>
+    <p>
+      本页对应题面中的“当前页”：地址可携带可重复的 <code>lang</code>、<code>slide</code>、
+      页码片段 <code>#page=N</code>，以及另存于地址中的讲席身份 <code>speaker</code> 与内部来源
+      <code>from</code>。点击分享时，只把当下获准的 <code>lang/slide</code> 按原顺序（含重复值与空值）
+      送入公开链接，片段原样保留。
+    </p>
+    <div class="tags">
+      <span class="tag">全合成输入</span>
+      <span class="tag">仅 127.0.0.1 / localhost</span>
+      <span class="tag">无外部请求</span>
+      <span class="tag">Referrer-Policy: no-referrer</span>
+    </div>
+  </header>
+
+  <main class="wrap grid cols-2">
+    <section class="card" aria-label="投影片预览">
+      <h2>投影片预览 <span class="badge info" id="lang-badge">lang=…</span></h2>
+      <div class="stage" id="stage">
+        <div class="stage-head">
+          <strong id="deck-title">加载合成语料中…</strong>
+          <span class="muted" id="page-label">页码片段：—</span>
+        </div>
+        <div class="stage-body" id="stage-body">
+          <h3 class="page-title" id="page-title">—</h3>
+          <p class="page-body" id="page-body">—</p>
+        </div>
+        <div class="stage-foot">
+          <div class="page-dots" id="page-dots" aria-label="页码"></div>
+          <div class="pill-row">
+            <button class="btn ghost small" id="btn-prev" type="button">← 上一页</button>
+            <span class="muted" id="page-indicator" data-page="?">第 — / 6 页</span>
+            <button class="btn ghost small" id="btn-next" type="button">下一页 →</button>
+          </div>
+        </div>
+      </div>
+      <div class="callout info" id="render-note">
+        语言按<strong>最后一个非空 lang</strong> 解析；页码以地址片段 <code>#page=N</code> 为准。
+      </div>
+    </section>
+
+    <section class="card" aria-label="对外分享面板">
+      <h2>对外分享（数据最小化）</h2>
+
+      <label class="field-label" for="current-address">当前地址（浏览器实时值，含仅本机可见的私有字段）</label>
+      <textarea id="current-address" class="readonly" readonly spellcheck="false"></textarea>
+
+      <div class="field-label">地址中的参数投影（顺序与出现次序一致）</div>
+      <div id="query-projection" class="chips" aria-live="polite"></div>
+      <div id="dropped-keys" class="chips u-mt-8"></div>
+
+      <label class="field-label" for="share-link">生成的公开链接（第一跳：同源地域入口，查询仅含许可项）</label>
+      <input id="share-link" class="input-readonly" readonly spellcheck="false" value="生成中…" />
+
+      <div class="btn-row">
+        <button class="btn" id="btn-generate" type="button">重新读取当前地址并生成</button>
+        <button class="btn secondary" id="btn-copy" type="button">复制公开链接</button>
+        <a class="btn ghost" id="open-recipient" href="#" target="_blank" rel="noopener noreferrer">
+          在新标签打开接收端流程 ↗
+        </a>
+      </div>
+      <div class="status-line" id="copy-status" role="status"></div>
+
+      <h3>场景复现（合成地址）</h3>
+      <div class="btn-row">
+        <button class="btn secondary small" id="scenario-cold" type="button">① 冷开法语页（正常基线）</button>
+        <button class="btn secondary small" id="scenario-history" type="button">② 退回历史位置（重复 lang＋空 slide＋私有字段）</button>
+        <button class="btn ghost small" id="scenario-push" type="button">③ 仅压栈切换到历史地址（不刷新）</button>
+        <button class="btn ghost small" id="scenario-clean" type="button">清空全部参数</button>
+      </div>
+      <p class="muted u-mt-10">
+        自动化真实浏览器核验见 <code>tests/e2e-chrome.mjs</code>：它会真实打开冷开页、
+        经历史后退回到场景②、点击生成，再由新标签走完整两跳并读取服务端回执。
+      </p>
+    </section>
+  </main>
+
+  <footer class="footer-note">
+    本页面与全部样例数据均为虚构合成输入 · 不联网、不上传、不读取凭据 ·
+    配套测试：<code>npm test</code> 与 <code>npm run test:e2e</code>
+  </footer>
+
+  <script type="module" src="/web/assets/viewer.js"></script>
+</body>
+</html>

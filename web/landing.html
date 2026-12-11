@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="referrer" content="no-referrer" />
+  <title>收件人落地页 · 投影片（本地合成核验）</title>
+  <link rel="stylesheet" href="/web/assets/app.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>收件人落地页 · 最终页（第二跳后的页面）</h1>
+    <p>
+      本页由同源地域入口 <code>/region/enter</code> 经 302 到达。地址栏中的查询与第一跳完全一致
+      （仅含 <code>lang/slide</code>，重复值与空值顺序一致），片段 <code>#page=N</code> 由浏览器保留，
+      指向分享时的原页码。
+    </p>
+    <div class="tags">
+      <span class="tag" id="final-url-tag">最终地址解析中…</span>
+      <span class="tag">同源 302</span>
+      <span class="tag">片段不离开浏览器</span>
+    </div>
+  </header>
+
+  <main class="wrap grid cols-2">
+    <section class="card">
+      <h2>收件人看到的投影片 <span class="badge ok" id="lang-badge">lang=…</span></h2>
+      <div class="stage">
+        <div class="stage-head">
+          <strong id="deck-title">正在从第二跳 /api/deck 下载合成语料…</strong>
+          <span class="muted" id="page-label">片段：—</span>
+        </div>
+        <div class="stage-body">
+          <h3 class="page-title" id="page-title">—</h3>
+          <p class="page-body" id="page-body">—</p>
+        </div>
+        <div class="stage-foot">
+          <div class="page-dots" id="page-dots"></div>
+          <div class="pill-row">
+            <button class="btn ghost small" id="btn-prev" type="button">← 上一页</button>
+            <span class="muted" id="page-indicator" data-page="?">第 — / 6 页</span>
+            <button class="btn ghost small" id="btn-next" type="button">下一页 →</button>
+            <button class="btn secondary small" id="btn-download" type="button" disabled>下载本页 JSON（本地保存）</button>
+          </div>
+        </div>
+      </div>
+      <div id="landing-notice"></div>
+    </section>
+
+    <section class="card">
+      <h2>链接与回执对照</h2>
+      <dl class="kv">
+        <dt>最终地址</dt><dd id="final-href">—</dd>
+        <dt>规范查询</dt><dd id="canonical-query">—</dd>
+        <dt>有序参数对</dt><dd id="ordered-pairs">—</dd>
+        <dt>片段页码</dt><dd id="fragment-page">—</dd>
+        <dt>生效语言</dt><dd id="effective-lang">—</dd>
+        <dt>生效 slide</dt><dd id="effective-slide">—</dd>
+      </dl>
+      <div class="chips u-mt-10" id="query-chips"></div>
+
+      <h3>两跳回执一致性（来自本地服务器 /__receipts）</h3>
+      <div id="receipt-compare"><p class="muted">等待回执…</p></div>
+
+      <h3>私有标记零次扫描</h3>
+      <div id="privacy-scan"><p class="muted">等待扫描…</p></div>
+
+      <div class="btn-row">
+        <a class="btn ghost small" href="/__receipts" target="_blank" rel="noopener noreferrer">打开原始回执 JSON</a>
+        <a class="btn ghost small" href="/web/index.html">返回核验控制台</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer-note">
+    合成数据 · 仅 localhost · 回执只保存白名单投影后的查询与被剔除键名，不保存任何私有值
+  </footer>
+
+  <script type="module" src="/web/assets/landing.js"></script>
+</body>
+</html>
