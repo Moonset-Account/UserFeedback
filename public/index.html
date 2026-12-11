@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <title>公开活动日程 · 合成数据</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header class="page-head">
+      <h1>公开活动日程</h1>
+      <p class="hint">
+        仅使用随题合成的两个发行批次。选择批次后导出公开日历，不包含任何筹备人内部信息。
+      </p>
+    </header>
+
+    <main>
+      <section class="panel" aria-labelledby="batch-heading">
+        <h2 id="batch-heading">发行批次</h2>
+        <div class="controls">
+          <label for="batch-select">批次</label>
+          <select id="batch-select" aria-describedby="batch-status"></select>
+          <button id="export-button" type="button" disabled>导出公开日历</button>
+        </div>
+        <p id="batch-status" class="status" role="status" aria-live="polite">尚未选择批次。</p>
+        <p id="batch-meta" class="meta"></p>
+      </section>
+
+      <section class="panel" aria-labelledby="events-heading">
+        <h2 id="events-heading">公开场次</h2>
+        <div id="event-list" class="event-list" aria-live="polite"></div>
+      </section>
+
+      <section class="panel" aria-labelledby="export-heading">
+        <h2 id="export-heading">导出检查</h2>
+        <p class="hint">
+          导出的 ICS 每物理行不超过 75 个 UTF-8 字节（含续行前导空格），展开后与所选批次逐字一致。
+        </p>
+        <canvas id="fold-canvas" aria-hidden="true"></canvas>
+        <div id="octet-report" class="octet-report" aria-live="polite"></div>
+        <textarea id="export-preview" readonly spellcheck="false" aria-label="导出内容预览"></textarea>
+        <div class="controls">
+          <button id="recheck-button" type="button" disabled>重新检查</button>
+          <span id="download-status" class="status" role="status" aria-live="polite"></span>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="./app.mjs"></script>
+  </body>
+</html>

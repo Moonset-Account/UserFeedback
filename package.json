@@ -1,0 +1,14 @@
+{
+  "name": "public-events-calendar",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Local synthetic public events page with RFC 5545-safe UTF-8 folding, batch selection race guard, and private-field minimization.",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test tests/core.test.mjs",
+    "test:server": "node --test tests/server.test.mjs",
+    "test:e2e": "node --test tests/e2e.test.mjs",
+    "test:all": "node --test tests/core.test.mjs tests/server.test.mjs"
+  }
+}

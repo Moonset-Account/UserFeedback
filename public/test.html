@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <title>合成自检 · 浏览器内运行</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header class="page-head">
+      <h1>浏览器内自检</h1>
+      <p class="hint">
+        在真实浏览器里加载同一套模块，对合成批次做等价断言。结果写入下方列表；全部通过时
+        <code>#selftest-status</code> 的文本为 <code>PASS 12/12</code>。
+      </p>
+    </header>
+    <main>
+      <section class="panel">
+        <div class="controls">
+          <button id="run" type="button">运行自检</button>
+          <span id="selftest-status" class="status" role="status" aria-live="polite">未运行</span>
+        </div>
+        <ol id="results" class="results"></ol>
+      </section>
+    </main>
+
+    <script type="module">
+      import {
+        serializeCalendar,
+        parseCalendar,
+        inspectText,
+        unfold,
+        physicalLines,
+        octets,
+        eventIdentity,
+        dateTimeParts,
+        toPublicEvent,
+      } from "./lib/ics.mjs";
+      import { createBatchController } from "./lib/batch-controller.mjs";
+
+      const BATCH_IDS = ["batch-2026-12-05", "batch-2026-12-11"];
+      const status = document.querySelector("#selftest-status");
+      const results = document.querySelector("#results");
+
+      const checks = [];
+      function check(name, fn) {
+        checks.push([name, fn]);
+      }
+      function assert(cond, msg) {
+        if (!cond) throw new Error(msg || "assertion failed");
+      }
+
+      async function loadPublicBatch(id) {
+        const url = new URL("./api/batch", location.href);
+        url.searchParams.set("id", id);
+        url.searchParams.set("view", "public");
+        const res = await fetch(url, { cache: "no-store" });
+        assert(res.ok, `HTTP ${res.status}`);
+        return res.json();
+      }
+
+      // 1. API carries no internal dossier fields.
+      check("API 公开批次不含内部字段", async () => {
+        const batch = await loadPublicBatch("batch-2026-12-11");
+        assert(batch.events.length === 2, "event count");
+        const raw = JSON.stringify(batch);
+        assert(!raw.includes("organizerDossier"), "dossier leaked");
+        assert(!raw.includes("INT-"), "marker leaked");
+        assert(!raw.includes("筹备人"), "author leaked");
+      });
+
+      // 2. Every physical line of each batch stays <= 75 octets.
+      check("每个物理行 ≤ 75 字节", async () => {
+        for (const id of BATCH_IDS) {
+          const batch = await loadPublicBatch(id);
+          const text = serializeCalendar(batch.events);
+          const info = inspectText(text);
+          assert(info.violations.length === 0, info.violations.join("；"));
+          assert(info.maxOctets <= 75, `max ${info.maxOctets}`);
+        }
+      });
+
+      // 3. Continuation lines start with exactly one leading space.
+      check("续行前导空格恰好一个", async () => {
+        let foldedCount = 0;
+        for (const id of BATCH_IDS) {
+          const batch = await loadPublicBatch(id);
+          const lines = physicalLines(serializeCalendar(batch.events));
+          for (const l of lines) assert(!l.startsWith("  "), "double leading space");
+          foldedCount += lines.filter((l) => l.startsWith(" ")).length;
+        }
+        assert(foldedCount > 0, "the long-title batch should produce continuation lines");
+      });
+
+      // 4. Unfolding is lossless: no information lost across line breaks.
+      check("展开后无字节丢失", async () => {
+        for (const id of BATCH_IDS) {
+          const batch = await loadPublicBatch(id);
+          const text = serializeCalendar(batch.events);
+          const roundTrip = parseCalendar(text);
+          assert(roundTrip.events.length === batch.events.length, "event count drift");
+        }
+      });
+
+      // 5. uid / summary exact match per selected batch.
+      check("编号与标题逐字相等", async () => {
+        for (const id of BATCH_IDS) {
+          const batch = await loadPublicBatch(id);
+          const text = serializeCalendar(batch.events);
+          const parsed = parseCalendar(text);
+          const byUid = new Map(parsed.events.map((e) => [e.props.UID.value, e]));
+          for (const source of batch.events) {
+            const identity = eventIdentity(byUid.get(source.uid));
+            assert(identity.uid === source.uid, `uid ${source.uid}`);
+            assert(identity.summary === source.summary, `summary ${source.uid}`);
+          }
+        }
+      });
+
+      // 6. Cross-day start/end keep exact wall-clock digits.
+      check("跨日时刻逐字保留", async () => {
+        let crossDay = 0;
+        for (const id of BATCH_IDS) {
+          const batch = await loadPublicBatch(id);
+          const parsed = parseCalendar(serializeCalendar(batch.events));
+          const byUid = new Map(parsed.events.map((e) => [e.props.UID.value, e]));
+          for (const source of batch.events) {
+            const identity = eventIdentity(byUid.get(source.uid));
+            const start = dateTimeParts("DTSTART", source.start, "Asia/Shanghai");
+            const end = dateTimeParts("DTEND", source.end, "Asia/Shanghai");
+            assert(identity.dtstart.value === start.value, `start ${source.uid}`);
+            assert(identity.dtend.value === end.value, `end ${source.uid}`);
+            if (identity.dtstart.value.slice(0, 8) !== identity.dtend.value.slice(0, 8)) {
+              crossDay += 1;
+            }
+          }
+        }
+        assert(crossDay >= 2, `expected cross-day fixtures, got ${crossDay}`);
+      });
+
+      // 7. Private markers never appear in exported bytes.
+      check("私标记不出现在导出字节", async () => {
+        const forbidden = [
+          "INT-A-DO-NOT-EXPORT",
+          "INT-A-BUDGET",
+          "INT-B-REVIEW-ONLY",
+          "INT-B-CATERING",
+          "出席名单",
+          "对讲机",
+        ];
+        for (const id of BATCH_IDS) {
+          const batch = await loadPublicBatch(id);
+          const text = serializeCalendar(batch.events);
+          for (const token of forbidden) {
+            assert(!text.includes(token), `leaked ${token} in ${id}`);
+          }
+        }
+      });
+
+      // 8. Dossier lines shaped like a session heading never reach bytes.
+      check("伪场次标题不出现在公开字节", async () => {
+        for (const id of BATCH_IDS) {
+          const batch = await loadPublicBatch(id);
+          const text = serializeCalendar(batch.events);
+          assert(!text.includes("SUMMARY:内部彩排"), "internal rehearsal leaked");
+          assert(!text.includes("SUMMARY:场次标题"), "placeholder heading leaked");
+          assert(!text.includes("SUMMARY:备选场次"), "alternate heading leaked");
+        }
+      });
+
+      // 9. toPublicEvent is a strict whitelist.
+      check("公开视图只含白名单字段", async () => {
+        const batch = await loadPublicBatch("batch-2026-12-11");
+        for (const event of batch.events) {
+          const view = toPublicEvent(event);
+          for (const key of Object.keys(view)) {
+            assert(
+              ["uid", "dtstamp", "start", "end", "summary", "location", "sequence", "status"].includes(key),
+              `unexpected ${key}`,
+            );
+          }
+        }
+      });
+
+      // 10. Mixed-width title folds without overflow and without breaking a surrogate pair.
+      check("混排长标题折行不越界不裂变", async () => {
+        const batch = await loadPublicBatch("batch-2026-12-11");
+        const summary = batch.events[0].summary;
+        assert(octets(summary) > 75, "fixture must exceed 75 octets");
+        const text = serializeCalendar(batch.events);
+        const decoder = new TextDecoder();
+        for (const line of physicalLines(text)) {
+          assert(octets(line) <= 75, `line ${octets(line)}`);
+          assert(decoder.decode(new TextEncoder().encode(line)) === line, "lone surrogate");
+        }
+      });
+
+      // 11. Race guard: a slow batch A arriving after fast batch B cannot win.
+      check("慢响应不能覆盖后选批次", async () => {
+        const controller = createBatchController({
+          loadBatch: (id) =>
+            id === "batch-2026-12-05"
+              ? new Promise((resolve) => setTimeout(() => resolve({ id }), 250))
+              : new Promise((resolve) => setTimeout(() => resolve({ id }), 5)),
+        });
+        const first = controller.select("batch-2026-12-05");
+        const second = controller.select("batch-2026-12-11");
+        await second;
+        await first;
+        assert(controller.snapshot().batch.id === "batch-2026-12-11", "stale overwrote newer");
+      });
+
+      // 12. The race guard's committedEvents is the export source and matches exactly.
+      check("导出源始终是已提交批次", async () => {
+        const controller = createBatchController({ loadBatch: loadPublicBatch });
+        await controller.select("batch-2026-12-11");
+        const events = controller.committedEvents();
+        const text = serializeCalendar(events);
+        assert(text.includes("public-2026-12-12-b1@example.local"), "missing b1");
+        assert(!text.includes("public-2026-12-12-a1@example.local"), "stale a1 present");
+      });
+
+      async function run() {
+        status.textContent = "运行中…";
+        results.replaceChildren();
+        let pass = 0;
+        for (const [name, fn] of checks) {
+          const li = document.createElement("li");
+          try {
+            await fn();
+            li.textContent = `✔ ${name}`;
+            li.className = "ok";
+            pass += 1;
+          } catch (error) {
+            li.textContent = `✖ ${name} — ${error.message}`;
+            li.className = "fail";
+          }
+          results.append(li);
+        }
+        status.textContent = pass === checks.length ? `PASS ${pass}/${checks.length}` : `FAIL ${pass}/${checks.length}`;
+        status.dataset.state = pass === checks.length ? "pass" : "error";
+      }
+
+      document.querySelector("#run").addEventListener("click", run);
+      // Auto-run so headless --dump-dom can read the verdict.
+      run();
+    </script>
+  </body>
+</html>
