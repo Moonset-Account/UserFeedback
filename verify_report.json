@@ -1,0 +1,252 @@
+{
+  "ok": true,
+  "checks": [
+    {
+      "check": "tier1 265x177 seed=17 vs B15 row-HVP",
+      "ok": true,
+      "shape_match": true,
+      "shape": [
+        265,
+        177
+      ],
+      "max_abs_err": 1.6542323066914832e-13,
+      "max_rel_err_nonzero_ref": 1.7411699739290363e-12,
+      "norm_rel_err": 6.050353568355954e-15,
+      "allclose_atol_rtol_1e-8": true,
+      "finite": true
+    },
+    {
+      "check": "tier1 masked components exactly zero",
+      "ok": true,
+      "masked_count": 20861,
+      "max_abs_on_masked": 0.0
+    },
+    {
+      "check": "tier0 7x13 seed=17 vs B15 row-HVP",
+      "ok": true,
+      "shape_match": true,
+      "shape": [
+        7,
+        13
+      ],
+      "max_abs_err": 2.3092638912203256e-14,
+      "max_rel_err_nonzero_ref": 1.9106295224447896e-14,
+      "norm_rel_err": 2.4658587112008767e-15,
+      "allclose_atol_rtol_1e-8": true,
+      "finite": true
+    },
+    {
+      "check": "tier1 seed=1 vs B15 row-HVP",
+      "ok": true,
+      "shape_match": true,
+      "shape": [
+        265,
+        177
+      ],
+      "max_abs_err": 1.0835776720341528e-13,
+      "max_rel_err_nonzero_ref": 1.7823307904649865e-12,
+      "norm_rel_err": 3.0529998087272247e-15,
+      "allclose_atol_rtol_1e-8": true,
+      "finite": true
+    },
+    {
+      "check": "tier1 seed=2 vs B15 row-HVP",
+      "ok": true,
+      "shape_match": true,
+      "shape": [
+        265,
+        177
+      ],
+      "max_abs_err": 6.433742427702782e-14,
+      "max_rel_err_nonzero_ref": 5.38099209484544e-11,
+      "norm_rel_err": 1.7442631786645246e-15,
+      "allclose_atol_rtol_1e-8": true,
+      "finite": true
+    },
+    {
+      "check": "tier1 seed=3 vs B15 row-HVP",
+      "ok": true,
+      "shape_match": true,
+      "shape": [
+        265,
+        177
+      ],
+      "max_abs_err": 1.0391687510491465e-13,
+      "max_rel_err_nonzero_ref": 5.4222626377526264e-11,
+      "norm_rel_err": 3.2057181628266167e-15,
+      "allclose_atol_rtol_1e-8": true,
+      "finite": true
+    },
+    {
+      "check": "tier1 seed=42 vs B15 row-HVP",
+      "ok": true,
+      "shape_match": true,
+      "shape": [
+        265,
+        177
+      ],
+      "max_abs_err": 4.618527782440651e-14,
+      "max_rel_err_nonzero_ref": 2.5969086001702623e-11,
+      "norm_rel_err": 1.5780187100196953e-15,
+      "allclose_atol_rtol_1e-8": true,
+      "finite": true
+    },
+    {
+      "check": "tier1 seed=123 vs B15 row-HVP",
+      "ok": true,
+      "shape_match": true,
+      "shape": [
+        265,
+        177
+      ],
+      "max_abs_err": 1.3355982986240633e-13,
+      "max_rel_err_nonzero_ref": 1.4008998551525763e-11,
+      "norm_rel_err": 2.9519093988607803e-15,
+      "allclose_atol_rtol_1e-8": true,
+      "finite": true
+    },
+    {
+      "check": "tier1 seed=20261212 vs B15 row-HVP",
+      "ok": true,
+      "shape_match": true,
+      "shape": [
+        265,
+        177
+      ],
+      "max_abs_err": 7.993605777301127e-14,
+      "max_rel_err_nonzero_ref": 7.129077022457723e-12,
+      "norm_rel_err": 1.7727065583588739e-15,
+      "allclose_atol_rtol_1e-8": true,
+      "finite": true
+    },
+    {
+      "check": "seed sweep worst-case within 1e-8",
+      "ok": true,
+      "worst_max_abs_err": 1.3355982986240633e-13,
+      "worst_max_rel_err": 5.4222626377526264e-11
+    },
+    {
+      "check": "B15 CLI subprocess executes",
+      "ok": true,
+      "returncode": 0,
+      "shape": [
+        265,
+        177
+      ],
+      "reference_ms_median": 127.495125
+    },
+    {
+      "check": "implementation vs B15 CLI --all output",
+      "ok": true,
+      "shape_match": true,
+      "shape": [
+        265,
+        177
+      ],
+      "max_abs_err": 1.6542323066914832e-13,
+      "max_rel_err_nonzero_ref": 1.7411699739290363e-12,
+      "norm_rel_err": 6.050353568355954e-15,
+      "allclose_atol_rtol_1e-8": true,
+      "finite": true
+    },
+    {
+      "check": "boundary batch (12 crafted rows)",
+      "ok": true,
+      "rows": 12,
+      "batch_max_abs_err": 3.0517578125e-05,
+      "batch_max_rel_err": 5.703163929038481e-13,
+      "batch_norm_rel_err": 3.549145463990974e-16,
+      "all_rows_allclose_1e_8": true,
+      "all_rows_rel_le_1e_8": true,
+      "task_scale_rows_abs_le_1e_8": true
+    },
+    {
+      "check": "boundary masked components exactly zero",
+      "ok": true
+    },
+    {
+      "check": "width=1 single-class request",
+      "ok": true,
+      "shape_match": true,
+      "shape": [
+        1,
+        1
+      ],
+      "max_abs_err": 0.0,
+      "max_rel_err_nonzero_ref": 0.0,
+      "norm_rel_err": 0.0,
+      "allclose_atol_rtol_1e-8": true,
+      "finite": true
+    },
+    {
+      "check": "width=1 response is exactly zero (linear log-normalizer)",
+      "ok": true
+    },
+    {
+      "check": "torch-tensor inputs accepted",
+      "ok": true,
+      "shape_match": true,
+      "shape": [
+        265,
+        177
+      ],
+      "max_abs_err": 1.6542323066914832e-13,
+      "max_rel_err_nonzero_ref": 1.7411699739290363e-12,
+      "norm_rel_err": 6.050353568355954e-15,
+      "allclose_atol_rtol_1e-8": true,
+      "finite": true
+    },
+    {
+      "check": "reject non-positive temperature",
+      "ok": true,
+      "raised": "type"
+    },
+    {
+      "check": "reject all-masked row",
+      "ok": true,
+      "raised": "type"
+    },
+    {
+      "check": "reject shape mismatch",
+      "ok": true,
+      "raised": "type"
+    },
+    {
+      "check": "ours <= ref/6 (single thread)",
+      "ok": true,
+      "ref_median_ms": 107.185,
+      "ref_min_ms": 105.0792,
+      "ours_median_ms": 0.6228,
+      "ours_min_ms": 0.5542,
+      "speedup_x": 172.12,
+      "ours_over_ref": 0.00581,
+      "required_max_ratio": 0.16667,
+      "torch_threads": 1
+    }
+  ],
+  "observations": {
+    "tier1_seed17": {
+      "shape_match": true,
+      "shape": [
+        265,
+        177
+      ],
+      "max_abs_err": 1.6542323066914832e-13,
+      "max_rel_err_nonzero_ref": 1.7411699739290363e-12,
+      "norm_rel_err": 6.050353568355954e-15,
+      "allclose_atol_rtol_1e-8": true,
+      "finite": true
+    },
+    "b15_cli_reference_ms": 127.495125,
+    "timing": {
+      "ref_median_ms": 107.185041,
+      "ref_min_ms": 105.079208,
+      "ours_median_ms": 0.62275,
+      "ours_min_ms": 0.554209,
+      "speedup_x": 172.11568205539942,
+      "ours_over_ref": 0.005810045825331168
+    }
+  },
+  "failure_count": 0,
+  "failures": []
+}
