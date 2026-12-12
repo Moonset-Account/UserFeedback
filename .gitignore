@@ -1,0 +1,5 @@
+build/
+n29_verify_*/
+*.o
+*.out
+*.bin
