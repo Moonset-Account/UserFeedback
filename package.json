@@ -1,0 +1,21 @@
+{
+  "name": "carbon-copy-stamp-undo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "复写纸两面可编辑文本：跨内联片段选区盖章的浏览器原生单步撤销（静态前端 + 真实浏览器测试）",
+  "type": "module",
+  "scripts": {
+    "serve": "node scripts/serve.mjs",
+    "serve:py": "python3 -m http.server 8123 --bind 127.0.0.1",
+    "test": "node tests/run-cdp.mjs",
+    "test:cdp": "node tests/run-cdp.mjs",
+    "test:playwright": "playwright test",
+    "test:browser-page": "node scripts/serve.mjs 8123"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.48.0"
+  }
+}

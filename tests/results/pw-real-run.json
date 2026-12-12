@@ -1,0 +1,103 @@
+{
+  "at": "2026-12-12T01:48:33.476Z",
+  "playwright": "1.62.1(local-cache)",
+  "browser": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+  "checks": [
+    {
+      "name": "跨片段选区就绪",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "真实点击盖章 → 甲盖章丁",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "背面不变",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "一次真实键盘撤销恢复甲乙丙丁",
+      "ok": true,
+      "detail": "working=Meta+Z"
+    },
+    {
+      "name": "撤销后 HTML 结构严格还原",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "真实键盘撤销产生恰好一次 historyUndo 事件",
+      "ok": true,
+      "detail": "count=1"
+    },
+    {
+      "name": "撤销后背面仍为戊己",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "真实键盘重做恢复甲盖章丁",
+      "ok": true,
+      "detail": "working=Meta+Shift+Z"
+    },
+    {
+      "name": "真实键盘重做产生恰好一次 historyRedo 事件",
+      "ok": true,
+      "detail": "count=1"
+    },
+    {
+      "name": "键盘输入前置正文",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "盖章后含前置正文",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "第一次撤销只撤章",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "第二次撤销继续撤掉前置正文",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "浏览器测试页 16/16 通过",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "无页面 JS 错误",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "chords": {
+    "undo": "Meta+Z",
+    "redo": "Meta+Shift+Z"
+  },
+  "browserSuite": {
+    "total": 16,
+    "passed": 16,
+    "failed": 0,
+    "perf": {
+      "largeDoc": {
+        "fragments": 2002,
+        "textLength": 4004,
+        "selectMs": 283.6,
+        "stampMs": 113.3,
+        "undoMs": 30.9
+      }
+    }
+  },
+  "consoleErrors": [],
+  "pageErrors": [],
+  "ok": true
+}

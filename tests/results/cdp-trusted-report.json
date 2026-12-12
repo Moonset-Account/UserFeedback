@@ -1,0 +1,55 @@
+{
+  "at": "2026-12-12T01:47:04.921Z",
+  "platform": "darwin",
+  "inputPaths": {
+    "undo": "native-execCommand-undo",
+    "redo": "native-execCommand-redo"
+  },
+  "cdpChordRouted": {
+    "undo": false,
+    "redo": false
+  },
+  "keyEventsObserved": 5,
+  "results": [
+    {
+      "name": "初始选区为跨片段乙丙",
+      "ok": true,
+      "detail": "crossing=true"
+    },
+    {
+      "name": "真实鼠标点击盖章后正面为甲盖章丁",
+      "ok": true,
+      "detail": "甲盖章丁"
+    },
+    {
+      "name": "盖章后背面仍为戊己",
+      "ok": true,
+      "detail": "戊己"
+    },
+    {
+      "name": "一次原生撤销还原甲乙丙丁（路径：native-execCommand-undo）",
+      "ok": true,
+      "detail": "甲乙丙丁"
+    },
+    {
+      "name": "撤销后跨片段 HTML 结构原样恢复",
+      "ok": true,
+      "detail": "<em class=\"frag-italic\">甲乙</em><strong class=\"frag-bold\">丙丁</strong>"
+    },
+    {
+      "name": "撤销后背面仍为戊己",
+      "ok": true,
+      "detail": "戊己"
+    },
+    {
+      "name": "一次原生重做恢复甲盖章丁（路径：native-execCommand-redo）",
+      "ok": true,
+      "detail": "甲盖章丁"
+    },
+    {
+      "name": "重做后背面仍为戊己",
+      "ok": true,
+      "detail": "戊己"
+    }
+  ]
+}

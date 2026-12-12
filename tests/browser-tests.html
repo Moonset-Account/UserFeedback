@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='16' fill='%23b91c1c'/%3E%3Ctext x='50' y='72' font-size='58' text-anchor='middle' fill='white' font-family='serif'%3E%E5%8D%B0%3C/text%3E%3C/svg%3E">
+  <title>盖章原子撤销 · 浏览器测试套件</title>
+  <style>
+    body { font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; margin: 0; background: #f4f1e9; color: #1f2937; }
+    header { padding: 18px 24px 8px; }
+    h1 { font-size: 20px; margin: 0 0 6px; }
+    p.hint { margin: 0 0 12px; color: #4b5563; font-size: 13.5px; }
+    #summary { display: inline-block; padding: 8px 16px; border-radius: 999px; font-weight: 700; font-size: 14px; background: #e5e7eb; }
+    #summary.pass { background: #dcfce7; color: #166534; }
+    #summary.fail { background: #fee2e2; color: #991b1b; }
+    #perf { margin: 10px 24px; font-size: 13px; color: #1d4ed8; }
+    .layout { display: grid; grid-template-columns: minmax(320px, 46%) 1fr; gap: 16px; padding: 12px 24px 24px; }
+    @media (max-width: 980px) { .layout { grid-template-columns: 1fr; } }
+    .frame-wrap { background: #fff; border: 1px solid #d8d2c4; border-radius: 12px; overflow: hidden; box-shadow: 0 8px 24px rgba(60,50,30,.1); }
+    .frame-wrap h2 { font-size: 14px; margin: 0; padding: 10px 14px; background: #f7f4ec; border-bottom: 1px solid #e6e0d2; }
+    #appFrame { width: 100%; height: 720px; border: 0; display: block; background: #fff; }
+    .report-wrap { background: #fff; border: 1px solid #d8d2c4; border-radius: 12px; padding: 12px 16px; box-shadow: 0 8px 24px rgba(60,50,30,.1); max-height: 780px; overflow: auto; }
+    #report { list-style: none; margin: 0; padding: 0; }
+    .case { display: grid; grid-template-columns: 22px 1fr auto; gap: 8px; align-items: start; padding: 7px 4px; border-bottom: 1px solid #f0ece2; font-size: 13.5px; }
+    .case .mark { font-weight: 800; }
+    .case.pass .mark { color: #16a34a; }
+    .case.fail .mark { color: #dc2626; }
+    .case .ms { color: #9a917e; font-size: 12px; white-space: nowrap; }
+    .case .err { grid-column: 2 / 4; margin: 4px 0 0; padding: 8px; background: #fef2f2; border-radius: 6px; color: #991b1b; font-size: 12px; white-space: pre-wrap; }
+    footer { padding: 0 24px 24px; color: #8a8170; font-size: 12.5px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>复写纸盖章 · 真实浏览器测试套件</h1>
+    <p class="hint">
+      本页在左侧 iframe 中加载真实入口 <code>../index.html</code>，自动执行正常样例、边界条件与性能用例；
+      撤销/重做通过浏览器原生 <code>document.execCommand</code> 编辑栈完成。
+      程序化报告见 <code>window.__BROWSER_TEST_REPORT__</code>。
+    </p>
+    <div id="summary">等待测试执行…</div>
+    <div id="perf"></div>
+  </header>
+  <div class="layout">
+    <div class="frame-wrap">
+      <h2>被测应用（真实 index.html）</h2>
+      <iframe id="appFrame" src="../index.html" title="复写纸应用"></iframe>
+    </div>
+    <div class="report-wrap">
+      <h2 style="margin:0 0 8px;font-size:14px;">用例结果</h2>
+      <ul id="report"></ul>
+    </div>
+  </div>
+  <footer>运行方式：先启动 <code>bash scripts/serve.sh</code>，再访问 <code>http://127.0.0.1:8123/tests/browser-tests.html</code>。</footer>
+  <script src="./browser-suite.js"></script>
+</body>
+</html>

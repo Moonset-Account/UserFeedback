@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>复写纸双面编辑 · 盖章的原生单步撤销</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='16' fill='%23b91c1c'/%3E%3Ctext x='50' y='72' font-size='58' text-anchor='middle' fill='white' font-family='serif'%3E%E5%8D%B0%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page">
+    <header class="app-header">
+      <h1>复写纸 · 两面可编辑文本与盖章</h1>
+      <p class="subtitle">
+        正面由相邻的斜体「甲乙」与粗体「丙丁」构成，选区「乙丙」跨越两个内联文字片段；
+        在正面盖一次章会插入「盖章」两个字，浏览器一次原生撤销即可还原整枚章，重做恢复原位置。
+        背面「戊己」是完全独立的可编辑文本。
+      </p>
+    </header>
+
+    <section class="toolbar" aria-label="编辑与核验工具">
+      <div class="toolbar-group">
+        <button type="button" id="stampBtn" class="btn btn-primary"
+                title="在正面当前选区/光标处插入「盖章」（单个原生撤销步）">
+          <span class="seal-icon" aria-hidden="true">印</span>
+          盖章
+        </button>
+        <button type="button" id="undoBtn" class="btn"
+                title="调用浏览器原生撤销（也可直接按 Ctrl/⌘+Z）">撤销</button>
+        <button type="button" id="redoBtn" class="btn"
+                title="调用浏览器原生重做（Ctrl+Shift+Z / ⌘+Shift+Z）">重做</button>
+        <button type="button" id="resetSampleBtn" class="btn btn-ghost"
+                title="恢复题面初始样例并选中跨片段的「乙丙」">重置题面样例</button>
+      </div>
+      <div id="selectionReadout" class="selection-readout" data-crossing="false"
+           aria-live="polite">当前正面选区：初始化中…</div>
+      <p id="statusLine" class="status-line" role="status" aria-live="polite"></p>
+    </section>
+
+    <main class="sheets">
+      <article class="sheet sheet-front" data-side="front">
+        <header class="sheet-head">
+          <span class="sheet-tag">正面</span>
+          <span class="sheet-hint">斜体 <em class="frag-italic" style="font-style:italic">甲乙</em> 相邻粗体
+            <strong class="frag-bold">丙丁</strong>（可直接编辑）</span>
+        </header>
+        <div id="frontEditor" class="editor" contenteditable="true" spellcheck="false"
+             role="textbox" aria-multiline="true" aria-label="正面可编辑文本：甲乙丙丁">
+          <em class="frag-italic">甲乙</em><strong class="frag-bold">丙丁</strong>
+        </div>
+        <footer class="sheet-foot" id="frontMeta">正面文本长度 4 字</footer>
+      </article>
+
+      <article class="sheet sheet-back" data-side="back">
+        <header class="sheet-head">
+          <span class="sheet-tag tag-back">背面</span>
+          <span class="sheet-hint">独立原文，可自由编辑；正面盖章与撤销不影响本面</span>
+        </header>
+        <div id="backEditor" class="editor paper-back" contenteditable="true" spellcheck="false"
+             role="textbox" aria-multiline="true" aria-label="背面可编辑文本：戊己">戊己</div>
+        <footer class="sheet-foot" id="backMeta">背面文本长度 2 字</footer>
+      </article>
+    </main>
+
+    <section class="verify-panel" aria-label="题面样例核验路径">
+      <h2>题面公开样例的手工核验路径</h2>
+      <ol>
+        <li>打开页面即处于题面初始状态：正面为 <code>&lt;em&gt;甲乙&lt;/em&gt;&lt;strong&gt;丙丁&lt;/strong&gt;</code>，并已选中跨越两个内联片段的「乙丙」（工具栏右侧会提示“跨片段”）。也可随时点「重置题面样例」。</li>
+        <li>点击红色「盖章」按钮：正面显示为 甲<span class="stamp-mark">盖章</span>丁，即纯文本结果 <strong>甲盖章丁</strong>；背面仍为「戊己」。</li>
+        <li>在正面按一次 <kbd>Ctrl</kbd>+<kbd>Z</kbd>（macOS 为 <kbd>⌘</kbd>+<kbd>Z</kbd>）：整枚章一次性消失，恢复「甲乙丙丁」，斜体/粗体结构原样还原。</li>
+        <li>按 <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd>（macOS 为 <kbd>⌘</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd>，或 <kbd>⌘</kbd>+<kbd>Y</kbd>）：盖章回到甲与丁之间。</li>
+        <li>若盖章前先在正面输入过正文，撤销盖章后再按撤销，仍可继续撤销此前输入——盖章只占原生撤销栈中的一步。</li>
+      </ol>
+      <p class="note">
+        实现要点：盖章不手工拆分/改写 DOM，而是把整枚章交给一次原生编辑命令
+        <code>document.execCommand('insertHTML', false, …)</code>（失败时回退 <code>insertText</code>），
+        因此无论选区是否跨越 <code>em</code>/<code>strong</code> 等内联片段，浏览器都把“替换选区 + 插入两个字”
+        记为同一个撤销步；按钮在 <code>mousedown</code> 阶段 <code>preventDefault()</code>，
+        避免点击按钮导致正面选区丢失。撤销/重做直接使用浏览器原生栈，未自造历史。
+      </p>
+    </section>
+
+    <footer class="app-footer">仅使用合成输入 · 仅监听 127.0.0.1 本地静态服务 · 无任何外部网络请求</footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
