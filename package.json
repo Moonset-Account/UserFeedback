@@ -1,0 +1,24 @@
+{
+  "name": "feishu-catalog-selection-preservation",
+  "version": "1.0.0",
+  "private": true,
+  "description": "长篇目录筛选/恢复时保持原生选区「乙丙」与锚点段首 ≤1px 位移的纯前端实现与真实浏览器测试",
+  "scripts": {
+    "serve": "node scripts/serve.cjs",
+    "serve:py": "python3 -m http.server 8123 --bind 127.0.0.1",
+    "test": "node tests/run-cdp.mjs",
+    "test:suite": "node tests/run-cdp.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "keywords": [
+    "selection",
+    "scroll-anchoring",
+    "filter",
+    "dom-preservation",
+    "cdp",
+    "zero-dependency"
+  ],
+  "license": "MIT"
+}

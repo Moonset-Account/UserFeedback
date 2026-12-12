@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>长篇目录 · 筛选后原生选区与段首位置保持</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="toolbar">
+      <div class="title-block">
+        <h1>长篇目录 · 选区与滚动保持</h1>
+        <p class="subtitle">合成数据：滚动窗上方条目按 <code>20px / 40px</code> 交替；锚点正文保留原生选择「乙丙」。</p>
+      </div>
+      <div class="controls" role="group" aria-label="筛选与恢复控制">
+        <input id="filterInput" data-testid="filter-input" class="filter-input" type="search"
+               placeholder="输入筛选词，例如：典章 / 乙丙" autocomplete="off" spellcheck="false"
+               aria-label="筛选关键词">
+        <button id="filterButton" data-testid="filter-button" type="button" class="btn btn-primary">筛选</button>
+        <button id="restoreButton" data-testid="restore-button" type="button" class="btn">恢复全部</button>
+        <button id="selectAnchorButton" data-testid="select-anchor-button" type="button" class="btn">选中「乙丙」</button>
+        <button id="sampleButton" data-testid="sample-button" type="button" class="btn btn-accent">运行题面样例</button>
+      </div>
+      <div id="announcer" class="announcer" role="status" aria-live="polite"></div>
+    </header>
+
+    <div id="sampleBanner" class="sample-banner" data-testid="sample-banner" hidden></div>
+
+    <main class="workspace-grid">
+      <section class="stage" aria-label="目录滚动窗区域">
+        <div id="scrollWindow" data-testid="scroll-window" class="scroll-window" tabindex="0"
+             aria-label="长篇目录滚动窗（条目高度 20px 与 40px 交替）">
+          <div id="catalogList" data-testid="catalog-list" class="catalog-list" role="list"
+               aria-label="目录条目列表"></div>
+        </div>
+        <p class="stage-hint">提示：可在锚点段落上用鼠标拖选「乙丙」，再点击「筛选」移除上方不匹配批次，或点击「运行题面样例」自动走完 布置→选择→筛选→恢复。</p>
+      </section>
+
+      <aside class="inspector" aria-label="保持度量与事件日志">
+        <h2>核验度量</h2>
+        <dl class="metrics">
+          <div class="metric-row"><dt>运行状态</dt><dd id="mState" data-testid="m-state">就绪</dd></div>
+          <div class="metric-row"><dt>当前选区文本</dt><dd id="mSelection" data-testid="m-selection">（无）</dd></div>
+          <div class="metric-row"><dt>选区归属段落</dt><dd id="mAnchor" data-testid="m-anchor">—</dd></div>
+          <div class="metric-row"><dt>段首相对窗顶</dt><dd id="mTop" data-testid="m-top">—</dd></div>
+          <div class="metric-row"><dt>基线位置</dt><dd id="mBaseline" data-testid="m-baseline">—</dd></div>
+          <div class="metric-row"><dt>位移 drift</dt><dd id="mDrift" data-testid="m-drift">—</dd></div>
+          <div class="metric-row"><dt>当前条目数</dt><dd id="mCount" data-testid="m-count">—</dd></div>
+          <div class="metric-row"><dt>最近操作</dt><dd id="mLast" data-testid="m-last">—</dd></div>
+        </dl>
+        <h2>事件日志</h2>
+        <ol id="eventLog" class="event-log" data-testid="event-log" aria-label="操作事件日志"></ol>
+        <p class="tolerance-note">契约：条目稳定后，锚点段首相对滚动窗上边的位移 ≤ <strong>1 CSS px</strong>，且原生选区仍为「乙丙」并属于原段落。</p>
+      </aside>
+    </main>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
