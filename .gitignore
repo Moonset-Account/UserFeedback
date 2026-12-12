@@ -1,0 +1,5 @@
+# Build artifacts produced by verify.py
+/ref_bench
+/sol_bench
+/edge_tests
+*.dSYM/
