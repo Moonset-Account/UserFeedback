@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>印版站 · 校签 · R1</title>
+<meta name="description" content="印版站双代不可拆散发布物的校签页面（合成数据演示）。">
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #f6f7f9;
+    --panel: #ffffff;
+    --ink: #1b2430;
+    --muted: #5b6774;
+    --line: #d9dee5;
+    --accent: #1f6feb;
+    --accent-soft: #e8f0fe;
+    --ok: #1a7f37;
+    --ok-soft: #e6f4ea;
+    --warn: #9a6700;
+    --warn-soft: #fff8c5;
+    --bad: #b42318;
+    --bad-soft: #fdecea;
+    --radius: 12px;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font: 15px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+      "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  }
+  .shell { max-width: 960px; margin: 0 auto; padding: 28px 20px 56px; }
+  .topbar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .brand { font-weight: 700; letter-spacing: .02em; font-size: 18px; }
+  .brand small { font-weight: 500; color: var(--muted); font-size: 13px; margin-left: 6px; }
+  .spacer { flex: 1; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    border: 1px solid var(--line); border-radius: 999px;
+    padding: 2px 10px; font-size: 12.5px; color: var(--muted);
+    background: var(--panel); white-space: nowrap;
+  }
+  .badge.rev { border-color: #b6cdf7; background: var(--accent-soft); color: #0b4fbd; font-weight: 600; }
+  h1 { font-size: 22px; margin: 22px 0 6px; }
+  .lede { color: var(--muted); margin: 0 0 22px; max-width: 72ch; }
+  .card {
+    background: var(--panel); border: 1px solid var(--line);
+    border-radius: var(--radius); padding: 18px 20px;
+  }
+  .card + .card { margin-top: 16px; }
+  .card h2 { font-size: 14px; margin: 0 0 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px 20px; }
+  .field .k { font-size: 12px; color: var(--muted); }
+  .field .v { font-family: var(--mono); font-size: 13.5px; word-break: break-all; }
+  .actions { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-top: 18px; }
+  button.toggle {
+    font: inherit; font-weight: 600; cursor: pointer;
+    border: 1px solid var(--accent); color: #fff; background: var(--accent);
+    padding: 9px 18px; border-radius: 10px;
+    transition: background .15s ease, transform .05s ease;
+  }
+  button.toggle:hover { background: #185abd; }
+  button.toggle:active { transform: translateY(1px); }
+  button.toggle:focus-visible { outline: 3px solid #9cc2ff; outline-offset: 2px; }
+  button.toggle[aria-expanded="true"] { background: var(--panel); color: var(--accent); }
+  .hint { color: var(--muted); font-size: 13px; }
+  .counters { display: flex; gap: 8px 18px; flex-wrap: wrap; margin-top: 14px; font-size: 12.5px; color: var(--muted); }
+  .counters b { font-family: var(--mono); color: var(--ink); font-weight: 600; }
+  .pane { margin-top: 18px; }
+  .pane[hidden] { display: none; }
+  .pane-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+  .pane-head strong { font-size: 16px; }
+  .ok-pill { background: var(--ok-soft); color: var(--ok); border: 1px solid #b7e0c0; }
+  .bad-pill { background: var(--bad-soft); color: var(--bad); border: 1px solid #f3c2bd; }
+  .cells { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 14px 0 0; padding: 0; list-style: none; }
+  .cell {
+    border: 1px solid var(--line); border-radius: 10px; padding: 14px;
+    display: flex; align-items: center; gap: 12px; background: #fbfcfe;
+  }
+  .swatch { width: 34px; height: 34px; border-radius: 8px; border: 1px solid rgba(0,0,0,.08); flex: none; }
+  .cell .slot { font-family: var(--mono); font-weight: 600; }
+  .cell .ink { color: var(--muted); font-size: 12px; font-family: var(--mono); }
+  .hash { font-family: var(--mono); font-size: 12.5px; word-break: break-all; color: var(--muted); }
+  .pane-error {
+    margin-top: 16px; border: 1px solid #f3c2bd; background: var(--bad-soft);
+    color: var(--bad); border-radius: 10px; padding: 12px 14px; font-size: 13.5px;
+  }
+  .pane-error[hidden] { display: none; }
+  .pane-error ul { margin: 8px 0 0; padding-left: 20px; }
+  .status { margin-top: 16px; font-size: 13px; color: var(--muted); min-height: 1.6em; }
+  .status.ok { color: var(--ok); }
+  .status.bad { color: var(--bad); }
+  .foot { margin-top: 26px; color: var(--muted); font-size: 12.5px; }
+  .foot code { font-family: var(--mono); }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #10151b; --panel: #161d26; --ink: #e6ebf2; --muted: #97a3b2;
+      --line: #2a3441; --accent: #4c8dff; --accent-soft: #16263f;
+      --ok: #7ee2a8; --ok-soft: #13291c; --warn: #e3b341; --warn-soft: #2b2410;
+      --bad: #ff9b95; --bad-soft: #2e1615;
+    }
+    .badge.rev { background: var(--accent-soft); color: #9cc2ff; border-color: #2b4a78; }
+    .cell { background: #131a22; }
+    button.toggle:hover { background: #3d7ae6; }
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="topbar">
+    <span class="brand">印版站 <small>校签演示 · 合成数据</small></span>
+    <span class="spacer"></span>
+    <span class="badge rev" id="entry-rev-badge">本页入口 R1 · 第 1 代</span>
+  </div>
+
+  <h1>校签</h1>
+  <p class="lede">
+    入口页只声明修订号与发布清单摘要，不预取任何可选块。点击“打开校签”后，本页才会按
+    <strong>本页入口</strong>指定的同代发布物取块并校验；版式块与校验块各 4096 字节，
+    两代不可拆散、不可混用。
+  </p>
+
+  <section class="card" aria-labelledby="first-screen-title">
+    <h2 id="first-screen-title">首屏 · 入口信息</h2>
+    <div class="grid">
+      <div class="field"><div class="k">修订号</div><div class="v" id="fs-rev">R1</div></div>
+      <div class="field"><div class="k">代次</div><div class="v" id="fs-gen">第 1 代</div></div>
+      <div class="field"><div class="k">版式编号</div><div class="v" id="fs-layout-id">LAY-R1-0001</div></div>
+      <div class="field"><div class="k">发布日期</div><div class="v" id="fs-issued">2026-12-01T09:00:00.000Z</div></div>
+      <div class="field"><div class="k">版式块规格</div><div class="v">4096 字节</div></div>
+      <div class="field"><div class="k">校验块规格</div><div class="v">4096 字节</div></div>
+    </div>
+    <div class="actions">
+      <button class="toggle" id="toggle" type="button" aria-expanded="false" aria-controls="pane">
+        打开校签
+      </button>
+      <span class="hint">可选块按需加载；本页只使用入口同代块。</span>
+    </div>
+    <div class="counters" aria-label="本页块流量">
+      <span>本页块请求 <b id="c-requests" data-value="0">0</b> 次</span>
+      <span>本页块流量 <b id="c-bytes" data-value="0">0</b> / 8192 字节</span>
+      <span>校签状态 <b id="c-state" data-value="closed">未打开</b></span>
+    </div>
+  </section>
+
+  <section class="card pane" id="pane" hidden aria-labelledby="pane-title">
+    <div class="pane-head">
+      <strong id="pane-title">校签</strong>
+      <span class="badge ok-pill" id="pane-ok">校验通过</span>
+      <span class="badge" id="pane-rev">同代 R1</span>
+      <span class="badge" id="pane-gen">第 1 代</span>
+    </div>
+    <div class="grid">
+      <div class="field"><div class="k">本页入口</div><div class="v" id="pane-entry">R1</div></div>
+      <div class="field"><div class="k">实际用块</div><div class="v" id="pane-used">—</div></div>
+      <div class="field"><div class="k">版式编号</div><div class="v" id="pane-layout-id">—</div></div>
+      <div class="field"><div class="k">功能正文字节</div><div class="v" id="pane-bytes">—</div></div>
+      <div class="field"><div class="k">版式块 SHA-256</div><div class="v hash" id="pane-layout-hash">—</div></div>
+      <div class="field"><div class="k">校验块 SHA-256</div><div class="v hash" id="pane-verify-hash">—</div></div>
+    </div>
+    <ul class="cells" id="pane-cells"></ul>
+    <div class="pane-error" id="pane-error" hidden role="alert">
+      <strong>已拒绝打开校签：</strong>
+      <span id="pane-error-summary"></span>
+      <ul id="pane-error-list"></ul>
+    </div>
+  </section>
+
+  <p class="status" id="status" role="status" aria-live="polite">入口可读；尚未请求任何可选块。</p>
+
+  <p class="foot">
+    发布物：<code>../../releases/R1.layout.bin</code> · <code>../../releases/R1.verify.bin</code>。
+    页面仅按本页入口的修订号取块，跨代拼装会被拒绝。
+  </p>
+</div>
+
+<script type="application/json" id="entry-data">{"rev":"R1","generation":1,"layoutId":"LAY-R1-0001","issued":"2026-12-01T09:00:00.000Z","blockBytes":4096,"catalog":{"generation":1,"layoutSha256":"e4c0ae047323eb99d087ea94aa6939d1962ea49e8ff6ec6ff125cd09d346d2ec","verifySha256":"181326db17da02e644e46798ab750296cd2094ded4761affc9ef42ba60fe046c"}}</script>
+<script type="module">
+import { verifyPair, BLOCK_BYTES } from '../../core.mjs';
+
+const ENTRY = JSON.parse(document.getElementById('entry-data').textContent);
+const FEATURE_LIMIT = BLOCK_BYTES * 2;
+const root = document.documentElement;
+
+const els = {
+  toggle: document.getElementById('toggle'),
+  pane: document.getElementById('pane'),
+  status: document.getElementById('status'),
+  req: document.getElementById('c-requests'),
+  bytes: document.getElementById('c-bytes'),
+  state: document.getElementById('c-state'),
+  paneOk: document.getElementById('pane-ok'),
+  paneRev: document.getElementById('pane-rev'),
+  paneGen: document.getElementById('pane-gen'),
+  paneEntry: document.getElementById('pane-entry'),
+  paneUsed: document.getElementById('pane-used'),
+  paneLayoutId: document.getElementById('pane-layout-id'),
+  paneBytes: document.getElementById('pane-bytes'),
+  paneLayoutHash: document.getElementById('pane-layout-hash'),
+  paneVerifyHash: document.getElementById('pane-verify-hash'),
+  paneCells: document.getElementById('pane-cells'),
+  paneError: document.getElementById('pane-error'),
+  paneErrorSummary: document.getElementById('pane-error-summary'),
+  paneErrorList: document.getElementById('pane-error-list'),
+};
+
+const rails = {
+  open: false,
+  loading: null,
+  verified: null, // 本页首次校验通过后驻留内存，重复开关不再取块
+  blockRequests: 0,
+  blockBytes: 0,
+  opens: 0,
+  fetches: 0,
+  lastError: null,
+  // 每次打开/收起都递增；异步校验返回时若代次已变，就不再改写界面，
+  // 避免“加载中点收起，结果回来又把校签弹开”。
+  token: 0,
+};
+
+function paint() {
+  els.req.textContent = String(rails.blockRequests);
+  els.req.dataset.value = String(rails.blockRequests);
+  els.bytes.textContent = String(rails.blockBytes);
+  els.bytes.dataset.value = String(rails.blockBytes);
+  els.state.textContent = rails.open ? '已打开' : '未打开';
+  els.state.dataset.value = rails.open ? 'open' : 'closed';
+  root.dataset.open = rails.open ? 'true' : 'false';
+  root.dataset.rev = ENTRY.rev;
+  root.dataset.entryGeneration = String(ENTRY.generation);
+  root.dataset.blockRequests = String(rails.blockRequests);
+  root.dataset.blockBytes = String(rails.blockBytes);
+  root.dataset.opens = String(rails.opens);
+  root.dataset.lastError = rails.lastError ?? '';
+}
+
+function setStatus(text, tone) {
+  els.status.textContent = text;
+  els.status.className = 'status' + (tone ? ' ' + tone : '');
+}
+
+function renderCells(cells) {
+  els.paneCells.replaceChildren();
+  for (const cell of cells) {
+    const li = document.createElement('li');
+    li.className = 'cell';
+    const sw = document.createElement('span');
+    sw.className = 'swatch';
+    sw.style.background = cell.ink;
+    sw.setAttribute('aria-hidden', 'true');
+    const box = document.createElement('div');
+    const slot = document.createElement('div');
+    slot.className = 'slot';
+    slot.textContent = cell.slot;
+    const ink = document.createElement('div');
+    ink.className = 'ink';
+    ink.textContent = cell.ink;
+    box.append(slot, ink);
+    li.append(sw, box);
+    els.paneCells.append(li);
+  }
+}
+
+function hideError() {
+  els.paneError.hidden = true;
+  els.paneErrorList.replaceChildren();
+  els.paneErrorSummary.textContent = '';
+}
+
+function showError(result) {
+  els.paneError.hidden = false;
+  els.paneErrorSummary.textContent =
+    `入口 ${ENTRY.rev} 只接受同代配对块，已阻止展示未通过校验的校签。`;
+  els.paneErrorList.replaceChildren();
+  for (const err of result.errors) {
+    const li = document.createElement('li');
+    li.textContent = `${err.code}：${err.message}`;
+    els.paneErrorList.append(li);
+  }
+}
+
+function setOpen(open) {
+  rails.open = open;
+  els.pane.hidden = !open;
+  els.toggle.textContent = open ? '收起校签' : '打开校签';
+  els.toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  paint();
+}
+
+function renderVerified(result) {
+  els.paneOk.textContent = '校验通过';
+  els.paneOk.className = 'badge ok-pill';
+  els.paneRev.textContent = `同代 ${result.rev}`;
+  els.paneGen.textContent = `第 ${result.generation} 代`;
+  els.paneEntry.textContent = ENTRY.rev;
+  els.paneUsed.textContent = `${result.rev} 版式块 + ${result.rev} 校验块`;
+  els.paneLayoutId.textContent = result.layout.layoutId;
+  els.paneBytes.textContent = `${result.usedBytes} / ${FEATURE_LIMIT} 字节`;
+  els.paneLayoutHash.textContent = result.layoutSha256;
+  els.paneVerifyHash.textContent = result.verifySha256;
+  renderCells(result.layout.cells);
+  hideError();
+
+  root.dataset.paneRev = result.rev;
+  root.dataset.paneGeneration = String(result.generation);
+  root.dataset.paneBytes = String(result.usedBytes);
+  root.dataset.paneLayoutId = result.layout.layoutId;
+  root.dataset.paneLayoutHash = result.layoutSha256;
+  root.dataset.paneVerifyHash = result.verifySha256;
+}
+
+async function fetchBlock(kind) {
+  // 只按本页入口的修订号拼 URL；不读其他页签、不读“最新版”全局状态。
+  // 入口位于 /entry/<rev>/，发布物位于 /releases/，故用 ../../。
+  const url = new URL(`../../releases/${ENTRY.rev}.${kind}.bin`, location.href);
+  const response = await fetch(url, { cache: 'no-store', credentials: 'same-origin' });
+  if (!response.ok) throw new Error(`取 ${kind} 块失败：HTTP ${response.status}`);
+  const buffer = await response.arrayBuffer();
+  rails.fetches += 1;
+  return new Uint8Array(buffer);
+}
+
+async function loadPair() {
+  if (rails.verified) return rails.verified;
+  if (rails.loading) return rails.loading;
+
+  rails.loading = (async () => {
+    const layoutBytes = await fetchBlock('layout');
+    const verifyBytes = await fetchBlock('verify');
+    rails.blockRequests += 2;
+    rails.blockBytes += layoutBytes.byteLength + verifyBytes.byteLength;
+    paint();
+
+    const result = await verifyPair({
+      layoutBytes,
+      verifyBytes,
+      entryRev: ENTRY.rev,
+      catalogEntry: ENTRY.catalog ?? null,
+    });
+    result.usedBytes = layoutBytes.byteLength + verifyBytes.byteLength;
+    if (result.ok) rails.verified = result;
+    return result;
+  })();
+
+  try {
+    return await rails.loading;
+  } finally {
+    rails.loading = null;
+  }
+}
+
+async function openPane() {
+  const token = ++rails.token;
+  setOpen(true);
+  setStatus('正在按本页入口取同代块并校验…');
+
+  let result;
+  try {
+    result = await loadPair();
+  } catch (error) {
+    if (token !== rails.token) return; // 已收起或又开过，丢弃过期结果
+    rails.lastError = 'FETCH_FAILED';
+    setOpen(false);
+    setStatus(`取块失败：${error.message}`, 'bad');
+    return;
+  }
+  if (token !== rails.token) return;
+
+  if (!result.ok) {
+    rails.lastError = result.errors[0]?.code ?? 'VERIFY_FAILED';
+    showError(result);
+    setOpen(false);
+    setStatus('校签未打开：发布物未通过同代校验。', 'bad');
+    return;
+  }
+
+  rails.lastError = null;
+  renderVerified(result);
+  setOpen(true);
+  setStatus(
+    `校验通过：本页入口 ${ENTRY.rev}，使用 ${result.rev} 同代块，` +
+      `功能正文 ${result.usedBytes} 字节。`,
+    'ok',
+  );
+}
+
+function closePane() {
+  rails.token += 1; // 使在途校验结果过期
+  setOpen(false);
+  setStatus(`校签已收起；本页累计取块 ${rails.blockRequests} 次、${rails.blockBytes} 字节。`);
+}
+
+els.toggle.addEventListener('click', () => {
+  if (root.dataset.entryReady !== 'true') return;
+  if (rails.open) {
+    closePane();
+  } else {
+    rails.opens += 1;
+    paint();
+    openPane();
+  }
+});
+
+// 只读诊断快照：供自动化测试与人工排查使用，不参与业务逻辑。
+window.__press = Object.freeze({
+  snapshot() {
+    return {
+      entryRev: ENTRY.rev,
+      entryGeneration: ENTRY.generation,
+      open: rails.open,
+      opens: rails.opens,
+      blockRequests: rails.blockRequests,
+      blockBytes: rails.blockBytes,
+      fetches: rails.fetches,
+      verifiedRev: rails.verified?.rev ?? null,
+      paneRev: root.dataset.paneRev ?? null,
+      paneGeneration: root.dataset.paneGeneration ?? null,
+      paneLayoutId: root.dataset.paneLayoutId ?? null,
+      lastError: rails.lastError,
+      featureLimit: FEATURE_LIMIT,
+      status: els.status.textContent,
+    };
+  },
+});
+
+root.dataset.entryReady = 'true';
+paint();
+setStatus('入口可读；尚未请求任何可选块。');
+</script>
+</body>
+</html>

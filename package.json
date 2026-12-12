@@ -1,0 +1,17 @@
+{
+  "name": "plate-press-two-generations",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "印版站：两代不可拆散发布物的前端样本、本地静态服务与真实浏览器验证",
+  "scripts": {
+    "build": "node tools/build-blocks.mjs",
+    "start": "node server.mjs",
+    "verify": "node tools/verify.mjs",
+    "test": "node tools/build-blocks.mjs && node --test --test-concurrency=1 \"tests/*.test.mjs\"",
+    "test:fast": "node --test \"tests/blocks.test.mjs\" \"tests/server.test.mjs\" \"tests/build.test.mjs\""
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

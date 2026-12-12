@@ -1,0 +1,21 @@
+{
+  "blockBytes": 4096,
+  "generations": [
+    {
+      "rev": "R1",
+      "generation": 1,
+      "layoutBytes": 4096,
+      "verifyBytes": 4096,
+      "layoutSha256": "e4c0ae047323eb99d087ea94aa6939d1962ea49e8ff6ec6ff125cd09d346d2ec",
+      "verifySha256": "181326db17da02e644e46798ab750296cd2094ded4761affc9ef42ba60fe046c"
+    },
+    {
+      "rev": "R2",
+      "generation": 2,
+      "layoutBytes": 4096,
+      "verifyBytes": 4096,
+      "layoutSha256": "41fd2021e1d1709b3cbe957bf5ac7a344b1f274ee7fd058e3e15a4c7d26c1aab",
+      "verifySha256": "073d27183591e9e28a27df6ee0d38e09796749b957e36ae6c1c27d3d99b2929b"
+    }
+  ]
+}
