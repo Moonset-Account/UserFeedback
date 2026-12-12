@@ -1,0 +1,28 @@
+{
+  "name": "newspaper-reading-window-art-direction",
+  "version": "1.0.0",
+  "private": true,
+  "description": "报刊首页阅读窗容器宽度艺术指导：<300px 红签竖裁 20x32/4KiB，>=300px 绿签横跨 80x20/12KiB；冷开仅窄图、解码零位移、整次访问封面正文≤16KiB。",
+  "type": "module",
+  "scripts": {
+    "start": "node serve.mjs",
+    "serve:py": "python3 serve.py",
+    "serve:basic": "python3 -m http.server 8000 --bind 127.0.0.1",
+    "test": "node tests/verify.mjs",
+    "test:pw": "playwright test",
+    "gen:assets": "node tools/generate-assets.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "responsive-images",
+    "art-direction",
+    "container-queries",
+    "layout-shift",
+    "performance",
+    "playwright",
+    "cdp"
+  ],
+  "license": "MIT"
+}

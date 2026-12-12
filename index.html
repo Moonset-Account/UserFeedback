@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>晨钟日报 · 阅读窗封面艺术指导（窄栏红签 / 宽栏绿签）</title>
+  <meta name="description" content="报刊首页同一套封面生产资源，按阅读窗容器宽度在 300px 断点切换红签竖裁版（20×32，约 4KiB）与绿签横跨版（80×20，约 12KiB）。">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23b3201f'/%3E%3Crect x='4' y='3' width='8' height='10' rx='1' fill='%23f6e7c8'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#articleTitle">跳到封面标题</a>
+
+  <header class="masthead">
+    <div class="masthead-inner">
+      <p class="masthead-kicker">FEEDBACK STUDIO · 前端性能与艺术指导核验样例</p>
+      <h1 class="paper-name">晨钟日报</h1>
+      <p class="masthead-meta">
+        <span>2026年12月12日 星期六</span>
+        <span class="dot" aria-hidden="true">·</span>
+        <span>数字报刊首页 / 阅读窗实验版</span>
+        <span class="dot" aria-hidden="true">·</span>
+        <span>合成输入 · 仅本地 localhost</span>
+      </p>
+    </div>
+  </header>
+
+  <!-- 侧栏（阅读窗）伸缩控制：宽度单位为 CSS 像素，断点 300 -->
+  <section class="dock" aria-label="阅读窗宽度控制">
+    <div class="dock-main">
+      <div class="dock-group">
+        <span class="dock-label" id="widthLabel">阅读侧栏宽度（CSS px，断点 300）</span>
+        <div class="presets" role="group" aria-labelledby="widthLabel">
+          <button type="button" class="width-btn is-narrow-preset" data-width="240" aria-pressed="true">
+            <span class="wb-num">240</span><span class="wb-hint">初宽 · 红签竖裁</span>
+          </button>
+          <button type="button" class="width-btn is-narrow-preset" data-width="280" aria-pressed="false">
+            <span class="wb-num">280</span><span class="wb-hint">初宽 · 红签竖裁</span>
+          </button>
+          <button type="button" class="width-btn is-wide-preset" data-width="340" aria-pressed="false">
+            <span class="wb-num">340</span><span class="wb-hint">扩张 · 绿签横跨</span>
+          </button>
+          <button type="button" class="width-btn is-wide-preset" data-width="380" aria-pressed="false">
+            <span class="wb-num">380</span><span class="wb-hint">扩张 · 绿签横跨</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="dock-group slider-group">
+        <label class="slider-label" for="widthRange">连续微调 <output id="widthOutput" for="widthRange">240</output> px</label>
+        <input id="widthRange" class="width-range" type="range" min="200" max="420" step="1" value="240"
+               aria-describedby="widthReadout">
+        <div class="range-scale" aria-hidden="true"><span>200</span><span class="bp-mark">300 断点</span><span>420</span></div>
+      </div>
+
+      <div class="dock-actions">
+        <button type="button" id="foldBack" class="fold-btn">折回原宽</button>
+        <p class="hint-text">也可拖动阅读窗右缘的握柄，或用方向键微调。</p>
+      </div>
+    </div>
+
+    <div class="dock-status">
+      <p id="widthReadout" class="readout" role="status" aria-live="polite">
+        栏宽 240px（&lt;300）→ 红签竖裁版 20×32，封面正文约 4 KiB
+      </p>
+      <div class="budget" id="budgetPanel" aria-label="本次访问封面响应正文累计">
+        <div class="budget-row">
+          <span>封面响应正文合计</span>
+          <strong id="budgetText">4096 B / 16384 B（4.0 / 16.0 KiB）</strong>
+        </div>
+        <div class="budget-bar" aria-hidden="true"><i id="budgetBar" style="width:25%"></i></div>
+      </div>
+    </div>
+  </section>
+
+  <main class="layout">
+    <section class="stage" aria-label="报刊首页阅读区">
+      <!-- 同一套生产资源按“本容器”宽度做艺术指导；默认即窄栏红签，首屏只请求这一张 -->
+      <div id="readingWindow" class="reading-window" style="width:240px" data-variant="narrow">
+        <figure class="cover-frame" id="coverFrame" data-variant="narrow">
+          <img id="coverImg"
+               class="cover-img"
+               src="assets/cover-red-vertical-20x32.svg"
+               width="20" height="32"
+               style="aspect-ratio:20 / 32"
+               alt="红色题签的竖裁封面，取景 20×32，按阅读窗容器宽度展示">
+        </figure>
+
+        <div class="rw-body">
+          <div class="rw-kicker-row">
+            <span class="rw-kicker">封面报道</span>
+            <span class="rw-badge" id="variantBadge" data-variant="narrow">窄栏 · 红签 20×32</span>
+          </div>
+
+          <h1 class="article-title" id="articleTitle">早读头版：窄栏里的红色题签，是今天读到的第一行</h1>
+
+          <p class="article-meta">
+            <span class="meta-source">晨钟日报</span>
+            <span class="meta-sep" aria-hidden="true">|</span>
+            <span>封面专题</span>
+            <span class="meta-sep" aria-hidden="true">|</span>
+            <time datetime="2026-12-12">2026-12-12</time>
+          </p>
+
+          <div class="article-body" id="articleBody">
+            <p>这张封面在不足三百个 CSS 像素的阅读窗里，使用的是竖向裁切的红色题签版本：题签居于竖幅构图中央，上下留出报头与留白的位置。它的响应正文只有约 4 KiB，冷开时不会先请求横幅版本。</p>
+            <p>当侧栏被拉伸越过 300 像素，同一套封面资源会切换为横向横跨的绿色题签版本，取景与比例随之改变；把侧栏折回原宽，红色题签仍然可以正常读到。</p>
+            <p>封面图在首帧布局中就保留了与自身比例一致的空间，因此图片解码完成前后，下方标题的位置不会发生可见跳动。</p>
+          </div>
+
+          <p class="rw-footnote">合成样例资源 · 仅用于本地前端功能与性能核验</p>
+        </div>
+
+        <div class="resize-handle" id="resizeHandle" role="separator" aria-orientation="vertical"
+             aria-label="拖动调整阅读窗宽度，范围 200 到 420 CSS 像素"
+             tabindex="0" title="拖动调整栏宽；方向键 ±1，Shift+方向键 ±10"></div>
+      </div>
+    </section>
+
+    <aside class="newsrail" aria-labelledby="newsrail-title">
+      <h2 id="newsrail-title" class="rail-title">今日要闻</h2>
+      <ol class="news-list">
+        <li>
+          <span class="news-index">01</span>
+          <div><h3>城市阅读空间升级：小窗也能装下整张头版</h3><p>不同栏宽对应不同取景，而不是把同一张图简单压缩。</p></div>
+        </li>
+        <li>
+          <span class="news-index">02</span>
+          <div><h3>封面资源按需取用：冷开 4 KiB，全程不超过 16 KiB</h3><p>窄栏只收到竖版红签，扩张后才取得横版绿签。</p></div>
+        </li>
+        <li>
+          <span class="news-index">03</span>
+          <div><h3>零位移排版：为图片预留比例盒</h3><p>解码前后标题位置相差不超过 1 个 CSS 像素。</p></div>
+        </li>
+        <li>
+          <span class="news-index">04</span>
+          <div><h3>边界核验：299 与 300 之间发生取景切换</h3><p>断点采用容器宽度，而非浏览器视口宽度。</p></div>
+        </li>
+      </ol>
+      <div class="rail-note">
+        <h3>核验路径</h3>
+        <p>预置按钮依次选择 240 / 280 → 340 / 380 → 折回；<code>npm test</code> 会启动本地静态服务与真实浏览器，自动核验网络正文、像素颜色、比例与标题位移。</p>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <p>晨钟日报数字阅读实验 · 题目样例全部为合成输入，仅通过 http://127.0.0.1 本地访问，不连接任何外部目标。</p>
+  </footer>
+</body>
+</html>

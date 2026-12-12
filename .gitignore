@@ -1,0 +1,14 @@
+node_modules/
+npm-debug.log*
+.DS_Store
+
+# 测试运行产物（截图与报告由 tests/verify.mjs 生成）
+tests/artifacts/*.png
+tests/artifacts/verification-report.json
+tests/playwright-report/
+playwright-report/
+test-results/
+
+# 临时探测脚本产物
+tools/__pycache__/
+__pycache__/
