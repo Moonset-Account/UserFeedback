@@ -1,0 +1,65 @@
+import argparse
+import json
+import math
+import itertools
+import warnings
+from collections import Counter, defaultdict
+from decimal import Decimal, localcontext
+from statistics import median
+from pathlib import Path
+from time import perf_counter_ns
+
+import numpy as np
+import torch
+import torch.nn.functional as F
+
+torch.set_num_threads(1)
+
+def gen(seed):
+    return torch.Generator().manual_seed(seed)
+
+
+def fixture(seed, tier):
+    g = gen(seed)
+    n, v, e = (8, 21, 65) if not tier else (360, 84, 460)
+    a = torch.randint(0, v, (n, e), generator=g)
+    b = torch.randint(0, v, (n, e), generator=g)
+    ch = torch.randint(0, 4, (n, e), generator=g)
+    active = torch.randint(0, 4, (n, 1), generator=g)
+    x = torch.randint(-2, 3, (n, v), generator=g)
+    weight = torch.randint(-2, 3, (n, e), generator=g)
+
+    def ref():
+        result = []
+        for i in range(n):
+            old = x[i].tolist()
+            for _ in range(3):
+                row = old.copy()
+                for a0, b0, c, w in zip(a[i].tolist(), b[i].tolist(), ch[i].tolist(), weight[i].tolist()):
+                    if c == int(active[i]):
+                        row[b0] += w * old[a0]
+                old = row
+            result.append(old)
+        return torch.tensor(result)
+    return ({k: v for k, v in locals().items() if not callable(v)}, ref)
+
+def summarize(reference, repeat=1, print_all=False):
+    readings = []
+    for _ in range(repeat):
+        start = perf_counter_ns()
+        result = reference()
+        readings.append((perf_counter_ns() - start) / 1e6)
+    result = np.asarray(result)
+    values = result.tolist() if print_all else result.ravel()[:12].tolist()
+    print(json.dumps(dict(shape=list(result.shape), values=values, reference_ms=median(readings)),
+                     ensure_ascii=False, allow_nan=False))
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser()
+    p.add_argument("tier", type=int, choices=(0, 1, 2), nargs="?", default=0)
+    p.add_argument("seed", type=int, nargs="?", default=17)
+    p.add_argument("--repeats", type=int, default=1)
+    p.add_argument("--all", action="store_true")
+    args = p.parse_args()
+    _, reference = fixture(args.seed, args.tier)
+    summarize(reference, args.repeats, args.all)
